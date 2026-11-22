@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart' show PointerDeviceKind, kPrimaryMouseButton;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderEditable;
 import 'package:flutter/services.dart';
@@ -112,9 +113,24 @@ class _CodeEditorState extends State<CodeEditor> {
   double? _rowHFor; // the font size _rowH was read at
   double? _baseline; // from the top of a row to the code's baseline
 
+  // Selecting with the mouse while the code scrolls (the wheel, or dragging
+  // past an edge). The field doesn't scroll itself, the view around it does,
+  // and the field keeps where the drag began as a point on the screen: as the
+  // code moved under it, the selection's start slid down the code. So the
+  // start is held at the character first pressed, and the end follows the
+  // mouse also when only the code moves.
+  final GlobalKey _viewKey = GlobalKey();
+  bool _dragging = false;
+  int? _anchor; // where the selection starts, in the text
+  double _dragStartScroll = 0;
+  Offset? _pointer; // the mouse, in global coordinates
+  Timer? _edgeScroll;
+  double _edgeSpeed = 0;
+
   @override
   void initState() {
     super.initState();
+    _v.addListener(_onScroll);
     _c.addListener(_changed);
     widget.assistant?.addListener(_changed); // its suggestion is drawn here
   }
@@ -136,6 +152,8 @@ class _CodeEditorState extends State<CodeEditor> {
   void dispose() {
     _c.removeListener(_changed);
     widget.assistant?.removeListener(_changed);
+    _edgeScroll?.cancel();
+    _v.removeListener(_onScroll);
     _v.dispose();
     _h.dispose();
     _ownFocus?.dispose();
@@ -143,7 +161,85 @@ class _CodeEditorState extends State<CodeEditor> {
   }
 
   void _changed() {
+    final a = _anchor;
+    if (_dragging && a != null && _v.hasClients && _v.offset != _dragStartScroll) {
+      final sel = _c.selection;
+      if (sel.isValid && sel.baseOffset != a && a <= _c.text.length) {
+        _c.selection = TextSelection(baseOffset: a, extentOffset: sel.extentOffset);
+        return; // this set notifies again, with the start in place
+      }
+    }
     if (mounted) setState(() {});
+  }
+
+  RenderEditable? get _editable {
+    final field = _fieldKey.currentContext?.findRenderObject();
+    if (field == null) return null;
+    RenderEditable? found;
+    void look(RenderObject o) {
+      if (o is RenderEditable) {
+        found = o;
+      } else if (found == null) {
+        o.visitChildren(look);
+      }
+    }
+
+    look(field);
+    return found;
+  }
+
+  void _pointerDown(PointerDownEvent e) {
+    if (e.kind != PointerDeviceKind.mouse || e.buttons != kPrimaryMouseButton) return;
+    final ed = _editable;
+    if (ed == null || !ed.hasSize) return;
+    _dragging = true;
+    _pointer = e.position;
+    _dragStartScroll = _v.hasClients ? _v.offset : 0;
+    // shift+click carries on from the selection's start, a click starts where it lands
+    _anchor = HardwareKeyboard.instance.isShiftPressed && _c.selection.isValid ? _c.selection.baseOffset : ed.getPositionForPoint(e.position).offset;
+  }
+
+  void _pointerMove(PointerMoveEvent e) {
+    if (!_dragging) return;
+    _pointer = e.position;
+    // past the top or the bottom of the view: the code scrolls, faster the further out
+    final view = _viewKey.currentContext?.findRenderObject();
+    if (view is! RenderBox || !view.hasSize) return;
+    final y = view.globalToLocal(e.position).dy;
+    const edge = 24.0;
+    final h = view.size.height;
+    _edgeSpeed = y < edge ? -(edge - y).clamp(0, 200) / 3 : (y > h - edge ? (y - h + edge).clamp(0, 200) / 3 : 0);
+    if (_edgeSpeed == 0) {
+      _edgeScroll?.cancel();
+      _edgeScroll = null;
+    } else {
+      _edgeScroll ??= Timer.periodic(const Duration(milliseconds: 16), (_) {
+        if (!_dragging || !_v.hasClients || _edgeSpeed == 0) return;
+        final p = _v.position;
+        final to = (p.pixels + _edgeSpeed).clamp(p.minScrollExtent, p.maxScrollExtent);
+        if (to != p.pixels) _v.jumpTo(to);
+      });
+    }
+  }
+
+  void _pointerUp(PointerEvent e) {
+    _dragging = false;
+    _anchor = null;
+    _edgeScroll?.cancel();
+    _edgeScroll = null;
+  }
+
+  /// The code moved under a held mouse: the selection's end goes to what is under it now.
+  void _onScroll() {
+    final a = _anchor;
+    final at = _pointer;
+    if (!_dragging || a == null || at == null) return;
+    final ed = _editable;
+    if (ed == null || !ed.hasSize) return;
+    final to = ed.getPositionForPoint(at).offset;
+    if (a > _c.text.length || to > _c.text.length) return;
+    if (_c.selection.baseOffset == a && _c.selection.extentOffset == to) return;
+    _c.selection = TextSelection(baseOffset: a, extentOffset: to);
   }
 
   int get _caret {
@@ -441,6 +537,7 @@ class _CodeEditorState extends State<CodeEditor> {
         );
 
         return ColoredBox(
+          key: _viewKey,
           color: Pb.editorBg,
           child: Stack(
             children: [
@@ -508,7 +605,13 @@ class _CodeEditorState extends State<CodeEditor> {
                                       onExit: (_) {
                                         if (_hover != null) setState(() => _hover = null);
                                       },
-                                      child: field,
+                                      child: Listener(
+                                        onPointerDown: _pointerDown,
+                                        onPointerMove: _pointerMove,
+                                        onPointerUp: _pointerUp,
+                                        onPointerCancel: _pointerUp,
+                                        child: field,
+                                      ),
                                     ),
                                   ),
                                   if (widget.issues.isNotEmpty)

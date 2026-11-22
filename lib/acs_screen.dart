@@ -88,7 +88,7 @@ AcsSubject? acsSubject(String code) {
 /// The links after "materii" for a course's pages: its folder, then the course.
 List<(String, String)> acsTrail(String code) {
   final g = acsGroup(acsSubject(code)?.group ?? '');
-  return [if (g != null) (g.slug, g.route), (code, '/acs/$code')];
+  return [if (g != null && g.slug != code) (g.slug, g.route), (code, '/acs/$code')];
 }
 
 /// How many problems a course has, and how many of them are solved on this device.

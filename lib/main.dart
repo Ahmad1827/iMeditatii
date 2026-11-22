@@ -229,7 +229,8 @@ final GoRouter _router = GoRouter(
       // a folder of the section (a semester) or one of its courses
       builder: (context, state) {
         final name = state.pathParameters['course']!;
-        return acsGroup(name) != null
+        // a folder that is one course of the same name (Admitere) opens the course
+        return acsGroup(name) != null && acsSubject(name) == null
             ? AcsScreen(key: ValueKey(state.uri.path), group: name)
             : AcsCourseScreen(key: ValueKey(state.uri.path), code: name);
       },
