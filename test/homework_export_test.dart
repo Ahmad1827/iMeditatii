@@ -51,9 +51,9 @@ void main() {
     for (var i = 0; i < 6; i++) {
       await t.pump(const Duration(milliseconds: 50));
     }
-    expect(find.textContaining('Temă: Mulțimi'), findsWidgets);
+    expect(find.textContaining('Nume și prenume'), findsNothing);
     expect(find.textContaining('Exercițiul 11.'), findsWidgets);
-    expect(find.textContaining('pagini A4'), findsOneWidget);
+    expect(find.textContaining('11 pagini A4'), findsOneWidget);
     debugPrint(find.textContaining('pagini A4').evaluate().map((e) => (e.widget as Text).data).join());
     // the pages as the files get them, to look at
     final out = Platform.environment['SHEET_OUT'];

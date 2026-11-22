@@ -6,7 +6,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
 
 import 'clean_kit.dart';
@@ -22,8 +21,8 @@ import 'workspace_screen.dart' show wsDialogShell;
 
 // =============================================================================
 // HOMEWORK SHEET — the problems a teacher ticked in the list, set on A4 pages
-// as on an exam paper: a header (title, class, a line for the name), the
-// problems numbered, room to work, the answers at the end if wanted. The
+// as on an exam paper, one problem to a page (a long one runs on), no header:
+// the problems numbered, room to work, the answers at the end if wanted. The
 // pages are drawn by the app itself (formulas typeset as on the site), then
 // downloaded as a PDF or as one PNG per page, or sent to a class as homework.
 // =============================================================================
@@ -102,10 +101,8 @@ class _HomeworkExportState extends State<_HomeworkExport> {
   List<HwProblem> get _list => widget.problems;
 
   late final _title = TextEditingController(text: _defaultTitle());
-  final _sub = TextEditingController();
   final _note = TextEditingController();
 
-  bool _nameLine = true;
   bool _titles = true;
   bool _examples = true;
   int _space = 0; // lines to work on, under each problem
@@ -129,7 +126,7 @@ class _HomeworkExportState extends State<_HomeworkExport> {
   void initState() {
     super.initState();
     _load();
-    for (final c in [_title, _sub, _note]) {
+    for (final c in [_title, _note]) {
       c.addListener(() => setState(() {}));
     }
   }
@@ -137,7 +134,6 @@ class _HomeworkExportState extends State<_HomeworkExport> {
   @override
   void dispose() {
     _title.dispose();
-    _sub.dispose();
     _note.dispose();
     super.dispose();
   }
@@ -182,7 +178,8 @@ class _HomeworkExportState extends State<_HomeworkExport> {
       });
 
   List<_Piece> _pieces() {
-    final out = <_Piece>[_Piece('head', _header(), keepWithNext: true)];
+    // no header: each problem starts a page of its own
+    final out = <_Piece>[];
     for (final (i, p) in _list.indexed) {
       final d = _details[p.progressKey];
       final k = p.progressKey;
@@ -192,7 +189,7 @@ class _HomeworkExportState extends State<_HomeworkExport> {
           if (_titles) TextSpan(text: '  ${d?['title'] ?? p.title}', style: _arimo(15.5, w: FontWeight.w700)),
         ]),
       );
-      out.add(_Piece('$k:h', heading, gap: 24, keepWithNext: true));
+      out.add(_Piece('$k:h', heading, keepWithNext: true, newPage: true));
       if (d == null) {
         out.add(_Piece('$k:x', Text('Enunțul nu a putut fi încărcat. Îl găsești pe site, la problema #${p.id}.', style: _arimo(14, color: _grey))));
       } else {
@@ -215,50 +212,6 @@ class _HomeworkExportState extends State<_HomeworkExport> {
       }
     }
     return out;
-  }
-
-  Widget _header() {
-    final date = DateFormat('dd.MM.yyyy').format(DateTime.now());
-    final title = _title.text.trim().isEmpty ? 'Temă' : _title.text.trim();
-    final sub = _sub.text.trim();
-    final note = _note.text.trim();
-    final line = Container(height: 1, margin: const EdgeInsets.only(bottom: 3), color: _ink);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(child: Text(title, style: _arimo(23, w: FontWeight.w700, height: 1.25))),
-            const SizedBox(width: 16),
-            Padding(padding: const EdgeInsets.only(top: 6), child: Text(date, style: _arimo(13, color: _grey))),
-          ],
-        ),
-        if (sub.isNotEmpty) ...[
-          const SizedBox(height: 4),
-          Text(sub, style: _arimo(14.5, color: _grey)),
-        ],
-        if (_nameLine) ...[
-          const SizedBox(height: 18),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text('Nume și prenume: ', style: _arimo(13.5)),
-              Expanded(child: line),
-              const SizedBox(width: 24),
-              Text('Clasa: ', style: _arimo(13.5)),
-              SizedBox(width: 90, child: line),
-            ],
-          ),
-        ],
-        const SizedBox(height: 14),
-        Container(height: 1.2, color: _ink),
-        if (note.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          StatementText(note, fontSize: 14.5, height: 1.4, paper: true),
-        ],
-      ],
-    );
   }
 
   /// Ruled lines to write the solution on.
@@ -299,7 +252,6 @@ class _HomeworkExportState extends State<_HomeworkExport> {
   }
 
   Widget _page(List<_Piece> items, int n, int total) {
-    final title = _title.text.trim().isEmpty ? 'Temă' : _title.text.trim();
     return Container(
       width: _pageW,
       height: _pageH,
@@ -332,8 +284,8 @@ class _HomeworkExportState extends State<_HomeworkExport> {
             height: _footH,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: _arimo(10.5, color: _grey))),
                 Text('Pagina $n din $total', style: _arimo(10.5, color: _grey)),
               ],
             ),
@@ -640,15 +592,14 @@ class _HomeworkExportState extends State<_HomeworkExport> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _label('Antet'),
-        _field(_title, 'Titlu, de ex. „Temă: Ecuații de gradul II”'),
+        _label('Numele temei'),
+        _field(_title, 'De ex. „Temă: Ecuații de gradul II”'),
+        const SizedBox(height: 4),
+        Text('Numele fișierului și al temei trimise elevilor; pe fișă nu apare.', style: TextStyle(fontSize: 12, color: Pb.muted)),
         const SizedBox(height: 8),
-        _field(_sub, 'Sub titlu (opțional): clasa, profesorul, termenul'),
-        const SizedBox(height: 8),
-        _field(_note, 'Cerința (opțional): ce să predea, cum se notează…', lines: 2, max: 1000),
+        _field(_note, 'Cerința, pentru elevii cărora le-o trimiți (opțional)', lines: 2, max: 1000),
         const SizedBox(height: 16),
         _label('Pe fișă'),
-        _toggle('Rând pentru nume și clasă', _nameLine, (v) => _nameLine = v),
         _toggle('Titlurile problemelor', _titles, (v) => _titles = v),
         _toggle('Exemplele', _examples, (v) => _examples = v, sub: 'datele de intrare și ieșire, cu explicația'),
         if (answersAvailable) _toggle('Răspunsurile, pe o pagină la final', _answers, (v) => _answers = v, sub: 'pentru tine: scoate pagina înainte să o dai'),
