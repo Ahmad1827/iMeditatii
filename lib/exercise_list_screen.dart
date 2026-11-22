@@ -10,7 +10,7 @@ import 'package:go_router/go_router.dart';
 
 import 'app_link.dart';
 import 'app_colors.dart';
-import 'classes_models.dart' show Classes, Solution;
+import 'classes_models.dart' show Classes, HwProblem, Solution;
 import 'custom_navbar.dart' show CustomNavbar;
 import 'progress.dart';
 import 'home_ambient.dart' show HomeSky, HomeScene;
@@ -22,6 +22,7 @@ import 'problem_author.dart';
 import 'row_glow.dart';
 import 'theme_manager.dart';
 import 'exercise_facets.dart';
+import 'homework_export.dart';
 
 part 'exercise_list_views.dart';
 
@@ -105,6 +106,10 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
   int _otherChapters = 0; // problems found by the search in the grade's other chapters
   Map<String, int> _otherGrades = {}; // and in the other grades, when none here
   static const String _viewKey = 'exercises_view';
+  // a teacher picking problems for a homework sheet: a tap ticks, it doesn't open
+  bool _isTeacher = false;
+  bool _hwMode = false;
+  final Map<String, HwProblem> _hwPicked = {}; // by progress key, in the order ticked
   void _set(VoidCallback f) => setState(f);
   bool _cHidden = false;
   int _cLimit = 25;
@@ -133,6 +138,9 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
     ThemeManager.motionNotifier.addListener(_syncGlow);
     final uid = FirebaseAuth.instance.currentUser?.uid;
     if (uid != null) {
+      Classes.roleOf(uid).then((r) {
+        if (mounted && r == 'teacher') setState(() => _isTeacher = true);
+      });
       _sentSub = Classes.mySolutions(uid).listen((m) {
         if (mounted) setState(() => _sent = {for (final e in m.entries) if (e.value.isSheet) e.key: e.value});
       }, onError: (_) {});
@@ -342,7 +350,64 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
     return prefs.get(key) == true;
   }
 
+  HwProblem _hwOf(Map<String, dynamic> ex) =>
+      HwProblem(id: '${ex['id']}', title: '${ex['title']}', subject: widget.subject, grade: '${ex['grade'] ?? selectedGrade}');
+
+  bool _isPicked(Map<String, dynamic> ex) => _hwPicked.containsKey(_hwOf(ex).progressKey);
+
+  void _togglePick(Map<String, dynamic> ex) {
+    final p = _hwOf(ex);
+    setState(() => _hwPicked.containsKey(p.progressKey) ? _hwPicked.remove(p.progressKey) : _hwPicked[p.progressKey] = p);
+  }
+
+  /// The ticked problems shown now, all of them or none.
+  void _pickAll(List<Map<String, dynamic>> rows) {
+    final all = rows.every(_isPicked);
+    setState(() {
+      for (final e in rows) {
+        final p = _hwOf(e);
+        all ? _hwPicked.remove(p.progressKey) : _hwPicked.putIfAbsent(p.progressKey, () => p);
+      }
+    });
+  }
+
+  Future<void> _openSheet() async {
+    final list = _hwPicked.values.toList();
+    final sent = await showHomeworkExport(context, problems: list, chapter: selectedCategory, canSend: _isTeacher);
+    if (!mounted) return;
+    setState(() {
+      // the sheet reorders and removes: the list keeps what it kept
+      _hwPicked
+        ..clear()
+        ..addEntries(list.map((p) => MapEntry(p.progressKey, p)));
+      if (sent == true) {
+        _hwPicked.clear();
+        _hwMode = false;
+      }
+    });
+    if (sent == true) {
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(const SnackBar(content: Text('Tema a fost trimisă elevilor.')));
+    }
+  }
+
+  /// A tick box in place of the solved mark, while picking.
+  Widget _pickBox(Map<String, dynamic> e, double size) {
+    final sel = _isPicked(e);
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 120),
+      width: size - 2,
+      height: size - 2,
+      decoration: BoxDecoration(
+        color: sel ? Pb.primary : Pb.surface,
+        borderRadius: BorderRadius.circular(size * 0.26),
+        border: Border.all(color: sel ? Pb.primary : Pb.inputBorder, width: 1.7),
+      ),
+      child: sel ? Icon(Icons.check, size: size * 0.66, color: Colors.white) : null,
+    );
+  }
+
   Future<void> _openExercise(Map<String, dynamic> ex) async {
+    if (_hwMode) return _togglePick(ex);
     final encodedMaterie = Uri.encodeComponent(widget.subject);
     final encodedClasa = Uri.encodeComponent(selectedGrade);
     await context.push('/exercitiu/${ex["id"]}?materie=$encodedMaterie&clasa=$encodedClasa');
@@ -477,6 +542,15 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
 
     return Scaffold(
       backgroundColor: Pb.page,
+      bottomNavigationBar: _hwMode
+          ? HomeworkPickBar(
+              count: _hwPicked.length,
+              compact: isMobile,
+              onOpen: _openSheet,
+              onClear: () => setState(_hwPicked.clear),
+              onClose: () => setState(() => _hwMode = false),
+            )
+          : null,
       body: Column(
         children: [
           const CustomNavbar(),
@@ -946,7 +1020,9 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
     final statement = '${about?['s'] ?? ''}';
     final example = about?['e'] as List?;
 
-    final status = review != null
+    final status = _hwMode
+        ? _pickBox(e, 22)
+        : review != null
         ? Tooltip(
             message: review.rejected ? 'Respinsă: corectează și trimite din nou' : 'La verificare',
             child: Icon(
@@ -1008,10 +1084,10 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
         child: AnimatedContainer(
         duration: const Duration(milliseconds: 140),
         decoration: BoxDecoration(
-          color: h ? cc.withOpacity(0.06) : Colors.transparent,
+          color: _hwMode && _isPicked(e) ? Pb.primary.withOpacity(0.07) : (h ? cc.withOpacity(0.06) : Colors.transparent),
           border: Border(
             top: BorderSide(color: Pb.border),
-            left: BorderSide(color: h ? cc : Colors.transparent, width: 3),
+            left: BorderSide(color: h || (_hwMode && _isPicked(e)) ? (_hwMode ? Pb.primary : cc) : Colors.transparent, width: 3),
           ),
         ),
         padding: EdgeInsets.fromLTRB(isMobile ? 11 : 17, isMobile ? 14 : 18, isMobile ? 14 : 20, isMobile ? 14 : 18),

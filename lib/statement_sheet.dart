@@ -85,12 +85,12 @@ class StatementSheet extends StatelessWidget {
   static const double _size = 15.5;
   static const double _lead = 1.38;
 
-  Widget _p(String t) => StatementText(t, fontSize: _size, height: _lead, paper: true);
+  static Widget _p(String t) => StatementText(t, fontSize: _size, height: _lead, paper: true);
 
   /// "**Label:** text", the way the papers lead into a part.
-  Widget _led(String label, String t) => _p('**$label:** $t');
+  static Widget _led(String label, String t) => _p('**$label:** $t');
 
-  Widget _example(Map<String, String> ex) {
+  static Widget _example(SheetText text, Map<String, String> ex) {
     const line = BorderSide(color: StatementText.ink, width: 0.8);
     Widget cell(String v, {bool head = false}) => Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
@@ -111,22 +111,29 @@ class StatementSheet extends StatelessWidget {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final blocks = <Widget>[
-      if (text.title.isNotEmpty)
+  /// The sheet's parts one by one, top to bottom: what a printed page is cut
+  /// from (the homework sheet, lib/homework_export.dart). Without [title] it
+  /// starts at the story.
+  static List<Widget> blocksOf(SheetText text, {bool title = true, bool examples = true}) => [
+      if (title && text.title.isNotEmpty)
         Text(text.title, style: const TextStyle(fontFamily: 'Arimo', fontWeight: FontWeight.w700, fontSize: 17, height: 1.3, color: StatementText.ink, letterSpacing: 0)),
       for (final p in text.paragraphs) _p(p),
       for (final (i, o) in text.options.indexed) _p('**${String.fromCharCode(97 + i)})** $o'),
       if (text.input != null) _led('Date de intrare', text.input!),
       if (text.output != null) _led('Date de ieșire', text.output!),
       if (text.limits.isNotEmpty) _p('**Restricții și precizări:**\n${text.limits.map((l) => '- $l').join('\n')}'),
-      for (final (i, ex) in text.examples.indexed) ...[
-        _p(text.examples.length == 1 ? '**Exemplu:**' : '**Exemplul ${i + 1}:**'),
-        _example(ex),
+      if (examples) ...[
+        for (final (i, ex) in text.examples.indexed) ...[
+          _p(text.examples.length == 1 ? '**Exemplu:**' : '**Exemplul ${i + 1}:**'),
+          _example(text, ex),
+        ],
+        for (final p in text.explained) _p(p.startsWith('Exemplu') ? p : '**Explicație:** $p'),
       ],
-      for (final p in text.explained) _p(p.startsWith('Exemplu') ? p : '**Explicație:** $p'),
     ];
+
+  @override
+  Widget build(BuildContext context) {
+    final blocks = blocksOf(text);
     return Container(
       color: Colors.white, // paper is white in the dark theme too
       padding: const EdgeInsets.fromLTRB(40, 34, 40, 40),

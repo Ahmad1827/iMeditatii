@@ -427,6 +427,24 @@ extension _Views on _ExerciseListScreenState {
               ),
               const SizedBox(width: 8),
               Text('${rows.length} probleme', style: TextStyle(fontSize: 12.5, color: Pb.muted)),
+              if (_isTeacher && !_hwMode) ...[
+                const SizedBox(width: 12),
+                PbButton(
+                  text: isMobile ? 'Temă' : 'Creează temă',
+                  icon: Icons.assignment_outlined,
+                  variant: PbVariant.outlinePrimary,
+                  size: PbSize.sm,
+                  onPressed: () => _set(() => _hwMode = true),
+                ),
+              ],
+              if (_hwMode && rows.isNotEmpty) ...[
+                const SizedBox(width: 12),
+                PbLink(
+                  text: rows.every(_isPicked) ? 'Debifează tot' : (rows.length > 40 ? 'Bifează-le pe toate (${rows.length})' : 'Bifează tot'),
+                  fontSize: 13.5,
+                  onTap: () => _pickAll(rows),
+                ),
+              ],
             ],
           ),
           if (!_search.isEmpty && selectedCategory != 'Toate' && _otherChapters > 0) ...[
@@ -537,6 +555,7 @@ extension _Views on _ExerciseListScreenState {
 
   // ---------------------------------------------------------------- shared pieces
   Widget _statusIcon(Map<String, dynamic> e, double size) {
+    if (_hwMode) return _pickBox(e, size);
     final review = _isSolved(e) ? null : _review(e);
     if (review != null) {
       return Icon(review.rejected ? Icons.cancel : Icons.hourglass_top_rounded, size: size, color: review.rejected ? Pb.danger : const Color(0xFFB45309));
@@ -574,7 +593,25 @@ extension _Views on _ExerciseListScreenState {
 
   Widget _open(Map<String, dynamic> e, Widget Function(bool h) builder) => AppLink(
     to: '/exercitiu/${e['id']}?materie=${Uri.encodeComponent(widget.subject)}&clasa=${Uri.encodeComponent(selectedGrade)}',
-    child: _LHover(onTap: () => _openExercise(e), builder: builder),
+    child: _LHover(
+      onTap: () => _openExercise(e),
+      builder: (h) {
+        final child = builder(h);
+        if (!_hwMode) return child;
+        // ticked: a ring around it; the board's cards have no status mark, so a tick on the corner
+        final sel = _isPicked(e);
+        return Stack(
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 120),
+              foregroundDecoration: sel ? BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: Pb.primary, width: 2)) : null,
+              child: child,
+            ),
+            if (_view == ExView.tabla) Positioned(top: 6, right: 6, child: _pickBox(e, 18)),
+          ],
+        );
+      },
+    ),
   );
 
   TextStyle get _mono => const TextStyle(fontFamily: 'Iosevka', fontFamilyFallback: ['monospace']);

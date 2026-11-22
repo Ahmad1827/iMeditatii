@@ -24,6 +24,9 @@ Future<bool?> showHomeworkComposer(
   required List<SchoolClass> classes,
   Set<String> preselectClasses = const {},
   Set<String> preselectStudents = const {},
+  List<HwProblem> preselectProblems = const [],
+  String initialTitle = '',
+  String initialText = '',
 }) =>
     showDialog<bool>(
       context: context,
@@ -34,6 +37,9 @@ Future<bool?> showHomeworkComposer(
         classes: classes,
         preselectClasses: preselectClasses,
         preselectStudents: preselectStudents,
+        preselectProblems: preselectProblems,
+        initialTitle: initialTitle,
+        initialText: initialText,
       ),
     );
 
@@ -43,6 +49,9 @@ class _Composer extends StatefulWidget {
   final List<SchoolClass> classes;
   final Set<String> preselectClasses;
   final Set<String> preselectStudents;
+  final List<HwProblem> preselectProblems;
+  final String initialTitle;
+  final String initialText;
 
   const _Composer({
     required this.teacherId,
@@ -50,6 +59,9 @@ class _Composer extends StatefulWidget {
     required this.classes,
     required this.preselectClasses,
     required this.preselectStudents,
+    this.preselectProblems = const [],
+    this.initialTitle = '',
+    this.initialText = '',
   });
 
   @override
@@ -57,8 +69,8 @@ class _Composer extends StatefulWidget {
 }
 
 class _ComposerState extends State<_Composer> {
-  final _title = TextEditingController();
-  final _text = TextEditingController();
+  late final _title = TextEditingController(text: widget.initialTitle);
+  late final _text = TextEditingController(text: widget.initialText);
   late final Set<String> _classes = {...widget.preselectClasses};
   late final Set<String> _students = {...widget.preselectStudents};
   List<HwStudent>? _allStudents;
@@ -66,7 +78,7 @@ class _ComposerState extends State<_Composer> {
   String _studentQuery = '';
 
   DateTime? _due;
-  final List<HwProblem> _problems = [];
+  late final List<HwProblem> _problems = [...widget.preselectProblems];
   HwMaterial? _material;
   List<WsDoc>? _docs;
 
