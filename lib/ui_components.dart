@@ -1162,7 +1162,7 @@ Future<T?> showPbModal<T>(
 // Palette follows the style: Retro neon / Clean light (GitHub) / Clean dark.
 // =============================================================================
 class _CodePalette {
-  final Color text, comment, string, preproc, type, keyword, number, bracket, op;
+  final Color text, comment, string, preproc, type, keyword, number, bracket, op, func;
   final bool bold;
   const _CodePalette({
     required this.text,
@@ -1174,30 +1174,80 @@ class _CodePalette {
     required this.number,
     required this.bracket,
     required this.op,
+    required this.func,
     this.bold = false,
   });
 }
 
 class CodeHighlighter {
+  // The library's functions get a colour of their own, so a student sees the
+  // name is right: only when called (a variable named max stays plain) and
+  // only names that exist (strlenn( stays plain too).
+  static const List<String> cppFunctions = [
+    // cstring
+    'strlen', 'strcpy', 'strncpy', 'strcat', 'strncat', 'strcmp', 'strncmp', 'strchr', 'strrchr', 'strstr', 'strtok',
+    'strspn', 'strcspn', 'strpbrk', 'strdup', 'memset', 'memcpy', 'memmove', 'memcmp',
+    // cctype
+    'isdigit', 'isalpha', 'isalnum', 'isupper', 'islower', 'isspace', 'ispunct', 'isxdigit', 'toupper', 'tolower',
+    // cmath
+    'sqrt', 'pow', 'abs', 'fabs', 'labs', 'llabs', 'floor', 'ceil', 'round', 'trunc', 'log', 'log2', 'log10', 'exp',
+    'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'atan2', 'hypot', 'cbrt', 'fmod',
+    // cstdlib, cstdio
+    'atoi', 'atol', 'atoll', 'atof', 'rand', 'srand', 'exit', 'qsort', 'printf', 'scanf', 'puts', 'getchar', 'putchar',
+    'fgets', 'fprintf', 'fscanf', 'fopen', 'fclose', 'sprintf', 'sscanf', 'freopen',
+    // algorithm, numeric, utility
+    'sort', 'stable_sort', 'reverse', 'max', 'min', 'swap', 'max_element', 'min_element', 'find', 'find_if', 'count',
+    'count_if', 'fill', 'binary_search', 'lower_bound', 'upper_bound', 'unique', 'next_permutation', 'prev_permutation',
+    'accumulate', 'iota', 'gcd', 'lcm', '__gcd', 'all_of', 'any_of', 'none_of', 'copy', 'replace', 'rotate',
+    'nth_element', 'partial_sort', 'merge', 'make_pair',
+    // string, iomanip, ctime
+    'getline', 'to_string', 'stoi', 'stol', 'stoll', 'stod', 'setw', 'setprecision', 'setfill', 'time', 'clock',
+  ];
+
+  /// What is called after a dot: v.push_back(x), s.size(), fin.close().
+  static const List<String> cppMembers = [
+    'size', 'length', 'push_back', 'pop_back', 'emplace_back', 'push', 'pop', 'top', 'front', 'back', 'empty', 'clear',
+    'insert', 'erase', 'begin', 'end', 'rbegin', 'rend', 'find', 'rfind', 'substr', 'append', 'resize', 'assign', 'count',
+    'at', 'c_str', 'emplace', 'get', 'open', 'close', 'is_open', 'eof', 'ignore', 'peek', 'replace', 'compare', 'reserve',
+    'lower_bound', 'upper_bound', 'swap',
+  ];
+
+  static const List<String> pyFunctions = [
+    'abs', 'min', 'max', 'sum', 'sorted', 'reversed', 'round', 'pow', 'divmod', 'enumerate', 'zip', 'map', 'filter',
+    'open', 'ord', 'chr', 'any', 'all', 'isinstance', 'type', 'format', 'hex', 'bin', 'oct', 'iter', 'next',
+  ];
+
+  static const List<String> pyMembers = [
+    'append', 'extend', 'insert', 'pop', 'remove', 'index', 'count', 'sort', 'reverse', 'copy', 'clear', 'split', 'join',
+    'strip', 'lstrip', 'rstrip', 'replace', 'find', 'upper', 'lower', 'startswith', 'endswith', 'isdigit', 'isalpha',
+    'keys', 'values', 'items', 'get', 'add', 'update', 'read', 'readline', 'readlines', 'write', 'close', 'format',
+    'sqrt', 'floor', 'ceil', 'gcd', 'log', 'log2', 'log10', 'sin', 'cos', 'factorial', 'isqrt',
+  ];
+
+  static String _called(List<String> free, List<String> members) =>
+      r'(?<fn>(?:\b(?:' + free.join('|') + r')|(?<=\.\s*)(?:' + members.join('|') + r'))\b(?=\s*\())';
+
   static final RegExp _cpp = RegExp(
-    r'(//[^\n]*)' // 1 comment
-    r'|("(\\"|[^"])*")' // 2 string
-    r'|(#[a-zA-Z]+)' // 4 preprocessor
-    r'|(\b(int|long|float|double|char|bool|void|string|vector|set|map|pair|stack|queue|struct|class|auto|const|unsigned)\b)' // 5 type
-    r'|(\b(cin|cout|endl|return|if|else|while|for|do|break|continue|switch|case|default|using|namespace|std|main|true|false)\b)' // 7 keyword
-    r'|(\b\d+\b)' // 9 number
-    r'|([{}()\[\]])' // 10 bracket
-    r'|([+\-*/%=<>!&|]+)', // 11 operator
+    r'(?<cm>//[^\n]*)'
+    r'|(?<str>"(?:\\"|[^"])*")'
+    r'|(?<pre>#[a-zA-Z]+)(?<hdr>[ \t]*<[\w./+]+>)?' // #include and its header, <cstring>
+    r'|(?<ty>\b(?:int|long|float|double|char|bool|void|string|vector|set|map|pair|stack|queue|struct|class|auto|const|unsigned)\b)'
+    r'|(?<kw>\b(?:cin|cout|endl|return|if|else|while|for|do|break|continue|switch|case|default|using|namespace|std|main|true|false)\b)'
+    '|${_called(cppFunctions, cppMembers)}'
+    r'|(?<num>\b\d+\b)'
+    r'|(?<br>[{}()\[\]])'
+    r'|(?<op>[+\-*/%=<>!&|]+)',
   );
 
   static final RegExp _py = RegExp(
-    r'(#[^\n]*)' // 1 comment
-    r'''|("[^"\n]*"|'[^'\n]*')''' // 2 string
-    r'|(\b(int|float|str|bool|list|dict|set|tuple)\b)' // 3 type
-    r'|(\b(def|return|if|elif|else|while|for|in|break|continue|import|from|as|and|or|not|print|input|range|len|True|False|None|lambda|pass|class)\b)' // 5 keyword
-    r'|(\b\d+(\.\d+)?\b)' // 7 number
-    r'|([{}()\[\]])' // 9 bracket
-    r'|([+\-*/%=<>!&|]+)', // 10 operator
+    r'(?<cm>#[^\n]*)'
+    r"""|(?<str>"[^"\n]*"|'[^'\n]*')"""
+    r'|(?<ty>\b(?:int|float|str|bool|list|dict|set|tuple)\b)'
+    r'|(?<kw>\b(?:def|return|if|elif|else|while|for|in|break|continue|import|from|as|and|or|not|print|input|range|len|True|False|None|lambda|pass|class)\b)'
+    '|${_called(pyFunctions, pyMembers)}'
+    r'|(?<num>\b\d+(?:\.\d+)?\b)'
+    r'|(?<br>[{}()\[\]])'
+    r'|(?<op>[+\-*/%=<>!&|]+)',
   );
 
   static _CodePalette _palette() {
@@ -1213,6 +1263,7 @@ class CodeHighlighter {
         number: Color(0xFFFAB1A0),
         bracket: Color(0xFFFDCB6E),
         op: Color(0xFFFF7675),
+        func: Color(0xFFA29BFE),
         bold: true,
       );
     }
@@ -1227,6 +1278,7 @@ class CodeHighlighter {
         number: Color(0xFFB5CEA8),
         bracket: Color(0xFFD4D4D4),
         op: Color(0xFFD4D4D4),
+        func: Color(0xFFDCDCAA),
       );
     }
     return const _CodePalette(
@@ -1239,6 +1291,7 @@ class CodeHighlighter {
       number: Color(0xFF0550AE),
       bracket: Color(0xFF24292F),
       op: Color(0xFF24292F),
+      func: Color(0xFF953800),
     );
   }
 
@@ -1277,44 +1330,33 @@ class CodeHighlighter {
 
     for (final m in (isPy ? _py : _cpp).allMatches(code)) {
       if (m.start > last) children.add(TextSpan(text: code.substring(last, m.start), style: b));
-      TextStyle style = b;
-      if (isPy) {
-        if (m.group(1) != null) {
-          style = st(p.comment, italic: true);
-        } else if (m.group(2) != null) {
-          style = st(p.string);
-        } else if (m.group(3) != null) {
-          style = st(p.type, strong: true);
-        } else if (m.group(5) != null) {
-          style = st(p.keyword, strong: true);
-        } else if (m.group(7) != null) {
-          style = st(p.number);
-        } else if (m.group(9) != null) {
-          style = st(p.bracket);
-        } else if (m.group(10) != null) {
-          style = st(p.op);
-        }
+      last = m.end;
+      final TextStyle style;
+      if (m.namedGroup('cm') != null) {
+        style = st(p.comment, italic: true);
+      } else if (m.namedGroup('str') != null) {
+        style = st(p.string);
+      } else if (!isPy && m.namedGroup('pre') != null) {
+        children.add(TextSpan(text: m.namedGroup('pre'), style: st(p.preproc, strong: true)));
+        final hdr = m.namedGroup('hdr');
+        if (hdr != null) children.add(TextSpan(text: hdr, style: st(p.string)));
+        continue;
+      } else if (m.namedGroup('ty') != null) {
+        style = st(p.type, strong: true);
+      } else if (m.namedGroup('kw') != null) {
+        style = st(p.keyword, strong: true);
+      } else if (m.namedGroup('fn') != null) {
+        style = st(p.func);
+      } else if (m.namedGroup('num') != null) {
+        style = st(p.number);
+      } else if (m.namedGroup('br') != null) {
+        style = st(p.bracket, strong: !isPy);
+      } else if (m.namedGroup('op') != null) {
+        style = st(p.op);
       } else {
-        if (m.group(1) != null) {
-          style = st(p.comment, italic: true);
-        } else if (m.group(2) != null) {
-          style = st(p.string);
-        } else if (m.group(4) != null) {
-          style = st(p.preproc, strong: true);
-        } else if (m.group(5) != null) {
-          style = st(p.type, strong: true);
-        } else if (m.group(7) != null) {
-          style = st(p.keyword, strong: true);
-        } else if (m.group(9) != null) {
-          style = st(p.number);
-        } else if (m.group(10) != null) {
-          style = st(p.bracket, strong: true);
-        } else if (m.group(11) != null) {
-          style = st(p.op);
-        }
+        style = b;
       }
       children.add(TextSpan(text: m.group(0), style: style));
-      last = m.end;
     }
     if (last < code.length) children.add(TextSpan(text: code.substring(last), style: b));
     return TextSpan(style: b, children: children);
