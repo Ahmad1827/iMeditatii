@@ -788,7 +788,9 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
     if (mounted) setState(() => _style = issues);
   }
 
-  List<StyleIssue> get _issues => [..._compile, if (widget.styleCheck) ..._style];
+  /// What is drawn in the code: only the compiler's errors. The style is
+  /// listed in the Stil tab and never squiggled under what is written.
+  List<StyleIssue> get _issues => _compile;
 
   /// Puts the caret at [i] in the code.
   void _jump(StyleIssue i) {
@@ -1281,25 +1283,46 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
     };
   }
 
+  /// A switch for the suggestions, off at first; the label opens the settings.
   Widget _aiChip(CodeAssistant ai) {
     final c = _aiColor(ai);
-    return Tooltip(
-      message: 'Sugestii în cod: Tab acceptă, Esc renunță',
-      child: InkWell(
-        borderRadius: BorderRadius.circular(6),
-        onTap: () => _aiDialog(ai),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.auto_awesome, size: 13, color: c),
-              const SizedBox(width: 5),
-              Text(_aiLabel(ai), style: TextStyle(fontSize: 12, color: c, fontWeight: ai.link == ClaudeLink.ready ? FontWeight.w600 : FontWeight.w400)),
-            ],
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Tooltip(
+          message: ai.enabled ? 'Oprește completarea automată' : 'Pornește completarea automată (Tab acceptă, Esc renunță)',
+          child: SizedBox(
+            height: 20,
+            child: FittedBox(
+              child: Switch(
+                value: ai.enabled,
+                activeColor: Pb.primary,
+                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                onChanged: ai.setEnabled,
+              ),
+            ),
           ),
         ),
-      ),
+        const SizedBox(width: 4),
+        Tooltip(
+          message: 'Setările completării',
+          child: InkWell(
+            borderRadius: BorderRadius.circular(6),
+            onTap: () => _aiDialog(ai),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.auto_awesome, size: 13, color: c),
+                  const SizedBox(width: 5),
+                  Text(_aiLabel(ai), style: TextStyle(fontSize: 12, color: c, fontWeight: ai.link == ClaudeLink.ready ? FontWeight.w600 : FontWeight.w400)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 

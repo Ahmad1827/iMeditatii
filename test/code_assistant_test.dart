@@ -24,7 +24,8 @@ String shown(CodeController c) {
 }
 
 void main() {
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  // suggestions are off until switched on; these tests are about them working
+  setUp(() => SharedPreferences.setMockInitialValues({'ide_autocomplete': true}));
 
   Future<(CodeController, CodeAssistant, FocusNode)> pump(WidgetTester t, {http.Client? client}) async {
     final c = CodeController(text: '');
@@ -186,5 +187,16 @@ void main() {
       expect(ai.link, ClaudeLink.unreachable);
       expect(ai.ghost?.text, 'le ()');
     });
+  });
+
+  test('off until the switch turns it on, and it stays as switched', () async {
+    SharedPreferences.setMockInitialValues({});
+    final ai = CodeAssistant(CodeController(text: ''));
+    await Future<void>.delayed(Duration.zero);
+    expect(ai.enabled, isFalse);
+    ai.setEnabled(true);
+    ai.dispose();
+    await Future<void>.delayed(Duration.zero);
+    expect((await SharedPreferences.getInstance()).getBool('ide_autocomplete'), isTrue);
   });
 }

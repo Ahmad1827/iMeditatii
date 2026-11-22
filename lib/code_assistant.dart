@@ -43,7 +43,7 @@ class CodeAssistant extends ChangeNotifier {
   DateTime _nextProbe = DateTime.fromMillisecondsSinceEpoch(0);
   bool _disposed = false;
 
-  bool enabled = true;
+  bool enabled = false; // off until switched on
   bool thinking = false;
   ClaudeLink link = ClaudeLink.off;
   String? problem; // the last error from Claude Code, shown in the dialog
@@ -52,7 +52,7 @@ class CodeAssistant extends ChangeNotifier {
   Future<void> _load() async {
     try {
       final p = await SharedPreferences.getInstance();
-      enabled = p.getBool(_kEnabled) ?? true;
+      enabled = p.getBool(_kEnabled) ?? false;
       if (_disposed) return;
       notifyListeners();
       if (p.getBool(_kClaude) ?? false) await connect(remember: false);
