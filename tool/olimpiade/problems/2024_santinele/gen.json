@@ -1,0 +1,1388 @@
+{
+ "titlu": "Santinele",
+ "titlu_doc": "Santinele · OJI 2024 · rezolvare pe puncte",
+ "antet": "Santinele · OJI 2024 · clasa a IX-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2024",
+ "subtitlu": "Clasa a IX-a · problema 2 · rezolvată pe puncte, linie cu linie",
+ "fisier": "santinele",
+ "timp": "0,1 s",
+ "memorie": "128 MB",
+ "autor": "Cristian Frâncu",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 14,
+   "text": "#mi(\"C = 1\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 14,
+   "text": "#mi(\"C = 2\"), #mi(\"N\") par, #mi(\"K = N / 2\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 16,
+   "text": "#mi(\"C = 2\"), #mi(\"h_1 < h_2 < \\\\cdots < h_N\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 13,
+   "text": "#mi(\"C = 2\"), șirul crește strict până la un vârf #mi(\"p\") și apoi scade strict"
+  },
+  {
+   "nr": 5,
+   "puncte": 14,
+   "text": "#mi(\"C = 2\"), #mi(\"N \\\\le 15\")"
+  },
+  {
+   "nr": 6,
+   "puncte": 29,
+   "text": "#mi(\"C = 2\"), fără restricții suplimentare"
+  }
+ ],
+ "surse": {
+  "s14": {
+   "nume": "s14",
+   "fisier": "santinele_14.cpp",
+   "puncte": 14,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"santinele.in\");\nofstream fout(\"santinele.out\");\n\nint C, N, K;\nvector<int> h;\n\nint main() {\n    fin >> C >> N >> K;\n    h.assign(N + 2, 0);\n    for (int i = 1; i <= N; i++) fin >> h[i];\n    if (C == 1) {\n        int m = 1;\n        for (int i = 2; i <= K + 1 && i <= N; i++)\n            if (h[i] >= h[m]) m = i;\n        int dr = m;\n        while (dr + 1 <= N && dr + 1 - m <= K && h[dr + 1] <= h[m]) dr++;\n        fout << dr;\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Doar cerința 1.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"santinele.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"santinele.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int C, N, K;",
+       ""
+      ],
+      [
+       9,
+       "vector<int> h;",
+       "Înălțimile, de la 1."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "int main() {",
+       ""
+      ],
+      [
+       12,
+       "    fin >> C >> N >> K;",
+       ""
+      ],
+      [
+       13,
+       "    h.assign(N + 2, 0);",
+       ""
+      ],
+      [
+       14,
+       "    for (int i = 1; i <= N; i++) fin >> h[i];",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 1. Santinela care veghează primul vârf stă la distanță cel mult $K$, deci printre primele $K + 1$ vârfuri. Ca să-l vegheze pe primul, ea trebuie să fie cel puțin la fel de înaltă ca toate vârfurile până la ea. Cel mai bine e *cel mai din dreapta maxim* dintre primele $K + 1$: veghează tot până la el și ajunge cel mai departe spre dreapta.",
+     "randuri": [
+      [
+       15,
+       "    if (C == 1) {",
+       ""
+      ],
+      [
+       16,
+       "        int m = 1;",
+       ""
+      ],
+      [
+       17,
+       "        for (int i = 2; i <= K + 1 && i <= N; i++)",
+       ""
+      ],
+      [
+       18,
+       "            if (h[i] >= h[m]) m = i;",
+       "`>=`: la egalitate, îl păstrăm pe cel mai din dreapta."
+      ],
+      [
+       19,
+       "        int dr = m;",
+       ""
+      ],
+      [
+       20,
+       "        while (dr + 1 <= N && dr + 1 - m <= K && h[dr + 1] <= h[m]) dr++;",
+       "Spre dreapta: cât timp e la distanță cel mult $K$ și nu e mai înalt."
+      ],
+      [
+       21,
+       "        fout << dr;",
+       "Sunt vegheate vârfurile $1..d r$."
+      ],
+      [
+       22,
+       "        return 0;",
+       ""
+      ],
+      [
+       23,
+       "    }",
+       ""
+      ],
+      [
+       24,
+       "    return 0;",
+       ""
+      ],
+      [
+       25,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 25,
+   "trecute": 5,
+   "oprita": "răspuns greșit pe 22 teste"
+  },
+  "s28": {
+   "nume": "s28",
+   "fisier": "santinele_28.cpp",
+   "puncte": 28,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"santinele.in\");\nofstream fout(\"santinele.out\");\n\nint C, N, K;\nvector<int> h;\n\nint main() {\n    fin >> C >> N >> K;\n    h.assign(N + 2, 0);\n    for (int i = 1; i <= N; i++) fin >> h[i];\n    if (C == 1) {\n        int m = 1;\n        for (int i = 2; i <= K + 1 && i <= N; i++)\n            if (h[i] >= h[m]) m = i;\n        int dr = m;\n        while (dr + 1 <= N && dr + 1 - m <= K && h[dr + 1] <= h[m]) dr++;\n        fout << dr;\n        return 0;\n    }\n    if (N % 2 == 0 && K == N / 2) {\n        int H = 0;\n        for (int i = 1; i <= N; i++) if (h[i] > H) H = h[i];\n        if (h[N / 2] == H || h[N / 2 + 1] == H) fout << 1;\n        else fout << 2;\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1, plus subtaskul 2.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"santinele.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"santinele.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int C, N, K;",
+       ""
+      ],
+      [
+       9,
+       "vector<int> h;",
+       "Înălțimile, de la 1."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "int main() {",
+       ""
+      ],
+      [
+       12,
+       "    fin >> C >> N >> K;",
+       ""
+      ],
+      [
+       13,
+       "    h.assign(N + 2, 0);",
+       ""
+      ],
+      [
+       14,
+       "    for (int i = 1; i <= N; i++) fin >> h[i];",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 1. Santinela care veghează primul vârf stă la distanță cel mult $K$, deci printre primele $K + 1$ vârfuri. Ca să-l vegheze pe primul, ea trebuie să fie cel puțin la fel de înaltă ca toate vârfurile până la ea. Cel mai bine e *cel mai din dreapta maxim* dintre primele $K + 1$: veghează tot până la el și ajunge cel mai departe spre dreapta.",
+     "randuri": [
+      [
+       15,
+       "    if (C == 1) {",
+       ""
+      ],
+      [
+       16,
+       "        int m = 1;",
+       ""
+      ],
+      [
+       17,
+       "        for (int i = 2; i <= K + 1 && i <= N; i++)",
+       ""
+      ],
+      [
+       18,
+       "            if (h[i] >= h[m]) m = i;",
+       "`>=`: la egalitate, îl păstrăm pe cel mai din dreapta."
+      ],
+      [
+       19,
+       "        int dr = m;",
+       ""
+      ],
+      [
+       20,
+       "        while (dr + 1 <= N && dr + 1 - m <= K && h[dr + 1] <= h[m]) dr++;",
+       "Spre dreapta: cât timp e la distanță cel mult $K$ și nu e mai înalt."
+      ],
+      [
+       21,
+       "        fout << dr;",
+       "Sunt vegheate vârfurile $1..d r$."
+      ],
+      [
+       22,
+       "        return 0;",
+       ""
+      ],
+      [
+       23,
+       "    }",
+       ""
+      ],
+      [
+       24,
+       "    if (N % 2 == 0 && K == N / 2) {",
+       "Subtaskul 2: o santinelă din mijloc veghează tot, dacă e pe cel mai înalt vârf."
+      ],
+      [
+       25,
+       "        int H = 0;",
+       ""
+      ],
+      [
+       26,
+       "        for (int i = 1; i <= N; i++) if (h[i] > H) H = h[i];",
+       ""
+      ],
+      [
+       27,
+       "        if (h[N / 2] == H || h[N / 2 + 1] == H) fout << 1;",
+       "De pe poziția $N / 2$ sau $N / 2 + 1$ ajunge la ambele capete."
+      ],
+      [
+       28,
+       "        else fout << 2;",
+       "Altfel două: una pentru prima jumătate, una pentru a doua."
+      ],
+      [
+       29,
+       "        return 0;",
+       ""
+      ],
+      [
+       30,
+       "    }",
+       ""
+      ],
+      [
+       31,
+       "    return 0;",
+       ""
+      ],
+      [
+       32,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 32,
+   "trecute": 9,
+   "oprita": "răspuns greșit pe 18 teste"
+  },
+  "s44": {
+   "nume": "s44",
+   "fisier": "santinele_44.cpp",
+   "puncte": 44,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"santinele.in\");\nofstream fout(\"santinele.out\");\n\nint C, N, K;\nvector<int> h;\n\nint main() {\n    fin >> C >> N >> K;\n    h.assign(N + 2, 0);\n    for (int i = 1; i <= N; i++) fin >> h[i];\n    if (C == 1) {\n        int m = 1;\n        for (int i = 2; i <= K + 1 && i <= N; i++)\n            if (h[i] >= h[m]) m = i;\n        int dr = m;\n        while (dr + 1 <= N && dr + 1 - m <= K && h[dr + 1] <= h[m]) dr++;\n        fout << dr;\n        return 0;\n    }\n    if (N % 2 == 0 && K == N / 2) {\n        int H = 0;\n        for (int i = 1; i <= N; i++) if (h[i] > H) H = h[i];\n        if (h[N / 2] == H || h[N / 2 + 1] == H) fout << 1;\n        else fout << 2;\n        return 0;\n    }\n    bool cresc = true;\n    for (int i = 2; i <= N; i++) if (h[i] <= h[i - 1]) cresc = false;\n    if (cresc) {\n        fout << (N + K) / (K + 1);\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Plus subtaskul 3 (înălțimi strict crescătoare), cu o formulă.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"santinele.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"santinele.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int C, N, K;",
+       ""
+      ],
+      [
+       9,
+       "vector<int> h;",
+       "Înălțimile, de la 1."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "int main() {",
+       ""
+      ],
+      [
+       12,
+       "    fin >> C >> N >> K;",
+       ""
+      ],
+      [
+       13,
+       "    h.assign(N + 2, 0);",
+       ""
+      ],
+      [
+       14,
+       "    for (int i = 1; i <= N; i++) fin >> h[i];",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 1. Santinela care veghează primul vârf stă la distanță cel mult $K$, deci printre primele $K + 1$ vârfuri. Ca să-l vegheze pe primul, ea trebuie să fie cel puțin la fel de înaltă ca toate vârfurile până la ea. Cel mai bine e *cel mai din dreapta maxim* dintre primele $K + 1$: veghează tot până la el și ajunge cel mai departe spre dreapta.",
+     "randuri": [
+      [
+       15,
+       "    if (C == 1) {",
+       ""
+      ],
+      [
+       16,
+       "        int m = 1;",
+       ""
+      ],
+      [
+       17,
+       "        for (int i = 2; i <= K + 1 && i <= N; i++)",
+       ""
+      ],
+      [
+       18,
+       "            if (h[i] >= h[m]) m = i;",
+       "`>=`: la egalitate, îl păstrăm pe cel mai din dreapta."
+      ],
+      [
+       19,
+       "        int dr = m;",
+       ""
+      ],
+      [
+       20,
+       "        while (dr + 1 <= N && dr + 1 - m <= K && h[dr + 1] <= h[m]) dr++;",
+       "Spre dreapta: cât timp e la distanță cel mult $K$ și nu e mai înalt."
+      ],
+      [
+       21,
+       "        fout << dr;",
+       "Sunt vegheate vârfurile $1..d r$."
+      ],
+      [
+       22,
+       "        return 0;",
+       ""
+      ],
+      [
+       23,
+       "    }",
+       ""
+      ],
+      [
+       24,
+       "    if (N % 2 == 0 && K == N / 2) {",
+       "Subtaskul 2: o santinelă din mijloc veghează tot, dacă e pe cel mai înalt vârf."
+      ],
+      [
+       25,
+       "        int H = 0;",
+       ""
+      ],
+      [
+       26,
+       "        for (int i = 1; i <= N; i++) if (h[i] > H) H = h[i];",
+       ""
+      ],
+      [
+       27,
+       "        if (h[N / 2] == H || h[N / 2 + 1] == H) fout << 1;",
+       "De pe poziția $N / 2$ sau $N / 2 + 1$ ajunge la ambele capete."
+      ],
+      [
+       28,
+       "        else fout << 2;",
+       "Altfel două: una pentru prima jumătate, una pentru a doua."
+      ],
+      [
+       29,
+       "        return 0;",
+       ""
+      ],
+      [
+       30,
+       "    }",
+       ""
+      ],
+      [
+       31,
+       "    bool cresc = true;",
+       ""
+      ],
+      [
+       32,
+       "    for (int i = 2; i <= N; i++) if (h[i] <= h[i - 1]) cresc = false;",
+       ""
+      ],
+      [
+       33,
+       "    if (cresc) {",
+       "Subtaskul 3: o santinelă nu vede nimic la dreapta (toate sunt mai înalte), dar vede $K$ vârfuri la stânga. Fiecare acoperă $K + 1$ vârfuri."
+      ],
+      [
+       34,
+       "        fout << (N + K) / (K + 1);",
+       "$ceil(N / (K + 1))$, scris cu împărțire întreagă."
+      ],
+      [
+       35,
+       "        return 0;",
+       ""
+      ],
+      [
+       36,
+       "    }",
+       ""
+      ],
+      [
+       37,
+       "    return 0;",
+       ""
+      ],
+      [
+       38,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 38,
+   "trecute": 13,
+   "oprita": "răspuns greșit pe 14 teste"
+  },
+  "s57": {
+   "nume": "s57",
+   "fisier": "santinele_57.cpp",
+   "puncte": 57,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"santinele.in\");\nofstream fout(\"santinele.out\");\n\nint C, N, K;\nvector<int> h;\n\nint main() {\n    fin >> C >> N >> K;\n    h.assign(N + 2, 0);\n    for (int i = 1; i <= N; i++) fin >> h[i];\n    if (C == 1) {\n        int m = 1;\n        for (int i = 2; i <= K + 1 && i <= N; i++)\n            if (h[i] >= h[m]) m = i;\n        int dr = m;\n        while (dr + 1 <= N && dr + 1 - m <= K && h[dr + 1] <= h[m]) dr++;\n        fout << dr;\n        return 0;\n    }\n    if (N % 2 == 0 && K == N / 2) {\n        int H = 0;\n        for (int i = 1; i <= N; i++) if (h[i] > H) H = h[i];\n        if (h[N / 2] == H || h[N / 2 + 1] == H) fout << 1;\n        else fout << 2;\n        return 0;\n    }\n    bool cresc = true;\n    for (int i = 2; i <= N; i++) if (h[i] <= h[i - 1]) cresc = false;\n    if (cresc) {\n        fout << (N + K) / (K + 1);\n        return 0;\n    }\n    int p = 1;\n    for (int i = 2; i <= N; i++) if (h[i] > h[p]) p = i;\n    bool munte = true;\n    for (int i = 2; i <= p; i++) if (h[i] <= h[i - 1]) munte = false;\n    for (int i = p + 1; i <= N; i++) if (h[i] >= h[i - 1]) munte = false;\n    if (munte) {\n        int rest = N - p - K;\n        fout << (p + K) / (K + 1) + (rest > 0 ? (rest + K) / (K + 1) : 0);\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Plus subtaskul 4 (un singur vârf, urcare apoi coborâre), tot cu o formulă.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"santinele.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"santinele.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int C, N, K;",
+       ""
+      ],
+      [
+       9,
+       "vector<int> h;",
+       "Înălțimile, de la 1."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "int main() {",
+       ""
+      ],
+      [
+       12,
+       "    fin >> C >> N >> K;",
+       ""
+      ],
+      [
+       13,
+       "    h.assign(N + 2, 0);",
+       ""
+      ],
+      [
+       14,
+       "    for (int i = 1; i <= N; i++) fin >> h[i];",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 1. Santinela care veghează primul vârf stă la distanță cel mult $K$, deci printre primele $K + 1$ vârfuri. Ca să-l vegheze pe primul, ea trebuie să fie cel puțin la fel de înaltă ca toate vârfurile până la ea. Cel mai bine e *cel mai din dreapta maxim* dintre primele $K + 1$: veghează tot până la el și ajunge cel mai departe spre dreapta.",
+     "randuri": [
+      [
+       15,
+       "    if (C == 1) {",
+       ""
+      ],
+      [
+       16,
+       "        int m = 1;",
+       ""
+      ],
+      [
+       17,
+       "        for (int i = 2; i <= K + 1 && i <= N; i++)",
+       ""
+      ],
+      [
+       18,
+       "            if (h[i] >= h[m]) m = i;",
+       "`>=`: la egalitate, îl păstrăm pe cel mai din dreapta."
+      ],
+      [
+       19,
+       "        int dr = m;",
+       ""
+      ],
+      [
+       20,
+       "        while (dr + 1 <= N && dr + 1 - m <= K && h[dr + 1] <= h[m]) dr++;",
+       "Spre dreapta: cât timp e la distanță cel mult $K$ și nu e mai înalt."
+      ],
+      [
+       21,
+       "        fout << dr;",
+       "Sunt vegheate vârfurile $1..d r$."
+      ],
+      [
+       22,
+       "        return 0;",
+       ""
+      ],
+      [
+       23,
+       "    }",
+       ""
+      ],
+      [
+       24,
+       "    if (N % 2 == 0 && K == N / 2) {",
+       "Subtaskul 2: o santinelă din mijloc veghează tot, dacă e pe cel mai înalt vârf."
+      ],
+      [
+       25,
+       "        int H = 0;",
+       ""
+      ],
+      [
+       26,
+       "        for (int i = 1; i <= N; i++) if (h[i] > H) H = h[i];",
+       ""
+      ],
+      [
+       27,
+       "        if (h[N / 2] == H || h[N / 2 + 1] == H) fout << 1;",
+       "De pe poziția $N / 2$ sau $N / 2 + 1$ ajunge la ambele capete."
+      ],
+      [
+       28,
+       "        else fout << 2;",
+       "Altfel două: una pentru prima jumătate, una pentru a doua."
+      ],
+      [
+       29,
+       "        return 0;",
+       ""
+      ],
+      [
+       30,
+       "    }",
+       ""
+      ],
+      [
+       31,
+       "    bool cresc = true;",
+       ""
+      ],
+      [
+       32,
+       "    for (int i = 2; i <= N; i++) if (h[i] <= h[i - 1]) cresc = false;",
+       ""
+      ],
+      [
+       33,
+       "    if (cresc) {",
+       "Subtaskul 3: o santinelă nu vede nimic la dreapta (toate sunt mai înalte), dar vede $K$ vârfuri la stânga. Fiecare acoperă $K + 1$ vârfuri."
+      ],
+      [
+       34,
+       "        fout << (N + K) / (K + 1);",
+       "$ceil(N / (K + 1))$, scris cu împărțire întreagă."
+      ],
+      [
+       35,
+       "        return 0;",
+       ""
+      ],
+      [
+       36,
+       "    }",
+       ""
+      ],
+      [
+       37,
+       "    int p = 1;",
+       ""
+      ],
+      [
+       38,
+       "    for (int i = 2; i <= N; i++) if (h[i] > h[p]) p = i;",
+       "Vârful cel mai înalt."
+      ],
+      [
+       39,
+       "    bool munte = true;",
+       ""
+      ],
+      [
+       40,
+       "    for (int i = 2; i <= p; i++) if (h[i] <= h[i - 1]) munte = false;",
+       ""
+      ],
+      [
+       41,
+       "    for (int i = p + 1; i <= N; i++) if (h[i] >= h[i - 1]) munte = false;",
+       ""
+      ],
+      [
+       42,
+       "    if (munte) {",
+       "Subtaskul 4: urcă strict până la $p$, apoi coboară strict. Partea crescătoare $1..p$ cere $ceil(p / (K + 1))$ santinele, ultima pe vârful $p$. Aceasta veghează și $K$ vârfuri din coborâre; restul de $N - p - K$ cer încă $ceil((N - p - K) / (K + 1))$."
+      ],
+      [
+       43,
+       "        int rest = N - p - K;",
+       ""
+      ],
+      [
+       44,
+       "        fout << (p + K) / (K + 1) + (rest > 0 ? (rest + K) / (K + 1) : 0);",
+       ""
+      ],
+      [
+       45,
+       "        return 0;",
+       ""
+      ],
+      [
+       46,
+       "    }",
+       ""
+      ],
+      [
+       47,
+       "    return 0;",
+       ""
+      ],
+      [
+       48,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 48,
+   "trecute": 16,
+   "oprita": "răspuns greșit pe 11 teste"
+  },
+  "s71": {
+   "nume": "s71",
+   "fisier": "santinele_71.cpp",
+   "puncte": 71,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"santinele.in\");\nofstream fout(\"santinele.out\");\n\nint C, N, K;\nvector<int> h;\n\nint main() {\n    fin >> C >> N >> K;\n    h.assign(N + 2, 0);\n    for (int i = 1; i <= N; i++) fin >> h[i];\n    if (C == 1) {\n        int m = 1;\n        for (int i = 2; i <= K + 1 && i <= N; i++)\n            if (h[i] >= h[m]) m = i;\n        int dr = m;\n        while (dr + 1 <= N && dr + 1 - m <= K && h[dr + 1] <= h[m]) dr++;\n        fout << dr;\n        return 0;\n    }\n    if (N % 2 == 0 && K == N / 2) {\n        int H = 0;\n        for (int i = 1; i <= N; i++) if (h[i] > H) H = h[i];\n        if (h[N / 2] == H || h[N / 2 + 1] == H) fout << 1;\n        else fout << 2;\n        return 0;\n    }\n    bool cresc = true;\n    for (int i = 2; i <= N; i++) if (h[i] <= h[i - 1]) cresc = false;\n    if (cresc) {\n        fout << (N + K) / (K + 1);\n        return 0;\n    }\n    int p = 1;\n    for (int i = 2; i <= N; i++) if (h[i] > h[p]) p = i;\n    bool munte = true;\n    for (int i = 2; i <= p; i++) if (h[i] <= h[i - 1]) munte = false;\n    for (int i = p + 1; i <= N; i++) if (h[i] >= h[i - 1]) munte = false;\n    if (munte) {\n        int rest = N - p - K;\n        fout << (p + K) / (K + 1) + (rest > 0 ? (rest + K) / (K + 1) : 0);\n        return 0;\n    }\n    if (N <= 3000) {\n        vector<int> st(N + 1), dr(N + 1);\n        for (int i = 1; i <= N; i++) {\n            st[i] = dr[i] = i;\n            while (st[i] - 1 >= 1 && i - (st[i] - 1) <= K && h[st[i] - 1] <= h[i]) st[i]--;\n            while (dr[i] + 1 <= N && dr[i] + 1 - i <= K && h[dr[i] + 1] <= h[i]) dr[i]++;\n        }\n        vector<int> v(N + 1, 1 << 30);\n        v[0] = 0;\n        for (int j = 1; j <= N; j++)\n            for (int i = (j - K > 1 ? j - K : 1); i <= j + K && i <= N; i++)\n                if (st[i] <= j && j <= dr[i] && v[st[i] - 1] + 1 < v[j])\n                    v[j] = v[st[i] - 1] + 1;\n        fout << v[N];\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Sursa de 57 de puncte, plus subtaskul 5, cu programare dinamică.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"santinele.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"santinele.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int C, N, K;",
+       ""
+      ],
+      [
+       9,
+       "vector<int> h;",
+       "Înălțimile, de la 1."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "int main() {",
+       ""
+      ],
+      [
+       12,
+       "    fin >> C >> N >> K;",
+       ""
+      ],
+      [
+       13,
+       "    h.assign(N + 2, 0);",
+       ""
+      ],
+      [
+       14,
+       "    for (int i = 1; i <= N; i++) fin >> h[i];",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 1. Santinela care veghează primul vârf stă la distanță cel mult $K$, deci printre primele $K + 1$ vârfuri. Ca să-l vegheze pe primul, ea trebuie să fie cel puțin la fel de înaltă ca toate vârfurile până la ea. Cel mai bine e *cel mai din dreapta maxim* dintre primele $K + 1$: veghează tot până la el și ajunge cel mai departe spre dreapta.",
+     "randuri": [
+      [
+       15,
+       "    if (C == 1) {",
+       ""
+      ],
+      [
+       16,
+       "        int m = 1;",
+       ""
+      ],
+      [
+       17,
+       "        for (int i = 2; i <= K + 1 && i <= N; i++)",
+       ""
+      ],
+      [
+       18,
+       "            if (h[i] >= h[m]) m = i;",
+       "`>=`: la egalitate, îl păstrăm pe cel mai din dreapta."
+      ],
+      [
+       19,
+       "        int dr = m;",
+       ""
+      ],
+      [
+       20,
+       "        while (dr + 1 <= N && dr + 1 - m <= K && h[dr + 1] <= h[m]) dr++;",
+       "Spre dreapta: cât timp e la distanță cel mult $K$ și nu e mai înalt."
+      ],
+      [
+       21,
+       "        fout << dr;",
+       "Sunt vegheate vârfurile $1..d r$."
+      ],
+      [
+       22,
+       "        return 0;",
+       ""
+      ],
+      [
+       23,
+       "    }",
+       ""
+      ],
+      [
+       24,
+       "    if (N % 2 == 0 && K == N / 2) {",
+       "Subtaskul 2: o santinelă din mijloc veghează tot, dacă e pe cel mai înalt vârf."
+      ],
+      [
+       25,
+       "        int H = 0;",
+       ""
+      ],
+      [
+       26,
+       "        for (int i = 1; i <= N; i++) if (h[i] > H) H = h[i];",
+       ""
+      ],
+      [
+       27,
+       "        if (h[N / 2] == H || h[N / 2 + 1] == H) fout << 1;",
+       "De pe poziția $N / 2$ sau $N / 2 + 1$ ajunge la ambele capete."
+      ],
+      [
+       28,
+       "        else fout << 2;",
+       "Altfel două: una pentru prima jumătate, una pentru a doua."
+      ],
+      [
+       29,
+       "        return 0;",
+       ""
+      ],
+      [
+       30,
+       "    }",
+       ""
+      ],
+      [
+       31,
+       "    bool cresc = true;",
+       ""
+      ],
+      [
+       32,
+       "    for (int i = 2; i <= N; i++) if (h[i] <= h[i - 1]) cresc = false;",
+       ""
+      ],
+      [
+       33,
+       "    if (cresc) {",
+       "Subtaskul 3: o santinelă nu vede nimic la dreapta (toate sunt mai înalte), dar vede $K$ vârfuri la stânga. Fiecare acoperă $K + 1$ vârfuri."
+      ],
+      [
+       34,
+       "        fout << (N + K) / (K + 1);",
+       "$ceil(N / (K + 1))$, scris cu împărțire întreagă."
+      ],
+      [
+       35,
+       "        return 0;",
+       ""
+      ],
+      [
+       36,
+       "    }",
+       ""
+      ],
+      [
+       37,
+       "    int p = 1;",
+       ""
+      ],
+      [
+       38,
+       "    for (int i = 2; i <= N; i++) if (h[i] > h[p]) p = i;",
+       "Vârful cel mai înalt."
+      ],
+      [
+       39,
+       "    bool munte = true;",
+       ""
+      ],
+      [
+       40,
+       "    for (int i = 2; i <= p; i++) if (h[i] <= h[i - 1]) munte = false;",
+       ""
+      ],
+      [
+       41,
+       "    for (int i = p + 1; i <= N; i++) if (h[i] >= h[i - 1]) munte = false;",
+       ""
+      ],
+      [
+       42,
+       "    if (munte) {",
+       "Subtaskul 4: urcă strict până la $p$, apoi coboară strict. Partea crescătoare $1..p$ cere $ceil(p / (K + 1))$ santinele, ultima pe vârful $p$. Aceasta veghează și $K$ vârfuri din coborâre; restul de $N - p - K$ cer încă $ceil((N - p - K) / (K + 1))$."
+      ],
+      [
+       43,
+       "        int rest = N - p - K;",
+       ""
+      ],
+      [
+       44,
+       "        fout << (p + K) / (K + 1) + (rest > 0 ? (rest + K) / (K + 1) : 0);",
+       ""
+      ],
+      [
+       45,
+       "        return 0;",
+       ""
+      ],
+      [
+       46,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Subtaskul 5: programare dinamică. Întâi aflăm, pentru fiecare vârf $i$, intervalul $[s t_i, d r_i]$ vegheat de o santinelă pusă pe el. Apoi `v[j]` = numărul minim de santinele care veghează vârfurile $1..j$: vârful $j$ e vegheat de o santinelă $i$ cu $s t_i <= j <= d r_i$, iar înainte de $s t_i$ totul trebuie vegheat cu `v[st_i - 1]` santinele.",
+     "randuri": [
+      [
+       47,
+       "    if (N <= 3000) {",
+       ""
+      ],
+      [
+       48,
+       "        vector<int> st(N + 1), dr(N + 1);",
+       ""
+      ],
+      [
+       49,
+       "        for (int i = 1; i <= N; i++) {",
+       ""
+      ],
+      [
+       50,
+       "            st[i] = dr[i] = i;",
+       ""
+      ],
+      [
+       51,
+       "            while (st[i] - 1 >= 1 && i - (st[i] - 1) <= K && h[st[i] - 1] <= h[i]) st[i]--;",
+       "Cât veghează spre stânga: cel mult $K$ vârfuri, niciunul mai înalt."
+      ],
+      [
+       52,
+       "            while (dr[i] + 1 <= N && dr[i] + 1 - i <= K && h[dr[i] + 1] <= h[i]) dr[i]++;",
+       "La fel spre dreapta."
+      ],
+      [
+       53,
+       "        }",
+       ""
+      ],
+      [
+       54,
+       "        vector<int> v(N + 1, 1 << 30);",
+       ""
+      ],
+      [
+       55,
+       "        v[0] = 0;",
+       ""
+      ],
+      [
+       56,
+       "        for (int j = 1; j <= N; j++)",
+       "În ordinea lui $j$: `v[st_i - 1]` cu $s t_i - 1 < j$ e deja calculat."
+      ],
+      [
+       57,
+       "            for (int i = (j - K > 1 ? j - K : 1); i <= j + K && i <= N; i++)",
+       "Doar santinelele la distanță cel mult $K$ îl pot vegea pe $j$."
+      ],
+      [
+       58,
+       "                if (st[i] <= j && j <= dr[i] && v[st[i] - 1] + 1 < v[j])",
+       ""
+      ],
+      [
+       59,
+       "                    v[j] = v[st[i] - 1] + 1;",
+       ""
+      ],
+      [
+       60,
+       "        fout << v[N];",
+       ""
+      ],
+      [
+       61,
+       "        return 0;",
+       ""
+      ],
+      [
+       62,
+       "    }",
+       ""
+      ],
+      [
+       63,
+       "    return 0;",
+       ""
+      ],
+      [
+       64,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 64,
+   "trecute": 22,
+   "oprita": "răspuns greșit pe 5 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "santinele_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"santinele.in\");\nofstream fout(\"santinele.out\");\n\nint main() {\n    int C, N, K;\n    fin >> C >> N >> K;\n    vector<int> h(N + 2);\n    for (int i = 1; i <= N; i++) fin >> h[i];\n    int j = 1, santinele = 0;\n    while (j <= N) {\n        int m = j;\n        for (int i = j + 1; i <= j + K && i <= N; i++)\n            if (h[i] >= h[m]) m = i;\n        int dr = m;\n        while (dr + 1 <= N && dr + 1 - m <= K && h[dr + 1] <= h[m]) dr++;\n        santinele++;\n        if (C == 1) { fout << dr; return 0; }\n        j = dr + 1;\n    }\n    fout << santinele;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă, greedy. Primul vârf nevegheat, $j$, trebuie vegheat de o santinelă din $[j, j + K]$. Cea mai bună alegere e cel mai din dreapta maxim din această fereastră (ca la cerința 1). O punem acolo, vedem până unde veghează spre dreapta și reluăm de la primul vârf rămas nevegheat.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"santinele.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"santinele.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    int C, N, K;",
+       ""
+      ],
+      [
+       10,
+       "    fin >> C >> N >> K;",
+       ""
+      ],
+      [
+       11,
+       "    vector<int> h(N + 2);",
+       ""
+      ],
+      [
+       12,
+       "    for (int i = 1; i <= N; i++) fin >> h[i];",
+       ""
+      ],
+      [
+       13,
+       "    int j = 1, santinele = 0;",
+       "$j$ = primul vârf încă nevegheat."
+      ],
+      [
+       14,
+       "    while (j <= N) {",
+       ""
+      ],
+      [
+       15,
+       "        int m = j;",
+       ""
+      ],
+      [
+       16,
+       "        for (int i = j + 1; i <= j + K && i <= N; i++)",
+       ""
+      ],
+      [
+       17,
+       "            if (h[i] >= h[m]) m = i;",
+       "Cel mai din dreapta maxim din fereastra $[j, j + K]$."
+      ],
+      [
+       18,
+       "        int dr = m;",
+       ""
+      ],
+      [
+       19,
+       "        while (dr + 1 <= N && dr + 1 - m <= K && h[dr + 1] <= h[m]) dr++;",
+       "Cât veghează spre dreapta."
+      ],
+      [
+       20,
+       "        santinele++;",
+       ""
+      ],
+      [
+       21,
+       "        if (C == 1) { fout << dr; return 0; }",
+       "Cerința 1 e chiar primul pas: vârfurile $1..d r$."
+      ],
+      [
+       22,
+       "        j = dr + 1;",
+       "Reluăm de la primul vârf nevegheat."
+      ],
+      [
+       23,
+       "    }",
+       ""
+      ],
+      [
+       24,
+       "    fout << santinele;",
+       ""
+      ],
+      [
+       25,
+       "    return 0;",
+       ""
+      ],
+      [
+       26,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 26,
+   "trecute": 27,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s14",
+  "s28",
+  "s44",
+  "s57",
+  "s71",
+  "s100"
+ ],
+ "teste": 27,
+ "teste_app": 20,
+ "enunt": "Se cunosc înălțimile a #mi(\"N\") vârfuri, plasate de la stânga la dreapta, în cadrul unui lanț muntos. Dacă plasăm o santinelă pe un vârf de o anumită înălțime, aceasta veghează vârful respectiv și maximum #mi(\"K\") vârfuri la stânga și maximum #mi(\"K\") vârfuri la dreapta acestuia, dar cu condiția ca înălțimile acestor vârfuri vegheate să fie mai mici sau egale cu înălțimea vârfului pe care se află santinela. Dacă există un vârf cu o înălțime strict mai mare la distanță mai mică sau egală cu #mi(\"K\"), atunci santinela veghează doar până la acel vârf (exclusiv acel vârf).\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nDate fiind #mi(\"N\"), #mi(\"K\") și înălțimile celor #mi(\"N\") vârfuri, să se determine:\n+ Numărul maxim de vârfuri consecutive, începând de la primul vârf al lanțului muntos (inclusiv acest vârf), ce pot fi vegheate cu o singură santinelă.\n+ Numărul minim de santinele necesare ca toate vârfurile să fie vegheate.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"santinele.in\") conține pe prima linie numărul cerinței, #mi(\"1\") sau #mi(\"2\"). Pe a doua linie, fișierul conține numerele #mi(\"N\") și #mi(\"K\"), cu semnificația din enunț. Pe a treia linie, fișierul conține #mi(\"N\") numere, #mi(\"h_{1}, h_{2}, \\\\ldots, h_{N}\"), reprezentând înălțimile celor #mi(\"N\") vârfuri, în ordinea dispunerii lor de la stânga la dreapta, în cadrul lanțului muntos. Numerele aflate pe aceeași linie a fișierului de intrare sunt separate prin câte un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"santinele.out\") conține un singur număr. Dacă cerința este #mi(\"1\"), conține numărul maxim de vârfuri determinate la această cerință. Dacă cerința este #mi(\"2\"), conține numărul minim de santinele determinate la această cerință.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\leq N \\\\leq 100 \\\\ 000\");\n- #mi(\"0 \\\\le K < N\");\n- #mi(\"1 \\\\leq h_i \\\\leq 1 \\\\ 000 \\\\ 000\").\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [14], [#mi(\"C = 1\")], [2], [14], [#mi(\"C = 2\"), #mi(\"N\") par, #mi(\"K = N/2\").], [3], [16], [#mi(\"C = 2\") și #mi(\"h_1 < h_2 < \\\\ldots < h_N\")], [4], [13], [#mi(\"C = 2\") și există #mi(\"1 < p < N\"), pentru care #mi(\"h_1 < \\\\ldots < h_{p-1} < h_p > h_{p + 1} > \\\\ldots > h_N\")], [5], [14], [#mi(\"C = 2\"), #mi(\"N \\\\leq 15\")], [6], [29], [#mi(\"C = 2\"), fără restricții suplimentare.])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"santinele.in\", \"1\\n8 2\\n6 10 5 7 8 5 4 4\")\n\n#fisier(\"santinele.out\", \"4\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nCerința este #mi(\"1\") și #mi(\"K = 2\"). Santinela veghează vârful pe care este plasată, maximum două vârfuri la stânga și maximum două vârfuri la dreapta. Cu o singură santinelă putem acoperi maximum patru vârfuri, începând cu primul vârf, plasând santinela pe al doilea vârf.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n\n#fisier(\"santinele.in\", \"2\\n10 2\\n10 5 5 10 6 7 4 1 6 7\")\n\n#fisier(\"santinele.out\", \"4\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nCerința este #mi(\"2\") și #mi(\"K = 2\"). Sunt necesare minimum #mi(\"4\") santinele, pe care le putem amplasa pe vârfurile: primul, al #mi(\"4\")\\-lea, al #mi(\"7\")\\-lea, al #mi(\"10\")\\-lea.\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 3])\n\n\n\n#fisier(\"santinele.in\", \"2\\n15 3\\n5 3 1 12 11 9 15 11 10 9 2 7 10 11 7\")\n\n#fisier(\"santinele.out\", \"3\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nCerința este #mi(\"2\") și #mi(\"K = 3\"). Sunt necesare minimum #mi(\"3\") santinele. Le putem amplasa pe vârfurile: primul, al #mi(\"7\")\\-lea, al #mi(\"14\")\\-lea.\n\n#align(center, image(\"/problems/2024_santinele/santinele_ex.png\", width: 45%))\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 4])\n\n\n\n#fisier(\"santinele.in\", \"2\\n20 5\\n7 12 23 21 20 24 28 21 4 16 27 1 6 8 20 3 3 5 11 5\")\n\n#fisier(\"santinele.out\", \"3\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nCerința este #mi(\"2\") și #mi(\"K = 5\"). Sunt necesare minimum #mi(\"3\") santinele. Le putem amplasa pe vârfurile: al #mi(\"3\")\\-lea, al #mi(\"7\")\\-lea, al #mi(\"15\")\\-lea.",
+ "per_subtask": {
+  "1": 5,
+  "2": 4,
+  "3": 4,
+  "4": 3,
+  "5": 5,
+  "6": 6
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "3002", "an": 2026, "clasa": "IX", "nr": 2, "titlu": "Cibernetica", "fisier": "cibernetica",
+  "timp": "0,15 s", "memorie": "128 MB", "autor": "Alex-Matei Ignat", "dificultate": "medie", "tl": 0.3,
+  "indiciu": "Dacă fereastra (i, j) e suspectă (sau legitimă), orice fereastră (i, j') cu j' ≥ j e la fel. Pentru fiecare capăt stâng i caută cel mai mic j bun: când i crește, j nu scade, deci doi indici care merg doar înainte (two pointers) dau totul în O(N).",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 18, "text": "$K = 1$"},
+    {"nr": 2, "puncte": 17, "text": "$C = 1$, $1 \\le N, K \\le 100$"},
+    {"nr": 3, "puncte": 12, "text": "$C = 1$, $1 \\le N, K \\le 1\\,000$"},
+    {"nr": 4, "puncte": 7, "text": "$C = 1$, $1 \\le a_i \\le 2$"},
+    {"nr": 5, "puncte": 9, "text": "$C = 1$, fără alte restricții"},
+    {"nr": 6, "puncte": 14, "text": "$C = 2$, $1 \\le N, K \\le 100$"},
+    {"nr": 7, "puncte": 10, "text": "$C = 2$, $1 \\le N, K \\le 1\\,000$"},
+    {"nr": 8, "puncte": 8, "text": "$C = 2$, $1 \\le a_i \\le 2$"},
+    {"nr": 9, "puncte": 5, "text": "$C = 2$, fără alte restricții"}
+  ],
+  "surse": [
+    {"nume": "s18", "fisier": "cibernetica_18.cpp", "puncte": 18, "subtaskuri": [1]},
+    {"nume": "s49", "fisier": "cibernetica_49.cpp", "puncte": 49, "subtaskuri": [1, 2, 6]},
+    {"nume": "s71", "fisier": "cibernetica_71.cpp", "puncte": 71, "subtaskuri": [1, 2, 3, 6, 7]},
+    {"nume": "s86", "fisier": "cibernetica_86.cpp", "puncte": 86, "subtaskuri": [1, 2, 3, 4, 6, 7, 8]},
+    {"nume": "s100", "fisier": "cibernetica_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6, 7, 8, 9]}
+  ],
+  "oficiala": "s100"
+}

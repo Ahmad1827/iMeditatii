@@ -1,0 +1,22 @@
+{
+  "id": "3010", "an": 2025, "clasa": "IX", "nr": 1, "titlu": "Summat", "fisier": "summat",
+  "timp": "0,4 s", "memorie": "64 MB", "autor": "Mihai Bunget", "dificultate": "medie", "tl": 0.8,
+  "indiciu": "Valoarea v ocupă în șir pozițiile 2^(v−1) … 2^v − 1, deci suma primilor k termeni se calculează în aproximativ 55 de pași. Valorile se schimbă doar pe cel mult 55 de linii; între ele, liniile sunt întregi egale, iar suma lor e (număr de linii) × (număr de coloane) × valoare.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 24, "text": "$1 \\le M, N \\le 20$"},
+    {"nr": 2, "puncte": 14, "text": "$M = 1$, $1 \\le N \\le 100\\,000$"},
+    {"nr": 3, "puncte": 19, "text": "$1 \\le M, N \\le 1\\,000$"},
+    {"nr": 4, "puncte": 11, "text": "$M = 1$"},
+    {"nr": 5, "puncte": 15, "text": "$0 \\le l_2 - l_1 \\le 100$, $Q \\le 1\\,000$"},
+    {"nr": 6, "puncte": 17, "text": "fără alte restricții"}
+  ],
+  "surse": [
+    {"nume": "s24", "fisier": "summat_24.cpp", "puncte": 24, "subtaskuri": [1]},
+    {"nume": "s38", "fisier": "summat_38.cpp", "puncte": 38, "subtaskuri": [1, 2]},
+    {"nume": "s57", "fisier": "summat_57.cpp", "puncte": 57, "subtaskuri": [1, 2, 3]},
+    {"nume": "s68", "fisier": "summat_68.cpp", "puncte": 68, "subtaskuri": [1, 2, 3, 4]},
+    {"nume": "s83", "fisier": "summat_83.cpp", "puncte": 83, "subtaskuri": [1, 2, 3, 4, 5]},
+    {"nume": "s100", "fisier": "summat_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6]}
+  ],
+  "oficiala": "s100"
+}

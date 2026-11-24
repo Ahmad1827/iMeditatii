@@ -1,0 +1,806 @@
+{
+ "titlu": "Aventura",
+ "titlu_doc": "Aventura · OJI 2025 · rezolvare pe puncte",
+ "antet": "Aventura · OJI 2025 · clasele XI–XII",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2025",
+ "subtitlu": "Clasele XI–XII · problema 1 · rezolvată pe puncte, linie cu linie",
+ "fisier": "aventura",
+ "timp": "2,5 s",
+ "memorie": "256 MB",
+ "autor": "Andrei-Cristian Ivan",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 17,
+   "text": "#mi(\"1 \\\\le N \\\\le 10\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 19,
+   "text": "dependențele circulare au lungime exact 2, #mi(\"N \\\\le 2\\\\,000\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 33,
+   "text": "#mi(\"1 \\\\le N \\\\le 2\\\\,000\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 31,
+   "text": "fără restricții suplimentare"
+  }
+ ],
+ "surse": {
+  "s17": {
+   "nume": "s17",
+   "fisier": "aventura_17.cpp",
+   "puncte": 17,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"aventura.in\");\nofstream fout(\"aventura.out\");\n\nint main() {\n    int T;\n    fin >> T;\n    for (int t = 0; t < T; t++) {\n        int N;\n        fin >> N;\n        vector<vector<int>> l(N + 1);\n        for (int i = 1; i <= N; i++) {\n            int k;\n            fin >> k;\n            l[i].resize(k);\n            for (int &x : l[i]) fin >> x;\n        }\n        if (N > 10) { fout << 0 << '\\n'; continue; }\n        vector<int> ord(N);\n        for (int i = 0; i < N; i++) ord[i] = i + 1;\n        int best = 0;\n        do {\n            vector<bool> gata(N + 1, false);\n            int cate = 0;\n            for (int i : ord) {\n                bool poate = true;\n                for (int x : l[i]) if (!gata[x]) poate = false;\n                if (poate) { gata[i] = true; cate++; }\n            }\n            best = max(best, cate);\n        } while (next_permutation(ord.begin(), ord.end()));\n        fout << best << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Pentru $N <= 10$ încercăm toate ordinile nivelurilor: în fiecare ordine completăm, pe rând, nivelurile care se pot completa în acel moment. Păstrăm cel mai bun rezultat.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"aventura.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"aventura.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int main() {",
+       ""
+      ],
+      [
+       10,
+       "    int T;",
+       ""
+      ],
+      [
+       11,
+       "    fin >> T;",
+       ""
+      ],
+      [
+       12,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       13,
+       "        int N;",
+       ""
+      ],
+      [
+       14,
+       "        fin >> N;",
+       ""
+      ],
+      [
+       15,
+       "        vector<vector<int>> l(N + 1);",
+       "`l[i]` = lista nivelului $i$."
+      ],
+      [
+       16,
+       "        for (int i = 1; i <= N; i++) {",
+       ""
+      ],
+      [
+       17,
+       "            int k;",
+       ""
+      ],
+      [
+       18,
+       "            fin >> k;",
+       ""
+      ],
+      [
+       19,
+       "            l[i].resize(k);",
+       ""
+      ],
+      [
+       20,
+       "            for (int &x : l[i]) fin >> x;",
+       ""
+      ],
+      [
+       21,
+       "        }",
+       ""
+      ],
+      [
+       22,
+       "        if (N > 10) { fout << 0 << '\\n'; continue; }",
+       "Prea multe ordini ($N!$)."
+      ],
+      [
+       23,
+       "        vector<int> ord(N);",
+       ""
+      ],
+      [
+       24,
+       "        for (int i = 0; i < N; i++) ord[i] = i + 1;",
+       "Prima ordine: $1, 2, dots, N$ (sortată crescător, ca `next_permutation` să le treacă pe toate)."
+      ],
+      [
+       25,
+       "        int best = 0;",
+       ""
+      ],
+      [
+       26,
+       "        do {",
+       ""
+      ],
+      [
+       27,
+       "            vector<bool> gata(N + 1, false);",
+       ""
+      ],
+      [
+       28,
+       "            int cate = 0;",
+       ""
+      ],
+      [
+       29,
+       "            for (int i : ord) {",
+       "Încercăm nivelurile în această ordine."
+      ],
+      [
+       30,
+       "                bool poate = true;",
+       ""
+      ],
+      [
+       31,
+       "                for (int x : l[i]) if (!gata[x]) poate = false;",
+       "Toate nivelurile din listă trebuie să fie completate deja."
+      ],
+      [
+       32,
+       "                if (poate) { gata[i] = true; cate++; }",
+       "Altfel îl sărim în această ordine."
+      ],
+      [
+       33,
+       "            }",
+       ""
+      ],
+      [
+       34,
+       "            best = max(best, cate);",
+       ""
+      ],
+      [
+       35,
+       "        } while (next_permutation(ord.begin(), ord.end()));",
+       ""
+      ],
+      [
+       36,
+       "        fout << best << '\\n';",
+       ""
+      ],
+      [
+       37,
+       "    }",
+       ""
+      ],
+      [
+       38,
+       "    return 0;",
+       ""
+      ],
+      [
+       39,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 39,
+   "trecute": 5,
+   "oprita": "răspuns greșit pe 15 teste"
+  },
+  "s69": {
+   "nume": "s69",
+   "fisier": "aventura_69.cpp",
+   "puncte": 69,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"aventura.in\");\nofstream fout(\"aventura.out\");\n\nint main() {\n    int T;\n    fin >> T;\n    for (int t = 0; t < T; t++) {\n        int N;\n        fin >> N;\n        vector<int> grad(N + 1);\n        vector<vector<int>> deblocheaza(N + 1);\n        for (int i = 1; i <= N; i++) {\n            int k;\n            fin >> k;\n            grad[i] = k;\n            for (int j = 0; j < k; j++) {\n                int x;\n                fin >> x;\n                deblocheaza[x].push_back(i);\n            }\n        }\n        vector<bool> gata(N + 1, false);\n        int cate = 0;\n        while (true) {\n            int ales = -1;\n            for (int i = 1; i <= N; i++)\n                if (!gata[i] && grad[i] == 0) { ales = i; break; }\n            if (ales == -1) break;\n            gata[ales] = true;\n            cate++;\n            for (int i : deblocheaza[ales]) grad[i]--;\n        }\n        fout << cate << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Nu contează în ce ordine completăm: un nivel completat nu strică nimic, doar deblochează. Deci completăm lacom orice nivel posibil, cât timp există unul. Ținem pentru fiecare nivel câte niveluri necompletate are în listă (gradul) și căutăm, la fiecare pas, un nivel necompletat cu gradul 0.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"aventura.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"aventura.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    int T;",
+       ""
+      ],
+      [
+       10,
+       "    fin >> T;",
+       ""
+      ],
+      [
+       11,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       12,
+       "        int N;",
+       ""
+      ],
+      [
+       13,
+       "        fin >> N;",
+       ""
+      ],
+      [
+       14,
+       "        vector<int> grad(N + 1);",
+       "`grad[i]` = câte niveluri din lista lui $i$ nu sunt încă completate."
+      ],
+      [
+       15,
+       "        vector<vector<int>> deblocheaza(N + 1);",
+       "`deblocheaza[x]` = nivelurile care îl au pe $x$ în listă."
+      ],
+      [
+       16,
+       "        for (int i = 1; i <= N; i++) {",
+       ""
+      ],
+      [
+       17,
+       "            int k;",
+       ""
+      ],
+      [
+       18,
+       "            fin >> k;",
+       ""
+      ],
+      [
+       19,
+       "            grad[i] = k;",
+       ""
+      ],
+      [
+       20,
+       "            for (int j = 0; j < k; j++) {",
+       ""
+      ],
+      [
+       21,
+       "                int x;",
+       ""
+      ],
+      [
+       22,
+       "                fin >> x;",
+       ""
+      ],
+      [
+       23,
+       "                deblocheaza[x].push_back(i);",
+       "Când $x$ e completat, gradul lui $i$ scade."
+      ],
+      [
+       24,
+       "            }",
+       ""
+      ],
+      [
+       25,
+       "        }",
+       ""
+      ],
+      [
+       26,
+       "        vector<bool> gata(N + 1, false);",
+       ""
+      ],
+      [
+       27,
+       "        int cate = 0;",
+       ""
+      ],
+      [
+       28,
+       "        while (true) {",
+       ""
+      ],
+      [
+       29,
+       "            int ales = -1;",
+       ""
+      ],
+      [
+       30,
+       "            for (int i = 1; i <= N; i++)",
+       "Căutăm, în toată lista, un nivel care se poate completa acum."
+      ],
+      [
+       31,
+       "                if (!gata[i] && grad[i] == 0) { ales = i; break; }",
+       ""
+      ],
+      [
+       32,
+       "            if (ales == -1) break;",
+       "Niciunul: am terminat."
+      ],
+      [
+       33,
+       "            gata[ales] = true;",
+       ""
+      ],
+      [
+       34,
+       "            cate++;",
+       ""
+      ],
+      [
+       35,
+       "            for (int i : deblocheaza[ales]) grad[i]--;",
+       "Nivelurile care îl așteptau au acum un blocaj mai puțin."
+      ],
+      [
+       36,
+       "        }",
+       ""
+      ],
+      [
+       37,
+       "        fout << cate << '\\n';",
+       ""
+      ],
+      [
+       38,
+       "    }",
+       ""
+      ],
+      [
+       39,
+       "    return 0;",
+       ""
+      ],
+      [
+       40,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 40,
+   "trecute": 16,
+   "oprita": "timp depășit pe 4 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "aventura_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\nusing namespace std;\n\nstatic char buf[1 << 25];\nint lung, poz;\nFILE *in;\nint citeste() {\n    while (true) {\n        if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; if (lung <= 0) return 0; }\n        if (buf[poz] >= '0' && buf[poz] <= '9') break;\n        poz++;\n    }\n    int x = 0;\n    while (true) {\n        if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; if (lung <= 0) break; }\n        if (buf[poz] < '0' || buf[poz] > '9') break;\n        x = x * 10 + (buf[poz++] - '0');\n    }\n    return x;\n}\n\nint main() {\n    in = fopen(\"aventura.in\", \"r\");\n    FILE *out = fopen(\"aventura.out\", \"w\");\n    int T = citeste();\n    for (int t = 0; t < T; t++) {\n        int N = citeste();\n        vector<int> grad(N + 1), start(N + 2, 0), muchii;\n        vector<pair<int, int>> perechi;\n        for (int i = 1; i <= N; i++) {\n            int k = citeste();\n            grad[i] = k;\n            for (int j = 0; j < k; j++) {\n                int x = citeste();\n                perechi.push_back({x, i});\n                start[x + 1]++;\n            }\n        }\n        for (int x = 1; x <= N + 1; x++) start[x] += start[x - 1];\n        muchii.resize(perechi.size());\n        vector<int> pus(start.begin(), start.end());\n        for (auto &p : perechi) muchii[pus[p.first]++] = p.second;\n        vector<int> coada;\n        coada.reserve(N);\n        for (int i = 1; i <= N; i++)\n            if (grad[i] == 0) coada.push_back(i);\n        for (size_t h = 0; h < coada.size(); h++) {\n            int x = coada[h];\n            for (int e = start[x]; e < start[x + 1]; e++) {\n                int i = muchii[e];\n                if (--grad[i] == 0) coada.push_back(i);\n            }\n        }\n        fprintf(out, \"%d\\n\", (int)coada.size());\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă: aceeași idee, dar nivelurile cu gradul 0 le ținem într-o coadă, ca să nu le mai căutăm (algoritmul lui Kahn, sortarea topologică).",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Intrarea poate avea 5 milioane de numere, așa că o citim cu `fread` într-un buffer și extragem numerele de mână: e de câteva ori mai rapid decât `fin >>`.",
+     "randuri": [
+      [
+       5,
+       "static char buf[1 << 25];",
+       ""
+      ],
+      [
+       6,
+       "int lung, poz;",
+       ""
+      ],
+      [
+       7,
+       "FILE *in;",
+       ""
+      ],
+      [
+       8,
+       "int citeste() {",
+       ""
+      ],
+      [
+       9,
+       "    while (true) {",
+       ""
+      ],
+      [
+       10,
+       "        if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; if (lung <= 0) return 0; }",
+       "Am terminat bucata citită: mai citim una."
+      ],
+      [
+       11,
+       "        if (buf[poz] >= '0' && buf[poz] <= '9') break;",
+       ""
+      ],
+      [
+       12,
+       "        poz++;",
+       "Sărim spațiile și sfârșiturile de rând."
+      ],
+      [
+       13,
+       "    }",
+       ""
+      ],
+      [
+       14,
+       "    int x = 0;",
+       ""
+      ],
+      [
+       15,
+       "    while (true) {",
+       ""
+      ],
+      [
+       16,
+       "        if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; if (lung <= 0) break; }",
+       ""
+      ],
+      [
+       17,
+       "        if (buf[poz] < '0' || buf[poz] > '9') break;",
+       ""
+      ],
+      [
+       18,
+       "        x = x * 10 + (buf[poz++] - '0');",
+       "Încă o cifră."
+      ],
+      [
+       19,
+       "    }",
+       ""
+      ],
+      [
+       20,
+       "    return x;",
+       ""
+      ],
+      [
+       21,
+       "}",
+       ""
+      ],
+      [
+       22,
+       "",
+       ""
+      ],
+      [
+       23,
+       "int main() {",
+       ""
+      ],
+      [
+       24,
+       "    in = fopen(\"aventura.in\", \"r\");",
+       ""
+      ],
+      [
+       25,
+       "    FILE *out = fopen(\"aventura.out\", \"w\");",
+       ""
+      ],
+      [
+       26,
+       "    int T = citeste();",
+       ""
+      ],
+      [
+       27,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       28,
+       "        int N = citeste();",
+       ""
+      ],
+      [
+       29,
+       "        vector<int> grad(N + 1), start(N + 2, 0), muchii;",
+       "Listele `deblocheaza` ținute compact (vezi mai jos)."
+      ],
+      [
+       30,
+       "        vector<pair<int, int>> perechi;",
+       "(nivel din listă, nivelul care îl așteaptă)"
+      ],
+      [
+       31,
+       "        for (int i = 1; i <= N; i++) {",
+       ""
+      ],
+      [
+       32,
+       "            int k = citeste();",
+       ""
+      ],
+      [
+       33,
+       "            grad[i] = k;",
+       ""
+      ],
+      [
+       34,
+       "            for (int j = 0; j < k; j++) {",
+       ""
+      ],
+      [
+       35,
+       "                int x = citeste();",
+       ""
+      ],
+      [
+       36,
+       "                perechi.push_back({x, i});",
+       ""
+      ],
+      [
+       37,
+       "                start[x + 1]++;",
+       "Numărăm câți îl așteaptă pe $x$."
+      ],
+      [
+       38,
+       "            }",
+       ""
+      ],
+      [
+       39,
+       "        }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "În loc de un `vector` pentru fiecare nivel (milioane de alocări mici), punem toate listele una după alta într-un singur vector: lista lui $x$ ocupă pozițiile `start[x]` … `start[x + 1] - 1`.",
+     "randuri": [
+      [
+       40,
+       "        for (int x = 1; x <= N + 1; x++) start[x] += start[x - 1];",
+       ""
+      ],
+      [
+       41,
+       "        muchii.resize(perechi.size());",
+       ""
+      ],
+      [
+       42,
+       "        vector<int> pus(start.begin(), start.end());",
+       ""
+      ],
+      [
+       43,
+       "        for (auto &p : perechi) muchii[pus[p.first]++] = p.second;",
+       ""
+      ],
+      [
+       44,
+       "        vector<int> coada;",
+       ""
+      ],
+      [
+       45,
+       "        coada.reserve(N);",
+       ""
+      ],
+      [
+       46,
+       "        for (int i = 1; i <= N; i++)",
+       ""
+      ],
+      [
+       47,
+       "            if (grad[i] == 0) coada.push_back(i);",
+       "La început: nivelurile fără condiții (inclusiv nivelul 1)."
+      ],
+      [
+       48,
+       "        for (size_t h = 0; h < coada.size(); h++) {",
+       "Fiecare nivel din coadă e completat."
+      ],
+      [
+       49,
+       "            int x = coada[h];",
+       ""
+      ],
+      [
+       50,
+       "            for (int e = start[x]; e < start[x + 1]; e++) {",
+       ""
+      ],
+      [
+       51,
+       "                int i = muchii[e];",
+       ""
+      ],
+      [
+       52,
+       "                if (--grad[i] == 0) coada.push_back(i);",
+       "Ultimul blocaj al lui $i$ a dispărut: îl putem completa."
+      ],
+      [
+       53,
+       "            }",
+       ""
+      ],
+      [
+       54,
+       "        }",
+       ""
+      ],
+      [
+       55,
+       "        fprintf(out, \"%d\\n\", (int)coada.size());",
+       "Câte niveluri au trecut prin coadă."
+      ],
+      [
+       56,
+       "    }",
+       ""
+      ],
+      [
+       57,
+       "    return 0;",
+       ""
+      ],
+      [
+       58,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 58,
+   "trecute": 20,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s17",
+  "s69",
+  "s100"
+ ],
+ "teste": 20,
+ "teste_app": 15,
+ "enunt": "Gușteru' a descoperit într\\-un dulap un vechi joc de aventură, numit \\_Ijnamuj\\_. Jocul inițial pornește de la nivelul #mi(\"1\"), iar scopul este completarea a cât mai multor nivele.\n\nFiecare nivel #mi(\"i\") are asociată o listă #mi(\"l(i)\") care conține alte nivele din joc. Pentru a completa nivelul #mi(\"i\"), Gușteru' va trebui mai întâi să completeze toate nivelele din lista #mi(\"l(i)\"), în orice ordine dorește el. După completarea oricărui nivel, el poate să completeze orice alt nivel a cărui listă conține numai nivele completate. Pentru că jocul începe de la nivelul #mi(\"1\"), lista #mi(\"l(1)\") va fi mereu vidă, adică completarea lui nu este restricționată de niciun alt nivel.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nCare este numărul maxim de nivele pe care le poate completa Gușteru'?\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nPe primul rând din fișierul de intrare #raw(\"aventura.in\") se va afla numărul #mi(\"T\"), care reprezintă numărul de scenarii distincte din test.\n\nPentru fiecare dintre cele #mi(\"T\") scenarii, intrarea va fi de forma următoare:\n\n- pe primul rând se va afla #mi(\"N\"), numărul de nivele din scenariu;\n- pe următoarele #mi(\"N\") rânduri, se vor afla descrierile celor #mi(\"N\") liste: fiecare rând va începe cu #mi(\"k_i \\\\ (1 \\\\leq i \\\\leq N)\"), care reprezintă numărul de nivele din lista nivelului #mi(\"i\"), urmat de #mi(\"k_i\") numere, care reprezintă indicele nivelelor.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nPe linia #mi(\"i\") din fișierul de ieșire #raw(\"aventura.out\") se va afișa răspunsul la al #mi(\"i\")\\-lea scenariu #mi(\"(1 \\\\leq i \\\\leq T)\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\leq T \\\\leq 5\")\n- #mi(\"1 \\\\leq N \\\\leq 500 \\\\ 000\")\n- #mi(\"k_1 = 0\")\n- #mi(\"0 \\\\leq k_i \\\\leq N - 1\")\n- #mi(\"i \\\\notin l(i)\"), pentru oricare #mi(\"1 \\\\leq i \\\\leq N\")\n- Într\\-un scenariu, #mi(\"k_1 + k_2 + \\\\ldots + k_N \\\\leq 4N\")\n- Per totalul celor #mi(\"T\") scenarii, suma tuturor sumelor #mi(\"k_1 + k_2 + \\\\ldots + k_N\") nu depășește #mi(\"5 \\\\ 000 \\\\ 000\")\n- Definim o \\_dependență circulară\\_ un șir de nivele #mi(\"a_1, a_2, \\\\dots, a_p, 2 \\\\leq p \\\\leq N \"), cu proprietatea că #mi(\"a_1 \\\\in l(a_2), a_2 \\\\in l(a_3), \\\\dots, a_{p-1} \\\\in l(a_p), a_p \\\\in l(a_1)\")\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [17], [#mi(\"1 \\\\leq N \\\\leq 10\")], [2], [19], [\\_Dependențele circulare\\_ sunt de lungime exact #mi(\"2\"), #mi(\"N \\\\leq 2 \\\\ 000\")], [3], [33], [#mi(\"1 \\\\leq N \\\\leq 2 \\\\ 000\")], [4], [31], [Fără restricții suplimentare])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemple])\n\n\n#fisier(\"aventura.in\", \"2\\n5\\n0\\n1 1\\n1 2\\n2 3 5\\n1 4\\n6\\n0\\n2 4 6\\n2 2 5\\n1 3\\n1 1\\n1 5\")\n\n#fisier(\"aventura.out\", \"3\\n3\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\n#mi(\"T=2\") deci se rezolvă două scenarii.\n\nÎn primul scenariu, singurul nivel în care putem ajunge necondiționat este nivelul #mi(\"1\"). Nivelul #mi(\"1\") deblochează nivelul #mi(\"2\"), care la rândul său deblochează nivelul #mi(\"3\"). Nu mai putem debloca nimic, pentru că nivelul #mi(\"4\") este condiționat și de nivelul #mi(\"3\"), dar și de nivelul #mi(\"5\"), care, la rândul său, este condiționat de nivelul #mi(\"4\"). Astfel, putem debloca doar #mi(\"3\") nivele, respectiv nivelele #mi(\"1\"), #mi(\"2\") și #mi(\"3\").\n\nAl doilea scenariu se rezolvă similar cu primul. În acest caz putem debloca #mi(\"3\") nivele, respectiv nivele #mi(\"1, 5\") și #mi(\"6\").",
+ "per_subtask": {
+  "1": 5,
+  "2": 4,
+  "3": 5,
+  "4": 6
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "3028", "an": 2023, "clasa": "IX", "nr": 1, "titlu": "Cufere", "fisier": "cufere",
+  "timp": "0,3 s", "memorie": "2 MB", "autor": "Liliana Șchiopu", "dificultate": "ușoară", "tl": 0.6,
+  "indiciu": "O etichetă de compartiment e număr·100 + etichetă de obiect. Nu ține cuferele în memorie (sunt doar 2 MB): adună într-un vector de frecvență, pentru fiecare etichetă de obiect de la 10 la 99, câte obiecte sunt. Apoi scrie compartimentele în ordine, grupuri de 16 (prim) sau 64 (compus), și completează cu 0 până la 27·n.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 40, "text": "$c = 1$"},
+    {"nr": 2, "puncte": 60, "text": "$c = 2$"}
+  ],
+  "surse": [
+    {"nume": "s40", "fisier": "cufere_40.cpp", "puncte": 40, "subtaskuri": [1]},
+    {"nume": "s100", "fisier": "cufere_100.cpp", "puncte": 100, "subtaskuri": [1, 2]}
+  ],
+  "oficiala": "s100"
+}

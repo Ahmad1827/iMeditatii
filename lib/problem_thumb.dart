@@ -22,7 +22,7 @@ ThumbKind thumbKindOf(String chapter) {
   final c = chapter.toLowerCase();
   bool has(String s) => c.contains(s);
   if (has('acadnet')) return ThumbKind.bug;
-  if (has('olimpiad')) return ThumbKind.olympiad;
+  if (has('olimpiad') || RegExp(r'\boji\b').hasMatch(c)) return ThumbKind.olympiad;
   if (has('fișier')) return ThumbKind.file;
   if (has('subprogram')) return ThumbKind.subprogram;
   if (has('șiruri și matrice')) return ThumbKind.matrix;

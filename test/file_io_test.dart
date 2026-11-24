@@ -75,8 +75,9 @@ void main() {
     final details = readAllDetails();
     String norm(String s) => s.replaceAll('\r', '').split('\n').map((l) => l.trimRight()).join('\n').trim();
     var problems = 0;
-    for (final grade in (details['Informatică'] as Map<String, dynamic>).values) {
-      for (final p in (grade as Map<String, dynamic>).values) {
+    for (final g in (details['Informatică'] as Map<String, dynamic>).entries) {
+      if (g.key == 'Olimpiade') continue;  // checked by tool/olimpiade/build.py, some with a checker instead of one output
+      for (final p in (g.value as Map<String, dynamic>).values) {
         final name = p['fisier'];
         if (name == null) continue;
         problems++;

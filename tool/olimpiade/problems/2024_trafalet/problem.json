@@ -1,0 +1,16 @@
+{
+  "id": "3021", "an": 2024, "clasa": "IX", "nr": 3, "titlu": "Trafalet", "fisier": "trafalet",
+  "timp": "0,5 s", "memorie": "128 MB", "autor": "Toma Ariciu", "dificultate": "medie", "tl": 0.8,
+  "indiciu": "Înmulțește cu −1 valorile de pe celulele negre: punctajul unei submatrice e modulul sumei ei. Fixează linia de sus și cea de jos, adună coloanele între ele, iar cea mai mare sumă în modul a unei secvențe e (suma parțială maximă) − (suma parțială minimă).",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 40, "text": "$N, M \\le 50$"},
+    {"nr": 2, "puncte": 28, "text": "$N, M \\le 150$"},
+    {"nr": 3, "puncte": 32, "text": "fără restricții suplimentare ($N, M \\le 500$)"}
+  ],
+  "surse": [
+    {"nume": "s40", "fisier": "trafalet_40.cpp", "puncte": 40, "subtaskuri": [1]},
+    {"nume": "s68", "fisier": "trafalet_68.cpp", "puncte": 68, "subtaskuri": [1, 2]},
+    {"nume": "s100", "fisier": "trafalet_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3]}
+  ],
+  "oficiala": "s100"
+}

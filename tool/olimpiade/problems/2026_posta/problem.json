@@ -1,0 +1,16 @@
+{
+  "id": "3001", "an": 2026, "clasa": "IX", "nr": 1, "titlu": "Poșta", "fisier": "posta",
+  "timp": "0,1 s", "memorie": "128 MB", "autor": "Alexandru Ioniță", "dificultate": "ușoară", "tl": 1.0,
+  "indiciu": "Casa a este vizitată exact când x divide a − 1. Deci x trebuie să dividă toate numerele aᵢ − 1, iar cel mai mare astfel de x este cmmdc-ul lor.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 65, "text": "$2 \\le n \\le 200$ și $1 \\le a_i \\le 5\\,000$"},
+    {"nr": 2, "puncte": 10, "text": "$2 \\le n \\le 10^4$ și $1 \\le a_i \\le 10^9$"},
+    {"nr": 3, "puncte": 25, "text": "fără restricții suplimentare ($n \\le 10^5$, $a_i \\le 10^{18}$)"}
+  ],
+  "surse": [
+    {"nume": "s65", "fisier": "posta_65.cpp", "puncte": 65, "subtaskuri": [1]},
+    {"nume": "s75", "fisier": "posta_75.cpp", "puncte": 75, "subtaskuri": [1, 2]},
+    {"nume": "s100", "fisier": "posta_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3]}
+  ],
+  "oficiala": "s100"
+}

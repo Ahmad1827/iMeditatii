@@ -1,0 +1,982 @@
+{
+ "titlu": "Acoperire",
+ "titlu_doc": "Acoperire · OJI 2024 · rezolvare pe puncte",
+ "antet": "Acoperire · OJI 2024 · clasele XI–XII",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2024",
+ "subtitlu": "Clasele XI–XII · problema 3 · rezolvată pe puncte, linie cu linie",
+ "fisier": "acoperire",
+ "timp": "0,25 s",
+ "memorie": "128 MB",
+ "autor": "Mihai Ciucu",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 10,
+   "text": "#mi(\"N = 1\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 10,
+   "text": "#mi(\"N = 2\") și intervalele inițiale sunt disjuncte"
+  },
+  {
+   "nr": 3,
+   "puncte": 20,
+   "text": "#mi(\"Q = K = 1\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 20,
+   "text": "intervalele inițiale sunt disjuncte două câte două"
+  },
+  {
+   "nr": 5,
+   "puncte": 40,
+   "text": "fără restricții suplimentare"
+  }
+ ],
+ "surse": {
+  "s10": {
+   "nume": "s10",
+   "fisier": "acoperire_10.cpp",
+   "puncte": 10,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint N;\nvector<long long> mij;\nlong long L0 = 0;\n\nvoid scrie(FILE *out, long long x2) {\n    if (x2 % 2 == 0) fprintf(out, \"%lld\", x2 / 2);\n    else fprintf(out, \"%s%lld.5\", (x2 < 0 && x2 / 2 == 0) ? \"-\" : \"\", x2 / 2);\n}\n\nint main() {\n    FILE *in = fopen(\"acoperire.in\", \"r\"), *out = fopen(\"acoperire.out\", \"w\");\n    fscanf(in, \"%d\", &N);\n    for (int i = 0; i < N; i++) {\n        long long S, D;\n        fscanf(in, \"%lld %lld\", &S, &D);\n        mij.push_back(S + D);\n        L0 = max(L0, D - S);\n    }\n    sort(mij.begin(), mij.end());\n    int Q;\n    fscanf(in, \"%d\", &Q);\n    for (int q = 0; q < Q; q++) {\n        int K;\n        fscanf(in, \"%d\", &K);\n        if (N != 1) { fprintf(out, \"0\\n0\\n\"); continue; }\n        long long L = max(L0, mij.back() - mij.front());\n        vector<long long> drepte;\n        int i = (int)mij.size() - 1;\n        while (i >= 0) {\n            long long capat = mij[i];\n            drepte.push_back(capat);\n            while (i >= 0 && mij[i] >= capat - L) i--;\n        }\n        reverse(drepte.begin(), drepte.end());\n        scrie(out, L);\n        fprintf(out, \"\\n%d\\n\", (int)drepte.size());\n        for (long long c : drepte) {\n            scrie(out, c - L);\n            fprintf(out, \" \");\n            scrie(out, c);\n            fprintf(out, \"\\n\");\n        }\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Subtaskul 1 ($N = 1$): intervalul $[S, (S + D) / 2]$, de lungime jumătate. Toate coordonatele sunt dublate, ca mijloacele $(S + D) / 2$ să fie numere întregi: lucrăm cu $S + D$ în loc de $(S + D) / 2$. La afișare împărțim la 2.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "int N;",
+       ""
+      ],
+      [
+       7,
+       "vector<long long> mij;",
+       "Mijloacele, dublate și sortate."
+      ],
+      [
+       8,
+       "long long L0 = 0;",
+       "Cea mai mare jumătate de interval, dublată: $max(D - S)$."
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "void scrie(FILE *out, long long x2) {",
+       "Afișează $x_2 / 2$: întreg dacă se poate, altfel cu o zecimală (`.5`)."
+      ],
+      [
+       11,
+       "    if (x2 % 2 == 0) fprintf(out, \"%lld\", x2 / 2);",
+       ""
+      ],
+      [
+       12,
+       "    else fprintf(out, \"%s%lld.5\", (x2 < 0 && x2 / 2 == 0) ? \"-\" : \"\", x2 / 2);",
+       "Pentru $x_2 = -1$, $x_2 / 2 = 0$ și semnul s-ar pierde."
+      ],
+      [
+       13,
+       "}",
+       ""
+      ],
+      [
+       14,
+       "",
+       ""
+      ],
+      [
+       15,
+       "int main() {",
+       ""
+      ],
+      [
+       16,
+       "    FILE *in = fopen(\"acoperire.in\", \"r\"), *out = fopen(\"acoperire.out\", \"w\");",
+       ""
+      ],
+      [
+       17,
+       "    fscanf(in, \"%d\", &N);",
+       ""
+      ],
+      [
+       18,
+       "    for (int i = 0; i < N; i++) {",
+       ""
+      ],
+      [
+       19,
+       "        long long S, D;",
+       ""
+      ],
+      [
+       20,
+       "        fscanf(in, \"%lld %lld\", &S, &D);",
+       ""
+      ],
+      [
+       21,
+       "        mij.push_back(S + D);",
+       "$2 dot$ mijlocul."
+      ],
+      [
+       22,
+       "        L0 = max(L0, D - S);",
+       "$2 dot$ jumătatea: niciun interval de acoperire nu poate fi mai scurt."
+      ],
+      [
+       23,
+       "    }",
+       ""
+      ],
+      [
+       24,
+       "    sort(mij.begin(), mij.end());",
+       ""
+      ],
+      [
+       25,
+       "    int Q;",
+       ""
+      ],
+      [
+       26,
+       "    fscanf(in, \"%d\", &Q);",
+       ""
+      ],
+      [
+       27,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       28,
+       "        int K;",
+       ""
+      ],
+      [
+       29,
+       "        fscanf(in, \"%d\", &K);",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "$K = 1$ (subtaskul 3): un singur interval trebuie să conțină toate mijloacele, deci are lungimea cel puțin (ultimul mijloc − primul) și cel puțin `L0`.",
+     "randuri": [
+      [
+       30,
+       "        if (N != 1) { fprintf(out, \"0\\n0\\n\"); continue; }",
+       "Doar un interval inițial."
+      ],
+      [
+       31,
+       "        long long L = max(L0, mij.back() - mij.front());",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Soluția minimă lexicografic: intervalele puse de la dreapta. Ultimul se termină în ultimul mijloc, următorul în cel mai mare mijloc rămas neacoperit și așa mai departe. Așa fiecare interval stă cât mai la stânga.",
+     "randuri": [
+      [
+       32,
+       "        vector<long long> drepte;",
+       ""
+      ],
+      [
+       33,
+       "        int i = (int)mij.size() - 1;",
+       ""
+      ],
+      [
+       34,
+       "        while (i >= 0) {",
+       ""
+      ],
+      [
+       35,
+       "            long long capat = mij[i];",
+       "Capătul drept al intervalului."
+      ],
+      [
+       36,
+       "            drepte.push_back(capat);",
+       ""
+      ],
+      [
+       37,
+       "            while (i >= 0 && mij[i] >= capat - L) i--;",
+       "Tot ce acoperă $[c - L, c]$."
+      ],
+      [
+       38,
+       "        }",
+       ""
+      ],
+      [
+       39,
+       "        reverse(drepte.begin(), drepte.end());",
+       "Le afișăm ordonate după capătul stâng."
+      ],
+      [
+       40,
+       "        scrie(out, L);",
+       ""
+      ],
+      [
+       41,
+       "        fprintf(out, \"\\n%d\\n\", (int)drepte.size());",
+       ""
+      ],
+      [
+       42,
+       "        for (long long c : drepte) {",
+       ""
+      ],
+      [
+       43,
+       "            scrie(out, c - L);",
+       ""
+      ],
+      [
+       44,
+       "            fprintf(out, \" \");",
+       ""
+      ],
+      [
+       45,
+       "            scrie(out, c);",
+       ""
+      ],
+      [
+       46,
+       "            fprintf(out, \"\\n\");",
+       ""
+      ],
+      [
+       47,
+       "        }",
+       ""
+      ],
+      [
+       48,
+       "    }",
+       ""
+      ],
+      [
+       49,
+       "    return 0;",
+       ""
+      ],
+      [
+       50,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 50,
+   "trecute": 4,
+   "oprita": "răspuns greșit pe 16 teste"
+  },
+  "s30": {
+   "nume": "s30",
+   "fisier": "acoperire_30.cpp",
+   "puncte": 30,
+   "subtaskuri": [
+    1,
+    3
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint N;\nvector<long long> mij;\nlong long L0 = 0;\n\nvoid scrie(FILE *out, long long x2) {\n    if (x2 % 2 == 0) fprintf(out, \"%lld\", x2 / 2);\n    else fprintf(out, \"%s%lld.5\", (x2 < 0 && x2 / 2 == 0) ? \"-\" : \"\", x2 / 2);\n}\n\nint main() {\n    FILE *in = fopen(\"acoperire.in\", \"r\"), *out = fopen(\"acoperire.out\", \"w\");\n    fscanf(in, \"%d\", &N);\n    for (int i = 0; i < N; i++) {\n        long long S, D;\n        fscanf(in, \"%lld %lld\", &S, &D);\n        mij.push_back(S + D);\n        L0 = max(L0, D - S);\n    }\n    sort(mij.begin(), mij.end());\n    int Q;\n    fscanf(in, \"%d\", &Q);\n    for (int q = 0; q < Q; q++) {\n        int K;\n        fscanf(in, \"%d\", &K);\n        if (K != 1) { fprintf(out, \"0\\n0\\n\"); continue; }\n        long long L = max(L0, mij.back() - mij.front());\n        vector<long long> drepte;\n        int i = (int)mij.size() - 1;\n        while (i >= 0) {\n            long long capat = mij[i];\n            drepte.push_back(capat);\n            while (i >= 0 && mij[i] >= capat - L) i--;\n        }\n        reverse(drepte.begin(), drepte.end());\n        scrie(out, L);\n        fprintf(out, \"\\n%d\\n\", (int)drepte.size());\n        for (long long c : drepte) {\n            scrie(out, c - L);\n            fprintf(out, \" \");\n            scrie(out, c);\n            fprintf(out, \"\\n\");\n        }\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Subtaskurile 1 și 3 ($N = 1$ sau $K = 1$): un singur interval. Toate coordonatele sunt dublate, ca mijloacele $(S + D) / 2$ să fie numere întregi: lucrăm cu $S + D$ în loc de $(S + D) / 2$. La afișare împărțim la 2.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "int N;",
+       ""
+      ],
+      [
+       7,
+       "vector<long long> mij;",
+       "Mijloacele, dublate și sortate."
+      ],
+      [
+       8,
+       "long long L0 = 0;",
+       "Cea mai mare jumătate de interval, dublată: $max(D - S)$."
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "void scrie(FILE *out, long long x2) {",
+       "Afișează $x_2 / 2$: întreg dacă se poate, altfel cu o zecimală (`.5`)."
+      ],
+      [
+       11,
+       "    if (x2 % 2 == 0) fprintf(out, \"%lld\", x2 / 2);",
+       ""
+      ],
+      [
+       12,
+       "    else fprintf(out, \"%s%lld.5\", (x2 < 0 && x2 / 2 == 0) ? \"-\" : \"\", x2 / 2);",
+       "Pentru $x_2 = -1$, $x_2 / 2 = 0$ și semnul s-ar pierde."
+      ],
+      [
+       13,
+       "}",
+       ""
+      ],
+      [
+       14,
+       "",
+       ""
+      ],
+      [
+       15,
+       "int main() {",
+       ""
+      ],
+      [
+       16,
+       "    FILE *in = fopen(\"acoperire.in\", \"r\"), *out = fopen(\"acoperire.out\", \"w\");",
+       ""
+      ],
+      [
+       17,
+       "    fscanf(in, \"%d\", &N);",
+       ""
+      ],
+      [
+       18,
+       "    for (int i = 0; i < N; i++) {",
+       ""
+      ],
+      [
+       19,
+       "        long long S, D;",
+       ""
+      ],
+      [
+       20,
+       "        fscanf(in, \"%lld %lld\", &S, &D);",
+       ""
+      ],
+      [
+       21,
+       "        mij.push_back(S + D);",
+       "$2 dot$ mijlocul."
+      ],
+      [
+       22,
+       "        L0 = max(L0, D - S);",
+       "$2 dot$ jumătatea: niciun interval de acoperire nu poate fi mai scurt."
+      ],
+      [
+       23,
+       "    }",
+       ""
+      ],
+      [
+       24,
+       "    sort(mij.begin(), mij.end());",
+       ""
+      ],
+      [
+       25,
+       "    int Q;",
+       ""
+      ],
+      [
+       26,
+       "    fscanf(in, \"%d\", &Q);",
+       ""
+      ],
+      [
+       27,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       28,
+       "        int K;",
+       ""
+      ],
+      [
+       29,
+       "        fscanf(in, \"%d\", &K);",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "$K = 1$ (subtaskul 3): un singur interval trebuie să conțină toate mijloacele, deci are lungimea cel puțin (ultimul mijloc − primul) și cel puțin `L0`.",
+     "randuri": [
+      [
+       30,
+       "        if (K != 1) { fprintf(out, \"0\\n0\\n\"); continue; }",
+       "Această sursă nu știe pentru $K > 1$."
+      ],
+      [
+       31,
+       "        long long L = max(L0, mij.back() - mij.front());",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Soluția minimă lexicografic: intervalele puse de la dreapta. Ultimul se termină în ultimul mijloc, următorul în cel mai mare mijloc rămas neacoperit și așa mai departe. Așa fiecare interval stă cât mai la stânga.",
+     "randuri": [
+      [
+       32,
+       "        vector<long long> drepte;",
+       ""
+      ],
+      [
+       33,
+       "        int i = (int)mij.size() - 1;",
+       ""
+      ],
+      [
+       34,
+       "        while (i >= 0) {",
+       ""
+      ],
+      [
+       35,
+       "            long long capat = mij[i];",
+       "Capătul drept al intervalului."
+      ],
+      [
+       36,
+       "            drepte.push_back(capat);",
+       ""
+      ],
+      [
+       37,
+       "            while (i >= 0 && mij[i] >= capat - L) i--;",
+       "Tot ce acoperă $[c - L, c]$."
+      ],
+      [
+       38,
+       "        }",
+       ""
+      ],
+      [
+       39,
+       "        reverse(drepte.begin(), drepte.end());",
+       "Le afișăm ordonate după capătul stâng."
+      ],
+      [
+       40,
+       "        scrie(out, L);",
+       ""
+      ],
+      [
+       41,
+       "        fprintf(out, \"\\n%d\\n\", (int)drepte.size());",
+       ""
+      ],
+      [
+       42,
+       "        for (long long c : drepte) {",
+       ""
+      ],
+      [
+       43,
+       "            scrie(out, c - L);",
+       ""
+      ],
+      [
+       44,
+       "            fprintf(out, \" \");",
+       ""
+      ],
+      [
+       45,
+       "            scrie(out, c);",
+       ""
+      ],
+      [
+       46,
+       "            fprintf(out, \"\\n\");",
+       ""
+      ],
+      [
+       47,
+       "        }",
+       ""
+      ],
+      [
+       48,
+       "    }",
+       ""
+      ],
+      [
+       49,
+       "    return 0;",
+       ""
+      ],
+      [
+       50,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 50,
+   "trecute": 8,
+   "oprita": "răspuns greșit pe 12 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "acoperire_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint N;\nvector<long long> mij;\nlong long L0 = 0;\n\nvoid scrie(FILE *out, long long x2) {\n    if (x2 % 2 == 0) fprintf(out, \"%lld\", x2 / 2);\n    else fprintf(out, \"%s%lld.5\", (x2 < 0 && x2 / 2 == 0) ? \"-\" : \"\", x2 / 2);\n}\n\nint cate(long long L) {\n    int k = 0;\n    size_t i = 0;\n    while (i < mij.size()) {\n        long long capat = mij[i] + L;\n        k++;\n        while (i < mij.size() && mij[i] <= capat) i++;\n    }\n    return k;\n}\n\nint main() {\n    FILE *in = fopen(\"acoperire.in\", \"r\"), *out = fopen(\"acoperire.out\", \"w\");\n    fscanf(in, \"%d\", &N);\n    for (int i = 0; i < N; i++) {\n        long long S, D;\n        fscanf(in, \"%lld %lld\", &S, &D);\n        mij.push_back(S + D);\n        L0 = max(L0, D - S);\n    }\n    sort(mij.begin(), mij.end());\n    int Q;\n    fscanf(in, \"%d\", &Q);\n    for (int q = 0; q < Q; q++) {\n        int K;\n        fscanf(in, \"%d\", &K);\n        long long st = L0, dr = max(L0, mij.back() - mij.front());\n        while (st < dr) {\n            long long m = (st + dr) / 2;\n            if (cate(m) <= K) dr = m;\n            else st = m + 1;\n        }\n        long long L = st;\n        vector<long long> drepte;\n        int i = (int)mij.size() - 1;\n        while (i >= 0) {\n            long long capat = mij[i];\n            drepte.push_back(capat);\n            while (i >= 0 && mij[i] >= capat - L) i--;\n        }\n        reverse(drepte.begin(), drepte.end());\n        scrie(out, L);\n        fprintf(out, \"\\n%d\\n\", (int)drepte.size());\n        for (long long c : drepte) {\n            scrie(out, c - L);\n            fprintf(out, \" \");\n            scrie(out, c);\n            fprintf(out, \"\\n\");\n        }\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă. Toate coordonatele sunt dublate, ca mijloacele $(S + D) / 2$ să fie numere întregi: lucrăm cu $S + D$ în loc de $(S + D) / 2$. La afișare împărțim la 2.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "int N;",
+       ""
+      ],
+      [
+       7,
+       "vector<long long> mij;",
+       "Mijloacele, dublate și sortate."
+      ],
+      [
+       8,
+       "long long L0 = 0;",
+       "Cea mai mare jumătate de interval, dublată: $max(D - S)$."
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "void scrie(FILE *out, long long x2) {",
+       "Afișează $x_2 / 2$: întreg dacă se poate, altfel cu o zecimală (`.5`)."
+      ],
+      [
+       11,
+       "    if (x2 % 2 == 0) fprintf(out, \"%lld\", x2 / 2);",
+       ""
+      ],
+      [
+       12,
+       "    else fprintf(out, \"%s%lld.5\", (x2 < 0 && x2 / 2 == 0) ? \"-\" : \"\", x2 / 2);",
+       "Pentru $x_2 = -1$, $x_2 / 2 = 0$ și semnul s-ar pierde."
+      ],
+      [
+       13,
+       "}",
+       ""
+      ],
+      [
+       14,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Câte intervale de lungime $L$ (dublată) trebuie pentru toate mijloacele? Greedy de la stânga: primul interval începe în primul mijloc neacoperit și acoperă tot ce e la cel mult $L$ de el.",
+     "randuri": [
+      [
+       15,
+       "int cate(long long L) {",
+       ""
+      ],
+      [
+       16,
+       "    int k = 0;",
+       ""
+      ],
+      [
+       17,
+       "    size_t i = 0;",
+       ""
+      ],
+      [
+       18,
+       "    while (i < mij.size()) {",
+       ""
+      ],
+      [
+       19,
+       "        long long capat = mij[i] + L;",
+       ""
+      ],
+      [
+       20,
+       "        k++;",
+       ""
+      ],
+      [
+       21,
+       "        while (i < mij.size() && mij[i] <= capat) i++;",
+       ""
+      ],
+      [
+       22,
+       "    }",
+       ""
+      ],
+      [
+       23,
+       "    return k;",
+       ""
+      ],
+      [
+       24,
+       "}",
+       ""
+      ],
+      [
+       25,
+       "",
+       ""
+      ],
+      [
+       26,
+       "int main() {",
+       ""
+      ],
+      [
+       27,
+       "    FILE *in = fopen(\"acoperire.in\", \"r\"), *out = fopen(\"acoperire.out\", \"w\");",
+       ""
+      ],
+      [
+       28,
+       "    fscanf(in, \"%d\", &N);",
+       ""
+      ],
+      [
+       29,
+       "    for (int i = 0; i < N; i++) {",
+       ""
+      ],
+      [
+       30,
+       "        long long S, D;",
+       ""
+      ],
+      [
+       31,
+       "        fscanf(in, \"%lld %lld\", &S, &D);",
+       ""
+      ],
+      [
+       32,
+       "        mij.push_back(S + D);",
+       "$2 dot$ mijlocul."
+      ],
+      [
+       33,
+       "        L0 = max(L0, D - S);",
+       "$2 dot$ jumătatea: niciun interval de acoperire nu poate fi mai scurt."
+      ],
+      [
+       34,
+       "    }",
+       ""
+      ],
+      [
+       35,
+       "    sort(mij.begin(), mij.end());",
+       ""
+      ],
+      [
+       36,
+       "    int Q;",
+       ""
+      ],
+      [
+       37,
+       "    fscanf(in, \"%d\", &Q);",
+       ""
+      ],
+      [
+       38,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       39,
+       "        int K;",
+       ""
+      ],
+      [
+       40,
+       "        fscanf(in, \"%d\", &K);",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Căutare binară pe lungimea (dublată): cu o lungime mai mare nu trebuie mai multe intervale. Pornim de la `L0`, sub care nu putem coborî oricum.",
+     "randuri": [
+      [
+       41,
+       "        long long st = L0, dr = max(L0, mij.back() - mij.front());",
+       ""
+      ],
+      [
+       42,
+       "        while (st < dr) {",
+       ""
+      ],
+      [
+       43,
+       "            long long m = (st + dr) / 2;",
+       ""
+      ],
+      [
+       44,
+       "            if (cate(m) <= K) dr = m;",
+       ""
+      ],
+      [
+       45,
+       "            else st = m + 1;",
+       ""
+      ],
+      [
+       46,
+       "        }",
+       ""
+      ],
+      [
+       47,
+       "        long long L = st;",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Soluția minimă lexicografic: intervalele puse de la dreapta. Ultimul se termină în ultimul mijloc, următorul în cel mai mare mijloc rămas neacoperit și așa mai departe. Așa fiecare interval stă cât mai la stânga.",
+     "randuri": [
+      [
+       48,
+       "        vector<long long> drepte;",
+       ""
+      ],
+      [
+       49,
+       "        int i = (int)mij.size() - 1;",
+       ""
+      ],
+      [
+       50,
+       "        while (i >= 0) {",
+       ""
+      ],
+      [
+       51,
+       "            long long capat = mij[i];",
+       "Capătul drept al intervalului."
+      ],
+      [
+       52,
+       "            drepte.push_back(capat);",
+       ""
+      ],
+      [
+       53,
+       "            while (i >= 0 && mij[i] >= capat - L) i--;",
+       "Tot ce acoperă $[c - L, c]$."
+      ],
+      [
+       54,
+       "        }",
+       ""
+      ],
+      [
+       55,
+       "        reverse(drepte.begin(), drepte.end());",
+       "Le afișăm ordonate după capătul stâng."
+      ],
+      [
+       56,
+       "        scrie(out, L);",
+       ""
+      ],
+      [
+       57,
+       "        fprintf(out, \"\\n%d\\n\", (int)drepte.size());",
+       ""
+      ],
+      [
+       58,
+       "        for (long long c : drepte) {",
+       ""
+      ],
+      [
+       59,
+       "            scrie(out, c - L);",
+       ""
+      ],
+      [
+       60,
+       "            fprintf(out, \" \");",
+       ""
+      ],
+      [
+       61,
+       "            scrie(out, c);",
+       ""
+      ],
+      [
+       62,
+       "            fprintf(out, \"\\n\");",
+       ""
+      ],
+      [
+       63,
+       "        }",
+       ""
+      ],
+      [
+       64,
+       "    }",
+       ""
+      ],
+      [
+       65,
+       "    return 0;",
+       ""
+      ],
+      [
+       66,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 66,
+   "trecute": 20,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s10",
+  "s30",
+  "s100"
+ ],
+ "teste": 20,
+ "teste_app": 12,
+ "enunt": "Floricel vrea să facă cât mai mulți bani. Ca să aibă suficienţi bani să\\-şi poată cumpăra un apartament, are de rezolvat o problemă care se poate modela astfel: El are #mi(\"N\") intervale inițiale, date prin capetele lor. Floricel mai trebuie să creeze intervale noi, denumite intervale de acoperire. \n\nUn interval inițial se consideră acoperit dacă există cel puțin un interval de acoperire cu intersecția dintre intervalul de acoperire și cel inițial de lungime cel puțin jumătate din lungimea intervalului inițial. De exemplu, intervalul #mi(\"[0, 4]\") este acoperit de mulțimea de intervale #mi(\"\\\\{[2, 5], [\\u22121, 1]\\\\}\"), dar nu este acoperit de mulțimea de intervale #mi(\"\\\\{[0, 1], [2, 3], [3, 4]\\\\}\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nPrietenul său, Ted, îi spune că are nevoie de mai multe provocări în viață să fie mai fericit, și îi pune #mi(\"Q\") întrebări de forma: “\\*Dacă ai voie să creezi cel mult #mi(\"K\") intervale de acoperire, care ar fi lungimea minimă a celui mai lung interval de acoperire astfel încât toate intervalele inițiale să fie acoperite? Și dacă poți, care este soluția minimă lexicografic? O soluție este minimă lexicografic dacă este minimă întâi după numărul intervalelor de acoperire, iar după aceea comparând intervalele după capetele de stânga și de dreapta, ordonând intervalele după capetele din stânga.\\*”\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nPrima linie a fișierului de intrare #raw(\"acoperire.in\") conține numărul #mi(\"N\"). Următoarele #mi(\"N\") linii conțin câte două numere naturale #mi(\"S_i\") și #mi(\"D_i\"), unde numerele de pe linia #mi(\"i + 1\") reprezintă capetele stânga și dreapta ale celui de\\-al #mi(\"i\")\\-lea interval. Urmează o linie cu numărul #mi(\"Q\"), iar pe următoarele #mi(\"Q\") linii se află câte un număr #mi(\"K\"), care reprezintă câte o întrebare a lui Ted, unde vrem să aflăm lungimea minimă a celui mai lung interval de acoperire, dacă putem crea cel mult #mi(\"K\") intervale de acoperire.\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"acoperire.out\") trebuie să conțină #mi(\"Q\") răspunsuri în ordine. Pentru o întrebare cu #mi(\"K\") dat, pe prima linie trebuie afișată lungimea celui mai lung interval de acoperire în condițiile cerute, pe următoarea linie trebuie să fie numărul de intervale de acoperire folosite (cel mult #mi(\"K\")), iar pe următoarele linii capetele stânga și dreapta ale intervalelor, ordonate după capătul stânga.\n\nDacă o valoare este număr întreg, trebuie afișată ca număr întreg, altfel trebuie afișată ca număr real cu fix o zecimală.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\leq N \\\\leq 10^5\");\n- #mi(\"0 \\\\leq S_i \\\\lt D_i \\\\leq 10^8\");\n- #mi(\"1 \\\\leq Q \\\\leq 20\");\n- #mi(\"1 \\\\leq K \\\\leq N\") și suma tuturor #mi(\"K\") este cel mult #mi(\"10^5\");\n- Se acordă puncte pentru un test doar dacă toate lungimile minime ale celui mai lung interval de acoperire sunt aflate corect. Dacă o soluție nu este corectă sau minimă lexicografic se va acorda totuși #mi(\"75\\\\%\") din punctajul unei întrebări. Toate întrebările unui test au aceeași valoare ca punctaj.\n- Dacă vreți să afișați doar lungimea, puteți afișa #mi(\"0\") ca numărul intervalelor din soluție.\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [10], [#mi(\"N = 1\")], [2], [10], [#mi(\"N = 2\") și intervalele inițiale sunt disjuncte.], [3], [20], [#mi(\"Q = K = 1\")], [4], [20], [Intervalele inițiale sunt disjuncte, oricare două.], [5], [40], [Fără restricții suplimentare.])\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplu])\n\n\n#fisier(\"acoperire.in\", \"5\\n0 2\\n1 4\\n1 2\\n3 5\\n3 6\\n3\\n1\\n2\\n3\")\n\n#fisier(\"acoperire.out\", \"3.5\\n1\\n1 4.5\\n1.5\\n2\\n1 2.5\\n4 5.5\\n1.5\\n2\\n1 2.5\\n3 4.5\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nFișierul de intrare conține #mi(\"5\") intervale inițiale, ilustrate cu roșu mai jos.\n\n#align(center, image(\"/problems/2024_acoperire/acoperire_ex.png\", width: 45%))\n\nPentru #mi(\"K=1\") avem un singur interval de acoperire, de lungime #mi(\"3.5\"), adică #mi(\"[1, 4.5]\"), și soluţia este minimă lexicografic.\n\nPentru #mi(\"K=2\"), răspunsul din exemplul de mai sus reprezintă o soluție cu cel mai lung interval de acoperire de lungime #mi(\"1.5\"). Soluția primește doar #mi(\"75\\\\%\") din punctajul celei de\\-a doua întrebări, pentru că nu este minimă lexicografic: înlocuirea intervalului #mi(\"[4, 5.5]\") cu #mi(\"[3, 4.5]\") reprezintă o soluție mai mică lexicografic.\n\nPentru #mi(\"K=3\") soluția este minimă lexicografic, deoarece sunt necesare doar două intervale de acoperire.\n\nSoluția obține #mi(\"(100+75+100)/3 = 91.66\\\\%\") din punctajul testului.\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Epilog])\n\n\n“În final, Floricel și\\-a dat seama că lucrurile materiale sunt necesare dar nu suficiente pentru împlinire în viață. Acum că nu se mai ia după ce vede la alții, nu mai urmărește fake lifestyle, cringe și propagandă pe social media, iar scopurile spre care tinde sunt alese de el însuşi, pentru împlinirea sa și a celor din jur. Acum e cu adevărat fericit.”\n",
+ "per_subtask": {
+  "1": 4,
+  "2": 3,
+  "3": 4,
+  "4": 3,
+  "5": 6
+ }
+}

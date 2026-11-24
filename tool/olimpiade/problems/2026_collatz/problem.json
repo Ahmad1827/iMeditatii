@@ -1,0 +1,18 @@
+{
+  "id": "3003", "an": 2026, "clasa": "IX", "nr": 3, "titlu": "Collatz", "fisier": "collatz",
+  "timp": "0,2 s", "memorie": "256 MB", "autor": "Andrei Lețu", "dificultate": "grea", "tl": 0.4,
+  "indiciu": "Fiecare element are o singură operație posibilă, deci numărul de operații al lui x e fix: 0 pentru 1, 1 + ops(x/2) pentru x par, 2 + ops(x + 1) pentru x impar. Pentru intervale uriașe, lucrează cu tot intervalul deodată: impare → pare, apoi înjumătățește tot, ținând minte de câte ori apare fiecare număr.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 63, "text": "$D_i \\le 1\\,000$"},
+    {"nr": 2, "puncte": 16, "text": "$D_i \\le 10^6$"},
+    {"nr": 3, "puncte": 12, "text": "$D_i \\le 10^7$"},
+    {"nr": 4, "puncte": 9, "text": "fără alte restricții ($D_i \\le 10^{16}$)"}
+  ],
+  "surse": [
+    {"nume": "s63", "fisier": "collatz_63.cpp", "puncte": 63, "subtaskuri": [1]},
+    {"nume": "s79", "fisier": "collatz_79.cpp", "puncte": 79, "subtaskuri": [1, 2]},
+    {"nume": "s91", "fisier": "collatz_91.cpp", "puncte": 91, "subtaskuri": [1, 2, 3]},
+    {"nume": "s100", "fisier": "collatz_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4]}
+  ],
+  "oficiala": "s100"
+}

@@ -1,0 +1,942 @@
+{
+ "titlu": "Eliberare",
+ "titlu_doc": "Eliberare · OJI 2026 · rezolvare pe puncte",
+ "antet": "Eliberare · OJI 2026 · clasele XI–XII",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2026",
+ "subtitlu": "Clasele XI–XII · problema 3 · rezolvată pe puncte, linie cu linie",
+ "fisier": "eliberare",
+ "timp": "1 s",
+ "memorie": "256 MB",
+ "autor": "Szabó Zoltan",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 40,
+   "text": "#mi(\"N, M \\\\le 100\") și toate mașinile sunt parcate în aceeași direcție"
+  },
+  {
+   "nr": 2,
+   "puncte": 30,
+   "text": "#mi(\"N, M \\\\le 300\") și mașinile sunt orientate în doar 2 dintre cele 4 direcții"
+  },
+  {
+   "nr": 3,
+   "puncte": 12,
+   "text": "#mi(\"N, M \\\\le 100\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 18,
+   "text": "fără restricții suplimentare (#mi(\"N, M \\\\le 1\\\\,100\"))"
+  }
+ ],
+ "surse": {
+  "s40": {
+   "nume": "s40",
+   "fisier": "eliberare_40.cpp",
+   "puncte": 40,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\n#include <string>\nusing namespace std;\n\nifstream fin(\"eliberare.in\");\nofstream fout(\"eliberare.out\");\nstring a[1105];\n\nint N, M;\nvoid scrie(int r, int c) { fout << r + 1 << ' ' << c + 1 << '\\n'; }\n\nint main() {\n    fin >> N >> M;\n    for (int r = 0; r < N; r++) fin >> a[r];\n    char d = a[0][0];\n    if (d == '^')\n        for (int r = 0; r < N; r++) for (int c = 0; c < M; c++) scrie(r, c);\n    if (d == 'v')\n        for (int r = N - 1; r >= 0; r--) for (int c = 0; c < M; c++) scrie(r, c);\n    if (d == '>')\n        for (int c = M - 1; c >= 0; c--) for (int r = 0; r < N; r++) scrie(r, c);\n    if (d == '<')\n        for (int c = 0; c < M; c++) for (int r = 0; r < N; r++) scrie(r, c);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Toate mașinile au aceeași direcție. Le eliberăm în ordinea în care se golește drumul: dacă toate merg spre nord, întâi linia de sus (nu are nimic în față), apoi a doua (linia de sus a plecat) și tot așa.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"eliberare.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"eliberare.out\");",
+       ""
+      ],
+      [
+       7,
+       "string a[1105];",
+       "Parcarea: `a[r][c]` e mașina de pe linia $r$ și coloana $c$, numerotate de la 0."
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int N, M;",
+       ""
+      ],
+      [
+       10,
+       "void scrie(int r, int c) { fout << r + 1 << ' ' << c + 1 << '\\n'; }",
+       "În fișier, coordonatele încep de la 1."
+      ],
+      [
+       11,
+       "",
+       ""
+      ],
+      [
+       12,
+       "int main() {",
+       ""
+      ],
+      [
+       13,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       14,
+       "    for (int r = 0; r < N; r++) fin >> a[r];",
+       "Liniile sunt cuvinte fără spații, deci le citim cu `>>`."
+      ],
+      [
+       15,
+       "    char d = a[0][0];",
+       "Direcția comună tuturor."
+      ],
+      [
+       16,
+       "    if (d == '^')",
+       "Spre nord: liniile de sus în jos."
+      ],
+      [
+       17,
+       "        for (int r = 0; r < N; r++) for (int c = 0; c < M; c++) scrie(r, c);",
+       ""
+      ],
+      [
+       18,
+       "    if (d == 'v')",
+       "Spre sud: liniile de jos în sus."
+      ],
+      [
+       19,
+       "        for (int r = N - 1; r >= 0; r--) for (int c = 0; c < M; c++) scrie(r, c);",
+       ""
+      ],
+      [
+       20,
+       "    if (d == '>')",
+       "Spre est: coloanele de la dreapta la stânga."
+      ],
+      [
+       21,
+       "        for (int c = M - 1; c >= 0; c--) for (int r = 0; r < N; r++) scrie(r, c);",
+       ""
+      ],
+      [
+       22,
+       "    if (d == '<')",
+       "Spre vest: coloanele de la stânga la dreapta."
+      ],
+      [
+       23,
+       "        for (int c = 0; c < M; c++) for (int r = 0; r < N; r++) scrie(r, c);",
+       ""
+      ],
+      [
+       24,
+       "    return 0;",
+       ""
+      ],
+      [
+       25,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 25,
+   "trecute": 13,
+   "oprita": "răspuns greșit pe 12 teste"
+  },
+  "s70": {
+   "nume": "s70",
+   "fisier": "eliberare_70.cpp",
+   "puncte": 70,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\n#include <string>\nusing namespace std;\n\nifstream fin(\"eliberare.in\");\nofstream fout(\"eliberare.out\");\nstring a[1105];\nint N, M;\nvoid scrie(int r, int c) { fout << r + 1 << ' ' << c + 1 << '\\n'; }\n\nint main() {\n    fin >> N >> M;\n    for (int r = 0; r < N; r++) fin >> a[r];\n    bool are[128] = {};\n    for (int r = 0; r < N; r++) for (int c = 0; c < M; c++) are[(int)a[r][c]] = true;\n    if (!are['>'] && !are['<']) {\n        for (int c = 0; c < M; c++) {\n            for (int r = 0; r < N && a[r][c] == '^'; r++) scrie(r, c);\n            for (int r = N - 1; r >= 0 && a[r][c] == 'v'; r--) scrie(r, c);\n        }\n        return 0;\n    }\n    if (!are['^'] && !are['v']) {\n        for (int r = 0; r < N; r++) {\n            for (int c = 0; c < M && a[r][c] == '<'; c++) scrie(r, c);\n            for (int c = M - 1; c >= 0 && a[r][c] == '>'; c--) scrie(r, c);\n        }\n        return 0;\n    }\n    bool jos = are['v'];\n    bool vest = are['<'];\n    for (int i = 0; i < N; i++) {\n        int r = jos ? N - 1 - i : i;\n        for (int j = 0; j < M; j++) {\n            int c = vest ? j : M - 1 - j;\n            scrie(r, c);\n        }\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Două direcții. Dacă sunt perpendiculare (una verticală, una orizontală), o singură ordine de parcurgere a matricei merge pentru amândouă. Dacă sunt opuse (nord și sud, sau est și vest), fiecare coloană, respectiv linie, se rezolvă separat, din ambele capete.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"eliberare.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"eliberare.out\");",
+       ""
+      ],
+      [
+       7,
+       "string a[1105];",
+       ""
+      ],
+      [
+       8,
+       "int N, M;",
+       ""
+      ],
+      [
+       9,
+       "void scrie(int r, int c) { fout << r + 1 << ' ' << c + 1 << '\\n'; }",
+       ""
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "int main() {",
+       ""
+      ],
+      [
+       12,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       13,
+       "    for (int r = 0; r < N; r++) fin >> a[r];",
+       ""
+      ],
+      [
+       14,
+       "    bool are[128] = {};",
+       "Ce direcții apar: `are['^']`, `are['v']`, `are['>']`, `are['<']`."
+      ],
+      [
+       15,
+       "    for (int r = 0; r < N; r++) for (int c = 0; c < M; c++) are[(int)a[r][c]] = true;",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Nord și sud: într-o coloană, o mașină `^` are nevoie să plece tot ce e deasupra ei, iar una `v` tot ce e dedesubt. Pentru că există soluție, nicio `v` nu e deasupra unei `^` (s-ar bloca reciproc). Deci coloana are sus mașinile `^`, iar jos mașinile `v`: le scoatem pe cele de sus de sus în jos și pe cele de jos de jos în sus.",
+     "randuri": [
+      [
+       16,
+       "    if (!are['>'] && !are['<']) {",
+       ""
+      ],
+      [
+       17,
+       "        for (int c = 0; c < M; c++) {",
+       ""
+      ],
+      [
+       18,
+       "            for (int r = 0; r < N && a[r][c] == '^'; r++) scrie(r, c);",
+       "De sus, cât timp sunt `^`."
+      ],
+      [
+       19,
+       "            for (int r = N - 1; r >= 0 && a[r][c] == 'v'; r--) scrie(r, c);",
+       "De jos, cât timp sunt `v`."
+      ],
+      [
+       20,
+       "        }",
+       ""
+      ],
+      [
+       21,
+       "        return 0;",
+       ""
+      ],
+      [
+       22,
+       "    }",
+       ""
+      ],
+      [
+       23,
+       "    if (!are['^'] && !are['v']) {",
+       "Est și vest: același lucru pe linii."
+      ],
+      [
+       24,
+       "        for (int r = 0; r < N; r++) {",
+       ""
+      ],
+      [
+       25,
+       "            for (int c = 0; c < M && a[r][c] == '<'; c++) scrie(r, c);",
+       ""
+      ],
+      [
+       26,
+       "            for (int c = M - 1; c >= 0 && a[r][c] == '>'; c--) scrie(r, c);",
+       ""
+      ],
+      [
+       27,
+       "        }",
+       ""
+      ],
+      [
+       28,
+       "        return 0;",
+       ""
+      ],
+      [
+       29,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Perpendiculare, de exemplu nord și est. Mergem pe linii de sus în jos și, pe fiecare linie, de la dreapta la stânga. O mașină `^` găsește deasupra liniile deja eliberate. O mașină `>` găsește la dreapta, pe linia ei, mașinile deja eliberate. Pentru sud inversăm ordinea liniilor, iar pentru vest ordinea coloanelor.",
+     "randuri": [
+      [
+       30,
+       "    bool jos = are['v'];",
+       "Direcția verticală e sud?"
+      ],
+      [
+       31,
+       "    bool vest = are['<'];",
+       "Direcția orizontală e vest?"
+      ],
+      [
+       32,
+       "    for (int i = 0; i < N; i++) {",
+       ""
+      ],
+      [
+       33,
+       "        int r = jos ? N - 1 - i : i;",
+       "Liniile, de la capătul spre care merg mașinile verticale."
+      ],
+      [
+       34,
+       "        for (int j = 0; j < M; j++) {",
+       ""
+      ],
+      [
+       35,
+       "            int c = vest ? j : M - 1 - j;",
+       "Coloanele, de la capătul spre care merg mașinile orizontale."
+      ],
+      [
+       36,
+       "            scrie(r, c);",
+       ""
+      ],
+      [
+       37,
+       "        }",
+       ""
+      ],
+      [
+       38,
+       "    }",
+       ""
+      ],
+      [
+       39,
+       "    return 0;",
+       ""
+      ],
+      [
+       40,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 40,
+   "trecute": 17,
+   "oprita": "răspuns greșit pe 8 teste"
+  },
+  "s82": {
+   "nume": "s82",
+   "fisier": "eliberare_82.cpp",
+   "puncte": 82,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\n#include <string>\nusing namespace std;\n\nifstream fin(\"eliberare.in\");\nofstream fout(\"eliberare.out\");\nstring a[1105];\nint N, M;\n\nbool liber(int r, int c) {\n    int dr = 0, dc = 0;\n    if (a[r][c] == '^') dr = -1;\n    if (a[r][c] == 'v') dr = 1;\n    if (a[r][c] == '>') dc = 1;\n    if (a[r][c] == '<') dc = -1;\n    for (int x = r + dr, y = c + dc; x >= 0 && x < N && y >= 0 && y < M; x += dr, y += dc)\n        if (a[x][y] != '.') return false;\n    return true;\n}\n\nint main() {\n    fin >> N >> M;\n    for (int r = 0; r < N; r++) fin >> a[r];\n    int ramase = N * M;\n    while (ramase > 0) {\n        for (int r = 0; r < N; r++)\n            for (int c = 0; c < M; c++)\n                if (a[r][c] != '.' && liber(r, c)) {\n                    fout << r + 1 << ' ' << c + 1 << '\\n';\n                    a[r][c] = '.';\n                    ramase--;\n                }\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Forța brută: trecem iar și iar prin parcare și eliberăm orice mașină care are drum liber, până nu mai rămâne niciuna.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"eliberare.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"eliberare.out\");",
+       ""
+      ],
+      [
+       7,
+       "string a[1105];",
+       "Mașinile plecate le înlocuim cu `.`."
+      ],
+      [
+       8,
+       "int N, M;",
+       ""
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "bool liber(int r, int c) {",
+       "Are mașina de pe $(r, c)$ drum liber până la margine?"
+      ],
+      [
+       11,
+       "    int dr = 0, dc = 0;",
+       ""
+      ],
+      [
+       12,
+       "    if (a[r][c] == '^') dr = -1;",
+       "Pasul pe care îl face mașina: în sus…"
+      ],
+      [
+       13,
+       "    if (a[r][c] == 'v') dr = 1;",
+       "…în jos…"
+      ],
+      [
+       14,
+       "    if (a[r][c] == '>') dc = 1;",
+       "…la dreapta…"
+      ],
+      [
+       15,
+       "    if (a[r][c] == '<') dc = -1;",
+       "…sau la stânga."
+      ],
+      [
+       16,
+       "    for (int x = r + dr, y = c + dc; x >= 0 && x < N && y >= 0 && y < M; x += dr, y += dc)",
+       "Mergem în direcția ei până ieșim din parcare."
+      ],
+      [
+       17,
+       "        if (a[x][y] != '.') return false;",
+       "O mașină încă parcată în drum."
+      ],
+      [
+       18,
+       "    return true;",
+       ""
+      ],
+      [
+       19,
+       "}",
+       ""
+      ],
+      [
+       20,
+       "",
+       ""
+      ],
+      [
+       21,
+       "int main() {",
+       ""
+      ],
+      [
+       22,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       23,
+       "    for (int r = 0; r < N; r++) fin >> a[r];",
+       ""
+      ],
+      [
+       24,
+       "    int ramase = N * M;",
+       ""
+      ],
+      [
+       25,
+       "    while (ramase > 0) {",
+       "O trecere completă prin parcare."
+      ],
+      [
+       26,
+       "        for (int r = 0; r < N; r++)",
+       ""
+      ],
+      [
+       27,
+       "            for (int c = 0; c < M; c++)",
+       ""
+      ],
+      [
+       28,
+       "                if (a[r][c] != '.' && liber(r, c)) {",
+       "Încă parcată și cu drum liber."
+      ],
+      [
+       29,
+       "                    fout << r + 1 << ' ' << c + 1 << '\\n';",
+       ""
+      ],
+      [
+       30,
+       "                    a[r][c] = '.';",
+       "A plecat. Poate elibera alte mașini chiar în aceeași trecere."
+      ],
+      [
+       31,
+       "                    ramase--;",
+       ""
+      ],
+      [
+       32,
+       "                }",
+       ""
+      ],
+      [
+       33,
+       "    }",
+       ""
+      ],
+      [
+       34,
+       "    return 0;",
+       ""
+      ],
+      [
+       35,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 35,
+   "trecute": 24,
+   "oprita": "timp depășit pe 1 test"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "eliberare_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <fstream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"eliberare.in\");\nofstream fout(\"eliberare.out\");\nstring a[1105];\nint N, M;\nvector<int> st, dr, sus, jos;\nvector<char> plecat;\n\nint blocaj(int x) {\n    char d = a[x / M][x % M];\n    if (d == '^') return sus[x];\n    if (d == 'v') return jos[x];\n    if (d == '>') return dr[x];\n    return st[x];\n}\n\nvoid scoate(int x) {\n    if (st[x] != -1) dr[st[x]] = dr[x];\n    if (dr[x] != -1) st[dr[x]] = st[x];\n    if (sus[x] != -1) jos[sus[x]] = jos[x];\n    if (jos[x] != -1) sus[jos[x]] = sus[x];\n    plecat[x] = 1;\n    fout << x / M + 1 << ' ' << x % M + 1 << '\\n';\n}\n\nint main() {\n    fin >> N >> M;\n    for (int r = 0; r < N; r++) fin >> a[r];\n    int T = N * M;\n    st.resize(T); dr.resize(T); sus.resize(T); jos.resize(T); plecat.assign(T, 0);\n    for (int r = 0; r < N; r++)\n        for (int c = 0; c < M; c++) {\n            int x = r * M + c;\n            st[x] = c > 0 ? x - 1 : -1;\n            dr[x] = c < M - 1 ? x + 1 : -1;\n            sus[x] = r > 0 ? x - M : -1;\n            jos[x] = r < N - 1 ? x + M : -1;\n        }\n    vector<int> stiva;\n    for (int s = 0; s < T; s++) {\n        if (plecat[s]) continue;\n        stiva.push_back(s);\n        while (!stiva.empty()) {\n            int x = stiva.back();\n            int b = blocaj(x);\n            if (b == -1) {\n                scoate(x);\n                stiva.pop_back();\n            } else {\n                stiva.push_back(b);\n            }\n        }\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă, $O(N M)$. Fiecare mașină are o singură mașină care contează: *prima* din fața ei. Pornind de la o mașină, mergem „la cea care o blochează”, apoi la cea care o blochează pe aceea și tot așa, punându-le pe o stivă, până dăm de una liberă. Pe aceea o eliberăm și ne întoarcem pe stivă.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "#include <vector>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"eliberare.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"eliberare.out\");",
+       ""
+      ],
+      [
+       8,
+       "string a[1105];",
+       ""
+      ],
+      [
+       9,
+       "int N, M;",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Liste dublu înlănțuite ale mașinilor rămase: pe fiecare linie (`st`, `dr`) și pe fiecare coloană (`sus`, `jos`). Mașina $(r, c)$ are numărul $r dot M + c$, iar $-1$ înseamnă „nimeni, drum liber până la margine”.",
+     "randuri": [
+      [
+       10,
+       "vector<int> st, dr, sus, jos;",
+       ""
+      ],
+      [
+       11,
+       "vector<char> plecat;",
+       ""
+      ],
+      [
+       12,
+       "",
+       ""
+      ],
+      [
+       13,
+       "int blocaj(int x) {",
+       "Prima mașină din fața lui $x$, sau $-1$."
+      ],
+      [
+       14,
+       "    char d = a[x / M][x % M];",
+       ""
+      ],
+      [
+       15,
+       "    if (d == '^') return sus[x];",
+       ""
+      ],
+      [
+       16,
+       "    if (d == 'v') return jos[x];",
+       ""
+      ],
+      [
+       17,
+       "    if (d == '>') return dr[x];",
+       ""
+      ],
+      [
+       18,
+       "    return st[x];",
+       ""
+      ],
+      [
+       19,
+       "}",
+       ""
+      ],
+      [
+       20,
+       "",
+       ""
+      ],
+      [
+       21,
+       "void scoate(int x) {",
+       "Mașina $x$ pleacă: vecinii ei din liste se leagă direct între ei."
+      ],
+      [
+       22,
+       "    if (st[x] != -1) dr[st[x]] = dr[x];",
+       "Vecinul din stânga are acum ca vecin din dreapta pe cel din dreapta lui $x$."
+      ],
+      [
+       23,
+       "    if (dr[x] != -1) st[dr[x]] = st[x];",
+       "Și invers."
+      ],
+      [
+       24,
+       "    if (sus[x] != -1) jos[sus[x]] = jos[x];",
+       "La fel pe coloană."
+      ],
+      [
+       25,
+       "    if (jos[x] != -1) sus[jos[x]] = sus[x];",
+       ""
+      ],
+      [
+       26,
+       "    plecat[x] = 1;",
+       ""
+      ],
+      [
+       27,
+       "    fout << x / M + 1 << ' ' << x % M + 1 << '\\n';",
+       ""
+      ],
+      [
+       28,
+       "}",
+       ""
+      ],
+      [
+       29,
+       "",
+       ""
+      ],
+      [
+       30,
+       "int main() {",
+       ""
+      ],
+      [
+       31,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       32,
+       "    for (int r = 0; r < N; r++) fin >> a[r];",
+       ""
+      ],
+      [
+       33,
+       "    int T = N * M;",
+       ""
+      ],
+      [
+       34,
+       "    st.resize(T); dr.resize(T); sus.resize(T); jos.resize(T); plecat.assign(T, 0);",
+       ""
+      ],
+      [
+       35,
+       "    for (int r = 0; r < N; r++)",
+       ""
+      ],
+      [
+       36,
+       "        for (int c = 0; c < M; c++) {",
+       "La început, vecinii sunt chiar celulele alăturate."
+      ],
+      [
+       37,
+       "            int x = r * M + c;",
+       ""
+      ],
+      [
+       38,
+       "            st[x] = c > 0 ? x - 1 : -1;",
+       ""
+      ],
+      [
+       39,
+       "            dr[x] = c < M - 1 ? x + 1 : -1;",
+       ""
+      ],
+      [
+       40,
+       "            sus[x] = r > 0 ? x - M : -1;",
+       ""
+      ],
+      [
+       41,
+       "            jos[x] = r < N - 1 ? x + M : -1;",
+       ""
+      ],
+      [
+       42,
+       "        }",
+       ""
+      ],
+      [
+       43,
+       "    vector<int> stiva;",
+       ""
+      ],
+      [
+       44,
+       "    for (int s = 0; s < T; s++) {",
+       "Fiecare mașină încă parcată pornește un lanț."
+      ],
+      [
+       45,
+       "        if (plecat[s]) continue;",
+       ""
+      ],
+      [
+       46,
+       "        stiva.push_back(s);",
+       ""
+      ],
+      [
+       47,
+       "        while (!stiva.empty()) {",
+       ""
+      ],
+      [
+       48,
+       "            int x = stiva.back();",
+       ""
+      ],
+      [
+       49,
+       "            int b = blocaj(x);",
+       "Cine o blochează acum pe $x$."
+      ],
+      [
+       50,
+       "            if (b == -1) {",
+       "Nimeni: $x$ pleacă."
+      ],
+      [
+       51,
+       "                scoate(x);",
+       ""
+      ],
+      [
+       52,
+       "                stiva.pop_back();",
+       "Ne întoarcem la mașina pe care o bloca $x$; poate acum e liberă, sau o blochează următoarea mașină."
+      ],
+      [
+       53,
+       "            } else {",
+       ""
+      ],
+      [
+       54,
+       "                stiva.push_back(b);",
+       "Întâi trebuie eliberată $b$. Există soluție, deci lanțul nu se închide într-un cerc."
+      ],
+      [
+       55,
+       "            }",
+       ""
+      ],
+      [
+       56,
+       "        }",
+       ""
+      ],
+      [
+       57,
+       "    }",
+       ""
+      ],
+      [
+       58,
+       "    return 0;",
+       ""
+      ],
+      [
+       59,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 59,
+   "trecute": 25,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s40",
+  "s70",
+  "s82",
+  "s100"
+ ],
+ "teste": 25,
+ "teste_app": 23,
+ "enunt": "#align(center, image(\"/problems/2026_eliberare/eliberare.png\", width: 30%))\n\nSe organizează cel mai grandios eveniment în aer liber pentru șoferi: Drive\\-in cinema cu o parcare imensă matriceală pentru mașini, cu patru ecrane imense la nord, sud, est și vest. Același film este proiectat în toate cele patru direcții. Altfel spus, ai la dispoziție #mi(\"360^\\\\circ\") de film, deci, oricum ai parca, vei putea viziona filmul fără probleme consumând Tortilla chips cu gust de brânză și Coca\\-Cola.\n\nMașinile sosesc în parcare una după alta, având loc și timp suficient să efectueze manevre sigure de parcare. Însă, la finalul evenimentului, toate mașinile vor dori să plece cât mai repede. De aceea, este nevoie de o strategie prin care mașinile să părăsească parcarea în linie dreaptă (fără viraje), păstrând direcția în care erau așezate în timpul filmului, fără să se ciocnească cu alte mașini. Parcarea fiind într\\-o zonă deschisă, se poate ieși pe oriunde. Altfel spus: tot perimetrul matricei este ieșire. Organizatorii vă roagă să dați o mână de ajutor cu o strategie prin care să eliberați mașinile din parcare una câte una, precizând de fiecare dată coordonatele (linia și coloana) următoarei mașini care pleacă.\n\n#align(center, image(\"/problems/2026_eliberare/eliberare2.png\", width: 30%))\n\nParcarea arată ca o matrice cu #mi(\"N\") linii și #mi(\"M\") coloane, pe fiecare loc de parcare fiind câte o mașină parcată către una din direcțiile: Nord (caracterul #raw(\"^\")), Sud (caracterul #raw(\"v\")), Est (caracterul #raw(\">\")), sau Vest (caracterul #raw(\"<\")). De exemplu, imaginea cu mașinuțele de mai sus reprezintă primul exemplu: #mi(\"N = 3\") linii și #mi(\"M = 4\") coloane, iar matricea corespunzătoare se regăsește în imaginea din dreapta.\n\nAici, o strategie de eliberare este următoarea:\n\n+ Se eliberează mașina de pe #mi(\"(1, 4)\") — spre Nord, nu are niciun obstacol;\n+ Se eliberează mașina de pe #mi(\"(1, 2)\") — spre Nord, nu are niciun obstacol;\n+ Se eliberează mașina de pe #mi(\"(1, 1)\") — spre Vest, nu are niciun obstacol;\n+ Se eliberează mașina de pe #mi(\"(1, 3)\") — spre Est, mașina din calea ei a plecat deja;\n+ Se eliberează mașina de pe #mi(\"(2, 1)\") — spre Nord, mașina din calea ei a plecat deja;\n+ Se eliberează mașina de pe #mi(\"(2, 3)\") — spre Nord, mașina din calea ei a plecat deja;\n+ Se eliberează mașina de pe #mi(\"(2, 4)\") — spre Est, nu are niciun obstacol;\n+ Se eliberează mașina de pe #mi(\"(2, 2)\") — spre Est, mașinile din calea ei au plecat deja;\n+ Se eliberează mașina de pe #mi(\"(3, 4)\") — spre Sud, nu are niciun obstacol;\n+ Se eliberează mașina de pe #mi(\"(3, 3)\") — spre Est, mașina din calea ei a plecat deja;\n+ Se eliberează mașina de pe #mi(\"(3, 2)\") — spre Sud, nu are niciun obstacol;\n+ Se eliberează mașina de pe #mi(\"(3, 1)\") — spre Est, fiind ultima, are cale liberă.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nCunoscând dimensiunile parcării #mi(\"N\"), #mi(\"M\") și direcția fiecărei mașini, se cere un plan de eliberare a tuturor mașinilor.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nPrima linie va conține numărul de linii #mi(\"N\") și numărul de coloane #mi(\"M\"), separate printr\\-un spațiu. Pe următoarele #mi(\"N\") linii, se vor regăsi câte #mi(\"M\") caractere #strong[neseparate] prin spații din mulțimea {#raw(\"^\"), #raw(\"v\"), #raw(\">\"), #raw(\"<\")}, semnificând direcțiile în care sunt parcate mașinile.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nSe vor tipări în ordinea eliberării pe #mi(\"N \\\\times M\") linii câte două numere naturale \\*lin\\* și \\*col\\* separate printr\\-un spațiu, reprezentând coordonatele câte unei mașini eliberate (\\*lin\\*, \\*col\\*).\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\leq N, M \\\\leq 1 \\\\ 100\")\n- Pentru toate testele de evaluare există soluție.\n- Soluția nu este neapărat unică — orice soluție corectă se acceptă.\n- Mașinile nu pot fi eliberate parțial — la momentul eliberării sale, o mașină trebuie să aibă cale liberă până la marginea parcării.\n- Note tipografice:\n  - Caracterul #raw(\"^\") este cel folosit în C \\/ C\\+\\+ pentru operația xor (sau exclusiv pe biți).\n  - Caracterul #raw(\"v\") este litera latină #raw(\"v\") mic, nu litera #raw(\"V\") mare.\n  - Caracterele #raw(\">\") și #raw(\"<\") sunt cele folosite în matematică cu sensul de \\\"mai mare\\\" și \\\"mai mic\\\".\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [40], [#mi(\"N, M \\\\leq 100\") și toate mașinile sunt parcate în aceeași direcție], [2], [30], [#mi(\"N, M \\\\leq 300\") și toate mașinile pot fi orientate în doar #mi(\"2\") dintre cele #mi(\"4\") direcții posibile], [3], [12], [#mi(\"N, M \\\\leq 100\")], [4], [18], [Fără restricții suplimentare])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"eliberare.in\", \"3 4\\n<^>^\\n^>^>\\n>v>v\")\n\n#fisier(\"eliberare.out\", \"1 1\\n1 2\\n1 4\\n1 3\\n2 1\\n2 3\\n2 4\\n2 2\\n3 2\\n3 4\\n3 3\\n3 1\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nO altă soluție corectă pentru exemplul din enunț.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n#fisier(\"eliberare.in\", \"2 3\\n>^v\\n<^<\")\n\n#fisier(\"eliberare.out\", \"1 2\\n2 2\\n2 1\\n2 3\\n1 3\\n1 1\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\n+ Se eliberează mașina de pe #mi(\"(1, 2)\") — spre Nord, nu are niciun obstacol;\n+ Se eliberează mașina de pe #mi(\"(2, 2)\") — spre Nord, mașina din calea sa a fost deja eliberată;\n+ Se eliberează mașina de pe #mi(\"(2, 1)\") — spre Vest, nu are niciun obstacol;\n+ Se eliberează mașina de pe #mi(\"(2, 3)\") — spre Vest, mașinile din calea ei au fost deja eliberate;\n+ Se eliberează mașina de pe #mi(\"(1, 3)\") — spre Sud, mașina din calea ei a fost deja eliberată;\n+ Se eliberează mașina de pe #mi(\"(1, 1)\") — spre Est, fiind ultima, are cale liberă.\n",
+ "per_subtask": {
+  "1": 10,
+  "2": 7,
+  "3": 3,
+  "4": 5
+ }
+}

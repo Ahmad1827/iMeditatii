@@ -1,0 +1,18 @@
+{
+  "id": "3033", "an": 2023, "clasa": "X", "nr": 3, "titlu": "Fotbal", "fisier": "fotbal",
+  "timp": "0,3 s", "memorie": "32 MB", "autor": "Vlad-Mihai Bogdan", "dificultate": "medie", "tl": 0.6,
+  "indiciu": "K intervale au un punct comun exact când cel mai mare capăt stâng ≤ cel mai mic capăt drept. Sortează după capătul stâng și numără fiecare echipă o singură dată, la intervalul ei cu capătul stâng cel mai mare: alegi restul de K − 1 dintre intervalele anterioare încă deschise, minus alegerile care au doar culoarea lui.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 25, "text": "$K = 2$ și $N \\le 1\\,000$"},
+    {"nr": 2, "puncte": 17, "text": "$K = 2$ și cel mult 5 copii stângaci"},
+    {"nr": 3, "puncte": 33, "text": "$2 \\le K \\le N \\le 1\\,000$"},
+    {"nr": 4, "puncte": 25, "text": "fără restricții suplimentare"}
+  ],
+  "surse": [
+    {"nume": "s25", "fisier": "fotbal_25.cpp", "puncte": 25, "subtaskuri": [1]},
+    {"nume": "s42", "fisier": "fotbal_42.cpp", "puncte": 42, "subtaskuri": [1, 2]},
+    {"nume": "s75", "fisier": "fotbal_75.cpp", "puncte": 75, "subtaskuri": [1, 2, 3]},
+    {"nume": "s100", "fisier": "fotbal_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4]}
+  ],
+  "oficiala": "s100"
+}

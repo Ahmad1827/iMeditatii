@@ -1,0 +1,23 @@
+{
+  "id": "3035", "an": 2023, "clasa": "XI-XII", "nr": 2, "titlu": "Turcane", "fisier": "turcane",
+  "timp": "0,2 s", "memorie": "256 MB", "autor": "Mihai Bunget, Andrei-Costin Constantinescu", "dificultate": "medie", "tl": 0.5,
+  "indiciu": "Programare dinamică pe celule, în ordine. Într-o celulă se ajunge din cel mult P celule din stânga, Q de deasupra, R de pe diagonală și două sărituri de cal. Pentru numărul de moduri, sumele pe aceste bucăți vin din sume parțiale pe linii, coloane și diagonale; pentru minim, din minime pe fereastră glisantă (cozi monotone).",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 26, "text": "$C = 1$, $M = 1$"},
+    {"nr": 2, "puncte": 15, "text": "$C = 1$, $M = 2$"},
+    {"nr": 3, "puncte": 7, "text": "$C = 1$, $M = 3$"},
+    {"nr": 4, "puncte": 7, "text": "$C = 1$, $M, N \\le 200$"},
+    {"nr": 5, "puncte": 8, "text": "$C = 1$, $M, N \\le 1\\,000$"},
+    {"nr": 6, "puncte": 11, "text": "$C = 2$, $M, N \\le 5$"},
+    {"nr": 7, "puncte": 12, "text": "$C = 2$, $M, N \\le 200$"},
+    {"nr": 8, "puncte": 14, "text": "$C = 2$, $M, N \\le 1\\,000$"}
+  ],
+  "surse": [
+    {"nume": "s26", "fisier": "turcane_26.cpp", "puncte": 26, "subtaskuri": [1]},
+    {"nume": "s55", "fisier": "turcane_55.cpp", "puncte": 55, "subtaskuri": [1, 2, 3, 4]},
+    {"nume": "s63", "fisier": "turcane_63.cpp", "puncte": 63, "subtaskuri": [1, 2, 3, 4, 5]},
+    {"nume": "s86", "fisier": "turcane_86.cpp", "puncte": 86, "subtaskuri": [1, 2, 3, 4, 5, 6, 7]},
+    {"nume": "s100", "fisier": "turcane_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6, 7, 8]}
+  ],
+  "oficiala": "s100"
+}

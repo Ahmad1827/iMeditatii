@@ -1,0 +1,577 @@
+{
+ "titlu": "Veri",
+ "titlu_doc": "Veri · OJI 2023 · rezolvare pe puncte",
+ "antet": "Veri · OJI 2023 · clasele XI–XII",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2023",
+ "subtitlu": "Clasele XI–XII · problema 3 · rezolvată pe puncte, linie cu linie",
+ "fisier": "veri",
+ "timp": "1,6 s",
+ "memorie": "256 MB",
+ "autor": "Vlad-Adrian Ulmeanu",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 30,
+   "text": "graful e un singur ciclu #mi(\"1 \\\\to 2 \\\\to \\\\dots \\\\to n \\\\to 1\"), #mi(\"n \\\\le 500\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 50,
+   "text": "#mi(\"n \\\\le 500\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 20,
+   "text": "#mi(\"n \\\\le 5\\\\,000\") și #mi(\"m \\\\le 4n\")"
+  }
+ ],
+ "surse": {
+  "s30": {
+   "nume": "s30",
+   "fisier": "veri_30.cpp",
+   "puncte": 30,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <cstdio>\n\nint main() {\n    FILE *in = fopen(\"veri.in\", \"r\"), *out = fopen(\"veri.out\", \"w\");\n    int c, n, m, S, A, B;\n    fscanf(in, \"%d %d %d %d %d %d\", &c, &n, &m, &S, &A, &B);\n    int a = ((A - S) % n + n) % n, b = ((B - S) % n + n) % n;\n    if (c == 1) { fprintf(out, \"%d\\n\", n + (a > b ? a : b)); return 0; }\n    fprintf(out, \"%d\\n\", n);\n    for (int k = 0; k <= n; k++) fprintf(out, \"%d%c\", (S - 1 + k) % n + 1, k == n ? '\\n' : ' ');\n    fprintf(out, \"%d\\n\", a);\n    for (int k = 0; k <= a; k++) fprintf(out, \"%d%c\", (S - 1 + k) % n + 1, k == a ? '\\n' : ' ');\n    fprintf(out, \"%d\\n\", b);\n    for (int k = 0; k <= b; k++) fprintf(out, \"%d%c\", (S - 1 + k) % n + 1, k == b ? '\\n' : ' ');\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Graful e un singur ciclu $1 -> 2 -> dots -> n -> 1$. Pornind din $S$, verii trec pe la toate nodurile și primul nod repetat e chiar $S$, după $n$ minute. De acolo, fiecare merge înainte pe ciclu până la nodul lui: $(A - S) mod n$ pași, respectiv $(B - S) mod n$.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "",
+       ""
+      ],
+      [
+       3,
+       "int main() {",
+       ""
+      ],
+      [
+       4,
+       "    FILE *in = fopen(\"veri.in\", \"r\"), *out = fopen(\"veri.out\", \"w\");",
+       ""
+      ],
+      [
+       5,
+       "    int c, n, m, S, A, B;",
+       ""
+      ],
+      [
+       6,
+       "    fscanf(in, \"%d %d %d %d %d %d\", &c, &n, &m, &S, &A, &B);",
+       ""
+      ],
+      [
+       7,
+       "    int a = ((A - S) % n + n) % n, b = ((B - S) % n + n) % n;",
+       "Pașii de la $S$ la $A$ și la $B$, înainte pe ciclu."
+      ],
+      [
+       8,
+       "    if (c == 1) { fprintf(out, \"%d\\n\", n + (a > b ? a : b)); return 0; }",
+       ""
+      ],
+      [
+       9,
+       "    fprintf(out, \"%d\\n\", n);",
+       "Drumul comun: tot ciclul, de la $S$ înapoi la $S$."
+      ],
+      [
+       10,
+       "    for (int k = 0; k <= n; k++) fprintf(out, \"%d%c\", (S - 1 + k) % n + 1, k == n ? '\\n' : ' ');",
+       ""
+      ],
+      [
+       11,
+       "    fprintf(out, \"%d\\n\", a);",
+       ""
+      ],
+      [
+       12,
+       "    for (int k = 0; k <= a; k++) fprintf(out, \"%d%c\", (S - 1 + k) % n + 1, k == a ? '\\n' : ' ');",
+       ""
+      ],
+      [
+       13,
+       "    fprintf(out, \"%d\\n\", b);",
+       ""
+      ],
+      [
+       14,
+       "    for (int k = 0; k <= b; k++) fprintf(out, \"%d%c\", (S - 1 + k) % n + 1, k == b ? '\\n' : ' ');",
+       ""
+      ],
+      [
+       15,
+       "    return 0;",
+       ""
+      ],
+      [
+       16,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 16,
+   "trecute": 4,
+   "oprita": "răspuns greșit pe 16 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "veri_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint n, m;\nvector<vector<int>> ad, inv;\n\nvoid bfs(const vector<vector<int>> &g, int s, vector<int> &d, vector<int> &par) {\n    d.assign(n + 1, -1); par.assign(n + 1, 0);\n    vector<int> q = {s};\n    d[s] = 0;\n    for (size_t h = 0; h < q.size(); h++)\n        for (int y : g[q[h]])\n            if (d[y] == -1) { d[y] = d[q[h]] + 1; par[y] = q[h]; q.push_back(y); }\n}\n\nvector<int> drum(const vector<int> &par, int s, int t) {\n    vector<int> p = {t};\n    while (t != s) { t = par[t]; p.push_back(t); }\n    reverse(p.begin(), p.end());\n    return p;\n}\n\nvoid scrie(FILE *out, const vector<int> &p) {\n    fprintf(out, \"%d\\n\", (int)p.size() - 1);\n    for (size_t k = 0; k < p.size(); k++) fprintf(out, \"%d%c\", p[k], k + 1 == p.size() ? '\\n' : ' ');\n}\n\nint main() {\n    FILE *in = fopen(\"veri.in\", \"r\"), *out = fopen(\"veri.out\", \"w\");\n    int c, S, A, B;\n    fscanf(in, \"%d %d %d %d %d %d\", &c, &n, &m, &S, &A, &B);\n    ad.assign(n + 1, {}); inv.assign(n + 1, {});\n    for (int k = 0; k < m; k++) {\n        int x, y;\n        fscanf(in, \"%d %d\", &x, &y);\n        ad[x].push_back(y); inv[y].push_back(x);\n    }\n    vector<int> dS, pS, dA, pA, dB, pB;\n    bfs(ad, S, dS, pS);\n    bfs(inv, A, dA, pA);\n    bfs(inv, B, dB, pB);\n    long long best = -1;\n    int bi = -1, bu = -1;\n    vector<int> d, par;\n    for (int i = 1; i <= n; i++) {\n        if (dS[i] < 0 || dA[i] < 0 || dB[i] < 0) continue;\n        bfs(ad, i, d, par);\n        int cyc = -1, u = -1;\n        for (int x : inv[i])\n            if (d[x] >= 0 && (cyc < 0 || d[x] + 1 < cyc)) { cyc = d[x] + 1; u = x; }\n        if (cyc < 0) continue;\n        long long v = dS[i] + cyc + max(dA[i], dB[i]);\n        if (best < 0 || v < best) { best = v; bi = i; bu = u; }\n    }\n    if (c == 1) { fprintf(out, \"%lld\\n\", best); return 0; }\n    vector<int> p1;\n    int Z = -1;\n    for (int i = 1; i <= n && Z < 0; i++) {\n        if (dS[i] < 0 || dA[i] < 0 || dB[i] < 0) continue;\n        bfs(ad, i, d, par);\n        int cyc = -1, u = -1;\n        for (int x : inv[i]) if (d[x] >= 0 && (cyc < 0 || d[x] + 1 < cyc)) { cyc = d[x] + 1; u = x; }\n        if (cyc < 0 || dS[i] + cyc + max(dA[i], dB[i]) != best) continue;\n        vector<int> w = drum(pS, S, i), c2 = drum(par, i, u);\n        w.insert(w.end(), c2.begin() + 1, c2.end());\n        w.push_back(i);\n        vector<char> vazut(n + 1, 0);\n        size_t k = 0;\n        while (!vazut[w[k]]) { vazut[w[k]] = 1; k++; }\n        int x = w[k];\n        if ((long long)k + max(dA[x], dB[x]) == best) { Z = x; p1.assign(w.begin(), w.begin() + k + 1); }\n    }\n    vector<int> pa = {Z}, pb = {Z};\n    for (int x = Z; x != A; x = pA[x]) pa.push_back(pA[x]);\n    for (int x = Z; x != B; x = pB[x]) pb.push_back(pB[x]);\n    scrie(out, p1); scrie(out, pa); scrie(out, pb);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă. Drumul comun e un drum $S -> Z$ urmat de un ciclu care se întoarce în $Z$. Pentru fiecare nod $i$ luat drept $Z$: cel mai scurt drum $S -> i$, cel mai scurt ciclu prin $i$ și cele mai scurte drumuri $i -> A$, $i -> B$. Răspunsul e minimul, după $i$, al lui $d(S, i) + \"ciclu\"(i) + max(d(i, A), d(i, B))$.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "int n, m;",
+       ""
+      ],
+      [
+       7,
+       "vector<vector<int>> ad, inv;",
+       "Muchiile, înainte și pe graful transpus (muchiile întoarse)."
+      ],
+      [
+       8,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "O parcurgere în lățime (BFS) din `s`, pe graful `g`. Întoarce distanțele și părinții (pentru refacerea drumurilor).",
+     "randuri": [
+      [
+       9,
+       "void bfs(const vector<vector<int>> &g, int s, vector<int> &d, vector<int> &par) {",
+       ""
+      ],
+      [
+       10,
+       "    d.assign(n + 1, -1); par.assign(n + 1, 0);",
+       ""
+      ],
+      [
+       11,
+       "    vector<int> q = {s};",
+       ""
+      ],
+      [
+       12,
+       "    d[s] = 0;",
+       ""
+      ],
+      [
+       13,
+       "    for (size_t h = 0; h < q.size(); h++)",
+       ""
+      ],
+      [
+       14,
+       "        for (int y : g[q[h]])",
+       ""
+      ],
+      [
+       15,
+       "            if (d[y] == -1) { d[y] = d[q[h]] + 1; par[y] = q[h]; q.push_back(y); }",
+       ""
+      ],
+      [
+       16,
+       "}",
+       ""
+      ],
+      [
+       17,
+       "",
+       ""
+      ],
+      [
+       18,
+       "vector<int> drum(const vector<int> &par, int s, int t) {",
+       "Drumul $s -> t$ din părinți (urcăm de la $t$, apoi întoarcem)."
+      ],
+      [
+       19,
+       "    vector<int> p = {t};",
+       ""
+      ],
+      [
+       20,
+       "    while (t != s) { t = par[t]; p.push_back(t); }",
+       ""
+      ],
+      [
+       21,
+       "    reverse(p.begin(), p.end());",
+       ""
+      ],
+      [
+       22,
+       "    return p;",
+       ""
+      ],
+      [
+       23,
+       "}",
+       ""
+      ],
+      [
+       24,
+       "",
+       ""
+      ],
+      [
+       25,
+       "void scrie(FILE *out, const vector<int> &p) {",
+       ""
+      ],
+      [
+       26,
+       "    fprintf(out, \"%d\\n\", (int)p.size() - 1);",
+       ""
+      ],
+      [
+       27,
+       "    for (size_t k = 0; k < p.size(); k++) fprintf(out, \"%d%c\", p[k], k + 1 == p.size() ? '\\n' : ' ');",
+       ""
+      ],
+      [
+       28,
+       "}",
+       ""
+      ],
+      [
+       29,
+       "",
+       ""
+      ],
+      [
+       30,
+       "int main() {",
+       ""
+      ],
+      [
+       31,
+       "    FILE *in = fopen(\"veri.in\", \"r\"), *out = fopen(\"veri.out\", \"w\");",
+       ""
+      ],
+      [
+       32,
+       "    int c, S, A, B;",
+       ""
+      ],
+      [
+       33,
+       "    fscanf(in, \"%d %d %d %d %d %d\", &c, &n, &m, &S, &A, &B);",
+       ""
+      ],
+      [
+       34,
+       "    ad.assign(n + 1, {}); inv.assign(n + 1, {});",
+       ""
+      ],
+      [
+       35,
+       "    for (int k = 0; k < m; k++) {",
+       ""
+      ],
+      [
+       36,
+       "        int x, y;",
+       ""
+      ],
+      [
+       37,
+       "        fscanf(in, \"%d %d\", &x, &y);",
+       ""
+      ],
+      [
+       38,
+       "        ad[x].push_back(y); inv[y].push_back(x);",
+       ""
+      ],
+      [
+       39,
+       "    }",
+       ""
+      ],
+      [
+       40,
+       "    vector<int> dS, pS, dA, pA, dB, pB;",
+       ""
+      ],
+      [
+       41,
+       "    bfs(ad, S, dS, pS);",
+       "Distanțele de la $S$."
+      ],
+      [
+       42,
+       "    bfs(inv, A, dA, pA);",
+       "Pe graful transpus: distanța de la fiecare nod *până la* $A$."
+      ],
+      [
+       43,
+       "    bfs(inv, B, dB, pB);",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cel mai scurt ciclu prin $i$: un BFS din $i$ și o muchie $u -> i$ care închide ciclul: lungimea $d_i (u) + 1$. Facem câte un BFS din fiecare nod: $O(n dot (n + m))$.",
+     "randuri": [
+      [
+       44,
+       "    long long best = -1;",
+       ""
+      ],
+      [
+       45,
+       "    int bi = -1, bu = -1;",
+       ""
+      ],
+      [
+       46,
+       "    vector<int> d, par;",
+       ""
+      ],
+      [
+       47,
+       "    for (int i = 1; i <= n; i++) {",
+       ""
+      ],
+      [
+       48,
+       "        if (dS[i] < 0 || dA[i] < 0 || dB[i] < 0) continue;",
+       "$i$ nu se poate atinge din $S$ sau nu duce la $A$ și $B$."
+      ],
+      [
+       49,
+       "        bfs(ad, i, d, par);",
+       ""
+      ],
+      [
+       50,
+       "        int cyc = -1, u = -1;",
+       ""
+      ],
+      [
+       51,
+       "        for (int x : inv[i])",
+       "Muchiile care intră în $i$."
+      ],
+      [
+       52,
+       "            if (d[x] >= 0 && (cyc < 0 || d[x] + 1 < cyc)) { cyc = d[x] + 1; u = x; }",
+       ""
+      ],
+      [
+       53,
+       "        if (cyc < 0) continue;",
+       "Niciun ciclu prin $i$."
+      ],
+      [
+       54,
+       "        long long v = dS[i] + cyc + max(dA[i], dB[i]);",
+       ""
+      ],
+      [
+       55,
+       "        if (best < 0 || v < best) { best = v; bi = i; bu = u; }",
+       ""
+      ],
+      [
+       56,
+       "    }",
+       ""
+      ],
+      [
+       57,
+       "    if (c == 1) { fprintf(out, \"%lld\\n\", best); return 0; }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 2: refacem drumurile. Atenție: drumul cel mai scurt $S -> i$ și ciclul cel mai scurt prin $i$ se pot atinge într-un nod $x$ dinaintea lui $i$. Atunci verii ciclează mai devreme, în $x$. Încercăm, pe rând, nodurile $i$ care dau valoarea optimă, tăiem plimbarea la primul nod repetat și o păstrăm pe prima care are tot valoarea optimă.",
+     "randuri": [
+      [
+       58,
+       "    vector<int> p1;",
+       ""
+      ],
+      [
+       59,
+       "    int Z = -1;",
+       ""
+      ],
+      [
+       60,
+       "    for (int i = 1; i <= n && Z < 0; i++) {",
+       ""
+      ],
+      [
+       61,
+       "        if (dS[i] < 0 || dA[i] < 0 || dB[i] < 0) continue;",
+       ""
+      ],
+      [
+       62,
+       "        bfs(ad, i, d, par);",
+       ""
+      ],
+      [
+       63,
+       "        int cyc = -1, u = -1;",
+       ""
+      ],
+      [
+       64,
+       "        for (int x : inv[i]) if (d[x] >= 0 && (cyc < 0 || d[x] + 1 < cyc)) { cyc = d[x] + 1; u = x; }",
+       ""
+      ],
+      [
+       65,
+       "        if (cyc < 0 || dS[i] + cyc + max(dA[i], dB[i]) != best) continue;",
+       ""
+      ],
+      [
+       66,
+       "        vector<int> w = drum(pS, S, i), c2 = drum(par, i, u);",
+       ""
+      ],
+      [
+       67,
+       "        w.insert(w.end(), c2.begin() + 1, c2.end());",
+       ""
+      ],
+      [
+       68,
+       "        w.push_back(i);",
+       "Plimbarea: $S -> i$, apoi ciclul înapoi în $i$."
+      ],
+      [
+       69,
+       "        vector<char> vazut(n + 1, 0);",
+       ""
+      ],
+      [
+       70,
+       "        size_t k = 0;",
+       ""
+      ],
+      [
+       71,
+       "        while (!vazut[w[k]]) { vazut[w[k]] = 1; k++; }",
+       "Primul nod întâlnit a doua oară."
+      ],
+      [
+       72,
+       "        int x = w[k];",
+       ""
+      ],
+      [
+       73,
+       "        if ((long long)k + max(dA[x], dB[x]) == best) { Z = x; p1.assign(w.begin(), w.begin() + k + 1); }",
+       ""
+      ],
+      [
+       74,
+       "    }",
+       ""
+      ],
+      [
+       75,
+       "    vector<int> pa = {Z}, pb = {Z};",
+       ""
+      ],
+      [
+       76,
+       "    for (int x = Z; x != A; x = pA[x]) pa.push_back(pA[x]);",
+       "`pA[x]` e următorul nod spre $A$."
+      ],
+      [
+       77,
+       "    for (int x = Z; x != B; x = pB[x]) pb.push_back(pB[x]);",
+       ""
+      ],
+      [
+       78,
+       "    scrie(out, p1); scrie(out, pa); scrie(out, pb);",
+       ""
+      ],
+      [
+       79,
+       "    return 0;",
+       ""
+      ],
+      [
+       80,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 80,
+   "trecute": 20,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s30",
+  "s100"
+ ],
+ "teste": 20,
+ "teste_app": 19,
+ "enunt": "Se dă un graf #strong[orientat] cu #mi(\"n\") noduri și #mi(\"m\") muchii. Fiecare muchie are costul #mi(\"1\") (poate fi parcursă într\\-un minut). Doi „prieteni” (veri) pornesc din nodul #mi(\"S\"). Unul dintre ei vrea să ajungă în nodul #mi(\"A\"), iar celălalt vrea să ajungă în nodul #mi(\"B\").\n\nCei doi prieteni se vor plimba împreună până când ciclează, adică până când vor ajunge în același nod a doua oară, notat cu #mi(\"Z\"). După ciclare, ei își pot continua drumurile separat. Totuși, dacă vor, pot să meargă amândoi în continuare pe același drum: doar dispare obligația de a merge împreună.\n\nFiecare dintre ei trebuie să\\-și termine drumul doar după ciclare, adică după ce nu mai sunt obligați să meargă împreună. Totuși, este în regulă dacă drumul unuia se termină exact în nodul în care au ciclat (adică ciclează în #mi(\"A\") sau #mi(\"B\")).\n\nCare este numărul minim de minute necesar astfel încât să fie posibil ca amândoi să ajungă la destinațiile lor, în timpul alocat, în #mi(\"A\"), respectiv #mi(\"B\")?\n\nCu alte cuvinte, dacă cei doi veri ciclează pentru prima oară după exact #mi(\"t\") minute, apoi își continuă drumurile pentru alte #mi(\"t_A\"), respectiv #mi(\"t_B\") minute, vrem să aflăm valoarea minimă a lui #mi(\"max(t + t_A, t + t_B)\").\n\nExistă două tipuri de cerințe, reprezentate printr\\-un număr #mi(\"c\"):\n- Dacă #mi(\"c = 1\"), trebuie calculată valoarea minimă a lui #mi(\"max(t + t_A, t + t_B)\").\n- Dacă #mi(\"c = 2\"), trebuie afișat un triplet de drumuri care poate fi urmat de cei doi veri (drumul comun din #mi(\"S\") până în #mi(\"Z\"), drum urmat ulterior de primul văr din #mi(\"Z\") până în #mi(\"A\"), drum urmat ulterior de al doilea văr din #mi(\"Z\") până în #mi(\"B\")), astfel încât valoarea asociată drumurilor, adică #mi(\"max(t + t_A, t + t_B)\") să fie minimă. Orice triplet corect cu valoarea asociată minimă poate fi afișat.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\nPe prima linie se găsește #mi(\"c\"). Pe a doua linie se găsesc doi întregi #mi(\"n\") și #mi(\"m\"). Pe a treia linie se găsesc trei întregi #mi(\"S\"), #mi(\"A\") și #mi(\"B\").\n\nPe următoarele #mi(\"m\") linii se găsesc câte doi întregi #mi(\"X\") și #mi(\"Y\"), reprezentând că există o muchie direcționată de la nodul #mi(\"X\") la nodul #mi(\"Y\"), care poate fi parcursă într\\-un minut (de cost #mi(\"1\")).\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\nDacă #mi(\"c = 1\"), afișați un singur număr, valoarea minimă a lui #mi(\"max(t + t_A, t + t_B)\").\n\nDacă #mi(\"c = 2\"), afișati trei drumuri. Primul drum este format de la #mi(\"S\") până la #mi(\"Z\"). Al doilea drum este format de la #mi(\"Z\") până la #mi(\"A\"). Al treilea drum este format de la #mi(\"Z\") până la #mi(\"B\"), unde #mi(\"S\"), #mi(\"A\"), #mi(\"B\"), #mi(\"Z\") sunt definite anterior.\n\nFiecare drum se va tipări pe două linii separate:\n- Pe prima linie va apărea lungimea drumului, adică numărul de muchii.\n- Pe a doua linie vor apărea nodurile drumului, separate prin câte un spațiu.\n\nValorea asociată drumurilor, adică #mi(\"max(t + t_A, t + t_B)\"), trebuie să fie minimă.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n- #mi(\"1 \\\\leq S, A, B, Z \\\\leq n \\\\leq 5\\\\ 000\")\n- Nodurile sunt numerotate de la #mi(\"1\") la #mi(\"n\").\n- #mi(\"A \\\\neq B\")\n- #mi(\"1 \\\\leq m \\\\leq n \\\\times (n-1)\").\n- Se garantează că pentru orice test dat spre rezolvare există cel puțin o soluție.\n- Nu există muchii de la un nod la el însuși. Există maxim o muchie orientată între oricare două noduri distincte.\n- Dacă verii se despart în #mi(\"A\"), primul văr poate să nu mai facă nimic (drumul lui ulterior ar avea #mi(\"0\") muchii și l\\-ar conține doar pe #mi(\"A\"); vezi exemplul 3). Analog pentru #mi(\"B\").\n- Pentru fiecare subtask, testele cu #mi(\"c = 1\") vor conta pentru #mi(\"60\\\\%\") din punctaj.\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [30], [#mi(\"n \\\\leq 500\"), #mi(\"m = n\"), muchiile sunt #mi(\"i \\\\rightarrow (i \\\\bmod n) + 1\")], [2], [50], [#mi(\"n \\\\leq 500\")], [3], [20], [#mi(\"n \\\\leq 5\\\\ 000\") și #mi(\"m \\\\leq 4 n\")])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n#fisier(\"veri.in\", \"2\\n7 8\\n1 3 4\\n1 2\\n2 5\\n5 7\\n7 6\\n6 7\\n6 5\\n5 3\\n7 4\")\n#fisier(\"veri.out\", \"5\\n1 2 5 7 6 5\\n1\\n5 3\\n2\\n5 7 4\")\n\n#align(center, image(\"/problems/2023_veri/1.png\", width: 70%))\nDrumul urmat în comun de cei doi este #mi(\"1 \\\\rightarrow 2 \\\\rightarrow 5 \\\\rightarrow 7 \\\\rightarrow 6 \\\\rightarrow 5\"). Drumul urmat de primul văr în continuare este #mi(\"5 \\\\rightarrow 3\"). Drumul continuat de al doilea văr este #mi(\"5 \\\\rightarrow 7 \\\\rightarrow 4\"). Astfel, primul văr are nevoie de #mi(\"6\") minute pentru a ajunge în #mi(\"A\"), iar al doilea de #mi(\"7\") minute pentru a ajunge în #mi(\"B\"), deci răspunsul pentru #mi(\"c = 1\") este #mi(\"7\"). Cei doi ar fi putut să cicleze în #mi(\"7\"), dacă ar fi urmat drumul #mi(\"1 \\\\rightarrow 2 \\\\rightarrow 5 \\\\rightarrow 7 \\\\rightarrow 6 \\\\rightarrow 7\"). Totuși, deși al doilea văr ar fi ajuns în #mi(\"B\") în doar #mi(\"6\") minute (#mi(\"7 \\\\rightarrow 4\")), primul văr ar fi avut nevoie de cel puțin #mi(\"8\") minute ca să ajungă în #mi(\"A\") (#mi(\"7 \\\\rightarrow 6 \\\\rightarrow 5 \\\\rightarrow 3\")).\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n#fisier(\"veri.in\", \"2\\n7 8\\n1 2 5\\n1 3\\n1 4\\n3 2\\n4 5\\n6 4\\n7 3\\n3 6\\n4 7\")\n#fisier(\"veri.out\", \"5\\n1 4 7 3 6 4\\n3\\n4 7 3 2\\n1\\n4 5\")\n\n#align(center, image(\"/problems/2023_veri/2.png\", width: 70%))\nRăspunsul corect pentru #mi(\"c = 1\") este #mi(\"8\"). Pentru acest exemplu există două soluții corecte. A doua soluție este tripletul de drumuri #mi(\"(1 \\\\rightarrow 3 \\\\rightarrow 6 \\\\rightarrow 4 \\\\rightarrow 7 \\\\rightarrow 3,\\\\ 3 \\\\rightarrow 2,\\\\ 3 \\\\rightarrow 6 \\\\rightarrow 4 \\\\rightarrow 5)\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 3])\n\n#fisier(\"veri.in\", \"2\\n5 6\\n1 3 5\\n1 2\\n2 3\\n3 4\\n4 3\\n3 1\\n3 5\")\n#fisier(\"veri.out\", \"4\\n1 2 3 4 3\\n0\\n3\\n1\\n3 5\")\n\n#align(center, image(\"/problems/2023_veri/3.png\", width: 50%))\nRăspunsul corect pentru #mi(\"c = 1\") este #mi(\"5\"). Este folosit un ciclu care se termină în #mi(\"A = 3\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 4])\n\n#fisier(\"veri.in\", \"1\\n4 4\\n1 2 4\\n1 3\\n3 2\\n2 3\\n2 4\")\n#fisier(\"veri.out\", \"5\")\n\n#align(center, image(\"/problems/2023_veri/4.png\", width: 70%))\nPentru #mi(\"c = 2\"), singurul triplet corect de drumuri este #mi(\"(1 \\\\rightarrow 3 \\\\rightarrow 2 \\\\rightarrow 3,\\\\ 3 \\\\rightarrow 2,\\\\ 3 \\\\rightarrow 2 \\\\rightarrow 4)\").\n\n#strong[Atenție!] Tripletul #mi(\"(1 \\\\rightarrow 3 \\\\rightarrow 2 \\\\rightarrow 3 \\\\rightarrow 2,\\\\ 2,\\\\ 2 \\\\rightarrow 4)\") este greșit, deoarece primul nod vizitat a doua oară nu este #mi(\"2\").",
+ "per_subtask": {
+  "1": 4,
+  "2": 10,
+  "3": 6
+ }
+}

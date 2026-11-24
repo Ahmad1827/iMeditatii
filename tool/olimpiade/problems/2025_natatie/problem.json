@@ -1,0 +1,24 @@
+{
+  "id": "3012", "an": 2025, "clasa": "IX", "nr": 3, "titlu": "Natație", "fisier": "natatie",
+  "timp": "0,2 s", "memorie": "128 MB", "autor": "Alex-Matei Ignat", "dificultate": "grea", "tl": 0.4,
+  "checker": "real3",
+  "indiciu": "Fixează un timp T și întreabă-te dacă se poate termina cursa în cel mult T: sortează rațele după rezistență (la egalitate după viteză) și pune-le pe rând pe primul culoar liber, dacă se întorc la timp. Dacă merge pentru T, merge pentru orice timp mai mare, deci caută T binar.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 17, "text": "vitezele tuturor rațelor sunt egale"},
+    {"nr": 2, "puncte": 16, "text": "nivelul de rezistență al tuturor rațelor este același"},
+    {"nr": 3, "puncte": 15, "text": "$N - M = 1$"},
+    {"nr": 4, "puncte": 18, "text": "$M \\le N \\le 100$ și rezistența rației $i$ este $i$"},
+    {"nr": 5, "puncte": 11, "text": "$d_j \\le 3\\,000$ și rezultatul este un număr natural"},
+    {"nr": 6, "puncte": 13, "text": "rezultatul este un număr natural"},
+    {"nr": 7, "puncte": 10, "text": "fără restricții suplimentare"}
+  ],
+  "surse": [
+    {"nume": "s17", "fisier": "natatie_17.cpp", "puncte": 17, "subtaskuri": [1]},
+    {"nume": "s33", "fisier": "natatie_33.cpp", "puncte": 33, "subtaskuri": [1, 2]},
+    {"nume": "s48", "fisier": "natatie_48.cpp", "puncte": 48, "subtaskuri": [1, 2, 3]},
+    {"nume": "s66", "fisier": "natatie_66.cpp", "puncte": 66, "subtaskuri": [1, 2, 3, 4]},
+    {"nume": "s90", "fisier": "natatie_90.cpp", "puncte": 90, "subtaskuri": [1, 2, 3, 4, 5, 6]},
+    {"nume": "s100", "fisier": "natatie_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6, 7]}
+  ],
+  "oficiala": "s100"
+}

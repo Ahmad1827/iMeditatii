@@ -1,0 +1,1544 @@
+{
+ "titlu": "Rotații",
+ "titlu_doc": "Rotații · OJI 2026 · rezolvare pe puncte",
+ "antet": "Rotații · OJI 2026 · clasele XI–XII",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2026",
+ "subtitlu": "Clasele XI–XII · problema 2 · rezolvată pe puncte, linie cu linie",
+ "fisier": "rotatii",
+ "timp": "0,3 s",
+ "memorie": "256 MB",
+ "autor": "Matteo-Alexandru Verzotti",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 29,
+   "text": "#mi(\"C = 1\") și #mi(\"rot_i = 0\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 27,
+   "text": "#mi(\"C = 1\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 9,
+   "text": "#mi(\"C = 2\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 12,
+   "text": "#mi(\"C = 3\") și #mi(\"N \\\\le 100\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 9,
+   "text": "#mi(\"C = 3\") și #mi(\"N \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 6,
+   "puncte": 14,
+   "text": "#mi(\"C = 3\")"
+  }
+ ],
+ "surse": {
+  "s29": {
+   "nume": "s29",
+   "fisier": "rotatii_29.cpp",
+   "puncte": 29,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\n#include <string>\nusing namespace std;\n\nifstream fin(\"rotatii.in\");\nofstream fout(\"rotatii.out\");\n\nint main() {\n    int C, N;\n    fin >> C >> N;\n    if (C != 1) return 0;\n    string tr;\n    fin >> tr;\n    long long x = 0, y = 0;\n    for (char c : tr) {\n        if (c == 'N') y++;\n        if (c == 'S') y--;\n        if (c == 'E') x++;\n        if (c == 'V') x--;\n    }\n    fout << x << ' ' << y;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1 cu toate rotațiile 0: Gigel doar merge. Adunăm translațiile.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"rotatii.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"rotatii.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    int C, N;",
+       ""
+      ],
+      [
+       10,
+       "    fin >> C >> N;",
+       ""
+      ],
+      [
+       11,
+       "    if (C != 1) return 0;",
+       "Doar cerința 1."
+      ],
+      [
+       12,
+       "    string tr;",
+       ""
+      ],
+      [
+       13,
+       "    fin >> tr;",
+       "Translațiile sunt lipite: un singur cuvânt de $N$ litere."
+      ],
+      [
+       14,
+       "    long long x = 0, y = 0;",
+       "Pornim din crâșmă, $(0, 0)$."
+      ],
+      [
+       15,
+       "    for (char c : tr) {",
+       "Fiecare literă, pe rând."
+      ],
+      [
+       16,
+       "        if (c == 'N') y++;",
+       "Nord: în sus."
+      ],
+      [
+       17,
+       "        if (c == 'S') y--;",
+       "Sud: în jos."
+      ],
+      [
+       18,
+       "        if (c == 'E') x++;",
+       "Est: la dreapta."
+      ],
+      [
+       19,
+       "        if (c == 'V') x--;",
+       "Vest: la stânga."
+      ],
+      [
+       20,
+       "    }",
+       ""
+      ],
+      [
+       21,
+       "    fout << x << ' ' << y;",
+       "Rotațiile (toate 0) nu schimbă nimic, deci nici nu le citim."
+      ],
+      [
+       22,
+       "    return 0;",
+       ""
+      ],
+      [
+       23,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 23,
+   "trecute": 9,
+   "oprita": "răspuns greșit pe 16 teste"
+  },
+  "s56": {
+   "nume": "s56",
+   "fisier": "rotatii_56.cpp",
+   "puncte": 56,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\n#include <string>\nusing namespace std;\n\nifstream fin(\"rotatii.in\");\nofstream fout(\"rotatii.out\");\n\nint main() {\n    int C, N;\n    fin >> C >> N;\n    if (C != 1) return 0;\n    string tr;\n    fin >> tr;\n    long long x = 0, y = 0;\n    for (int i = 0; i < N; i++) {\n        int rot;\n        fin >> rot;\n        if (tr[i] == 'N') y++;\n        if (tr[i] == 'S') y--;\n        if (tr[i] == 'E') x++;\n        if (tr[i] == 'V') x--;\n        long long nx = x, ny = y;\n        if (rot == 90) { nx = y; ny = -x; }\n        if (rot == 180) { nx = -x; ny = -y; }\n        if (rot == 270) { nx = -y; ny = x; }\n        x = nx; y = ny;\n    }\n    fout << x << ' ' << y;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1 completă: simulăm alternativ o translație și o rotație, cu tabelele din enunț.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"rotatii.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"rotatii.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    int C, N;",
+       ""
+      ],
+      [
+       10,
+       "    fin >> C >> N;",
+       ""
+      ],
+      [
+       11,
+       "    if (C != 1) return 0;",
+       ""
+      ],
+      [
+       12,
+       "    string tr;",
+       ""
+      ],
+      [
+       13,
+       "    fin >> tr;",
+       ""
+      ],
+      [
+       14,
+       "    long long x = 0, y = 0;",
+       ""
+      ],
+      [
+       15,
+       "    for (int i = 0; i < N; i++) {",
+       ""
+      ],
+      [
+       16,
+       "        int rot;",
+       ""
+      ],
+      [
+       17,
+       "        fin >> rot;",
+       "Rotația pasului $i$."
+      ],
+      [
+       18,
+       "        if (tr[i] == 'N') y++;",
+       "Întâi translația…"
+      ],
+      [
+       19,
+       "        if (tr[i] == 'S') y--;",
+       ""
+      ],
+      [
+       20,
+       "        if (tr[i] == 'E') x++;",
+       ""
+      ],
+      [
+       21,
+       "        if (tr[i] == 'V') x--;",
+       ""
+      ],
+      [
+       22,
+       "        long long nx = x, ny = y;",
+       "…apoi rotația. Calculăm noul punct în variabile separate, ca să nu stricăm $x$ înainte să-l folosim la $y$."
+      ],
+      [
+       23,
+       "        if (rot == 90) { nx = y; ny = -x; }",
+       "Rotație de $90°$ în sensul acelor: $(x, y) -> (y, -x)$."
+      ],
+      [
+       24,
+       "        if (rot == 180) { nx = -x; ny = -y; }",
+       "$(x, y) -> (-x, -y)$."
+      ],
+      [
+       25,
+       "        if (rot == 270) { nx = -y; ny = x; }",
+       "$(x, y) -> (-y, x)$."
+      ],
+      [
+       26,
+       "        x = nx; y = ny;",
+       ""
+      ],
+      [
+       27,
+       "    }",
+       ""
+      ],
+      [
+       28,
+       "    fout << x << ' ' << y;",
+       ""
+      ],
+      [
+       29,
+       "    return 0;",
+       ""
+      ],
+      [
+       30,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 30,
+   "trecute": 14,
+   "oprita": "răspuns greșit pe 11 teste"
+  },
+  "s65": {
+   "nume": "s65",
+   "fisier": "rotatii_65.cpp",
+   "puncte": 65,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\n#include <string>\nusing namespace std;\n\nifstream fin(\"rotatii.in\");\nofstream fout(\"rotatii.out\");\n\nint main() {\n    int C;\n    fin >> C;\n    if (C == 2) {\n        int T;\n        fin >> T;\n        for (int t = 0; t < T; t++) {\n            int N;\n            string tr;\n            long long a, b;\n            fin >> N >> tr >> a >> b;\n            long long d = (a < 0 ? -a : a) + (b < 0 ? -b : b);\n            if (d <= N && (N - d) % 2 == 0) fout << \"DA\\n\";\n            else fout << \"NU\\n\";\n        }\n        return 0;\n    }\n    if (C != 1) return 0;\n    int N;\n    fin >> N;\n    string tr;\n    fin >> tr;\n    long long x = 0, y = 0;\n    for (int i = 0; i < N; i++) {\n        int rot;\n        fin >> rot;\n        if (tr[i] == 'N') y++;\n        if (tr[i] == 'S') y--;\n        if (tr[i] == 'E') x++;\n        if (tr[i] == 'V') x--;\n        long long nx = x, ny = y;\n        if (rot == 90) { nx = y; ny = -x; }\n        if (rot == 180) { nx = -x; ny = -y; }\n        if (rot == 270) { nx = -y; ny = x; }\n        x = nx; y = ny;\n    }\n    fout << x << ' ' << y;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Sursa de 56 de puncte, plus cerința 2: un punct e accesibil în exact $N$ pași dacă și numai dacă distanța lui Manhattan până la origine e cel mult $N$ și are aceeași paritate cu $N$ (demonstrația e în ghid).",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"rotatii.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"rotatii.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    int C;",
+       ""
+      ],
+      [
+       10,
+       "    fin >> C;",
+       ""
+      ],
+      [
+       11,
+       "    if (C == 2) {",
+       ""
+      ],
+      [
+       12,
+       "        int T;",
+       ""
+      ],
+      [
+       13,
+       "        fin >> T;",
+       "Pentru $C = 2$, pe prima linie e și $T$."
+      ],
+      [
+       14,
+       "        for (int t = 0; t < T; t++) {",
+       "Fiecare scenariu, separat."
+      ],
+      [
+       15,
+       "            int N;",
+       ""
+      ],
+      [
+       16,
+       "            string tr;",
+       ""
+      ],
+      [
+       17,
+       "            long long a, b;",
+       ""
+      ],
+      [
+       18,
+       "            fin >> N >> tr >> a >> b;",
+       "Translațiile nu contează deloc pentru răspuns!"
+      ],
+      [
+       19,
+       "            long long d = (a < 0 ? -a : a) + (b < 0 ? -b : b);",
+       "Distanța Manhattan: $|a| + |b|$."
+      ],
+      [
+       20,
+       "            if (d <= N && (N - d) % 2 == 0) fout << \"DA\\n\";",
+       "Destul de aproape și cu paritatea bună."
+      ],
+      [
+       21,
+       "            else fout << \"NU\\n\";",
+       ""
+      ],
+      [
+       22,
+       "        }",
+       ""
+      ],
+      [
+       23,
+       "        return 0;",
+       ""
+      ],
+      [
+       24,
+       "    }",
+       ""
+      ],
+      [
+       25,
+       "    if (C != 1) return 0;",
+       ""
+      ],
+      [
+       26,
+       "    int N;",
+       ""
+      ],
+      [
+       27,
+       "    fin >> N;",
+       ""
+      ],
+      [
+       28,
+       "    string tr;",
+       ""
+      ],
+      [
+       29,
+       "    fin >> tr;",
+       ""
+      ],
+      [
+       30,
+       "    long long x = 0, y = 0;",
+       ""
+      ],
+      [
+       31,
+       "    for (int i = 0; i < N; i++) {",
+       ""
+      ],
+      [
+       32,
+       "        int rot;",
+       ""
+      ],
+      [
+       33,
+       "        fin >> rot;",
+       "Rotația pasului $i$."
+      ],
+      [
+       34,
+       "        if (tr[i] == 'N') y++;",
+       "Întâi translația…"
+      ],
+      [
+       35,
+       "        if (tr[i] == 'S') y--;",
+       ""
+      ],
+      [
+       36,
+       "        if (tr[i] == 'E') x++;",
+       ""
+      ],
+      [
+       37,
+       "        if (tr[i] == 'V') x--;",
+       ""
+      ],
+      [
+       38,
+       "        long long nx = x, ny = y;",
+       "…apoi rotația. Calculăm noul punct în variabile separate, ca să nu stricăm $x$ înainte să-l folosim la $y$."
+      ],
+      [
+       39,
+       "        if (rot == 90) { nx = y; ny = -x; }",
+       "Rotație de $90°$ în sensul acelor: $(x, y) -> (y, -x)$."
+      ],
+      [
+       40,
+       "        if (rot == 180) { nx = -x; ny = -y; }",
+       "$(x, y) -> (-x, -y)$."
+      ],
+      [
+       41,
+       "        if (rot == 270) { nx = -y; ny = x; }",
+       "$(x, y) -> (-y, x)$."
+      ],
+      [
+       42,
+       "        x = nx; y = ny;",
+       ""
+      ],
+      [
+       43,
+       "    }",
+       ""
+      ],
+      [
+       44,
+       "    fout << x << ' ' << y;",
+       ""
+      ],
+      [
+       45,
+       "    return 0;",
+       ""
+      ],
+      [
+       46,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 46,
+   "trecute": 16,
+   "oprita": "răspuns greșit pe 9 teste"
+  },
+  "s77": {
+   "nume": "s77",
+   "fisier": "rotatii_77.cpp",
+   "puncte": 77,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <fstream>\n#include <string>\nusing namespace std;\n\nifstream fin(\"rotatii.in\");\nofstream fout(\"rotatii.out\");\n\nint rez[100005];\nconst int R = 101;\nbool poate[101][2 * R + 1][2 * R + 1];\n\nlong long absl(long long v) { return v < 0 ? -v : v; }\n\nbool accesibil(long long x, long long y, long long pasi) {\n    if (absl(x) > 100 || absl(y) > 100) return false;\n    return poate[pasi][x + R][y + R];\n}\n\nbool accesibilFormula(long long x, long long y, long long pasi) {\n    long long d = absl(x) + absl(y);\n    return d <= pasi && (pasi - d) % 2 == 0;\n}\n\nint main() {\n    int C;\n    fin >> C;\n    if (C == 2) {\n        int T;\n        fin >> T;\n        for (int t = 0; t < T; t++) {\n            int N;\n            string tr;\n            long long a, b;\n            fin >> N >> tr >> a >> b;\n            fout << (accesibilFormula(a, b, N) ? \"DA\" : \"NU\") << '\\n';\n        }\n        return 0;\n    }\n    int N;\n    string tr;\n    fin >> N >> tr;\n    if (C == 1) {\n        long long x = 0, y = 0;\n        for (int i = 0; i < N; i++) {\n            int rot;\n            fin >> rot;\n            if (tr[i] == 'N') y++;\n            if (tr[i] == 'S') y--;\n            if (tr[i] == 'E') x++;\n            if (tr[i] == 'V') x--;\n            long long nx = x, ny = y;\n            if (rot == 90) { nx = y; ny = -x; }\n            if (rot == 180) { nx = -x; ny = -y; }\n            if (rot == 270) { nx = -y; ny = x; }\n            x = nx; y = ny;\n        }\n        fout << x << ' ' << y;\n        return 0;\n    }\n    long long x, y;\n    fin >> x >> y;\n    if (N > 100) return 0;\n    poate[0][R][R] = true;\n    for (int k = 0; k < N; k++)\n        for (int px = -100; px <= 100; px++)\n            for (int py = -100; py <= 100; py++) {\n                if (!poate[k][px + R][py + R]) continue;\n                long long tx = px, ty = py;\n                if (tr[k] == 'N') ty++;\n                if (tr[k] == 'S') ty--;\n                if (tr[k] == 'E') tx++;\n                if (tr[k] == 'V') tx--;\n                long long vx[4] = {tx, ty, -tx, -ty}, vy[4] = {ty, -tx, -ty, tx};\n                for (int r = 0; r < 4; r++)\n                    if (absl(vx[r]) <= 100 && absl(vy[r]) <= 100)\n                        poate[k + 1][vx[r] + R][vy[r] + R] = true;\n            }\n    for (int i = N - 1; i >= 0; i--) {\n        int rots[4] = {0, 90, 180, 270};\n        for (int r : rots) {\n            long long qx = x, qy = y;\n            if (r == 90) { qx = -y; qy = x; }\n            if (r == 180) { qx = -x; qy = -y; }\n            if (r == 270) { qx = y; qy = -x; }\n            if (tr[i] == 'N') qy--;\n            if (tr[i] == 'S') qy++;\n            if (tr[i] == 'E') qx--;\n            if (tr[i] == 'V') qx++;\n            if (accesibil(qx, qy, i)) {\n                rez[i] = r;\n                x = qx; y = qy;\n                break;\n            }\n        }\n    }\n    for (int i = 0; i < N; i++) fout << rez[i] << ' ';\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Sursa de 65 de puncte, plus cerința 3 pentru $N <= 100$: calculăm, pas cu pas, mulțimea tuturor punctelor în care poate fi Gigel, ca un tabel. Apoi mergem înapoi de acasă, rămânând mereu în punctele din tabel.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"rotatii.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"rotatii.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int rez[100005];",
+       "Rotațiile alese pentru cerința 3."
+      ],
+      [
+       9,
+       "const int R = 101;",
+       "Pentru $N <= 100$, coordonatele rămân între $-100$ și $100$."
+      ],
+      [
+       10,
+       "bool poate[101][2 * R + 1][2 * R + 1];",
+       "`poate[k][x + R][y + R]` = Gigel poate fi în $(x, y)$ după $k$ pași. Adunăm `R` ca indicii să nu fie negativi."
+      ],
+      [
+       11,
+       "",
+       ""
+      ],
+      [
+       12,
+       "long long absl(long long v) { return v < 0 ? -v : v; }",
+       ""
+      ],
+      [
+       13,
+       "",
+       ""
+      ],
+      [
+       14,
+       "bool accesibil(long long x, long long y, long long pasi) {",
+       "Acum din tabel, nu din formulă."
+      ],
+      [
+       15,
+       "    if (absl(x) > 100 || absl(y) > 100) return false;",
+       ""
+      ],
+      [
+       16,
+       "    return poate[pasi][x + R][y + R];",
+       ""
+      ],
+      [
+       17,
+       "}",
+       ""
+      ],
+      [
+       18,
+       "",
+       ""
+      ],
+      [
+       19,
+       "bool accesibilFormula(long long x, long long y, long long pasi) {",
+       "Formula din sursa de 65 de puncte, pentru cerința 2."
+      ],
+      [
+       20,
+       "    long long d = absl(x) + absl(y);",
+       ""
+      ],
+      [
+       21,
+       "    return d <= pasi && (pasi - d) % 2 == 0;",
+       ""
+      ],
+      [
+       22,
+       "}",
+       ""
+      ],
+      [
+       23,
+       "",
+       ""
+      ],
+      [
+       24,
+       "int main() {",
+       ""
+      ],
+      [
+       25,
+       "    int C;",
+       ""
+      ],
+      [
+       26,
+       "    fin >> C;",
+       ""
+      ],
+      [
+       27,
+       "    if (C == 2) {",
+       "Ca în sursa de 65 de puncte."
+      ],
+      [
+       28,
+       "        int T;",
+       ""
+      ],
+      [
+       29,
+       "        fin >> T;",
+       ""
+      ],
+      [
+       30,
+       "        for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       31,
+       "            int N;",
+       ""
+      ],
+      [
+       32,
+       "            string tr;",
+       ""
+      ],
+      [
+       33,
+       "            long long a, b;",
+       ""
+      ],
+      [
+       34,
+       "            fin >> N >> tr >> a >> b;",
+       ""
+      ],
+      [
+       35,
+       "            fout << (accesibilFormula(a, b, N) ? \"DA\" : \"NU\") << '\\n';",
+       ""
+      ],
+      [
+       36,
+       "        }",
+       ""
+      ],
+      [
+       37,
+       "        return 0;",
+       ""
+      ],
+      [
+       38,
+       "    }",
+       ""
+      ],
+      [
+       39,
+       "    int N;",
+       ""
+      ],
+      [
+       40,
+       "    string tr;",
+       ""
+      ],
+      [
+       41,
+       "    fin >> N >> tr;",
+       ""
+      ],
+      [
+       42,
+       "    if (C == 1) {",
+       "Simularea din sursa de 56 de puncte."
+      ],
+      [
+       43,
+       "        long long x = 0, y = 0;",
+       ""
+      ],
+      [
+       44,
+       "        for (int i = 0; i < N; i++) {",
+       ""
+      ],
+      [
+       45,
+       "            int rot;",
+       ""
+      ],
+      [
+       46,
+       "            fin >> rot;",
+       ""
+      ],
+      [
+       47,
+       "            if (tr[i] == 'N') y++;",
+       ""
+      ],
+      [
+       48,
+       "            if (tr[i] == 'S') y--;",
+       ""
+      ],
+      [
+       49,
+       "            if (tr[i] == 'E') x++;",
+       ""
+      ],
+      [
+       50,
+       "            if (tr[i] == 'V') x--;",
+       ""
+      ],
+      [
+       51,
+       "            long long nx = x, ny = y;",
+       ""
+      ],
+      [
+       52,
+       "            if (rot == 90) { nx = y; ny = -x; }",
+       ""
+      ],
+      [
+       53,
+       "            if (rot == 180) { nx = -x; ny = -y; }",
+       ""
+      ],
+      [
+       54,
+       "            if (rot == 270) { nx = -y; ny = x; }",
+       ""
+      ],
+      [
+       55,
+       "            x = nx; y = ny;",
+       ""
+      ],
+      [
+       56,
+       "        }",
+       ""
+      ],
+      [
+       57,
+       "        fout << x << ' ' << y;",
+       ""
+      ],
+      [
+       58,
+       "        return 0;",
+       ""
+      ],
+      [
+       59,
+       "    }",
+       ""
+      ],
+      [
+       60,
+       "    long long x, y;",
+       ""
+      ],
+      [
+       61,
+       "    fin >> x >> y;",
+       "Cerința 3: suntem acasă, în $(a, b)$, după $N$ pași."
+      ],
+      [
+       62,
+       "    if (N > 100) return 0;",
+       "Tabelul ar fi prea mare."
+      ]
+     ]
+    },
+    {
+     "text": "Tabelul: după 0 pași suntem doar în origine. Din fiecare punct posibil după $k$ pași, aplicăm translația $k$ și toate cele 4 rotații și marcăm punctele obținute după $k + 1$ pași.",
+     "randuri": [
+      [
+       63,
+       "    poate[0][R][R] = true;",
+       ""
+      ],
+      [
+       64,
+       "    for (int k = 0; k < N; k++)",
+       ""
+      ],
+      [
+       65,
+       "        for (int px = -100; px <= 100; px++)",
+       ""
+      ],
+      [
+       66,
+       "            for (int py = -100; py <= 100; py++) {",
+       ""
+      ],
+      [
+       67,
+       "                if (!poate[k][px + R][py + R]) continue;",
+       ""
+      ],
+      [
+       68,
+       "                long long tx = px, ty = py;",
+       "Translația pasului $k$."
+      ],
+      [
+       69,
+       "                if (tr[k] == 'N') ty++;",
+       ""
+      ],
+      [
+       70,
+       "                if (tr[k] == 'S') ty--;",
+       ""
+      ],
+      [
+       71,
+       "                if (tr[k] == 'E') tx++;",
+       ""
+      ],
+      [
+       72,
+       "                if (tr[k] == 'V') tx--;",
+       ""
+      ],
+      [
+       73,
+       "                long long vx[4] = {tx, ty, -tx, -ty}, vy[4] = {ty, -tx, -ty, tx};",
+       "Rotațiile 0, 90, 180, 270 ale punctului."
+      ],
+      [
+       74,
+       "                for (int r = 0; r < 4; r++)",
+       ""
+      ],
+      [
+       75,
+       "                    if (absl(vx[r]) <= 100 && absl(vy[r]) <= 100)",
+       ""
+      ],
+      [
+       76,
+       "                        poate[k + 1][vx[r] + R][vy[r] + R] = true;",
+       ""
+      ],
+      [
+       77,
+       "            }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Mersul înapoi, ca în sursa de 100 de puncte, dar cu tabelul în loc de formulă.",
+     "randuri": [
+      [
+       78,
+       "    for (int i = N - 1; i >= 0; i--) {",
+       "Pașii sunt numerotați de la 0 în `tr`; înaintea pasului $i$ s-au făcut $i$ pași."
+      ],
+      [
+       79,
+       "        int rots[4] = {0, 90, 180, 270};",
+       ""
+      ],
+      [
+       80,
+       "        for (int r : rots) {",
+       ""
+      ],
+      [
+       81,
+       "            long long qx = x, qy = y;",
+       "Punctul de dinaintea rotației: rotim invers."
+      ],
+      [
+       82,
+       "            if (r == 90) { qx = -y; qy = x; }",
+       "Inversa lui $90°$ e $270°$: $(x, y) -> (-y, x)$."
+      ],
+      [
+       83,
+       "            if (r == 180) { qx = -x; qy = -y; }",
+       "$180°$ e propria ei inversă."
+      ],
+      [
+       84,
+       "            if (r == 270) { qx = y; qy = -x; }",
+       "Inversa lui $270°$ e $90°$: $(x, y) -> (y, -x)$."
+      ],
+      [
+       85,
+       "            if (tr[i] == 'N') qy--;",
+       "Desfacem translația: nordul se desface mergând spre sud…"
+      ],
+      [
+       86,
+       "            if (tr[i] == 'S') qy++;",
+       ""
+      ],
+      [
+       87,
+       "            if (tr[i] == 'E') qx--;",
+       ""
+      ],
+      [
+       88,
+       "            if (tr[i] == 'V') qx++;",
+       ""
+      ],
+      [
+       89,
+       "            if (accesibil(qx, qy, i)) {",
+       "Din origine se poate ajunge în $P$ cu cei $i$ pași dinainte."
+      ],
+      [
+       90,
+       "                rez[i] = r;",
+       ""
+      ],
+      [
+       91,
+       "                x = qx; y = qy;",
+       "Continuăm înapoi din $P$."
+      ],
+      [
+       92,
+       "                break;",
+       ""
+      ],
+      [
+       93,
+       "            }",
+       ""
+      ],
+      [
+       94,
+       "        }",
+       ""
+      ],
+      [
+       95,
+       "    }",
+       ""
+      ],
+      [
+       96,
+       "    for (int i = 0; i < N; i++) fout << rez[i] << ' ';",
+       ""
+      ],
+      [
+       97,
+       "    return 0;",
+       ""
+      ],
+      [
+       98,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 98,
+   "trecute": 19,
+   "oprita": "răspuns greșit pe 6 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "rotatii_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cod": "#include <fstream>\n#include <string>\nusing namespace std;\n\nifstream fin(\"rotatii.in\");\nofstream fout(\"rotatii.out\");\n\nint rez[100005];\n\nlong long absl(long long v) { return v < 0 ? -v : v; }\n\nbool accesibil(long long x, long long y, long long pasi) {\n    long long d = absl(x) + absl(y);\n    return d <= pasi && (pasi - d) % 2 == 0;\n}\n\nint main() {\n    int C;\n    fin >> C;\n    if (C == 2) {\n        int T;\n        fin >> T;\n        for (int t = 0; t < T; t++) {\n            int N;\n            string tr;\n            long long a, b;\n            fin >> N >> tr >> a >> b;\n            fout << (accesibil(a, b, N) ? \"DA\" : \"NU\") << '\\n';\n        }\n        return 0;\n    }\n    int N;\n    string tr;\n    fin >> N >> tr;\n    if (C == 1) {\n        long long x = 0, y = 0;\n        for (int i = 0; i < N; i++) {\n            int rot;\n            fin >> rot;\n            if (tr[i] == 'N') y++;\n            if (tr[i] == 'S') y--;\n            if (tr[i] == 'E') x++;\n            if (tr[i] == 'V') x--;\n            long long nx = x, ny = y;\n            if (rot == 90) { nx = y; ny = -x; }\n            if (rot == 180) { nx = -x; ny = -y; }\n            if (rot == 270) { nx = -y; ny = x; }\n            x = nx; y = ny;\n        }\n        fout << x << ' ' << y;\n        return 0;\n    }\n    long long x, y;\n    fin >> x >> y;\n    for (int i = N - 1; i >= 0; i--) {\n        int rots[4] = {0, 90, 180, 270};\n        for (int r : rots) {\n            long long qx = x, qy = y;\n            if (r == 90) { qx = -y; qy = x; }\n            if (r == 180) { qx = -x; qy = -y; }\n            if (r == 270) { qx = y; qy = -x; }\n            if (tr[i] == 'N') qy--;\n            if (tr[i] == 'S') qy++;\n            if (tr[i] == 'E') qx--;\n            if (tr[i] == 'V') qx++;\n            if (accesibil(qx, qy, i)) {\n                rez[i] = r;\n                x = qx; y = qy;\n                break;\n            }\n        }\n    }\n    for (int i = 0; i < N; i++) fout << rez[i] << ' ';\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă. Cerințele 1 și 2 ca în sursa de 65 de puncte. Pentru cerința 3 pornim de acasă, din $(a, b)$, și mergem înapoi pas cu pas, alegând de fiecare dată o rotație care ne lasă într-un punct încă accesibil cu pașii rămași.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"rotatii.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"rotatii.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int rez[100005];",
+       "Rotațiile alese pentru cerința 3."
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "long long absl(long long v) { return v < 0 ? -v : v; }",
+       ""
+      ],
+      [
+       11,
+       "",
+       ""
+      ],
+      [
+       12,
+       "bool accesibil(long long x, long long y, long long pasi) {",
+       "Se poate ajunge din origine în $(x, y)$ în exact `pasi` pași?"
+      ],
+      [
+       13,
+       "    long long d = absl(x) + absl(y);",
+       ""
+      ],
+      [
+       14,
+       "    return d <= pasi && (pasi - d) % 2 == 0;",
+       ""
+      ],
+      [
+       15,
+       "}",
+       ""
+      ],
+      [
+       16,
+       "",
+       ""
+      ],
+      [
+       17,
+       "int main() {",
+       ""
+      ],
+      [
+       18,
+       "    int C;",
+       ""
+      ],
+      [
+       19,
+       "    fin >> C;",
+       ""
+      ],
+      [
+       20,
+       "    if (C == 2) {",
+       "Ca în sursa de 65 de puncte."
+      ],
+      [
+       21,
+       "        int T;",
+       ""
+      ],
+      [
+       22,
+       "        fin >> T;",
+       ""
+      ],
+      [
+       23,
+       "        for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       24,
+       "            int N;",
+       ""
+      ],
+      [
+       25,
+       "            string tr;",
+       ""
+      ],
+      [
+       26,
+       "            long long a, b;",
+       ""
+      ],
+      [
+       27,
+       "            fin >> N >> tr >> a >> b;",
+       ""
+      ],
+      [
+       28,
+       "            fout << (accesibil(a, b, N) ? \"DA\" : \"NU\") << '\\n';",
+       ""
+      ],
+      [
+       29,
+       "        }",
+       ""
+      ],
+      [
+       30,
+       "        return 0;",
+       ""
+      ],
+      [
+       31,
+       "    }",
+       ""
+      ],
+      [
+       32,
+       "    int N;",
+       ""
+      ],
+      [
+       33,
+       "    string tr;",
+       ""
+      ],
+      [
+       34,
+       "    fin >> N >> tr;",
+       ""
+      ],
+      [
+       35,
+       "    if (C == 1) {",
+       "Simularea din sursa de 56 de puncte."
+      ],
+      [
+       36,
+       "        long long x = 0, y = 0;",
+       ""
+      ],
+      [
+       37,
+       "        for (int i = 0; i < N; i++) {",
+       ""
+      ],
+      [
+       38,
+       "            int rot;",
+       ""
+      ],
+      [
+       39,
+       "            fin >> rot;",
+       ""
+      ],
+      [
+       40,
+       "            if (tr[i] == 'N') y++;",
+       ""
+      ],
+      [
+       41,
+       "            if (tr[i] == 'S') y--;",
+       ""
+      ],
+      [
+       42,
+       "            if (tr[i] == 'E') x++;",
+       ""
+      ],
+      [
+       43,
+       "            if (tr[i] == 'V') x--;",
+       ""
+      ],
+      [
+       44,
+       "            long long nx = x, ny = y;",
+       ""
+      ],
+      [
+       45,
+       "            if (rot == 90) { nx = y; ny = -x; }",
+       ""
+      ],
+      [
+       46,
+       "            if (rot == 180) { nx = -x; ny = -y; }",
+       ""
+      ],
+      [
+       47,
+       "            if (rot == 270) { nx = -y; ny = x; }",
+       ""
+      ],
+      [
+       48,
+       "            x = nx; y = ny;",
+       ""
+      ],
+      [
+       49,
+       "        }",
+       ""
+      ],
+      [
+       50,
+       "        fout << x << ' ' << y;",
+       ""
+      ],
+      [
+       51,
+       "        return 0;",
+       ""
+      ],
+      [
+       52,
+       "    }",
+       ""
+      ],
+      [
+       53,
+       "    long long x, y;",
+       ""
+      ],
+      [
+       54,
+       "    fin >> x >> y;",
+       "Cerința 3: suntem acasă, în $(a, b)$, după $N$ pași."
+      ]
+     ]
+    },
+    {
+     "text": "Pasul $i$ (de la ultimul spre primul): punctul curent $(x, y)$ a fost obținut dintr-un punct $P$ prin translația $t r_i$ urmată de rotația $r o t_i$. Pentru fiecare rotație posibilă, desfacem pasul: întâi rotația inversă, apoi translația inversă. Păstrăm o rotație pentru care $P$ e accesibil în $i - 1$ pași.",
+     "randuri": [
+      [
+       55,
+       "    for (int i = N - 1; i >= 0; i--) {",
+       "Pașii sunt numerotați de la 0 în `tr`; înaintea pasului $i$ s-au făcut $i$ pași."
+      ],
+      [
+       56,
+       "        int rots[4] = {0, 90, 180, 270};",
+       ""
+      ],
+      [
+       57,
+       "        for (int r : rots) {",
+       ""
+      ],
+      [
+       58,
+       "            long long qx = x, qy = y;",
+       "Punctul de dinaintea rotației: rotim invers."
+      ],
+      [
+       59,
+       "            if (r == 90) { qx = -y; qy = x; }",
+       "Inversa lui $90°$ e $270°$: $(x, y) -> (-y, x)$."
+      ],
+      [
+       60,
+       "            if (r == 180) { qx = -x; qy = -y; }",
+       "$180°$ e propria ei inversă."
+      ],
+      [
+       61,
+       "            if (r == 270) { qx = y; qy = -x; }",
+       "Inversa lui $270°$ e $90°$: $(x, y) -> (y, -x)$."
+      ],
+      [
+       62,
+       "            if (tr[i] == 'N') qy--;",
+       "Desfacem translația: nordul se desface mergând spre sud…"
+      ],
+      [
+       63,
+       "            if (tr[i] == 'S') qy++;",
+       ""
+      ],
+      [
+       64,
+       "            if (tr[i] == 'E') qx--;",
+       ""
+      ],
+      [
+       65,
+       "            if (tr[i] == 'V') qx++;",
+       ""
+      ],
+      [
+       66,
+       "            if (accesibil(qx, qy, i)) {",
+       "Din origine se poate ajunge în $P$ cu cei $i$ pași dinainte."
+      ],
+      [
+       67,
+       "                rez[i] = r;",
+       ""
+      ],
+      [
+       68,
+       "                x = qx; y = qy;",
+       "Continuăm înapoi din $P$."
+      ],
+      [
+       69,
+       "                break;",
+       ""
+      ],
+      [
+       70,
+       "            }",
+       ""
+      ],
+      [
+       71,
+       "        }",
+       ""
+      ],
+      [
+       72,
+       "    }",
+       ""
+      ],
+      [
+       73,
+       "    for (int i = 0; i < N; i++) fout << rez[i] << ' ';",
+       ""
+      ],
+      [
+       74,
+       "    return 0;",
+       ""
+      ],
+      [
+       75,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 75,
+   "trecute": 25,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s29",
+  "s56",
+  "s65",
+  "s77",
+  "s100"
+ ],
+ "teste": 25,
+ "teste_app": 23,
+ "enunt": "#align(center, image(\"/problems/2026_rotatii/rotatii.png\", width: 30%))\n#align(center, image(\"/problems/2026_rotatii/rotatii2.png\", width: 30%))\nO \\*translație\\* #mi(\"tr \\\\in \\\\{\\\\text{N}, \\\\text{S}, \\\\text{E}, \\\\text{V}\\\\}\") este o mișcare de o unitate într\\-unul dintre cele patru puncte cardinale: nord, sud, est sau vest. Similar, o \\*rotație\\* #mi(\"rot \\\\in \\\\{0, 90, 180, 270\\\\}\") este o rotație cu numărul corespunzător de grade în sensul acelor de ceasornic în jurul originii planului cartezian, adică punctului #mi(\"(0, 0)\"). Mai precis, plecând din punctul #mi(\"(x, y)\") și aplicând fie o translație #mi(\"tr\"), fie o rotație #mi(\"rot\"), se ajunge într\\-un punct #mi(\"(x', y')\") conform tabelelor de mai jos:\n\n#tabel(columns: 3, [#mi(\"tr\")], [#mi(\"x'\")], [#mi(\"y'\")], [N], [#mi(\"x\")], [#mi(\"y + 1\")], [S], [#mi(\"x\")], [#mi(\"y - 1\")], [E], [#mi(\"x + 1\")], [#mi(\"y\")], [V], [#mi(\"x - 1\")], [#mi(\"y\")])\n\n#tabel(columns: 3, [#mi(\"rot\")], [#mi(\"x'\")], [#mi(\"y'\")], [#mi(\"0\")], [#mi(\"x\")], [#mi(\"y\")], [#mi(\"90\")], [#mi(\"y\")], [#mi(\"-x\")], [#mi(\"180\")], [#mi(\"-x\")], [#mi(\"-y\")], [#mi(\"270\")], [#mi(\"-y\")], [#mi(\"x\")])\n\nDupă o noapte furtunoasă, Gigel pleacă din crâșma satului, poziționată în punctul de coordonate #mi(\"(0, 0)\") și efectuează în ordine o succesiune alternativă de translații și rotații: #mi(\"tr_1, rot_1, tr_2, rot_2, \\\\ldots, tr_N, rot_N\"), în urma cărora ajunge la el acasă, în punctul de coordonate #mi(\"(a, b)\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\n+ Date fiind #mi(\"N\"), șirul de translații #mi(\"tr_1, \\\\ldots, tr_N\"), precum și șirul de rotații #mi(\"rot_1, \\\\ldots, rot_N\"), să se determine coordonatele casei lui Gigel #mi(\"(a, b)\").\n+ Date fiind #mi(\"N\"), șirul de translații #mi(\"tr_1, \\\\ldots, tr_N\"), precum și coordonatele casei lui Gigel #mi(\"(a, b)\"), să se determine dacă există un șir de rotații #mi(\"rot_1, \\\\ldots, rot_N\") astfel încât în urma efectuării succesiunii de translații și rotații Gigel să ajungă la el acasă. Doar pentru această cerință, se vor da #mi(\"T\") scenarii independente, iar voi va trebui să rezolvați problema separat și să răspundeți (afirmativ sau negativ) pentru fiecare dintre cele #mi(\"T\") scenarii în parte.\n+ Date fiind #mi(\"N\"), șirul de translații #mi(\"tr_1, \\\\ldots, tr_N\"), precum și coordonatele casei lui Gigel #mi(\"(a, b)\"), să se determine un șir de rotații #mi(\"rot_1, \\\\ldots, rot_N\") astfel încât în urma efectuării succesiunii de translații și rotații Gigel să ajungă la el acasă. Doar pentru această cerință, se garantează că un astfel de șir de rotații există. În caz că există mai multe șiruri de rotații posibile, se acceptă oricare.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nPrima linie va conține numărul cerinței #mi(\"C \\\\in \\\\{1, 2, 3\\\\}\"). Doar pentru #mi(\"C = 2\"), prima linie va conține și numărul de scenarii de rezolvat #mi(\"T\") (caz în care #mi(\"C\") și #mi(\"T\") sunt separate printr\\-un spațiu). În funcție de valoarea #mi(\"C\"), restul intrării este structurat după cum urmează:\n\n- Dacă #mi(\"C = 1\"), atunci a doua linie va conține numărul #mi(\"N\"), a treia linie va conține șirul de translații sub forma unui șir de caractere #strong[nedespărțite] prin spații #mi(\"tr_1 tr_2 \\\\ldots tr_N\"), iar a patra linie va conține șirul de rotații #mi(\"rot_1, rot_2, \\\\ldots, rot_N\") sub forma unui șir de numere în care elementele consecutive sunt separate prin câte un spațiu.\n- Dacă #mi(\"C = 2\"), atunci urmează #mi(\"T\") scenarii de rezolvat. Fiecare scenariu este descris pe trei linii. Prima linie va conține numărul #mi(\"N\"), a doua linie va conține șirul de translații sub forma unui șir de caractere #strong[nedespărțite] prin spații #mi(\"tr_1 tr_2 \\\\ldots tr_N\"), iar a treia linie va conține coordonatele casei lui Gigel #mi(\"a\") și #mi(\"b\"), separate printr\\-un spațiu.\n- Dacă #mi(\"C = 3\"), atunci a doua linie va conține numărul #mi(\"N\"), a treia linie va conține șirul de translații sub forma unui șir de caractere #strong[nedespărțite] prin spații #mi(\"tr_1 tr_2 \\\\ldots tr_N\"), iar a patra linie va conține coordonatele casei lui Gigel #mi(\"a\") și #mi(\"b\"), separate printr\\-un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nÎn funcție de numărul cerinței #mi(\"C \\\\in \\\\{1, 2, 3\\\\}\"):\n\n+ Dacă #mi(\"C = 1\"), se vor afișa pe o singură linie coordonatele casei lui Gigel #mi(\"a\") și #mi(\"b\"), separate printr\\-un spațiu.\n+ Dacă #mi(\"C = 2\"), se vor afișa #mi(\"T\") linii, câte una pentru fiecare scenariu. Fiecare linie va conține unul dintre mesajele #raw(\"DA\") sau #raw(\"NU\"), reflectând răspunsul (afirmativ sau negativ) pentru scenariul respectiv.\n+ Dacă #mi(\"C = 3\"), se va afișa pe o singură linie șirul de rotații #mi(\"rot_1, rot_2, \\\\ldots, rot_N\"), elementele consecutive fiind separate prin câte un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"C \\\\in \\\\{1, 2, 3\\\\}\")\n- #mi(\"1 \\\\leq N \\\\leq 100 \\\\ 000\")\n- #mi(\"tr_i \\\\in \\\\{\\\\text{N}, \\\\text{S}, \\\\text{E}, \\\\text{V}\\\\}\") pentru #mi(\"1 \\\\leq i \\\\leq N\").\n- Dacă #mi(\"C = 1\"), atunci #mi(\"rot_i \\\\in \\\\{0, 90, 180, 270\\\\}\") pentru #mi(\"1 \\\\leq i \\\\leq N\").\n- Dacă #mi(\"C = 2\"), atunci #mi(\"1 \\\\leq T \\\\leq 10\").\n- Dacă #mi(\"C \\\\in \\\\{2, 3\\\\}\"), atunci #mi(\"-100 \\\\ 000 \\\\leq a, b \\\\leq 100 \\\\ 000\").\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [29], [#mi(\"C = 1\") și #mi(\"rot_i = 0\") pentru #mi(\"1 \\\\leq i \\\\leq N\")], [2], [27], [#mi(\"C = 1\")], [3], [9], [#mi(\"C = 2\")], [4], [12], [#mi(\"C = 3\") și #mi(\"N \\\\leq 100\")], [5], [9], [#mi(\"C = 3\") și #mi(\"N \\\\leq 1 \\\\ 000\")], [6], [14], [#mi(\"C = 3\")])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"rotatii.in\", \"1\\n4\\nNNSV\\n0 270 90 90\")\n\n#fisier(\"rotatii.out\", \"2 2\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nÎn acest test avem #mi(\"C = 1\"), #mi(\"N = 4\"), șirul de translații #mi(\"tr = [\\\\text{N}, \\\\text{N}, \\\\text{S}, \\\\text{V}]\") și cel de rotații #mi(\"rot = [0, 270, 90, 90]\"). Gigel pleacă din #mi(\"(0, 0)\") și execută în ordine succesiunea de translații și rotații #mi(\"\\\\text{N}, 0, \\\\text{N}, 270, \\\\text{S}, 90, \\\\text{V}, 90\"). Astfel, traseul său este:\n\n#mi(\"\\\\displaystyle (0, 0) \\\\xrightarrow{\\\\text{N}} (0, 1) \\\\xrightarrow{0} (0, 1) \\\\xrightarrow{\\\\text{N}} (0, 2) \\\\xrightarrow{270} (-2, 0) \\\\xrightarrow{\\\\text{S}} (-2, -1) \\\\xrightarrow{90} (-1, 2) \\\\xrightarrow{\\\\text{V}} (-2, 2) \\\\xrightarrow{90} (2, 2)\")\n\nDe unde deducem coordonatele casei sale #mi(\"(a, b) = (2, 2)\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n#fisier(\"rotatii.in\", \"2 5\\n4\\nNNSV\\n2 2\\n4\\nNNSV\\n-2 2\\n6\\nNNNNEE\\n2 4\\n5\\nSSSSS\\n100 100\\n4\\nNNSV\\n-2 1\")\n\n#fisier(\"rotatii.out\", \"DA\\nDA\\nDA\\nNU\\nNU\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nÎn acest test avem #mi(\"C = 2\") și #mi(\"T = 5\") scenarii de rezolvat:\n\n+ Primul scenariu corespunde situației din primul exemplu (șirul de rotații #mi(\"rot = [0, 270, 90, 90]\") convine), deci răspunsul este #raw(\"DA\").\n+ Al doilea scenariu este asemănător primului: observăm că în traseul său, Gigel trece deja prin #mi(\"(a, b) = (-2, 2)\") înainte de ultima rotație, deci este suficient să anulăm ultima rotație. Cu alte cuvinte, șirul de rotații #mi(\"rot = [0, 270, 90, 0]\") convine, deci răspunsul este #raw(\"DA\").\n+ În al treilea scenariu, succesiunea de translații #mi(\"\\\\text{N}, \\\\text{N}, \\\\text{N}, \\\\text{N}, \\\\text{E}, \\\\text{E}\") l\\-ar duce deja pe Gigel la el acasă, adică în punctul de coordonate #mi(\"(a, b) = (2, 4)\"). Prin urmare, șirul de rotații #mi(\"rot = [0, 0, 0, 0, 0, 0]\") convine, și deci răspunsul este #raw(\"DA\").\n+ În al patrulea scenariu, casa lui Gigel se află în punctul de coordonate #mi(\"(a, b) = (100, 100)\"), care este prea departe de punctul de plecare #mi(\"(0, 0)\") date fiind #mi(\"N = 5\") și șirul de translații #mi(\"tr = [\\\\text{S}, \\\\text{S}, \\\\text{S}, \\\\text{S}, \\\\text{S}]\"), indiferent ce șir de rotații am alege. Prin urmare, răspunsul pentru acest scenariu este #raw(\"NU\").\n+ În al cincilea scenariu, deși casa lui Gigel, aflată în punctul de coordonate #mi(\"(a, b) = (-2, 1)\"), nu este atât de departe de punctul de plecare, niciun șir de rotații nu convine, deci răspunsul este #raw(\"NU\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 3])\n\n\n#fisier(\"rotatii.in\", \"3\\n4\\nNNSV\\n2 2\")\n\n#fisier(\"rotatii.out\", \"0 270 90 90\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nAcest test corespunde situației din primul exemplu, pentru care știm deja că șirul de rotații #mi(\"rot = [0, 270, 90, 90]\") convine. Un alt răspuns posibil ar fi fost #mi(\"rot = [0, 90, 90, 180]\"). Orice răspuns corect se acceptă.\n",
+ "per_subtask": {
+  "1": 7,
+  "2": 7,
+  "3": 2,
+  "4": 3,
+  "5": 2,
+  "6": 4
+ }
+}

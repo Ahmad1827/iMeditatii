@@ -1,0 +1,22 @@
+{
+  "id": "3026", "an": 2024, "clasa": "XI-XII", "nr": 2, "titlu": "Nestemate", "fisier": "nestemate",
+  "timp": "0,6 s", "memorie": "64 MB", "autor": "Mihaela Cismaru", "dificultate": "medie", "tl": 1.2,
+  "indiciu": "E drumul minim într-un graf (BFS), dar muchiile pot fi prea multe ca să le construiești. Ține pentru fiecare valoare lista nestematelor care o conțin; în BFS, când ajungi la o nestematădintr-o valoare nouă, parcurge lista acelei valori o singură dată și apoi marchează valoarea ca folosită.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 11, "text": "dacă există soluție, e o singură transformare, $N \\le 10$"},
+    {"nr": 2, "puncte": 13, "text": "dacă există soluție, cel mult două transformări, $N \\le 10$"},
+    {"nr": 3, "puncte": 16, "text": "dacă există soluție, cel mult trei transformări, $N \\le 10$"},
+    {"nr": 4, "puncte": 10, "text": "$N \\le 10$"},
+    {"nr": 5, "puncte": 10, "text": "$N \\le 1\\,000$"},
+    {"nr": 6, "puncte": 13, "text": "fiecare valoare apare la cel mult 3 nestemate"},
+    {"nr": 7, "puncte": 27, "text": "fără restricții suplimentare"}
+  ],
+  "surse": [
+    {"nume": "s11", "fisier": "nestemate_11.cpp", "puncte": 11, "subtaskuri": [1]},
+    {"nume": "s40", "fisier": "nestemate_40.cpp", "puncte": 40, "subtaskuri": [1, 2, 3]},
+    {"nume": "s60", "fisier": "nestemate_60.cpp", "puncte": 60, "subtaskuri": [1, 2, 3, 4, 5]},
+    {"nume": "s73", "fisier": "nestemate_73.cpp", "puncte": 73, "subtaskuri": [1, 2, 3, 4, 5, 6]},
+    {"nume": "s100", "fisier": "nestemate_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6, 7]}
+  ],
+  "oficiala": "s100"
+}

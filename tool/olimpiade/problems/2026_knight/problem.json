@@ -1,0 +1,21 @@
+{
+  "id": "3007", "an": 2026, "clasa": "XI-XII", "nr": 1, "titlu": "Knight", "fisier": "knight",
+  "timp": "1 s", "memorie": "256 MB", "autor": "Lucian-Andrei Badea", "dificultate": "medie", "tl": 2.0,
+  "indiciu": "După k mutări din a, ești într-un fiu al strămoșului de rang k + 1 al lui a. Deci b e accesibil doar dacă părintele lui b e strămoș al lui a, b nu e strămoș al lui a și niciun nod de pe lanțul dintre ele nu are un singur fiu. Numărul de trasee e produsul (fii − 1) pe acel lanț: un produs pe drumul spre rădăcină, împărțit modular.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 56, "text": "$C = 1$"},
+    {"nr": 2, "puncte": 9, "text": "$C = 2$ și $N \\le 100$"},
+    {"nr": 3, "puncte": 6, "text": "$C = 2$"},
+    {"nr": 4, "puncte": 5, "text": "$C = 3$ și $N \\le 100$"},
+    {"nr": 5, "puncte": 8, "text": "$C = 3$ și pentru fiecare pereche numărul de trasee este nenul"},
+    {"nr": 6, "puncte": 6, "text": "$C = 3$ și pentru fiecare pereche $p_b = 1$"},
+    {"nr": 7, "puncte": 10, "text": "$C = 3$"}
+  ],
+  "surse": [
+    {"nume": "s56", "fisier": "knight_56.cpp", "puncte": 56, "subtaskuri": [1]},
+    {"nume": "s76", "fisier": "knight_76.cpp", "puncte": 76, "subtaskuri": [1, 2, 3, 4]},
+    {"nume": "s82", "fisier": "knight_82.cpp", "puncte": 82, "subtaskuri": [1, 2, 3, 4, 6]},
+    {"nume": "s100", "fisier": "knight_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6, 7]}
+  ],
+  "oficiala": "s100"
+}

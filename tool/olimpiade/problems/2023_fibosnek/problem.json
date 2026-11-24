@@ -1,0 +1,17 @@
+{
+  "id": "3030", "an": 2023, "clasa": "IX", "nr": 3, "titlu": "Fibosnek", "fisier": "fibosnek",
+  "timp": "0,8 s", "memorie": "6 MB", "autor": "Eugen Nodea", "dificultate": "medie", "tl": 1.2,
+  "indiciu": "Liniarizează matricea pe coloane și împarte șirul în secvențe maximale alternante Fibonacci / ne-Fibonacci. Cea mai lungă secvență obținută e mereu (Fibonacci, ne-Fibonacci transformată, Fibonacci) pentru trei secvențe vecine. Ca să încapi în 6 MB, ține pentru fiecare element doar indicele Fibonacci (într-un char), cu semn pentru cele transformate.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 21, "text": "$c = 1$ și $n, m \\le 1\\,000$"},
+    {"nr": 2, "puncte": 20, "text": "$c = 2$ și $n, m \\le 100$"},
+    {"nr": 3, "puncte": 44, "text": "$c = 2$ și $n, m \\le 1\\,000$"},
+    {"nr": 4, "puncte": 15, "text": "$c = 2$, fără restricții suplimentare"}
+  ],
+  "surse": [
+    {"nume": "s21", "fisier": "fibosnek_21.cpp", "puncte": 21, "subtaskuri": [1]},
+    {"nume": "s41", "fisier": "fibosnek_41.cpp", "puncte": 41, "subtaskuri": [1, 2]},
+    {"nume": "s100", "fisier": "fibosnek_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4]}
+  ],
+  "oficiala": "s100"
+}

@@ -1,0 +1,1002 @@
+{
+ "titlu": "Bingo",
+ "titlu_doc": "Bingo · OJI 2023 · rezolvare pe puncte",
+ "antet": "Bingo · OJI 2023 · clasa a X-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2023",
+ "subtitlu": "Clasa a X-a · problema 2 · rezolvată pe puncte, linie cu linie",
+ "fisier": "bingo",
+ "timp": "0,6 s",
+ "memorie": "32 MB",
+ "autor": "Sebastian Popa",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 17,
+   "text": "#mi(\"|S_i| = 5\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 21,
+   "text": "fiecare literă din bingo apare exact o dată"
+  },
+  {
+   "nr": 3,
+   "puncte": 11,
+   "text": "#mi(\"T \\\\le 10\"), fiecare literă din bingo apare de cel mult 10 ori"
+  },
+  {
+   "nr": 4,
+   "puncte": 51,
+   "text": "fără restricții suplimentare"
+  }
+ ],
+ "surse": {
+  "s17": {
+   "nume": "s17",
+   "fisier": "bingo_17.cpp",
+   "puncte": 17,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"bingo.in\");\nofstream fout(\"bingo.out\");\n\nconst string W = \"bingo\";\n\nint rang(char c) { return (int)W.find(c); }\n\nlong long cost(const string &s, int *p) {\n    long long c = 0;\n    for (int k = 0; k < 5; k++) c += abs(p[k] - (p[2] + k - 2));\n    for (int a = 0; a < 5; a++)\n        for (int b = a + 1; b < 5; b++)\n            if (rang(s[p[a]]) > rang(s[p[b]])) c++;\n    return c;\n}\n\nint main() {\n    int T;\n    fin >> T;\n    for (int t = 0; t < T; t++) {\n        string s;\n        fin >> s;\n        int p[5] = {0, 1, 2, 3, 4};\n        fout << cost(s, p) << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "$|S| = 5$: șirul e o anagramă a lui „bingo”.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "#include <vector>",
+       ""
+      ],
+      [
+       4,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "ifstream fin(\"bingo.in\");",
+       ""
+      ],
+      [
+       8,
+       "ofstream fout(\"bingo.out\");",
+       ""
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "const string W = \"bingo\";",
+       ""
+      ],
+      [
+       11,
+       "",
+       ""
+      ],
+      [
+       12,
+       "int rang(char c) { return (int)W.find(c); }",
+       "Locul literei în „bingo”: b = 0, i = 1, …, o = 4."
+      ],
+      [
+       13,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Costul pentru cinci poziții alese $p_0 < p_1 < dots < p_4$ (câte una din fiecare literă). Întâi le aducem una lângă alta, fără să le schimbăm ordinea: litera din mijloc stă pe loc, iar celelalte vin pe pozițiile $p_2 - 2, p_2 - 1, p_2 + 1, p_2 + 2$. Fiecare pas al unei litere spre țintă e o interschimbare cu un caracter străin. Apoi le rearanjăm între ele: atâtea interschimbări câte inversiuni are ordinea lor față de „bingo”.",
+     "randuri": [
+      [
+       14,
+       "long long cost(const string &s, int *p) {",
+       ""
+      ],
+      [
+       15,
+       "    long long c = 0;",
+       ""
+      ],
+      [
+       16,
+       "    for (int k = 0; k < 5; k++) c += abs(p[k] - (p[2] + k - 2));",
+       "Distanța până la poziția țintă."
+      ],
+      [
+       17,
+       "    for (int a = 0; a < 5; a++)",
+       ""
+      ],
+      [
+       18,
+       "        for (int b = a + 1; b < 5; b++)",
+       ""
+      ],
+      [
+       19,
+       "            if (rang(s[p[a]]) > rang(s[p[b]])) c++;",
+       "O inversiune: două litere în ordinea greșită."
+      ],
+      [
+       20,
+       "    return c;",
+       ""
+      ],
+      [
+       21,
+       "}",
+       ""
+      ],
+      [
+       22,
+       "",
+       ""
+      ],
+      [
+       23,
+       "int main() {",
+       ""
+      ],
+      [
+       24,
+       "    int T;",
+       ""
+      ],
+      [
+       25,
+       "    fin >> T;",
+       ""
+      ],
+      [
+       26,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       27,
+       "        string s;",
+       ""
+      ],
+      [
+       28,
+       "        fin >> s;",
+       ""
+      ],
+      [
+       29,
+       "        int p[5] = {0, 1, 2, 3, 4};",
+       "Pentru $|S| = 5$ literele sunt deja alăturate: costul e doar numărul de inversiuni."
+      ],
+      [
+       30,
+       "        fout << cost(s, p) << '\\n';",
+       ""
+      ],
+      [
+       31,
+       "    }",
+       ""
+      ],
+      [
+       32,
+       "    return 0;",
+       ""
+      ],
+      [
+       33,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 33,
+   "trecute": 5,
+   "oprita": "răspuns greșit pe 16 teste"
+  },
+  "s38": {
+   "nume": "s38",
+   "fisier": "bingo_38.cpp",
+   "puncte": 38,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"bingo.in\");\nofstream fout(\"bingo.out\");\n\nconst string W = \"bingo\";\n\nint rang(char c) { return (int)W.find(c); }\n\nlong long cost(const string &s, int *p) {\n    long long c = 0;\n    for (int k = 0; k < 5; k++) c += abs(p[k] - (p[2] + k - 2));\n    for (int a = 0; a < 5; a++)\n        for (int b = a + 1; b < 5; b++)\n            if (rang(s[p[a]]) > rang(s[p[b]])) c++;\n    return c;\n}\n\nint main() {\n    int T;\n    fin >> T;\n    for (int t = 0; t < T; t++) {\n        string s;\n        fin >> s;\n        vector<int> p;\n        for (int k = 0; k < (int)s.size(); k++)\n            if (W.find(s[k]) != string::npos) p.push_back(k);\n        if (p.size() == 5) { fout << cost(s, p.data()) << '\\n'; continue; }\n        fout << -1 << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Fiecare literă apare o dată: cele cinci poziții sunt fixate, rămâne doar costul.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "#include <vector>",
+       ""
+      ],
+      [
+       4,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "ifstream fin(\"bingo.in\");",
+       ""
+      ],
+      [
+       8,
+       "ofstream fout(\"bingo.out\");",
+       ""
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "const string W = \"bingo\";",
+       ""
+      ],
+      [
+       11,
+       "",
+       ""
+      ],
+      [
+       12,
+       "int rang(char c) { return (int)W.find(c); }",
+       "Locul literei în „bingo”: b = 0, i = 1, …, o = 4."
+      ],
+      [
+       13,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Costul pentru cinci poziții alese $p_0 < p_1 < dots < p_4$ (câte una din fiecare literă). Întâi le aducem una lângă alta, fără să le schimbăm ordinea: litera din mijloc stă pe loc, iar celelalte vin pe pozițiile $p_2 - 2, p_2 - 1, p_2 + 1, p_2 + 2$. Fiecare pas al unei litere spre țintă e o interschimbare cu un caracter străin. Apoi le rearanjăm între ele: atâtea interschimbări câte inversiuni are ordinea lor față de „bingo”.",
+     "randuri": [
+      [
+       14,
+       "long long cost(const string &s, int *p) {",
+       ""
+      ],
+      [
+       15,
+       "    long long c = 0;",
+       ""
+      ],
+      [
+       16,
+       "    for (int k = 0; k < 5; k++) c += abs(p[k] - (p[2] + k - 2));",
+       "Distanța până la poziția țintă."
+      ],
+      [
+       17,
+       "    for (int a = 0; a < 5; a++)",
+       ""
+      ],
+      [
+       18,
+       "        for (int b = a + 1; b < 5; b++)",
+       ""
+      ],
+      [
+       19,
+       "            if (rang(s[p[a]]) > rang(s[p[b]])) c++;",
+       "O inversiune: două litere în ordinea greșită."
+      ],
+      [
+       20,
+       "    return c;",
+       ""
+      ],
+      [
+       21,
+       "}",
+       ""
+      ],
+      [
+       22,
+       "",
+       ""
+      ],
+      [
+       23,
+       "int main() {",
+       ""
+      ],
+      [
+       24,
+       "    int T;",
+       ""
+      ],
+      [
+       25,
+       "    fin >> T;",
+       ""
+      ],
+      [
+       26,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       27,
+       "        string s;",
+       ""
+      ],
+      [
+       28,
+       "        fin >> s;",
+       ""
+      ],
+      [
+       29,
+       "        vector<int> p;",
+       ""
+      ],
+      [
+       30,
+       "        for (int k = 0; k < (int)s.size(); k++)",
+       ""
+      ],
+      [
+       31,
+       "            if (W.find(s[k]) != string::npos) p.push_back(k);",
+       "Pozițiile literelor din bingo, crescător."
+      ],
+      [
+       32,
+       "        if (p.size() == 5) { fout << cost(s, p.data()) << '\\n'; continue; }",
+       "Fiecare apare o dată: alegerea e unică."
+      ],
+      [
+       33,
+       "        fout << -1 << '\\n';",
+       "Mai multe apariții: această sursă nu știe."
+      ],
+      [
+       34,
+       "    }",
+       ""
+      ],
+      [
+       35,
+       "    return 0;",
+       ""
+      ],
+      [
+       36,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 36,
+   "trecute": 9,
+   "oprita": "răspuns greșit pe 12 teste"
+  },
+  "s49": {
+   "nume": "s49",
+   "fisier": "bingo_49.cpp",
+   "puncte": 49,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"bingo.in\");\nofstream fout(\"bingo.out\");\n\nconst string W = \"bingo\";\n\nint rang(char c) { return (int)W.find(c); }\n\nlong long cost(const string &s, int *p) {\n    long long c = 0;\n    for (int k = 0; k < 5; k++) c += abs(p[k] - (p[2] + k - 2));\n    for (int a = 0; a < 5; a++)\n        for (int b = a + 1; b < 5; b++)\n            if (rang(s[p[a]]) > rang(s[p[b]])) c++;\n    return c;\n}\n\nint main() {\n    int T;\n    fin >> T;\n    for (int t = 0; t < T; t++) {\n        string s;\n        fin >> s;\n        vector<int> poz[5];\n        for (int k = 0; k < (int)s.size(); k++) {\n            int r = (int)W.find(s[k]);\n            if (r != (int)string::npos) poz[r].push_back(k);\n        }\n        long long best = -1;\n        for (int a : poz[0]) for (int b : poz[1]) for (int c : poz[2]) for (int d : poz[3]) for (int e : poz[4]) {\n            int p[5] = {a, b, c, d, e};\n            sort(p, p + 5);\n            long long v = cost(s, p);\n            if (best < 0 || v < best) best = v;\n        }\n        fout << best << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Forța brută peste toate alegerile de poziții.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "#include <vector>",
+       ""
+      ],
+      [
+       4,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "ifstream fin(\"bingo.in\");",
+       ""
+      ],
+      [
+       8,
+       "ofstream fout(\"bingo.out\");",
+       ""
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "const string W = \"bingo\";",
+       ""
+      ],
+      [
+       11,
+       "",
+       ""
+      ],
+      [
+       12,
+       "int rang(char c) { return (int)W.find(c); }",
+       "Locul literei în „bingo”: b = 0, i = 1, …, o = 4."
+      ],
+      [
+       13,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Costul pentru cinci poziții alese $p_0 < p_1 < dots < p_4$ (câte una din fiecare literă). Întâi le aducem una lângă alta, fără să le schimbăm ordinea: litera din mijloc stă pe loc, iar celelalte vin pe pozițiile $p_2 - 2, p_2 - 1, p_2 + 1, p_2 + 2$. Fiecare pas al unei litere spre țintă e o interschimbare cu un caracter străin. Apoi le rearanjăm între ele: atâtea interschimbări câte inversiuni are ordinea lor față de „bingo”.",
+     "randuri": [
+      [
+       14,
+       "long long cost(const string &s, int *p) {",
+       ""
+      ],
+      [
+       15,
+       "    long long c = 0;",
+       ""
+      ],
+      [
+       16,
+       "    for (int k = 0; k < 5; k++) c += abs(p[k] - (p[2] + k - 2));",
+       "Distanța până la poziția țintă."
+      ],
+      [
+       17,
+       "    for (int a = 0; a < 5; a++)",
+       ""
+      ],
+      [
+       18,
+       "        for (int b = a + 1; b < 5; b++)",
+       ""
+      ],
+      [
+       19,
+       "            if (rang(s[p[a]]) > rang(s[p[b]])) c++;",
+       "O inversiune: două litere în ordinea greșită."
+      ],
+      [
+       20,
+       "    return c;",
+       ""
+      ],
+      [
+       21,
+       "}",
+       ""
+      ],
+      [
+       22,
+       "",
+       ""
+      ],
+      [
+       23,
+       "int main() {",
+       ""
+      ],
+      [
+       24,
+       "    int T;",
+       ""
+      ],
+      [
+       25,
+       "    fin >> T;",
+       ""
+      ],
+      [
+       26,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       27,
+       "        string s;",
+       ""
+      ],
+      [
+       28,
+       "        fin >> s;",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Încercăm toate alegerile: câte o apariție din fiecare literă. Cu cel mult 10 apariții pe literă, sunt cel mult $10^5$ alegeri.",
+     "randuri": [
+      [
+       29,
+       "        vector<int> poz[5];",
+       ""
+      ],
+      [
+       30,
+       "        for (int k = 0; k < (int)s.size(); k++) {",
+       ""
+      ],
+      [
+       31,
+       "            int r = (int)W.find(s[k]);",
+       ""
+      ],
+      [
+       32,
+       "            if (r != (int)string::npos) poz[r].push_back(k);",
+       ""
+      ],
+      [
+       33,
+       "        }",
+       ""
+      ],
+      [
+       34,
+       "        long long best = -1;",
+       ""
+      ],
+      [
+       35,
+       "        for (int a : poz[0]) for (int b : poz[1]) for (int c : poz[2]) for (int d : poz[3]) for (int e : poz[4]) {",
+       ""
+      ],
+      [
+       36,
+       "            int p[5] = {a, b, c, d, e};",
+       ""
+      ],
+      [
+       37,
+       "            sort(p, p + 5);",
+       "Funcția `cost` vrea pozițiile în ordine."
+      ],
+      [
+       38,
+       "            long long v = cost(s, p);",
+       ""
+      ],
+      [
+       39,
+       "            if (best < 0 || v < best) best = v;",
+       ""
+      ],
+      [
+       40,
+       "        }",
+       ""
+      ],
+      [
+       41,
+       "        fout << best << '\\n';",
+       ""
+      ],
+      [
+       42,
+       "    }",
+       ""
+      ],
+      [
+       43,
+       "    return 0;",
+       ""
+      ],
+      [
+       44,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 44,
+   "trecute": 15,
+   "oprita": "timp depășit pe 6 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "bingo_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <fstream>\n#include <string>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"bingo.in\");\nofstream fout(\"bingo.out\");\n\nconst string W = \"bingo\";\n\nint rang(char c) { return (int)W.find(c); }\n\nlong long cost(const string &s, int *p) {\n    long long c = 0;\n    for (int k = 0; k < 5; k++) c += abs(p[k] - (p[2] + k - 2));\n    for (int a = 0; a < 5; a++)\n        for (int b = a + 1; b < 5; b++)\n            if (rang(s[p[a]]) > rang(s[p[b]])) c++;\n    return c;\n}\n\nint main() {\n    int T;\n    fin >> T;\n    for (int t = 0; t < T; t++) {\n        string s;\n        fin >> s;\n        int L = s.size();\n        vector<vector<int>> st(5, vector<int>(L, -1)), dr(5, vector<int>(L + 1, -1));\n        for (int r = 0; r < 5; r++) {\n            int last = -1;\n            for (int k = 0; k < L; k++) { st[r][k] = last; if (s[k] == W[r]) last = k; }\n            last = -1;\n            for (int k = L - 1; k >= 0; k--) { dr[r][k] = last; if (s[k] == W[r]) last = k; }\n        }\n        int ord[5] = {0, 1, 2, 3, 4};\n        long long best = -1;\n        do {\n            for (int m = 0; m < L; m++) {\n                if (s[m] != W[ord[2]]) continue;\n                int p[5];\n                p[2] = m;\n                p[1] = st[ord[1]][p[2]]; if (p[1] < 0) continue;\n                p[0] = st[ord[0]][p[1]]; if (p[0] < 0) continue;\n                p[3] = dr[ord[3]][p[2]]; if (p[3] < 0) continue;\n                p[4] = dr[ord[4]][p[3]]; if (p[4] < 0) continue;\n                long long v = cost(s, p);\n                if (best < 0 || v < best) best = v;\n            }\n        } while (next_permutation(ord, ord + 5));\n        fout << best << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă: 120 de ordini, iar pentru fiecare, toate aparițiile literei din mijloc, cu vecinii cei mai apropiați.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "#include <vector>",
+       ""
+      ],
+      [
+       4,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "ifstream fin(\"bingo.in\");",
+       ""
+      ],
+      [
+       8,
+       "ofstream fout(\"bingo.out\");",
+       ""
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "const string W = \"bingo\";",
+       ""
+      ],
+      [
+       11,
+       "",
+       ""
+      ],
+      [
+       12,
+       "int rang(char c) { return (int)W.find(c); }",
+       "Locul literei în „bingo”: b = 0, i = 1, …, o = 4."
+      ],
+      [
+       13,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Costul pentru cinci poziții alese $p_0 < p_1 < dots < p_4$ (câte una din fiecare literă). Întâi le aducem una lângă alta, fără să le schimbăm ordinea: litera din mijloc stă pe loc, iar celelalte vin pe pozițiile $p_2 - 2, p_2 - 1, p_2 + 1, p_2 + 2$. Fiecare pas al unei litere spre țintă e o interschimbare cu un caracter străin. Apoi le rearanjăm între ele: atâtea interschimbări câte inversiuni are ordinea lor față de „bingo”.",
+     "randuri": [
+      [
+       14,
+       "long long cost(const string &s, int *p) {",
+       ""
+      ],
+      [
+       15,
+       "    long long c = 0;",
+       ""
+      ],
+      [
+       16,
+       "    for (int k = 0; k < 5; k++) c += abs(p[k] - (p[2] + k - 2));",
+       "Distanța până la poziția țintă."
+      ],
+      [
+       17,
+       "    for (int a = 0; a < 5; a++)",
+       ""
+      ],
+      [
+       18,
+       "        for (int b = a + 1; b < 5; b++)",
+       ""
+      ],
+      [
+       19,
+       "            if (rang(s[p[a]]) > rang(s[p[b]])) c++;",
+       "O inversiune: două litere în ordinea greșită."
+      ],
+      [
+       20,
+       "    return c;",
+       ""
+      ],
+      [
+       21,
+       "}",
+       ""
+      ],
+      [
+       22,
+       "",
+       ""
+      ],
+      [
+       23,
+       "int main() {",
+       ""
+      ],
+      [
+       24,
+       "    int T;",
+       ""
+      ],
+      [
+       25,
+       "    fin >> T;",
+       ""
+      ],
+      [
+       26,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       27,
+       "        string s;",
+       ""
+      ],
+      [
+       28,
+       "        fin >> s;",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Pentru o ordine fixată a literelor (una din cele $5! = 120$ permutări ale lui „bingo”) și o apariție fixată a literei din mijloc, cele mai bune alegeri pentru celelalte sunt cele mai apropiate: a doua literă, prima ei apariție la stânga literei din mijloc; prima literă, prima apariție la stânga celei de-a doua; la fel spre dreapta. Încercăm toate ordinile și toate aparițiile literei din mijloc.",
+     "randuri": [
+      [
+       29,
+       "        int L = s.size();",
+       ""
+      ],
+      [
+       30,
+       "        vector<vector<int>> st(5, vector<int>(L, -1)), dr(5, vector<int>(L + 1, -1));",
+       "`st[r][k]` = ultima apariție a literei $r$ la stânga lui $k$ (strict); `dr[r][k]` = prima la dreapta (strict)."
+      ],
+      [
+       31,
+       "        for (int r = 0; r < 5; r++) {",
+       ""
+      ],
+      [
+       32,
+       "            int last = -1;",
+       ""
+      ],
+      [
+       33,
+       "            for (int k = 0; k < L; k++) { st[r][k] = last; if (s[k] == W[r]) last = k; }",
+       ""
+      ],
+      [
+       34,
+       "            last = -1;",
+       ""
+      ],
+      [
+       35,
+       "            for (int k = L - 1; k >= 0; k--) { dr[r][k] = last; if (s[k] == W[r]) last = k; }",
+       ""
+      ],
+      [
+       36,
+       "        }",
+       ""
+      ],
+      [
+       37,
+       "        int ord[5] = {0, 1, 2, 3, 4};",
+       "Ordinea literelor (ranguri în „bingo”), de la stânga la dreapta."
+      ],
+      [
+       38,
+       "        long long best = -1;",
+       ""
+      ],
+      [
+       39,
+       "        do {",
+       ""
+      ],
+      [
+       40,
+       "            for (int m = 0; m < L; m++) {",
+       ""
+      ],
+      [
+       41,
+       "                if (s[m] != W[ord[2]]) continue;",
+       "O apariție a literei din mijloc."
+      ],
+      [
+       42,
+       "                int p[5];",
+       ""
+      ],
+      [
+       43,
+       "                p[2] = m;",
+       ""
+      ],
+      [
+       44,
+       "                p[1] = st[ord[1]][p[2]]; if (p[1] < 0) continue;",
+       "Cea mai apropiată spre stânga."
+      ],
+      [
+       45,
+       "                p[0] = st[ord[0]][p[1]]; if (p[0] < 0) continue;",
+       ""
+      ],
+      [
+       46,
+       "                p[3] = dr[ord[3]][p[2]]; if (p[3] < 0) continue;",
+       "Cea mai apropiată spre dreapta."
+      ],
+      [
+       47,
+       "                p[4] = dr[ord[4]][p[3]]; if (p[4] < 0) continue;",
+       ""
+      ],
+      [
+       48,
+       "                long long v = cost(s, p);",
+       ""
+      ],
+      [
+       49,
+       "                if (best < 0 || v < best) best = v;",
+       ""
+      ],
+      [
+       50,
+       "            }",
+       ""
+      ],
+      [
+       51,
+       "        } while (next_permutation(ord, ord + 5));",
+       ""
+      ],
+      [
+       52,
+       "        fout << best << '\\n';",
+       ""
+      ],
+      [
+       53,
+       "    }",
+       ""
+      ],
+      [
+       54,
+       "    return 0;",
+       ""
+      ],
+      [
+       55,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 55,
+   "trecute": 21,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s17",
+  "s38",
+  "s49",
+  "s100"
+ ],
+ "teste": 21,
+ "teste_app": 20,
+ "enunt": "Fie #mi(\"S\") un șir de caractere de lungime #mi(\"N\") indexat de la 1. Pe un astfel de șir se definește  operația #raw(\"swap\"): se alege un indice #mi(\"i\") (#mi(\"1 \\\\leq i < N\")) și se interschimbă caracterele #mi(\"S[i]\") și #mi(\"S[i+1]\").\n\nNumărul norocos corespunzător unui șir #mi(\"S\") este egal cu numărul minim de operații #raw(\"swap\") ce trebuie efectuate succesiv pentru a obține cel puțin o subsecvență #raw(\"bingo\") în șirul #mi(\"S\"). Dacă subsecvența #raw(\"bingo\") apare în șirul inițial, numărul norocos este egal cu #mi(\"0\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nSe dă un număr natural #mi(\"T\") și #mi(\"T\") șiruri de caractere. Să se determine pentru fiecare șir dat #mi(\"S_i\") (#mi(\"1 \\\\leq i \\\\leq T\")), numărul său norocos. \n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"bingo.in\") conține pe prima linie un număr natural nenul #mi(\"T\"). Următoarele #mi(\"T\") linii conțin fiecare câte un șir de caractere format doar din litere mici ale alfabetului englez.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"bingo.out\") conține numerele norocoase determinate pentru fiecare dintre cele #mi(\"T\") șiruri date. Acestea se vor afișa fiecare pe câte un rând, în ordinea în care șirurile sunt date în fișierul de intrare.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\leq T \\\\leq 10 \\\\ 000\");\n- #mi(\"\\\\sum_{i=1}^{T}|S_i| \\\\leq 100 \\\\ 000\"), unde se notează cu #mi(\"|S|\") numărul de caractere din șirul #mi(\"S\");\n- O subsecvență de lungime #mi(\"L\") a unui șir de caractere #mi(\"S\") reprezintă o succesiune de #mi(\"L\") caractere aflate pe poziții consecutive în șirul #mi(\"S\").\n- Se garantează că fiecare șir citit conține cel puțin o dată fiecare caracter din mulțimea #mi(\"\\\\{b,i,n,g,o\\\\}\");\n\n#tabel(columns: 5, [\\#], [Punctaj], [Restricții], [], [], [1], [17], [\\$], [S\\_i], [\\= 5\\$], [2], [21], [fiecare caracter din #mi(\"\\\\{b,i,n,g,o\\\\}\") apare exact o dată], [], [], [3], [11], [#mi(\"T \\\\leq 10\"), fiecare caracter din #mi(\"\\\\{b,i,n,g,o\\\\}\") apare de cel mult 10 ori], [], [], [4], [51], [fără restricții suplimentare], [], [])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplu])\n\n\n\n#fisier(\"bingo.in\", \"8\\nnbbigo\\nibhpnogg\\nbihhhhhhhhngo\\nnbxgyoi\\nuobsioboisinosaogvnibn\\nhgibaisianiaosanbviaobi\\nybingo\\nbtgpntoipipqiamytoghoi\")\n\n#fisier(\"bingo.out\", \"3\\n6\\n16\\n8\\n7\\n14\\n0\\n9\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nNumărul norocos al primului șir citit este #mi(\"3\"), iar o succesiune posibilă de operații este: #mi(\"nbbigo \\\\xrightarrow{} bnbigo \\\\xrightarrow{} bbnigo \\\\xrightarrow{} bbingo\").\n",
+ "per_subtask": {
+  "1": 4,
+  "2": 5,
+  "3": 4,
+  "4": 8
+ }
+}

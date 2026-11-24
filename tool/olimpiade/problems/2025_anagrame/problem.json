@@ -1,0 +1,23 @@
+{
+  "id": "3015", "an": 2025, "clasa": "X", "nr": 3, "titlu": "Anagrame", "fisier": "anagrame",
+  "timp": "1 s", "memorie": "256 MB", "autor": "Daniela Lica", "dificultate": "medie", "tl": 1.2, "fire": 2,
+  "indiciu": "Șirul suport e determinat de cele 26 de numere range(ℓ) = ultima − prima apariție a lui ℓ în [x, y]. Ține pentru fiecare literă mulțimea pozițiilor ei (set) și află prima și ultima apariție cu lower_bound. Numărul de anagrame este Nr! / (n₁! · n₂! · … · n₂₆!), iar împărțirea modulo un prim se face cu inversul modular.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 8, "text": "$C = 1$, $N \\le 10\\,000$, fără actualizări, toate literele lui $A$ identice"},
+    {"nr": 2, "puncte": 16, "text": "$C = 1$, $N, M \\le 500$"},
+    {"nr": 3, "puncte": 24, "text": "$C = 1$, $N \\le 10\\,000$, fără actualizări"},
+    {"nr": 4, "puncte": 12, "text": "$C = 1$"},
+    {"nr": 5, "puncte": 8, "text": "$C = 2$, $N \\le 10\\,000$, fără actualizări, toate literele identice"},
+    {"nr": 6, "puncte": 12, "text": "$C = 2$, $y - x \\le 5$, $M \\le 50$, $N \\le 10\\,000$"},
+    {"nr": 7, "puncte": 8, "text": "$C = 2$, $N \\le 10\\,000$, doar literele `a` și `b`"},
+    {"nr": 8, "puncte": 12, "text": "$C = 2$"}
+  ],
+  "surse": [
+    {"nume": "s24", "fisier": "anagrame_24.cpp", "puncte": 24, "subtaskuri": [1, 2]},
+    {"nume": "s48", "fisier": "anagrame_48.cpp", "puncte": 48, "subtaskuri": [1, 2, 3]},
+    {"nume": "s60", "fisier": "anagrame_60.cpp", "puncte": 60, "subtaskuri": [1, 2, 3, 4]},
+    {"nume": "s80", "fisier": "anagrame_80.cpp", "puncte": 80, "subtaskuri": [1, 2, 3, 4, 5, 6]},
+    {"nume": "s100", "fisier": "anagrame_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6, 7, 8]}
+  ],
+  "oficiala": "s100"
+}

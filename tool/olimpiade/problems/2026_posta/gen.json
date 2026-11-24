@@ -1,0 +1,568 @@
+{
+ "titlu": "Poșta",
+ "titlu_doc": "Poșta · OJI 2026 · rezolvare pe puncte",
+ "antet": "Poșta · OJI 2026 · clasa a IX-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2026",
+ "subtitlu": "Clasa a IX-a · problema 1 · rezolvată pe puncte, linie cu linie",
+ "fisier": "posta",
+ "timp": "0,1 s",
+ "memorie": "128 MB",
+ "autor": "Alexandru Ioniță",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 65,
+   "text": "#mi(\"2 \\\\le n \\\\le 200\") și #mi(\"1 \\\\le a_i \\\\le 5\\\\,000\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 10,
+   "text": "#mi(\"2 \\\\le n \\\\le 10^4\") și #mi(\"1 \\\\le a_i \\\\le 10^9\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 25,
+   "text": "fără restricții suplimentare (#mi(\"n \\\\le 10^5\"), #mi(\"a_i \\\\le 10^{18}\"))"
+  }
+ ],
+ "surse": {
+  "s65": {
+   "nume": "s65",
+   "fisier": "posta_65.cpp",
+   "puncte": 65,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"posta.in\");\nofstream fout(\"posta.out\");\n\nint n;\nlong long a[100005];\n\nint main() {\n    fin >> n;\n    for (int i = 1; i <= n; i++)\n        fin >> a[i];\n    long long k;\n    if (a[1] == 1)\n        k = a[2] - 1;\n    else\n        k = a[1] - 1;\n    for (long long x = k; x >= 1; x--) {\n        bool bun = true;\n        for (int i = 1; i <= n && bun; i++)\n            if ((a[i] - 1) % x != 0)\n                bun = false;\n        if (bun) {\n            fout << x;\n            return 0;\n        }\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Citim casele într-un vector, pentru că fiecare valoare a lui $x$ încercată le verifică pe toate din nou.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       "`ifstream` și `ofstream`: la OJI se citește din fișier, nu de la tastatură."
+      ],
+      [
+       2,
+       "using namespace std;",
+       "Ca să scriem `ifstream` în loc de `std::ifstream`."
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"posta.in\");",
+       "Fișierul de intrare, deschis o dată, global."
+      ],
+      [
+       5,
+       "ofstream fout(\"posta.out\");",
+       "Fișierul în care scriem răspunsul."
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int n;",
+       "Câte case au colete."
+      ],
+      [
+       8,
+       "long long a[100005];",
+       "Numerele caselor. `long long`: în enunț ajung la $10^18$, iar `int` ține doar până la $approx 2 dot 10^9$."
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "int main() {",
+       ""
+      ],
+      [
+       11,
+       "    fin >> n;",
+       "Prima linie: $n$."
+      ],
+      [
+       12,
+       "    for (int i = 1; i <= n; i++)",
+       "A doua linie: cele $n$ numere, în ordine crescătoare."
+      ],
+      [
+       13,
+       "        fin >> a[i];",
+       "Le punem pe pozițiile $1..n$, ca în enunț."
+      ]
+     ]
+    },
+    {
+     "text": "Cel mai mare $x$ posibil. Casa $a$ e vizitată când $a - 1$ e un multiplu de $x$ ($0$, $x$, $2x$, …). Un multiplu *nenul* al lui $x$ e cel puțin $x$, deci $x <= a - 1$ pentru orice casă $a > 1$. Luăm cea mai mică diferență nenulă: $a_1 - 1$, sau $a_2 - 1$ dacă $a_1 = 1$ (casa $1$ e vizitată mereu, nu ne spune nimic).",
+     "randuri": [
+      [
+       14,
+       "    long long k;",
+       "Limita de sus pentru $x$."
+      ],
+      [
+       15,
+       "    if (a[1] == 1)",
+       "Casa 1 nu impune nimic: $1 - 1 = 0$ e multiplu al oricărui $x$."
+      ],
+      [
+       16,
+       "        k = a[2] - 1;",
+       "Șirul e strict crescător și $n >= 2$, deci $a_2 >= 2$ și $k >= 1$."
+      ],
+      [
+       17,
+       "    else",
+       ""
+      ],
+      [
+       18,
+       "        k = a[1] - 1;",
+       "Altfel, cea mai mică casă dă cea mai mică diferență."
+      ]
+     ]
+    },
+    {
+     "text": "Încercăm valorile de la $k$ în jos. Prima care merge e cea mai mare, așa că ne putem opri imediat. $x = 1$ merge mereu (Algorel trece pe la toate casele), deci bucla se termină sigur.",
+     "randuri": [
+      [
+       19,
+       "    for (long long x = k; x >= 1; x--) {",
+       "Candidatul curent, de la cel mai mare la cel mai mic."
+      ],
+      [
+       20,
+       "        bool bun = true;",
+       "Presupunem că $x$ e bun, până găsim o casă ratată."
+      ],
+      [
+       21,
+       "        for (int i = 1; i <= n && bun; i++)",
+       "Verificăm fiecare casă; `&& bun` oprește căutarea la prima casă ratată."
+      ],
+      [
+       22,
+       "            if ((a[i] - 1) % x != 0)",
+       "Casa $a_i$ e vizitată doar dacă $a_i - 1$ se împarte exact la $x$."
+      ],
+      [
+       23,
+       "                bun = false;",
+       "Casa $a_i$ e ratată, $x$ nu e bun."
+      ],
+      [
+       24,
+       "        if (bun) {",
+       "Toate casele au fost vizitate."
+      ],
+      [
+       25,
+       "            fout << x;",
+       "E cel mai mare, pentru că am mers de sus în jos."
+      ],
+      [
+       26,
+       "            return 0;",
+       "Gata: nu mai încercăm valori mai mici."
+      ],
+      [
+       27,
+       "        }",
+       ""
+      ],
+      [
+       28,
+       "    }",
+       ""
+      ],
+      [
+       29,
+       "    return 0;",
+       ""
+      ],
+      [
+       30,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 30,
+   "trecute": 14,
+   "oprita": "timp depășit pe 7 teste"
+  },
+  "s75": {
+   "nume": "s75",
+   "fisier": "posta_75.cpp",
+   "puncte": 75,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"posta.in\");\nofstream fout(\"posta.out\");\n\nint n;\nlong long a[100005];\n\nbool bun(long long x) {\n    for (int i = 1; i <= n; i++)\n        if ((a[i] - 1) % x != 0)\n            return false;\n    return true;\n}\n\nint main() {\n    fin >> n;\n    for (int i = 1; i <= n; i++)\n        fin >> a[i];\n    long long k = (a[1] == 1) ? a[2] - 1 : a[1] - 1;\n    long long best = 1;\n    for (long long d = 1; d * d <= k; d++) {\n        if (k % d != 0) continue;\n        if (d > best && bun(d)) best = d;\n        long long e = k / d;\n        if (e > best && bun(e)) best = e;\n    }\n    fout << best;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Aceeași citire. Ideea nouă: $x$ trebuie să dividă $k$ (diferența aleasă mai jos), deci e de ajuns să încercăm divizorii lui $k$, care sunt puțini.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"posta.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"posta.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int n;",
+       ""
+      ],
+      [
+       8,
+       "long long a[100005];",
+       "Ca înainte: numerele pot trece de limita lui `int`."
+      ],
+      [
+       9,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "O funcție care spune dacă un $x$ dat vizitează toate casele. O apelăm de mai multe ori, așa că o scriem separat.",
+     "randuri": [
+      [
+       10,
+       "bool bun(long long x) {",
+       "Primește candidatul, întoarce `true` sau `false`."
+      ],
+      [
+       11,
+       "    for (int i = 1; i <= n; i++)",
+       "Toate casele, pe rând."
+      ],
+      [
+       12,
+       "        if ((a[i] - 1) % x != 0)",
+       "Casa $a_i$ e ratată…"
+      ],
+      [
+       13,
+       "            return false;",
+       "…deci $x$ nu e bun; ieșim imediat."
+      ],
+      [
+       14,
+       "    return true;",
+       "Nicio casă ratată."
+      ],
+      [
+       15,
+       "}",
+       ""
+      ],
+      [
+       16,
+       "",
+       ""
+      ],
+      [
+       17,
+       "int main() {",
+       ""
+      ],
+      [
+       18,
+       "    fin >> n;",
+       ""
+      ],
+      [
+       19,
+       "    for (int i = 1; i <= n; i++)",
+       ""
+      ],
+      [
+       20,
+       "        fin >> a[i];",
+       ""
+      ],
+      [
+       21,
+       "    long long k = (a[1] == 1) ? a[2] - 1 : a[1] - 1;",
+       "Aceeași diferență ca în soluția de 65 de puncte, scrisă cu operatorul `? :`."
+      ]
+     ]
+    },
+    {
+     "text": "Divizorii vin în perechi: dacă $d$ îl divide pe $k$, îl divide și $k / d$, iar unul din cei doi e cel mult $sqrt(k)$. Deci mergem cu $d$ doar până la $sqrt(k)$ și luăm fiecare pereche dintr-odată.",
+     "randuri": [
+      [
+       22,
+       "    long long best = 1;",
+       "Răspunsul găsit până acum. $1$ e mereu bun, deci pornim de la el."
+      ],
+      [
+       23,
+       "    for (long long d = 1; d * d <= k; d++) {",
+       "`d * d <= k` înseamnă $d <= sqrt(k)$, fără numere reale (`sqrt` cu `double` poate greși la numere mari)."
+      ],
+      [
+       24,
+       "        if (k % d != 0) continue;",
+       "$d$ nu e divizor, trecem mai departe."
+      ],
+      [
+       25,
+       "        if (d > best && bun(d)) best = d;",
+       "Divizorul mic. Îl verificăm doar dacă ar îmbunătăți răspunsul."
+      ],
+      [
+       26,
+       "        long long e = k / d;",
+       "Perechea lui $d$, divizorul mare."
+      ],
+      [
+       27,
+       "        if (e > best && bun(e)) best = e;",
+       "La fel pentru divizorul mare."
+      ],
+      [
+       28,
+       "    }",
+       ""
+      ],
+      [
+       29,
+       "    fout << best;",
+       "Cel mai mare divizor al lui $k$ care vizitează toate casele."
+      ],
+      [
+       30,
+       "    return 0;",
+       ""
+      ],
+      [
+       31,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 31,
+   "trecute": 16,
+   "oprita": "timp depășit pe 5 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "posta_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"posta.in\");\nofstream fout(\"posta.out\");\n\nlong long cmmdc(long long a, long long b) {\n    while (b != 0) {\n        long long r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n\nint main() {\n    int n;\n    fin >> n;\n    long long g = 0;\n    for (int i = 1; i <= n; i++) {\n        long long a;\n        fin >> a;\n        g = cmmdc(g, a - 1);\n    }\n    fout << g;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă nu mai ține minte casele: fiecare casă se citește, se folosește o dată și se uită.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"posta.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"posta.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Algoritmul lui Euclid: $\"cmmdc\"(a, b) = \"cmmdc\"(b, a mod b)$, până când al doilea număr devine $0$. Atunci primul e cmmdc-ul.",
+     "randuri": [
+      [
+       7,
+       "long long cmmdc(long long a, long long b) {",
+       "Numerele sunt până la $10^18$, deci `long long`."
+      ],
+      [
+       8,
+       "    while (b != 0) {",
+       "Cât timp mai avem ce împărți."
+      ],
+      [
+       9,
+       "        long long r = a % b;",
+       "Restul împărțirii."
+      ],
+      [
+       10,
+       "        a = b;",
+       "Perechea $(a, b)$ devine $(b, r)$…"
+      ],
+      [
+       11,
+       "        b = r;",
+       "…și are același cmmdc."
+      ],
+      [
+       12,
+       "    }",
+       ""
+      ],
+      [
+       13,
+       "    return a;",
+       "$\"cmmdc\"(a, 0) = a$."
+      ],
+      [
+       14,
+       "}",
+       ""
+      ],
+      [
+       15,
+       "",
+       ""
+      ],
+      [
+       16,
+       "int main() {",
+       ""
+      ],
+      [
+       17,
+       "    int n;",
+       ""
+      ],
+      [
+       18,
+       "    fin >> n;",
+       ""
+      ],
+      [
+       19,
+       "    long long g = 0;",
+       "cmmdc-ul diferențelor citite până acum. Pornim de la $0$, pentru că $\"cmmdc\"(0, v) = v$."
+      ],
+      [
+       20,
+       "    for (int i = 1; i <= n; i++) {",
+       "Câte o casă pe rând."
+      ],
+      [
+       21,
+       "        long long a;",
+       ""
+      ],
+      [
+       22,
+       "        fin >> a;",
+       "Numărul casei."
+      ],
+      [
+       23,
+       "        g = cmmdc(g, a - 1);",
+       "Adăugăm diferența ei față de casa $1$. Dacă $a = 1$, diferența e $0$ și $g$ nu se schimbă."
+      ],
+      [
+       24,
+       "    }",
+       ""
+      ],
+      [
+       25,
+       "    fout << g;",
+       "Cel mai mare $x$ care divide toate diferențele $a_i - 1$."
+      ],
+      [
+       26,
+       "    return 0;",
+       ""
+      ],
+      [
+       27,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 27,
+   "trecute": 21,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s65",
+  "s75",
+  "s100"
+ ],
+ "teste": 21,
+ "teste_app": 19,
+ "enunt": "Poștașul Algorel are de livrat colete la #mi(\"n\") case de pe Strada Progresiilor, la numerele cunoscute #mi(\"a_1, a_2, \\\\ldots, a_n\"). El are un algoritm propriu de vizitare a unor case de pe stradă, chiar dacă nu are pachete pentru toate acestea. La început Algorel alege un număr #mi(\"x\"), vizitează casa cu numărul #mi(\"1\"), iar apoi fiecare casă vizitată se află la un număr mai mare cu #mi(\"x\") decât numărul celei vizitate anterior. Cu alte cuvinte, el vizitează casele cu numerele: #mi(\"1, x + 1, 2 \\\\cdot x + 1, 3 \\\\cdot x + 1, \\\\ldots\") și așa mai departe. Casele cu toate celelalte numere rămân nevizitate.\n\nPentru că vrea să fie cât mai eficient, Algorel vrea să aleagă un număr natural #mi(\"x\") cât mai mare care să permită vizitarea tuturor caselor la care are de livrat colete.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nDeterminați cea mai mare valoare #mi(\"x\") astfel încât între casele vizitate de Algorel cu numerele #mi(\"1, x + 1, 2 \\\\cdot x + 1, 3 \\\\cdot x + 1, \\\\ldots\") să se regăsească toate cele #mi(\"n\") case la care are de livrat colete.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"posta.in\") conține pe prima linie numărul natural #mi(\"n\"), iar pe a doua linie, în ordine strict crescătoare, separate prin câte un spațiu, cele #mi(\"n\") numere ale caselor de vizitat #mi(\"a_1, a_2, \\\\ldots, a_n\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"posta.out\") conține numărul natural #mi(\"x\") determinat conform cerinței.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"2 \\\\le n \\\\le 10^5\");\n- #mi(\"1 \\\\le a_i \\\\le 10^{18}\") și #mi(\"a_i\") este număr natural;\n- #mi(\"a_i < a_{i+1}\") pentru orice #mi(\"i\"), #mi(\"1 \\\\le i \\\\le n - 1\").\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [65], [#mi(\"2 \\\\le n \\\\le 200\") și #mi(\"1 \\\\le a_i \\\\le 5 \\\\ 000\")], [2], [10], [#mi(\"2 \\\\le n \\\\le 10^4\") și #mi(\"1 \\\\le a_i \\\\le 10^9\")], [3], [25], [fără restricții suplimentare])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"posta.in\", \"5\\n5 9 17 29 101\")\n\n#fisier(\"posta.out\", \"4\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nDacă Algorel alege #mi(\"x = 4\"), atunci el vizitează casele cu numerele următoare, care includ pe toate cele #mi(\"5\") la care livrează colete: #mi(\"1, 5, 9, 13, 17, 21, 25, 29, \\\\ldots, 97, 101, 105, \\\\ldots\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n#fisier(\"posta.in\", \"2\\n7 16\")\n\n#fisier(\"posta.out\", \"3\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nDacă Algorel alege #mi(\"x = 3\"), atunci el vizitează casele următoare, care includ pe cele două la care livrează colete: #mi(\"1, 4, 7, 10, 13, 16, 19, \\\\ldots\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 3])\n\n\n#fisier(\"posta.in\", \"3\\n1 5 6\")\n\n#fisier(\"posta.out\", \"1\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nAlgorel trebuie să parcurgă toate casele: #mi(\"1, 2, 3, 4, 5, 6, 7, \\\\ldots\").\n",
+ "per_subtask": {
+  "1": 14,
+  "2": 2,
+  "3": 5
+ }
+}

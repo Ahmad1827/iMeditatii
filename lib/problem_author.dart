@@ -17,6 +17,7 @@ const String siteAuthor = 'Ahmad';
   // not "Exercițiu de antrenament (nu e dintr-o variantă BAC)", which is the site's own
   final source = '${problem['sursa'] ?? ''}'.trim().toLowerCase();
   final fromPaper = grade == 'AcadNet' ||
+      grade == 'Olimpiade' ||
       category.contains('olimpiad') ||
       RegExp(r'^(bac|acadnet|oji|oni|olimpiad|simulare|model)\b').hasMatch(source);
   return (fromPaper ? 'Adăugată de' : 'Creată de', siteAuthor);

@@ -1,0 +1,17 @@
+{
+  "id": "3022", "an": 2024, "clasa": "X", "nr": 1, "titlu": "Aprogressive", "fisier": "aprogressive",
+  "timp": "0,5 s", "memorie": "128 MB", "autor": "Eugen Nodea", "dificultate": "medie", "tl": 1.0,
+  "indiciu": "Un șir se poate rearanja în progresie aritmetică exact când, sortat, are toate diferențele dintre vecini egale. Pentru cerința 3 scrie o funcție recursivă care primește colțurile; sumele pe linii ale unei submatrice le iei din sume parțiale pe fiecare linie.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 20, "text": "$c = 1$"},
+    {"nr": 2, "puncte": 25, "text": "$c = 2$"},
+    {"nr": 3, "puncte": 25, "text": "$c = 3$ și $n, m \\le 512$"},
+    {"nr": 4, "puncte": 30, "text": "$c = 3$"}
+  ],
+  "surse": [
+    {"nume": "s20", "fisier": "aprogressive_20.cpp", "puncte": 20, "subtaskuri": [1]},
+    {"nume": "s45", "fisier": "aprogressive_45.cpp", "puncte": 45, "subtaskuri": [1, 2]},
+    {"nume": "s100", "fisier": "aprogressive_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4]}
+  ],
+  "oficiala": "s100"
+}

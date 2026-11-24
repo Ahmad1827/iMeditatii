@@ -1,0 +1,1195 @@
+{
+ "titlu": "Turcane",
+ "titlu_doc": "Turcane · OJI 2023 · rezolvare pe puncte",
+ "antet": "Turcane · OJI 2023 · clasele XI–XII",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2023",
+ "subtitlu": "Clasele XI–XII · problema 2 · rezolvată pe puncte, linie cu linie",
+ "fisier": "turcane",
+ "timp": "0,2 s",
+ "memorie": "256 MB",
+ "autor": "Mihai Bunget, Andrei-Costin Constantinescu",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 26,
+   "text": "#mi(\"C = 1\"), #mi(\"M = 1\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 15,
+   "text": "#mi(\"C = 1\"), #mi(\"M = 2\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 7,
+   "text": "#mi(\"C = 1\"), #mi(\"M = 3\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 7,
+   "text": "#mi(\"C = 1\"), #mi(\"M, N \\\\le 200\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 8,
+   "text": "#mi(\"C = 1\"), #mi(\"M, N \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 6,
+   "puncte": 11,
+   "text": "#mi(\"C = 2\"), #mi(\"M, N \\\\le 5\")"
+  },
+  {
+   "nr": 7,
+   "puncte": 12,
+   "text": "#mi(\"C = 2\"), #mi(\"M, N \\\\le 200\")"
+  },
+  {
+   "nr": 8,
+   "puncte": 14,
+   "text": "#mi(\"C = 2\"), #mi(\"M, N \\\\le 1\\\\,000\")"
+  }
+ ],
+ "surse": {
+  "s26": {
+   "nume": "s26",
+   "fisier": "turcane_26.cpp",
+   "puncte": 26,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <deque>\nusing namespace std;\n\nconst long long MOD = 1000000007;\nint C, M, N, P, Q, R;\n\nint main() {\n    FILE *in = fopen(\"turcane.in\", \"r\"), *out = fopen(\"turcane.out\", \"w\");\n    fscanf(in, \"%d %d %d %d %d %d\", &C, &M, &N, &P, &Q, &R);\n    if (C == 1 && M == 1) {\n        fprintf(out, \"%d\", N == 1 ? 0 : (N - 1 + P - 1) / P);\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "$C = 1$ și $M = 1$: o formulă.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <deque>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       7,
+       "int C, M, N, P, Q, R;",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int main() {",
+       ""
+      ],
+      [
+       10,
+       "    FILE *in = fopen(\"turcane.in\", \"r\"), *out = fopen(\"turcane.out\", \"w\");",
+       ""
+      ],
+      [
+       11,
+       "    fscanf(in, \"%d %d %d %d %d %d\", &C, &M, &N, &P, &Q, &R);",
+       ""
+      ],
+      [
+       12,
+       "    if (C == 1 && M == 1) {",
+       "O singură linie: doar sărituri la dreapta, de cel mult $P$. Trebuie $ceil((N - 1) / P)$ sărituri."
+      ],
+      [
+       13,
+       "        fprintf(out, \"%d\", N == 1 ? 0 : (N - 1 + P - 1) / P);",
+       "Pentru $N = 1$ suntem deja la destinație (și $P = 0$)."
+      ],
+      [
+       14,
+       "        return 0;",
+       ""
+      ],
+      [
+       15,
+       "    }",
+       ""
+      ],
+      [
+       16,
+       "    return 0;",
+       ""
+      ],
+      [
+       17,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 17,
+   "trecute": 4,
+   "oprita": "răspuns greșit pe 23 teste"
+  },
+  "s55": {
+   "nume": "s55",
+   "fisier": "turcane_55.cpp",
+   "puncte": 55,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <deque>\nusing namespace std;\n\nconst long long MOD = 1000000007;\nint C, M, N, P, Q, R;\n\nint main() {\n    FILE *in = fopen(\"turcane.in\", \"r\"), *out = fopen(\"turcane.out\", \"w\");\n    fscanf(in, \"%d %d %d %d %d %d\", &C, &M, &N, &P, &Q, &R);\n    if (C == 1) {\n        const int INF = 1 << 29;\n        vector<vector<int>> d(M + 3, vector<int>(N + 3, INF));\n        d[1][1] = 0;\n        for (int i = 1; i <= M; i++)\n            for (int j = 1; j <= N; j++) {\n                if (d[i][j] == INF) continue;\n                int v = d[i][j] + 1;\n                for (int k = 1; k <= P && j + k <= N; k++) if (v < d[i][j + k]) d[i][j + k] = v;\n                for (int k = 1; k <= Q && i + k <= M; k++) if (v < d[i + k][j]) d[i + k][j] = v;\n                for (int k = 1; k <= R && i + k <= M && j + k <= N; k++) if (v < d[i + k][j + k]) d[i + k][j + k] = v;\n                if (i + 1 <= M && j + 2 <= N && v < d[i + 1][j + 2]) d[i + 1][j + 2] = v;\n                if (i + 2 <= M && j + 1 <= N && v < d[i + 2][j + 1]) d[i + 2][j + 1] = v;\n            }\n        fprintf(out, \"%d\", d[M][N]);\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1 cu programare dinamică directă (merge până la $M, N <= 200$, și pentru 2–3 linii).",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <deque>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       7,
+       "int C, M, N, P, Q, R;",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int main() {",
+       ""
+      ],
+      [
+       10,
+       "    FILE *in = fopen(\"turcane.in\", \"r\"), *out = fopen(\"turcane.out\", \"w\");",
+       ""
+      ],
+      [
+       11,
+       "    fscanf(in, \"%d %d %d %d %d %d\", &C, &M, &N, &P, &Q, &R);",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 1, programare dinamică: `d[i][j]` = numărul minim de sărituri până în $(i, j)$. Parcurgem celulele în ordine; dintr-o celulă $(i, j)$ încercăm toate săriturile și îmbunătățim celulele în care ajunge. Fiecare celulă face $O(P + Q + R)$ pași.",
+     "randuri": [
+      [
+       12,
+       "    if (C == 1) {",
+       ""
+      ],
+      [
+       13,
+       "        const int INF = 1 << 29;",
+       ""
+      ],
+      [
+       14,
+       "        vector<vector<int>> d(M + 3, vector<int>(N + 3, INF));",
+       ""
+      ],
+      [
+       15,
+       "        d[1][1] = 0;",
+       ""
+      ],
+      [
+       16,
+       "        for (int i = 1; i <= M; i++)",
+       ""
+      ],
+      [
+       17,
+       "            for (int j = 1; j <= N; j++) {",
+       ""
+      ],
+      [
+       18,
+       "                if (d[i][j] == INF) continue;",
+       ""
+      ],
+      [
+       19,
+       "                int v = d[i][j] + 1;",
+       ""
+      ],
+      [
+       20,
+       "                for (int k = 1; k <= P && j + k <= N; k++) if (v < d[i][j + k]) d[i][j + k] = v;",
+       "La dreapta."
+      ],
+      [
+       21,
+       "                for (int k = 1; k <= Q && i + k <= M; k++) if (v < d[i + k][j]) d[i + k][j] = v;",
+       "În jos."
+      ],
+      [
+       22,
+       "                for (int k = 1; k <= R && i + k <= M && j + k <= N; k++) if (v < d[i + k][j + k]) d[i + k][j + k] = v;",
+       "Pe diagonală."
+      ],
+      [
+       23,
+       "                if (i + 1 <= M && j + 2 <= N && v < d[i + 1][j + 2]) d[i + 1][j + 2] = v;",
+       "Calul: dreapta 2, jos 1."
+      ],
+      [
+       24,
+       "                if (i + 2 <= M && j + 1 <= N && v < d[i + 2][j + 1]) d[i + 2][j + 1] = v;",
+       "Calul: jos 2, dreapta 1."
+      ],
+      [
+       25,
+       "            }",
+       ""
+      ],
+      [
+       26,
+       "        fprintf(out, \"%d\", d[M][N]);",
+       ""
+      ],
+      [
+       27,
+       "        return 0;",
+       ""
+      ],
+      [
+       28,
+       "    }",
+       ""
+      ],
+      [
+       29,
+       "    return 0;",
+       ""
+      ],
+      [
+       30,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 30,
+   "trecute": 14,
+   "oprita": "timp depășit pe 2 teste, răspuns greșit pe 11 teste"
+  },
+  "s63": {
+   "nume": "s63",
+   "fisier": "turcane_63.cpp",
+   "puncte": 63,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <deque>\nusing namespace std;\n\nconst long long MOD = 1000000007;\nint C, M, N, P, Q, R;\n\nint main() {\n    FILE *in = fopen(\"turcane.in\", \"r\"), *out = fopen(\"turcane.out\", \"w\");\n    fscanf(in, \"%d %d %d %d %d %d\", &C, &M, &N, &P, &Q, &R);\n    if (C == 1) {\n        const int INF = 1 << 29;\n        vector<vector<int>> d(M + 1, vector<int>(N + 1, INF));\n        vector<deque<pair<int, int>>> col(N + 1), dia(M + N + 2);\n        for (int i = 1; i <= M; i++) {\n            deque<pair<int, int>> lin;\n            for (int j = 1; j <= N; j++) {\n                auto curata = [](deque<pair<int, int>> &q, int primul) { while (!q.empty() && q.front().first < primul) q.pop_front(); };\n                curata(lin, j - P); curata(col[j], i - Q); curata(dia[j - i + M], i - R);\n                int best = INF;\n                if (i == 1 && j == 1) best = -1;\n                if (!lin.empty()) best = min(best, lin.front().second);\n                if (!col[j].empty()) best = min(best, col[j].front().second);\n                if (!dia[j - i + M].empty()) best = min(best, dia[j - i + M].front().second);\n                if (i >= 2 && j >= 3) best = min(best, d[i - 1][j - 2]);\n                if (i >= 3 && j >= 2) best = min(best, d[i - 2][j - 1]);\n                d[i][j] = (best >= INF) ? INF : best + 1;\n                auto pune = [](deque<pair<int, int>> &q, int idx, int v) { while (!q.empty() && q.back().second >= v) q.pop_back(); q.push_back({idx, v}); };\n                if (P > 0) pune(lin, j, d[i][j]);\n                if (Q > 0) pune(col[j], i, d[i][j]);\n                if (R > 0) pune(dia[j - i + M], i, d[i][j]);\n            }\n        }\n        fprintf(out, \"%d\", d[M][N]);\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1 completă, cu cozi monotone.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <deque>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       7,
+       "int C, M, N, P, Q, R;",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int main() {",
+       ""
+      ],
+      [
+       10,
+       "    FILE *in = fopen(\"turcane.in\", \"r\"), *out = fopen(\"turcane.out\", \"w\");",
+       ""
+      ],
+      [
+       11,
+       "    fscanf(in, \"%d %d %d %d %d %d\", &C, &M, &N, &P, &Q, &R);",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 1 în $O(M N)$. Calculăm `d[i][j]` „trăgând” din celulele din care se ajunge aici: minimul pe ultimele $P$ celule din stânga, pe ultimele $Q$ de deasupra, pe ultimele $R$ de pe diagonală și pe cele două celule de cal. Minimul pe o fereastră care alunecă îl ține o coadă monotonă (deque): fiecare celulă intră și iese o singură dată.",
+     "randuri": [
+      [
+       12,
+       "    if (C == 1) {",
+       ""
+      ],
+      [
+       13,
+       "        const int INF = 1 << 29;",
+       ""
+      ],
+      [
+       14,
+       "        vector<vector<int>> d(M + 1, vector<int>(N + 1, INF));",
+       ""
+      ],
+      [
+       15,
+       "        vector<deque<pair<int, int>>> col(N + 1), dia(M + N + 2);",
+       "Cozi pe coloane și pe diagonale (diagonala $j - i + M$), cu perechi (indice, valoare)."
+      ],
+      [
+       16,
+       "        for (int i = 1; i <= M; i++) {",
+       ""
+      ],
+      [
+       17,
+       "            deque<pair<int, int>> lin;",
+       "Coada liniei curente."
+      ],
+      [
+       18,
+       "            for (int j = 1; j <= N; j++) {",
+       ""
+      ],
+      [
+       19,
+       "                auto curata = [](deque<pair<int, int>> &q, int primul) { while (!q.empty() && q.front().first < primul) q.pop_front(); };",
+       "Scoate din față celulele ieșite din fereastră."
+      ],
+      [
+       20,
+       "                curata(lin, j - P); curata(col[j], i - Q); curata(dia[j - i + M], i - R);",
+       ""
+      ],
+      [
+       21,
+       "                int best = INF;",
+       ""
+      ],
+      [
+       22,
+       "                if (i == 1 && j == 1) best = -1;",
+       "Startul: $d = 0$."
+      ],
+      [
+       23,
+       "                if (!lin.empty()) best = min(best, lin.front().second);",
+       "Cel mai mic din stânga, în fereastra de $P$."
+      ],
+      [
+       24,
+       "                if (!col[j].empty()) best = min(best, col[j].front().second);",
+       ""
+      ],
+      [
+       25,
+       "                if (!dia[j - i + M].empty()) best = min(best, dia[j - i + M].front().second);",
+       ""
+      ],
+      [
+       26,
+       "                if (i >= 2 && j >= 3) best = min(best, d[i - 1][j - 2]);",
+       "Din săritura calului."
+      ],
+      [
+       27,
+       "                if (i >= 3 && j >= 2) best = min(best, d[i - 2][j - 1]);",
+       ""
+      ],
+      [
+       28,
+       "                d[i][j] = (best >= INF) ? INF : best + 1;",
+       ""
+      ],
+      [
+       29,
+       "                auto pune = [](deque<pair<int, int>> &q, int idx, int v) { while (!q.empty() && q.back().second >= v) q.pop_back(); q.push_back({idx, v}); };",
+       "Coada rămâne crescătoare: cele mai mari din spate nu mai pot fi minimul."
+      ],
+      [
+       30,
+       "                if (P > 0) pune(lin, j, d[i][j]);",
+       ""
+      ],
+      [
+       31,
+       "                if (Q > 0) pune(col[j], i, d[i][j]);",
+       ""
+      ],
+      [
+       32,
+       "                if (R > 0) pune(dia[j - i + M], i, d[i][j]);",
+       ""
+      ],
+      [
+       33,
+       "            }",
+       ""
+      ],
+      [
+       34,
+       "        }",
+       ""
+      ],
+      [
+       35,
+       "        fprintf(out, \"%d\", d[M][N]);",
+       ""
+      ],
+      [
+       36,
+       "        return 0;",
+       ""
+      ],
+      [
+       37,
+       "    }",
+       ""
+      ],
+      [
+       38,
+       "    return 0;",
+       ""
+      ],
+      [
+       39,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 39,
+   "trecute": 16,
+   "oprita": "răspuns greșit pe 11 teste"
+  },
+  "s86": {
+   "nume": "s86",
+   "fisier": "turcane_86.cpp",
+   "puncte": 86,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <deque>\nusing namespace std;\n\nconst long long MOD = 1000000007;\nint C, M, N, P, Q, R;\n\nint main() {\n    FILE *in = fopen(\"turcane.in\", \"r\"), *out = fopen(\"turcane.out\", \"w\");\n    fscanf(in, \"%d %d %d %d %d %d\", &C, &M, &N, &P, &Q, &R);\n    if (C == 1) {\n        const int INF = 1 << 29;\n        vector<vector<int>> d(M + 1, vector<int>(N + 1, INF));\n        vector<deque<pair<int, int>>> col(N + 1), dia(M + N + 2);\n        for (int i = 1; i <= M; i++) {\n            deque<pair<int, int>> lin;\n            for (int j = 1; j <= N; j++) {\n                auto curata = [](deque<pair<int, int>> &q, int primul) { while (!q.empty() && q.front().first < primul) q.pop_front(); };\n                curata(lin, j - P); curata(col[j], i - Q); curata(dia[j - i + M], i - R);\n                int best = INF;\n                if (i == 1 && j == 1) best = -1;\n                if (!lin.empty()) best = min(best, lin.front().second);\n                if (!col[j].empty()) best = min(best, col[j].front().second);\n                if (!dia[j - i + M].empty()) best = min(best, dia[j - i + M].front().second);\n                if (i >= 2 && j >= 3) best = min(best, d[i - 1][j - 2]);\n                if (i >= 3 && j >= 2) best = min(best, d[i - 2][j - 1]);\n                d[i][j] = (best >= INF) ? INF : best + 1;\n                auto pune = [](deque<pair<int, int>> &q, int idx, int v) { while (!q.empty() && q.back().second >= v) q.pop_back(); q.push_back({idx, v}); };\n                if (P > 0) pune(lin, j, d[i][j]);\n                if (Q > 0) pune(col[j], i, d[i][j]);\n                if (R > 0) pune(dia[j - i + M], i, d[i][j]);\n            }\n        }\n        fprintf(out, \"%d\", d[M][N]);\n        return 0;\n    }\n    if (M <= 200 && N <= 200) {\n        vector<vector<long long>> w(M + 3, vector<long long>(N + 3, 0));\n        w[1][1] = 1;\n        for (int i = 1; i <= M; i++)\n            for (int j = 1; j <= N; j++) {\n                long long v = w[i][j];\n                if (!v) continue;\n                for (int k = 1; k <= P && j + k <= N; k++) w[i][j + k] = (w[i][j + k] + v) % MOD;\n                for (int k = 1; k <= Q && i + k <= M; k++) w[i + k][j] = (w[i + k][j] + v) % MOD;\n                for (int k = 1; k <= R && i + k <= M && j + k <= N; k++) w[i + k][j + k] = (w[i + k][j + k] + v) % MOD;\n                if (i + 1 <= M && j + 2 <= N) w[i + 1][j + 2] = (w[i + 1][j + 2] + v) % MOD;\n                if (i + 2 <= M && j + 1 <= N) w[i + 2][j + 1] = (w[i + 2][j + 1] + v) % MOD;\n            }\n        fprintf(out, \"%lld\", w[M][N]);\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1 completă, plus cerința 2 cu programare dinamică directă ($M, N <= 200$).",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <deque>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       7,
+       "int C, M, N, P, Q, R;",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int main() {",
+       ""
+      ],
+      [
+       10,
+       "    FILE *in = fopen(\"turcane.in\", \"r\"), *out = fopen(\"turcane.out\", \"w\");",
+       ""
+      ],
+      [
+       11,
+       "    fscanf(in, \"%d %d %d %d %d %d\", &C, &M, &N, &P, &Q, &R);",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 1 în $O(M N)$. Calculăm `d[i][j]` „trăgând” din celulele din care se ajunge aici: minimul pe ultimele $P$ celule din stânga, pe ultimele $Q$ de deasupra, pe ultimele $R$ de pe diagonală și pe cele două celule de cal. Minimul pe o fereastră care alunecă îl ține o coadă monotonă (deque): fiecare celulă intră și iese o singură dată.",
+     "randuri": [
+      [
+       12,
+       "    if (C == 1) {",
+       ""
+      ],
+      [
+       13,
+       "        const int INF = 1 << 29;",
+       ""
+      ],
+      [
+       14,
+       "        vector<vector<int>> d(M + 1, vector<int>(N + 1, INF));",
+       ""
+      ],
+      [
+       15,
+       "        vector<deque<pair<int, int>>> col(N + 1), dia(M + N + 2);",
+       "Cozi pe coloane și pe diagonale (diagonala $j - i + M$), cu perechi (indice, valoare)."
+      ],
+      [
+       16,
+       "        for (int i = 1; i <= M; i++) {",
+       ""
+      ],
+      [
+       17,
+       "            deque<pair<int, int>> lin;",
+       "Coada liniei curente."
+      ],
+      [
+       18,
+       "            for (int j = 1; j <= N; j++) {",
+       ""
+      ],
+      [
+       19,
+       "                auto curata = [](deque<pair<int, int>> &q, int primul) { while (!q.empty() && q.front().first < primul) q.pop_front(); };",
+       "Scoate din față celulele ieșite din fereastră."
+      ],
+      [
+       20,
+       "                curata(lin, j - P); curata(col[j], i - Q); curata(dia[j - i + M], i - R);",
+       ""
+      ],
+      [
+       21,
+       "                int best = INF;",
+       ""
+      ],
+      [
+       22,
+       "                if (i == 1 && j == 1) best = -1;",
+       "Startul: $d = 0$."
+      ],
+      [
+       23,
+       "                if (!lin.empty()) best = min(best, lin.front().second);",
+       "Cel mai mic din stânga, în fereastra de $P$."
+      ],
+      [
+       24,
+       "                if (!col[j].empty()) best = min(best, col[j].front().second);",
+       ""
+      ],
+      [
+       25,
+       "                if (!dia[j - i + M].empty()) best = min(best, dia[j - i + M].front().second);",
+       ""
+      ],
+      [
+       26,
+       "                if (i >= 2 && j >= 3) best = min(best, d[i - 1][j - 2]);",
+       "Din săritura calului."
+      ],
+      [
+       27,
+       "                if (i >= 3 && j >= 2) best = min(best, d[i - 2][j - 1]);",
+       ""
+      ],
+      [
+       28,
+       "                d[i][j] = (best >= INF) ? INF : best + 1;",
+       ""
+      ],
+      [
+       29,
+       "                auto pune = [](deque<pair<int, int>> &q, int idx, int v) { while (!q.empty() && q.back().second >= v) q.pop_back(); q.push_back({idx, v}); };",
+       "Coada rămâne crescătoare: cele mai mari din spate nu mai pot fi minimul."
+      ],
+      [
+       30,
+       "                if (P > 0) pune(lin, j, d[i][j]);",
+       ""
+      ],
+      [
+       31,
+       "                if (Q > 0) pune(col[j], i, d[i][j]);",
+       ""
+      ],
+      [
+       32,
+       "                if (R > 0) pune(dia[j - i + M], i, d[i][j]);",
+       ""
+      ],
+      [
+       33,
+       "            }",
+       ""
+      ],
+      [
+       34,
+       "        }",
+       ""
+      ],
+      [
+       35,
+       "        fprintf(out, \"%d\", d[M][N]);",
+       ""
+      ],
+      [
+       36,
+       "        return 0;",
+       ""
+      ],
+      [
+       37,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 2, programare dinamică: `w[i][j]` = numărul de moduri de a ajunge în $(i, j)$. Fiecare celulă își împinge valoarea în toate celulele în care poate sări: $O(M N (P + Q + R))$.",
+     "randuri": [
+      [
+       38,
+       "    if (M <= 200 && N <= 200) {",
+       ""
+      ],
+      [
+       39,
+       "        vector<vector<long long>> w(M + 3, vector<long long>(N + 3, 0));",
+       ""
+      ],
+      [
+       40,
+       "        w[1][1] = 1;",
+       ""
+      ],
+      [
+       41,
+       "        for (int i = 1; i <= M; i++)",
+       ""
+      ],
+      [
+       42,
+       "            for (int j = 1; j <= N; j++) {",
+       ""
+      ],
+      [
+       43,
+       "                long long v = w[i][j];",
+       ""
+      ],
+      [
+       44,
+       "                if (!v) continue;",
+       ""
+      ],
+      [
+       45,
+       "                for (int k = 1; k <= P && j + k <= N; k++) w[i][j + k] = (w[i][j + k] + v) % MOD;",
+       ""
+      ],
+      [
+       46,
+       "                for (int k = 1; k <= Q && i + k <= M; k++) w[i + k][j] = (w[i + k][j] + v) % MOD;",
+       ""
+      ],
+      [
+       47,
+       "                for (int k = 1; k <= R && i + k <= M && j + k <= N; k++) w[i + k][j + k] = (w[i + k][j + k] + v) % MOD;",
+       ""
+      ],
+      [
+       48,
+       "                if (i + 1 <= M && j + 2 <= N) w[i + 1][j + 2] = (w[i + 1][j + 2] + v) % MOD;",
+       ""
+      ],
+      [
+       49,
+       "                if (i + 2 <= M && j + 1 <= N) w[i + 2][j + 1] = (w[i + 2][j + 1] + v) % MOD;",
+       ""
+      ],
+      [
+       50,
+       "            }",
+       ""
+      ],
+      [
+       51,
+       "        fprintf(out, \"%lld\", w[M][N]);",
+       ""
+      ],
+      [
+       52,
+       "        return 0;",
+       ""
+      ],
+      [
+       53,
+       "    }",
+       ""
+      ],
+      [
+       54,
+       "    return 0;",
+       ""
+      ],
+      [
+       55,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 55,
+   "trecute": 23,
+   "oprita": "răspuns greșit pe 4 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "turcane_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <deque>\nusing namespace std;\n\nconst long long MOD = 1000000007;\nint C, M, N, P, Q, R;\n\nint main() {\n    FILE *in = fopen(\"turcane.in\", \"r\"), *out = fopen(\"turcane.out\", \"w\");\n    fscanf(in, \"%d %d %d %d %d %d\", &C, &M, &N, &P, &Q, &R);\n    if (C == 1) {\n        const int INF = 1 << 29;\n        vector<vector<int>> d(M + 1, vector<int>(N + 1, INF));\n        vector<deque<pair<int, int>>> col(N + 1), dia(M + N + 2);\n        for (int i = 1; i <= M; i++) {\n            deque<pair<int, int>> lin;\n            for (int j = 1; j <= N; j++) {\n                auto curata = [](deque<pair<int, int>> &q, int primul) { while (!q.empty() && q.front().first < primul) q.pop_front(); };\n                curata(lin, j - P); curata(col[j], i - Q); curata(dia[j - i + M], i - R);\n                int best = INF;\n                if (i == 1 && j == 1) best = -1;\n                if (!lin.empty()) best = min(best, lin.front().second);\n                if (!col[j].empty()) best = min(best, col[j].front().second);\n                if (!dia[j - i + M].empty()) best = min(best, dia[j - i + M].front().second);\n                if (i >= 2 && j >= 3) best = min(best, d[i - 1][j - 2]);\n                if (i >= 3 && j >= 2) best = min(best, d[i - 2][j - 1]);\n                d[i][j] = (best >= INF) ? INF : best + 1;\n                auto pune = [](deque<pair<int, int>> &q, int idx, int v) { while (!q.empty() && q.back().second >= v) q.pop_back(); q.push_back({idx, v}); };\n                if (P > 0) pune(lin, j, d[i][j]);\n                if (Q > 0) pune(col[j], i, d[i][j]);\n                if (R > 0) pune(dia[j - i + M], i, d[i][j]);\n            }\n        }\n        fprintf(out, \"%d\", d[M][N]);\n        return 0;\n    }\n    vector<vector<long long>> w(M + 1, vector<long long>(N + 1, 0)), L = w, K = w, D = w;\n    for (int i = 1; i <= M; i++)\n        for (int j = 1; j <= N; j++) {\n            long long v = (i == 1 && j == 1) ? 1 : 0;\n            if (P > 0) v += L[i][j - 1] - (j - 1 - P >= 1 ? L[i][j - 1 - P] : 0);\n            if (Q > 0) v += K[i - 1][j] - (i - 1 - Q >= 1 ? K[i - 1 - Q][j] : 0);\n            if (R > 0) v += D[i - 1][j - 1] - (i - 1 - R >= 1 && j - 1 - R >= 1 ? D[i - 1 - R][j - 1 - R] : 0);\n            if (i >= 2 && j >= 3) v += w[i - 1][j - 2];\n            if (i >= 3 && j >= 2) v += w[i - 2][j - 1];\n            w[i][j] = ((v % MOD) + MOD) % MOD;\n            L[i][j] = (L[i][j - 1] + w[i][j]) % MOD;\n            K[i][j] = (K[i - 1][j] + w[i][j]) % MOD;\n            D[i][j] = (D[i - 1][j - 1] + w[i][j]) % MOD;\n        }\n    fprintf(out, \"%lld\", w[M][N]);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă: cerința 1 cu cozi monotone, cerința 2 cu sume parțiale.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <deque>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       7,
+       "int C, M, N, P, Q, R;",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int main() {",
+       ""
+      ],
+      [
+       10,
+       "    FILE *in = fopen(\"turcane.in\", \"r\"), *out = fopen(\"turcane.out\", \"w\");",
+       ""
+      ],
+      [
+       11,
+       "    fscanf(in, \"%d %d %d %d %d %d\", &C, &M, &N, &P, &Q, &R);",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 1 în $O(M N)$. Calculăm `d[i][j]` „trăgând” din celulele din care se ajunge aici: minimul pe ultimele $P$ celule din stânga, pe ultimele $Q$ de deasupra, pe ultimele $R$ de pe diagonală și pe cele două celule de cal. Minimul pe o fereastră care alunecă îl ține o coadă monotonă (deque): fiecare celulă intră și iese o singură dată.",
+     "randuri": [
+      [
+       12,
+       "    if (C == 1) {",
+       ""
+      ],
+      [
+       13,
+       "        const int INF = 1 << 29;",
+       ""
+      ],
+      [
+       14,
+       "        vector<vector<int>> d(M + 1, vector<int>(N + 1, INF));",
+       ""
+      ],
+      [
+       15,
+       "        vector<deque<pair<int, int>>> col(N + 1), dia(M + N + 2);",
+       "Cozi pe coloane și pe diagonale (diagonala $j - i + M$), cu perechi (indice, valoare)."
+      ],
+      [
+       16,
+       "        for (int i = 1; i <= M; i++) {",
+       ""
+      ],
+      [
+       17,
+       "            deque<pair<int, int>> lin;",
+       "Coada liniei curente."
+      ],
+      [
+       18,
+       "            for (int j = 1; j <= N; j++) {",
+       ""
+      ],
+      [
+       19,
+       "                auto curata = [](deque<pair<int, int>> &q, int primul) { while (!q.empty() && q.front().first < primul) q.pop_front(); };",
+       "Scoate din față celulele ieșite din fereastră."
+      ],
+      [
+       20,
+       "                curata(lin, j - P); curata(col[j], i - Q); curata(dia[j - i + M], i - R);",
+       ""
+      ],
+      [
+       21,
+       "                int best = INF;",
+       ""
+      ],
+      [
+       22,
+       "                if (i == 1 && j == 1) best = -1;",
+       "Startul: $d = 0$."
+      ],
+      [
+       23,
+       "                if (!lin.empty()) best = min(best, lin.front().second);",
+       "Cel mai mic din stânga, în fereastra de $P$."
+      ],
+      [
+       24,
+       "                if (!col[j].empty()) best = min(best, col[j].front().second);",
+       ""
+      ],
+      [
+       25,
+       "                if (!dia[j - i + M].empty()) best = min(best, dia[j - i + M].front().second);",
+       ""
+      ],
+      [
+       26,
+       "                if (i >= 2 && j >= 3) best = min(best, d[i - 1][j - 2]);",
+       "Din săritura calului."
+      ],
+      [
+       27,
+       "                if (i >= 3 && j >= 2) best = min(best, d[i - 2][j - 1]);",
+       ""
+      ],
+      [
+       28,
+       "                d[i][j] = (best >= INF) ? INF : best + 1;",
+       ""
+      ],
+      [
+       29,
+       "                auto pune = [](deque<pair<int, int>> &q, int idx, int v) { while (!q.empty() && q.back().second >= v) q.pop_back(); q.push_back({idx, v}); };",
+       "Coada rămâne crescătoare: cele mai mari din spate nu mai pot fi minimul."
+      ],
+      [
+       30,
+       "                if (P > 0) pune(lin, j, d[i][j]);",
+       ""
+      ],
+      [
+       31,
+       "                if (Q > 0) pune(col[j], i, d[i][j]);",
+       ""
+      ],
+      [
+       32,
+       "                if (R > 0) pune(dia[j - i + M], i, d[i][j]);",
+       ""
+      ],
+      [
+       33,
+       "            }",
+       ""
+      ],
+      [
+       34,
+       "        }",
+       ""
+      ],
+      [
+       35,
+       "        fprintf(out, \"%d\", d[M][N]);",
+       ""
+      ],
+      [
+       36,
+       "        return 0;",
+       ""
+      ],
+      [
+       37,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 2 în $O(M N)$: `w[i][j]` = suma valorilor de pe ultimele $P$ celule din stânga, $Q$ de deasupra, $R$ de pe diagonală, plus celulele de cal. Sumele pe bucăți vin din sume parțiale pe linie (`L`), coloană (`K`) și diagonală (`D`): suma pe bucata $(a, b]$ e $S_b - S_a$.",
+     "randuri": [
+      [
+       38,
+       "    vector<vector<long long>> w(M + 1, vector<long long>(N + 1, 0)), L = w, K = w, D = w;",
+       ""
+      ],
+      [
+       39,
+       "    for (int i = 1; i <= M; i++)",
+       ""
+      ],
+      [
+       40,
+       "        for (int j = 1; j <= N; j++) {",
+       ""
+      ],
+      [
+       41,
+       "            long long v = (i == 1 && j == 1) ? 1 : 0;",
+       ""
+      ],
+      [
+       42,
+       "            if (P > 0) v += L[i][j - 1] - (j - 1 - P >= 1 ? L[i][j - 1 - P] : 0);",
+       "Celulele $(i, j - P), dots, (i, j - 1)$."
+      ],
+      [
+       43,
+       "            if (Q > 0) v += K[i - 1][j] - (i - 1 - Q >= 1 ? K[i - 1 - Q][j] : 0);",
+       ""
+      ],
+      [
+       44,
+       "            if (R > 0) v += D[i - 1][j - 1] - (i - 1 - R >= 1 && j - 1 - R >= 1 ? D[i - 1 - R][j - 1 - R] : 0);",
+       ""
+      ],
+      [
+       45,
+       "            if (i >= 2 && j >= 3) v += w[i - 1][j - 2];",
+       ""
+      ],
+      [
+       46,
+       "            if (i >= 3 && j >= 2) v += w[i - 2][j - 1];",
+       ""
+      ],
+      [
+       47,
+       "            w[i][j] = ((v % MOD) + MOD) % MOD;",
+       ""
+      ],
+      [
+       48,
+       "            L[i][j] = (L[i][j - 1] + w[i][j]) % MOD;",
+       "Sumele parțiale, actualizate cu celula nouă."
+      ],
+      [
+       49,
+       "            K[i][j] = (K[i - 1][j] + w[i][j]) % MOD;",
+       ""
+      ],
+      [
+       50,
+       "            D[i][j] = (D[i - 1][j - 1] + w[i][j]) % MOD;",
+       ""
+      ],
+      [
+       51,
+       "        }",
+       ""
+      ],
+      [
+       52,
+       "    fprintf(out, \"%lld\", w[M][N]);",
+       ""
+      ],
+      [
+       53,
+       "    return 0;",
+       ""
+      ],
+      [
+       54,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 54,
+   "trecute": 27,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s26",
+  "s55",
+  "s63",
+  "s86",
+  "s100"
+ ],
+ "teste": 27,
+ "teste_app": 27,
+ "enunt": "Pe un câmp asemănător cu o tablă de șah cu #mi(\"M\") linii și #mi(\"N\") coloane, o țurcană se află în pătrățelul de coordonate #mi(\"(1, 1)\") aflat în colțul din stânga\\-sus al tablei și vrea să ajungă în pătrățelul de coordonate #mi(\"(M, N)\") aflat în colțul din dreapta\\-jos al tablei. Ea poate efectua sărituri de lungime cel mult #mi(\"P\") la dreapta, de lungime cel mult #mi(\"Q\") în jos, de lungime cel mult #mi(\"R\") pe diagonală spre dreapta\\-jos, precum și săritura calului, adică două pătrățele la dreapta și unul în jos sau două în jos și unul la dreapta. Orice săritură trebuie să schimbe poziția țurcanei.\n\nSe dă un număr întreg #mi(\"C\").\n- Dacă #mi(\"C = 1\"), să se determine numărul minim de sărituri necesare pentru a ajunge în pătrățelul de coordonate #mi(\"(M, N)\").\n- Dacă #mi(\"C = 2\"), să se determine numărul de moduri în care poate să ajungă în pătrățelul de coordonate #mi(\"(M, N)\"), nu neapărat cu număr minim de sărituri.\n\nSe garantează că pentru datele de intrare există cel puțin un mod de a ajunge în pătrățelul #mi(\"(M, N)\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\nPe prima linie a fișierului de intrare se află numărul #mi(\"C\"), pe a doua linie numerele întregi #mi(\"M\") și #mi(\"N\"), iar pe a treia linie numerele întregi #mi(\"P\"), #mi(\"Q\") și #mi(\"R\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\nÎn fișierul de ieșire se va afișa, corespunzător valorii lui #mi(\"C\"), numărul cerut. Rezultatul se va afișa modulo #mi(\"1\\\\ 000\\\\ 000\\\\ 007\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n- #mi(\"1 \\\\leq M, N \\\\leq 1\\\\ 000\")\n- #mi(\"0 \\\\leq P \\\\leq N-1\")\n- #mi(\"0 \\\\leq Q \\\\leq M-1\")\n- #mi(\"0 \\\\leq R \\\\leq min(M-1, N-1)\")\n- Dacă #mi(\"P = 0\") nu poate sări la dreapta, dacă #mi(\"Q = 0\") nu poate sări în jos, iar dacă #mi(\"R = 0\") nu poate sări pe diagonală.\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [26], [#mi(\"C = 1\"), #mi(\"M = 1\")], [2], [15], [#mi(\"C = 1\"), #mi(\"M = 2\")], [3], [7], [#mi(\"C = 1\"), #mi(\"M = 3\")], [4], [7], [#mi(\"C = 1\"), #mi(\"M, N \\\\leq 200\")], [5], [8], [#mi(\"C = 1\"), #mi(\"M, N \\\\leq 1\\\\ 000\")], [6], [11], [#mi(\"C = 2\"), #mi(\"M, N \\\\leq 5\")], [7], [12], [#mi(\"C = 2\"), #mi(\"M, N \\\\leq 200\")], [8], [14], [#mi(\"C = 2\"), #mi(\"M, N \\\\leq 1\\\\ 000\")])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n#fisier(\"turcane.in\", \"1\\n4 3\\n2 3 1\")\n#fisier(\"turcane.out\", \"2\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n#fisier(\"turcane.in\", \"2\\n2 3\\n2 1 1\")\n#fisier(\"turcane.out\", \"8\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicații])\n\nNotăm cu #mi(\"O_i\") săritura la dreapta cu #mi(\"i\") pătrățele, cu #mi(\"V_i\") săritura în jos cu #mi(\"i\") pătrățele, cu #mi(\"D_i\") săritura pe diagonală cu #mi(\"i\") pătrățele, cu #mi(\"Cd\") săritura calului spre dreapta\\-jos și cu #mi(\"Cj\") săritura calului spre jos\\-dreapta.\n\nPentru primul exemplu, numărul minim de sărituri este #mi(\"2\"), și avem șase soluții: #mi(\"V_3 \\u2212 O_2\") sau #mi(\"Cd \\u2212 V_2\") sau #mi(\"Cj \\u2212 D_1\") sau #mi(\"O_2 \\u2212 V_3\") sau #mi(\"V_2 \\u2212 Cd\") sau #mi(\"D_1 \\u2212 Cj\").\n\n#align(center, image(\"/problems/2023_turcane/turcane1.png\", width: 45%))\n\nPentru al doilea exemplu, numărul soluțiilor distincte este #mi(\"8\"): #mi(\"O_1 \\u2212 O_1 \\u2212 V_1\") sau #mi(\"O_1 \\u2212 V_1 \\u2212 O_1\") sau #mi(\"O_1 \\u2212 D_1\") sau #mi(\"O_2 \\u2212 V_1\") sau #mi(\"D_1 \\u2212 O_1\") sau #mi(\"V_1 \\u2212 O_1 \\u2212 O_1\") sau #mi(\"V_1 \\u2212 O_2\") sau #mi(\"Cd\").\n\n#align(center, image(\"/problems/2023_turcane/turcane2.png\", width: 45%))\n",
+ "per_subtask": {
+  "1": 4,
+  "2": 4,
+  "3": 2,
+  "4": 3,
+  "5": 3,
+  "6": 4,
+  "7": 3,
+  "8": 4
+ }
+}

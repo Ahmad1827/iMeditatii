@@ -1,0 +1,2043 @@
+{
+ "titlu": "Anagrame",
+ "titlu_doc": "Anagrame · OJI 2025 · rezolvare pe puncte",
+ "antet": "Anagrame · OJI 2025 · clasa a X-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2025",
+ "subtitlu": "Clasa a X-a · problema 3 · rezolvată pe puncte, linie cu linie",
+ "fisier": "anagrame",
+ "timp": "1 s",
+ "memorie": "256 MB",
+ "autor": "Daniela Lica",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 8,
+   "text": "#mi(\"C = 1\"), #mi(\"N \\\\le 10\\\\,000\"), fără actualizări, toate literele lui #mi(\"A\") identice"
+  },
+  {
+   "nr": 2,
+   "puncte": 16,
+   "text": "#mi(\"C = 1\"), #mi(\"N, M \\\\le 500\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 24,
+   "text": "#mi(\"C = 1\"), #mi(\"N \\\\le 10\\\\,000\"), fără actualizări"
+  },
+  {
+   "nr": 4,
+   "puncte": 12,
+   "text": "#mi(\"C = 1\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 8,
+   "text": "#mi(\"C = 2\"), #mi(\"N \\\\le 10\\\\,000\"), fără actualizări, toate literele identice"
+  },
+  {
+   "nr": 6,
+   "puncte": 12,
+   "text": "#mi(\"C = 2\"), #mi(\"y - x \\\\le 5\"), #mi(\"M \\\\le 50\"), #mi(\"N \\\\le 10\\\\,000\")"
+  },
+  {
+   "nr": 7,
+   "puncte": 8,
+   "text": "#mi(\"C = 2\"), #mi(\"N \\\\le 10\\\\,000\"), doar literele #raw(\"a\") și #raw(\"b\")"
+  },
+  {
+   "nr": 8,
+   "puncte": 12,
+   "text": "#mi(\"C = 2\")"
+  }
+ ],
+ "surse": {
+  "s24": {
+   "nume": "s24",
+   "fisier": "anagrame_24.cpp",
+   "puncte": 24,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\n#include <string>\nusing namespace std;\n\nifstream fin(\"anagrame.in\");\nofstream fout(\"anagrame.out\");\n\nint C, N, M;\nstring A;\nlong long best[26];\nbool amBest = false;\n\nbool maiMic(long long *s, long long *t) {\n    for (int l = 0; l < 26; l++) {\n        if (s[l] == t[l]) continue;\n        long long *mult = s[l] > t[l] ? s : t, *putin = s[l] > t[l] ? t : s;\n        bool continua = false;\n        for (int k = l + 1; k < 26; k++) if (putin[k] > 0) continua = true;\n        bool multMaiMic = continua;\n        return (mult == s) == multMaiMic;\n    }\n    return false;\n}\n\nint main() {\n    fin >> C >> N >> M >> A;\n    A = \" \" + A;\n    bool identice = true;\n    for (int i = 2; i <= N; i++) if (A[i] != A[1]) identice = false;\n    for (int q = 0; q < M; q++) {\n        string a, b;\n        fin >> a >> b;\n        if (a[0] >= 'a' && a[0] <= 'z') { A[stoi(b)] = a[0]; continue; }\n        int x = stoi(a), y = stoi(b);\n        long long r[26] = {0};\n        if (identice && N > 500) {\n            r[A[1] - 'a'] = y - x;\n        } else {\n            int prima[26], ultima[26];\n            for (int l = 0; l < 26; l++) prima[l] = ultima[l] = -1;\n            for (int i = x; i <= y; i++) {\n                int l = A[i] - 'a';\n                if (prima[l] == -1) prima[l] = i;\n                ultima[l] = i;\n            }\n            for (int l = 0; l < 26; l++) if (prima[l] != -1) r[l] = ultima[l] - prima[l];\n        }\n        if (!amBest || maiMic(r, best)) {\n            for (int l = 0; l < 26; l++) best[l] = r[l];\n            amBest = true;\n        }\n    }\n    if (C == 1)\n        for (int l = 0; l < 26; l++) fout << string(best[l], 'a' + l);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1, direct: la fiecare generare calculăm cele 26 de valori $\"range\"$ parcurgând secvența, și păstrăm cel mai mic șir suport. Plus subtaskul 1, unde răspunsul e imediat.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"anagrame.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"anagrame.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int C, N, M;",
+       ""
+      ],
+      [
+       9,
+       "string A;",
+       ""
+      ],
+      [
+       10,
+       "long long best[26];",
+       "Șirul suport cel mai mic găsit, ca număr de apariții ale fiecărei litere."
+      ],
+      [
+       11,
+       "bool amBest = false;",
+       ""
+      ],
+      [
+       12,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Un șir suport e de forma `aa…abb…b…` (literele sortate), deci se descrie complet prin 26 de numere. Comparăm două astfel de șiruri literă cu literă: la prima literă $l$ unde diferă numerele, șirul cu mai multe litere $l$ e mai mic, *dacă* celălalt mai continuă cu o literă mai mare. Altfel celălalt e un prefix al lui, deci e mai mic.",
+     "randuri": [
+      [
+       13,
+       "bool maiMic(long long *s, long long *t) {",
+       "E șirul descris de `s` mai mic decât cel descris de `t`?"
+      ],
+      [
+       14,
+       "    for (int l = 0; l < 26; l++) {",
+       ""
+      ],
+      [
+       15,
+       "        if (s[l] == t[l]) continue;",
+       ""
+      ],
+      [
+       16,
+       "        long long *mult = s[l] > t[l] ? s : t, *putin = s[l] > t[l] ? t : s;",
+       "Cel cu mai multe $l$ și celălalt."
+      ],
+      [
+       17,
+       "        bool continua = false;",
+       "Are cel cu mai puține $l$ litere după $l$?"
+      ],
+      [
+       18,
+       "        for (int k = l + 1; k < 26; k++) if (putin[k] > 0) continua = true;",
+       ""
+      ],
+      [
+       19,
+       "        bool multMaiMic = continua;",
+       "Dacă `putin` continuă cu o literă $> l$, pe acea poziție `mult` are încă un $l$: `mult` e mai mic. Altfel `putin` e prefix: `putin` e mai mic."
+      ],
+      [
+       20,
+       "        return (mult == s) == multMaiMic;",
+       ""
+      ],
+      [
+       21,
+       "    }",
+       ""
+      ],
+      [
+       22,
+       "    return false;",
+       "Egale."
+      ],
+      [
+       23,
+       "}",
+       ""
+      ],
+      [
+       24,
+       "",
+       ""
+      ],
+      [
+       25,
+       "int main() {",
+       ""
+      ],
+      [
+       26,
+       "    fin >> C >> N >> M >> A;",
+       ""
+      ],
+      [
+       27,
+       "    A = \" \" + A;",
+       "Pozițiile de la 1, ca în enunț."
+      ],
+      [
+       28,
+       "    bool identice = true;",
+       ""
+      ],
+      [
+       29,
+       "    for (int i = 2; i <= N; i++) if (A[i] != A[1]) identice = false;",
+       ""
+      ],
+      [
+       30,
+       "    for (int q = 0; q < M; q++) {",
+       ""
+      ],
+      [
+       31,
+       "        string a, b;",
+       ""
+      ],
+      [
+       32,
+       "        fin >> a >> b;",
+       "O literă și un număr (actualizare), sau două numere (generare)."
+      ],
+      [
+       33,
+       "        if (a[0] >= 'a' && a[0] <= 'z') { A[stoi(b)] = a[0]; continue; }",
+       "Actualizare."
+      ],
+      [
+       34,
+       "        int x = stoi(a), y = stoi(b);",
+       ""
+      ],
+      [
+       35,
+       "        long long r[26] = {0};",
+       ""
+      ],
+      [
+       36,
+       "        if (identice && N > 500) {",
+       "Subtaskul 1: o singură literă, pe toate pozițiile: prima e $x$, ultima $y$."
+      ],
+      [
+       37,
+       "            r[A[1] - 'a'] = y - x;",
+       ""
+      ],
+      [
+       38,
+       "        } else {",
+       ""
+      ],
+      [
+       39,
+       "            int prima[26], ultima[26];",
+       ""
+      ],
+      [
+       40,
+       "            for (int l = 0; l < 26; l++) prima[l] = ultima[l] = -1;",
+       ""
+      ],
+      [
+       41,
+       "            for (int i = x; i <= y; i++) {",
+       "Prima și ultima apariție a fiecărei litere în $[x, y]$."
+      ],
+      [
+       42,
+       "                int l = A[i] - 'a';",
+       ""
+      ],
+      [
+       43,
+       "                if (prima[l] == -1) prima[l] = i;",
+       ""
+      ],
+      [
+       44,
+       "                ultima[l] = i;",
+       ""
+      ],
+      [
+       45,
+       "            }",
+       ""
+      ],
+      [
+       46,
+       "            for (int l = 0; l < 26; l++) if (prima[l] != -1) r[l] = ultima[l] - prima[l];",
+       ""
+      ],
+      [
+       47,
+       "        }",
+       ""
+      ],
+      [
+       48,
+       "        if (!amBest || maiMic(r, best)) {",
+       ""
+      ],
+      [
+       49,
+       "            for (int l = 0; l < 26; l++) best[l] = r[l];",
+       ""
+      ],
+      [
+       50,
+       "            amBest = true;",
+       ""
+      ],
+      [
+       51,
+       "        }",
+       ""
+      ],
+      [
+       52,
+       "    }",
+       ""
+      ],
+      [
+       53,
+       "    if (C == 1)",
+       ""
+      ],
+      [
+       54,
+       "        for (int l = 0; l < 26; l++) fout << string(best[l], 'a' + l);",
+       "Scriem șirul: fiecare literă de câte ori apare."
+      ],
+      [
+       55,
+       "    return 0;",
+       ""
+      ],
+      [
+       56,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 56,
+   "trecute": 12,
+   "oprita": "timp depășit pe 4 teste, răspuns greșit pe 11 teste"
+  },
+  "s48": {
+   "nume": "s48",
+   "fisier": "anagrame_48.cpp",
+   "puncte": 48,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\n#include <string>\n#include <set>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"anagrame.in\");\nofstream fout(\"anagrame.out\");\n\nint C, N, M;\nstring A;\nlong long best[26];\nbool amBest = false;\n\nbool maiMic(long long *s, long long *t) {\n    for (int l = 0; l < 26; l++) {\n        if (s[l] == t[l]) continue;\n        long long *mult = s[l] > t[l] ? s : t, *putin = s[l] > t[l] ? t : s;\n        bool continua = false;\n        for (int k = l + 1; k < 26; k++) if (putin[k] > 0) continua = true;\n        bool multMaiMic = continua;\n        return (mult == s) == multMaiMic;\n    }\n    return false;\n}\n\n\nint main() {\n    fin >> C >> N >> M >> A;\n    A = \" \" + A;\n    if (N <= 500) {\n        for (int q = 0; q < M; q++) {\n            string a, b;\n            fin >> a >> b;\n            if (a[0] >= 'a' && a[0] <= 'z') { A[stoi(b)] = a[0]; continue; }\n            int x = stoi(a), y = stoi(b), prima[26], ultima[26];\n            long long r[26] = {0};\n            for (int l = 0; l < 26; l++) prima[l] = ultima[l] = -1;\n            for (int i = x; i <= y; i++) {\n                int l = A[i] - 'a';\n                if (prima[l] == -1) prima[l] = i;\n                ultima[l] = i;\n            }\n            for (int l = 0; l < 26; l++) if (prima[l] != -1) r[l] = ultima[l] - prima[l];\n            if (!amBest || maiMic(r, best)) { for (int l = 0; l < 26; l++) best[l] = r[l]; amBest = true; }\n        }\n        for (int l = 0; l < 26; l++) fout << string(best[l], 'a' + l);\n        return 0;\n    }\n    vector<vector<int>> st(N + 2, vector<int>(26, N + 1)), dr(N + 2, vector<int>(26, 0));\n    for (int p = N; p >= 1; p--) {\n        st[p] = st[p + 1];\n        st[p][A[p] - 'a'] = p;\n    }\n    for (int p = 1; p <= N; p++) {\n        dr[p] = dr[p - 1];\n        dr[p][A[p] - 'a'] = p;\n    }\n    for (int q = 0; q < M; q++) {\n        string a, b;\n        fin >> a >> b;\n        if (a[0] >= 'a' && a[0] <= 'z') continue;\n        int x = stoi(a), y = stoi(b);\n        long long r[26] = {0};\n        for (int l = 0; l < 26; l++)\n            if (st[x][l] <= y) r[l] = dr[y][l] - st[x][l];\n        if (!amBest || maiMic(r, best)) {\n            for (int l = 0; l < 26; l++) best[l] = r[l];\n            amBest = true;\n        }\n    }\n    for (int l = 0; l < 26; l++) fout << string(best[l], 'a' + l);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Fără actualizări (subtaskurile 1 și 3), precalculăm pentru fiecare poziție și literă cea mai apropiată apariție la dreapta și la stânga. O generare costă apoi 26 de pași.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "#include <set>",
+       ""
+      ],
+      [
+       4,
+       "#include <vector>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "ifstream fin(\"anagrame.in\");",
+       ""
+      ],
+      [
+       8,
+       "ofstream fout(\"anagrame.out\");",
+       ""
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "int C, N, M;",
+       ""
+      ],
+      [
+       11,
+       "string A;",
+       ""
+      ],
+      [
+       12,
+       "long long best[26];",
+       ""
+      ],
+      [
+       13,
+       "bool amBest = false;",
+       ""
+      ],
+      [
+       14,
+       "",
+       ""
+      ],
+      [
+       15,
+       "bool maiMic(long long *s, long long *t) {",
+       "Comparația din sursa de 24 de puncte."
+      ],
+      [
+       16,
+       "    for (int l = 0; l < 26; l++) {",
+       ""
+      ],
+      [
+       17,
+       "        if (s[l] == t[l]) continue;",
+       ""
+      ],
+      [
+       18,
+       "        long long *mult = s[l] > t[l] ? s : t, *putin = s[l] > t[l] ? t : s;",
+       ""
+      ],
+      [
+       19,
+       "        bool continua = false;",
+       ""
+      ],
+      [
+       20,
+       "        for (int k = l + 1; k < 26; k++) if (putin[k] > 0) continua = true;",
+       ""
+      ],
+      [
+       21,
+       "        bool multMaiMic = continua;",
+       ""
+      ],
+      [
+       22,
+       "        return (mult == s) == multMaiMic;",
+       ""
+      ],
+      [
+       23,
+       "    }",
+       ""
+      ],
+      [
+       24,
+       "    return false;",
+       ""
+      ],
+      [
+       25,
+       "}",
+       ""
+      ],
+      [
+       26,
+       "",
+       ""
+      ],
+      [
+       27,
+       "",
+       ""
+      ],
+      [
+       28,
+       "int main() {",
+       ""
+      ],
+      [
+       29,
+       "    fin >> C >> N >> M >> A;",
+       ""
+      ],
+      [
+       30,
+       "    A = \" \" + A;",
+       ""
+      ],
+      [
+       31,
+       "    if (N <= 500) {",
+       "Subtaskul 2 (cu actualizări): forța brută din sursa de 24 de puncte."
+      ],
+      [
+       32,
+       "        for (int q = 0; q < M; q++) {",
+       ""
+      ],
+      [
+       33,
+       "            string a, b;",
+       ""
+      ],
+      [
+       34,
+       "            fin >> a >> b;",
+       ""
+      ],
+      [
+       35,
+       "            if (a[0] >= 'a' && a[0] <= 'z') { A[stoi(b)] = a[0]; continue; }",
+       ""
+      ],
+      [
+       36,
+       "            int x = stoi(a), y = stoi(b), prima[26], ultima[26];",
+       ""
+      ],
+      [
+       37,
+       "            long long r[26] = {0};",
+       ""
+      ],
+      [
+       38,
+       "            for (int l = 0; l < 26; l++) prima[l] = ultima[l] = -1;",
+       ""
+      ],
+      [
+       39,
+       "            for (int i = x; i <= y; i++) {",
+       ""
+      ],
+      [
+       40,
+       "                int l = A[i] - 'a';",
+       ""
+      ],
+      [
+       41,
+       "                if (prima[l] == -1) prima[l] = i;",
+       ""
+      ],
+      [
+       42,
+       "                ultima[l] = i;",
+       ""
+      ],
+      [
+       43,
+       "            }",
+       ""
+      ],
+      [
+       44,
+       "            for (int l = 0; l < 26; l++) if (prima[l] != -1) r[l] = ultima[l] - prima[l];",
+       ""
+      ],
+      [
+       45,
+       "            if (!amBest || maiMic(r, best)) { for (int l = 0; l < 26; l++) best[l] = r[l]; amBest = true; }",
+       ""
+      ],
+      [
+       46,
+       "        }",
+       ""
+      ],
+      [
+       47,
+       "        for (int l = 0; l < 26; l++) fout << string(best[l], 'a' + l);",
+       ""
+      ],
+      [
+       48,
+       "        return 0;",
+       ""
+      ],
+      [
+       49,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "`st[p][l]` = cea mai apropiată poziție $>= p$ unde apare litera $l$; `dr[p][l]` = cea mai apropiată poziție $<= p$. Atunci prima apariție a lui $l$ în $[x, y]$ e `st[x][l]` (dacă e $<= y$), iar ultima e `dr[y][l]`.",
+     "randuri": [
+      [
+       50,
+       "    vector<vector<int>> st(N + 2, vector<int>(26, N + 1)), dr(N + 2, vector<int>(26, 0));",
+       "$N + 1$ și 0 înseamnă „nu există”."
+      ],
+      [
+       51,
+       "    for (int p = N; p >= 1; p--) {",
+       "De la dreapta: `st[p]` e `st[p + 1]`, plus litera de pe poziția $p$."
+      ],
+      [
+       52,
+       "        st[p] = st[p + 1];",
+       ""
+      ],
+      [
+       53,
+       "        st[p][A[p] - 'a'] = p;",
+       ""
+      ],
+      [
+       54,
+       "    }",
+       ""
+      ],
+      [
+       55,
+       "    for (int p = 1; p <= N; p++) {",
+       "De la stânga, la fel pentru `dr`."
+      ],
+      [
+       56,
+       "        dr[p] = dr[p - 1];",
+       ""
+      ],
+      [
+       57,
+       "        dr[p][A[p] - 'a'] = p;",
+       ""
+      ],
+      [
+       58,
+       "    }",
+       ""
+      ],
+      [
+       59,
+       "    for (int q = 0; q < M; q++) {",
+       ""
+      ],
+      [
+       60,
+       "        string a, b;",
+       ""
+      ],
+      [
+       61,
+       "        fin >> a >> b;",
+       ""
+      ],
+      [
+       62,
+       "        if (a[0] >= 'a' && a[0] <= 'z') continue;",
+       "Fără actualizări la subtaskurile 1 și 3 (aici le ignorăm)."
+      ],
+      [
+       63,
+       "        int x = stoi(a), y = stoi(b);",
+       ""
+      ],
+      [
+       64,
+       "        long long r[26] = {0};",
+       ""
+      ],
+      [
+       65,
+       "        for (int l = 0; l < 26; l++)",
+       ""
+      ],
+      [
+       66,
+       "            if (st[x][l] <= y) r[l] = dr[y][l] - st[x][l];",
+       "Ultima minus prima apariție."
+      ],
+      [
+       67,
+       "        if (!amBest || maiMic(r, best)) {",
+       ""
+      ],
+      [
+       68,
+       "            for (int l = 0; l < 26; l++) best[l] = r[l];",
+       ""
+      ],
+      [
+       69,
+       "            amBest = true;",
+       ""
+      ],
+      [
+       70,
+       "        }",
+       ""
+      ],
+      [
+       71,
+       "    }",
+       ""
+      ],
+      [
+       72,
+       "    for (int l = 0; l < 26; l++) fout << string(best[l], 'a' + l);",
+       ""
+      ],
+      [
+       73,
+       "    return 0;",
+       ""
+      ],
+      [
+       74,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 74,
+   "trecute": 15,
+   "oprita": "răspuns greșit pe 12 teste"
+  },
+  "s60": {
+   "nume": "s60",
+   "fisier": "anagrame_60.cpp",
+   "puncte": 60,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <fstream>\n#include <string>\n#include <set>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"anagrame.in\");\nofstream fout(\"anagrame.out\");\n\nint C, N, M;\nstring A;\nlong long best[26];\nbool amBest = false;\n\nbool maiMic(long long *s, long long *t) {\n    for (int l = 0; l < 26; l++) {\n        if (s[l] == t[l]) continue;\n        long long *mult = s[l] > t[l] ? s : t, *putin = s[l] > t[l] ? t : s;\n        bool continua = false;\n        for (int k = l + 1; k < 26; k++) if (putin[k] > 0) continua = true;\n        bool multMaiMic = continua;\n        return (mult == s) == multMaiMic;\n    }\n    return false;\n}\n\n\nset<int> poz[26];\n\nvoid ranges(int x, int y, long long *r) {\n    for (int l = 0; l < 26; l++) {\n        r[l] = 0;\n        auto it = poz[l].lower_bound(x);\n        if (it == poz[l].end() || *it > y) continue;\n        auto jt = poz[l].upper_bound(y);\n        --jt;\n        r[l] = *jt - *it;\n    }\n}\n\nint main() {\n    fin >> C >> N >> M >> A;\n    A = \" \" + A;\n    for (int i = 1; i <= N; i++) poz[A[i] - 'a'].insert(i);\n    for (int q = 0; q < M; q++) {\n        string a, b;\n        fin >> a >> b;\n        if (a[0] >= 'a' && a[0] <= 'z') {\n            int p = stoi(b);\n            poz[A[p] - 'a'].erase(p);\n            A[p] = a[0];\n            poz[A[p] - 'a'].insert(p);\n            continue;\n        }\n        long long r[26];\n        ranges(stoi(a), stoi(b), r);\n        if (C == 1) {\n            if (!amBest || maiMic(r, best)) {\n                for (int l = 0; l < 26; l++) best[l] = r[l];\n                amBest = true;\n            }\n            continue;\n        }\n    }\n    if (C == 1)\n        for (int l = 0; l < 26; l++) fout << string(best[l], 'a' + l);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cu actualizări (subtaskul 4): pentru fiecare literă ținem mulțimea pozițiilor ei într-un `set`. Prima și ultima apariție dintr-un interval se găsesc prin căutare binară.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "#include <set>",
+       ""
+      ],
+      [
+       4,
+       "#include <vector>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "ifstream fin(\"anagrame.in\");",
+       ""
+      ],
+      [
+       8,
+       "ofstream fout(\"anagrame.out\");",
+       ""
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "int C, N, M;",
+       ""
+      ],
+      [
+       11,
+       "string A;",
+       ""
+      ],
+      [
+       12,
+       "long long best[26];",
+       ""
+      ],
+      [
+       13,
+       "bool amBest = false;",
+       ""
+      ],
+      [
+       14,
+       "",
+       ""
+      ],
+      [
+       15,
+       "bool maiMic(long long *s, long long *t) {",
+       "Comparația din sursa de 24 de puncte."
+      ],
+      [
+       16,
+       "    for (int l = 0; l < 26; l++) {",
+       ""
+      ],
+      [
+       17,
+       "        if (s[l] == t[l]) continue;",
+       ""
+      ],
+      [
+       18,
+       "        long long *mult = s[l] > t[l] ? s : t, *putin = s[l] > t[l] ? t : s;",
+       ""
+      ],
+      [
+       19,
+       "        bool continua = false;",
+       ""
+      ],
+      [
+       20,
+       "        for (int k = l + 1; k < 26; k++) if (putin[k] > 0) continua = true;",
+       ""
+      ],
+      [
+       21,
+       "        bool multMaiMic = continua;",
+       ""
+      ],
+      [
+       22,
+       "        return (mult == s) == multMaiMic;",
+       ""
+      ],
+      [
+       23,
+       "    }",
+       ""
+      ],
+      [
+       24,
+       "    return false;",
+       ""
+      ],
+      [
+       25,
+       "}",
+       ""
+      ],
+      [
+       26,
+       "",
+       ""
+      ],
+      [
+       27,
+       "",
+       ""
+      ],
+      [
+       28,
+       "set<int> poz[26];",
+       "Pozițiile fiecărei litere, sortate (un `set` le ține ordonate și permite ștergeri și inserări în $O(log N)$)."
+      ],
+      [
+       29,
+       "",
+       ""
+      ],
+      [
+       30,
+       "void ranges(int x, int y, long long *r) {",
+       "Cele 26 de valori $\"range\"$ pentru $[x, y]$."
+      ],
+      [
+       31,
+       "    for (int l = 0; l < 26; l++) {",
+       ""
+      ],
+      [
+       32,
+       "        r[l] = 0;",
+       ""
+      ],
+      [
+       33,
+       "        auto it = poz[l].lower_bound(x);",
+       "Prima apariție $>= x$."
+      ],
+      [
+       34,
+       "        if (it == poz[l].end() || *it > y) continue;",
+       "Litera nu apare în $[x, y]$."
+      ],
+      [
+       35,
+       "        auto jt = poz[l].upper_bound(y);",
+       "Prima apariție $> y$…"
+      ],
+      [
+       36,
+       "        --jt;",
+       "…iar cea dinaintea ei e ultima $<= y$."
+      ],
+      [
+       37,
+       "        r[l] = *jt - *it;",
+       ""
+      ],
+      [
+       38,
+       "    }",
+       ""
+      ],
+      [
+       39,
+       "}",
+       ""
+      ],
+      [
+       40,
+       "",
+       ""
+      ],
+      [
+       41,
+       "int main() {",
+       ""
+      ],
+      [
+       42,
+       "    fin >> C >> N >> M >> A;",
+       ""
+      ],
+      [
+       43,
+       "    A = \" \" + A;",
+       ""
+      ],
+      [
+       44,
+       "    for (int i = 1; i <= N; i++) poz[A[i] - 'a'].insert(i);",
+       ""
+      ],
+      [
+       45,
+       "    for (int q = 0; q < M; q++) {",
+       ""
+      ],
+      [
+       46,
+       "        string a, b;",
+       ""
+      ],
+      [
+       47,
+       "        fin >> a >> b;",
+       ""
+      ],
+      [
+       48,
+       "        if (a[0] >= 'a' && a[0] <= 'z') {",
+       "Actualizare: mutăm poziția dintr-o mulțime în alta."
+      ],
+      [
+       49,
+       "            int p = stoi(b);",
+       ""
+      ],
+      [
+       50,
+       "            poz[A[p] - 'a'].erase(p);",
+       ""
+      ],
+      [
+       51,
+       "            A[p] = a[0];",
+       ""
+      ],
+      [
+       52,
+       "            poz[A[p] - 'a'].insert(p);",
+       ""
+      ],
+      [
+       53,
+       "            continue;",
+       ""
+      ],
+      [
+       54,
+       "        }",
+       ""
+      ],
+      [
+       55,
+       "        long long r[26];",
+       ""
+      ],
+      [
+       56,
+       "        ranges(stoi(a), stoi(b), r);",
+       ""
+      ],
+      [
+       57,
+       "        if (C == 1) {",
+       ""
+      ],
+      [
+       58,
+       "            if (!amBest || maiMic(r, best)) {",
+       ""
+      ],
+      [
+       59,
+       "                for (int l = 0; l < 26; l++) best[l] = r[l];",
+       ""
+      ],
+      [
+       60,
+       "                amBest = true;",
+       ""
+      ],
+      [
+       61,
+       "            }",
+       ""
+      ],
+      [
+       62,
+       "            continue;",
+       ""
+      ],
+      [
+       63,
+       "        }",
+       ""
+      ],
+      [
+       64,
+       "    }",
+       ""
+      ],
+      [
+       65,
+       "    if (C == 1)",
+       ""
+      ],
+      [
+       66,
+       "        for (int l = 0; l < 26; l++) fout << string(best[l], 'a' + l);",
+       ""
+      ],
+      [
+       67,
+       "    return 0;",
+       ""
+      ],
+      [
+       68,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 68,
+   "trecute": 16,
+   "oprita": "răspuns greșit pe 11 teste"
+  },
+  "s80": {
+   "nume": "s80",
+   "fisier": "anagrame_80.cpp",
+   "puncte": 80,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cod": "#include <fstream>\n#include <string>\n#include <set>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"anagrame.in\");\nofstream fout(\"anagrame.out\");\n\nint C, N, M;\nstring A;\nlong long best[26];\nbool amBest = false;\n\nbool maiMic(long long *s, long long *t) {\n    for (int l = 0; l < 26; l++) {\n        if (s[l] == t[l]) continue;\n        long long *mult = s[l] > t[l] ? s : t, *putin = s[l] > t[l] ? t : s;\n        bool continua = false;\n        for (int k = l + 1; k < 26; k++) if (putin[k] > 0) continua = true;\n        bool multMaiMic = continua;\n        return (mult == s) == multMaiMic;\n    }\n    return false;\n}\n\n\nset<int> poz[26];\n\nvoid ranges(int x, int y, long long *r) {\n    for (int l = 0; l < 26; l++) {\n        r[l] = 0;\n        auto it = poz[l].lower_bound(x);\n        if (it == poz[l].end() || *it > y) continue;\n        auto jt = poz[l].upper_bound(y);\n        --jt;\n        r[l] = *jt - *it;\n    }\n}\n\nint main() {\n    fin >> C >> N >> M >> A;\n    A = \" \" + A;\n    for (int i = 1; i <= N; i++) poz[A[i] - 'a'].insert(i);\n    for (int q = 0; q < M; q++) {\n        string a, b;\n        fin >> a >> b;\n        if (a[0] >= 'a' && a[0] <= 'z') {\n            int p = stoi(b);\n            poz[A[p] - 'a'].erase(p);\n            A[p] = a[0];\n            poz[A[p] - 'a'].insert(p);\n            continue;\n        }\n        long long r[26];\n        ranges(stoi(a), stoi(b), r);\n        if (C == 1) {\n            if (!amBest || maiMic(r, best)) {\n                for (int l = 0; l < 26; l++) best[l] = r[l];\n                amBest = true;\n            }\n            continue;\n        }\n        string s;\n        int litere = 0;\n        for (int l = 0; l < 26; l++) {\n            if (r[l] > 0) litere++;\n            if (s.size() < 20) s += string(min(r[l], 20LL), 'a' + l);\n        }\n        if (litere == 1) { fout << 1 << '\\n'; continue; }\n        if (s.size() > 12) { fout << 0 << '\\n'; continue; }\n        long long cate = 0;\n        do cate++; while (next_permutation(s.begin(), s.end()));\n        fout << cate << '\\n';\n    }\n    if (C == 1)\n        for (int l = 0; l < 26; l++) fout << string(best[l], 'a' + l);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Sursa de 60 de puncte, plus cerința 2 în cazurile mici: o singură literă (o singură anagramă), sau șir suport scurt ($y - x <= 5$), unde numărăm anagramele generându-le pe toate cu `next_permutation`.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "#include <set>",
+       ""
+      ],
+      [
+       4,
+       "#include <vector>",
+       ""
+      ],
+      [
+       5,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       6,
+       "using namespace std;",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "ifstream fin(\"anagrame.in\");",
+       ""
+      ],
+      [
+       9,
+       "ofstream fout(\"anagrame.out\");",
+       ""
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "int C, N, M;",
+       ""
+      ],
+      [
+       12,
+       "string A;",
+       ""
+      ],
+      [
+       13,
+       "long long best[26];",
+       ""
+      ],
+      [
+       14,
+       "bool amBest = false;",
+       ""
+      ],
+      [
+       15,
+       "",
+       ""
+      ],
+      [
+       16,
+       "bool maiMic(long long *s, long long *t) {",
+       "Comparația din sursa de 24 de puncte."
+      ],
+      [
+       17,
+       "    for (int l = 0; l < 26; l++) {",
+       ""
+      ],
+      [
+       18,
+       "        if (s[l] == t[l]) continue;",
+       ""
+      ],
+      [
+       19,
+       "        long long *mult = s[l] > t[l] ? s : t, *putin = s[l] > t[l] ? t : s;",
+       ""
+      ],
+      [
+       20,
+       "        bool continua = false;",
+       ""
+      ],
+      [
+       21,
+       "        for (int k = l + 1; k < 26; k++) if (putin[k] > 0) continua = true;",
+       ""
+      ],
+      [
+       22,
+       "        bool multMaiMic = continua;",
+       ""
+      ],
+      [
+       23,
+       "        return (mult == s) == multMaiMic;",
+       ""
+      ],
+      [
+       24,
+       "    }",
+       ""
+      ],
+      [
+       25,
+       "    return false;",
+       ""
+      ],
+      [
+       26,
+       "}",
+       ""
+      ],
+      [
+       27,
+       "",
+       ""
+      ],
+      [
+       28,
+       "",
+       ""
+      ],
+      [
+       29,
+       "set<int> poz[26];",
+       "Pozițiile fiecărei litere, sortate (un `set` le ține ordonate și permite ștergeri și inserări în $O(log N)$)."
+      ],
+      [
+       30,
+       "",
+       ""
+      ],
+      [
+       31,
+       "void ranges(int x, int y, long long *r) {",
+       "Cele 26 de valori $\"range\"$ pentru $[x, y]$."
+      ],
+      [
+       32,
+       "    for (int l = 0; l < 26; l++) {",
+       ""
+      ],
+      [
+       33,
+       "        r[l] = 0;",
+       ""
+      ],
+      [
+       34,
+       "        auto it = poz[l].lower_bound(x);",
+       "Prima apariție $>= x$."
+      ],
+      [
+       35,
+       "        if (it == poz[l].end() || *it > y) continue;",
+       "Litera nu apare în $[x, y]$."
+      ],
+      [
+       36,
+       "        auto jt = poz[l].upper_bound(y);",
+       "Prima apariție $> y$…"
+      ],
+      [
+       37,
+       "        --jt;",
+       "…iar cea dinaintea ei e ultima $<= y$."
+      ],
+      [
+       38,
+       "        r[l] = *jt - *it;",
+       ""
+      ],
+      [
+       39,
+       "    }",
+       ""
+      ],
+      [
+       40,
+       "}",
+       ""
+      ],
+      [
+       41,
+       "",
+       ""
+      ],
+      [
+       42,
+       "int main() {",
+       ""
+      ],
+      [
+       43,
+       "    fin >> C >> N >> M >> A;",
+       ""
+      ],
+      [
+       44,
+       "    A = \" \" + A;",
+       ""
+      ],
+      [
+       45,
+       "    for (int i = 1; i <= N; i++) poz[A[i] - 'a'].insert(i);",
+       ""
+      ],
+      [
+       46,
+       "    for (int q = 0; q < M; q++) {",
+       ""
+      ],
+      [
+       47,
+       "        string a, b;",
+       ""
+      ],
+      [
+       48,
+       "        fin >> a >> b;",
+       ""
+      ],
+      [
+       49,
+       "        if (a[0] >= 'a' && a[0] <= 'z') {",
+       "Actualizare: mutăm poziția dintr-o mulțime în alta."
+      ],
+      [
+       50,
+       "            int p = stoi(b);",
+       ""
+      ],
+      [
+       51,
+       "            poz[A[p] - 'a'].erase(p);",
+       ""
+      ],
+      [
+       52,
+       "            A[p] = a[0];",
+       ""
+      ],
+      [
+       53,
+       "            poz[A[p] - 'a'].insert(p);",
+       ""
+      ],
+      [
+       54,
+       "            continue;",
+       ""
+      ],
+      [
+       55,
+       "        }",
+       ""
+      ],
+      [
+       56,
+       "        long long r[26];",
+       ""
+      ],
+      [
+       57,
+       "        ranges(stoi(a), stoi(b), r);",
+       ""
+      ],
+      [
+       58,
+       "        if (C == 1) {",
+       ""
+      ],
+      [
+       59,
+       "            if (!amBest || maiMic(r, best)) {",
+       ""
+      ],
+      [
+       60,
+       "                for (int l = 0; l < 26; l++) best[l] = r[l];",
+       ""
+      ],
+      [
+       61,
+       "                amBest = true;",
+       ""
+      ],
+      [
+       62,
+       "            }",
+       ""
+      ],
+      [
+       63,
+       "            continue;",
+       ""
+      ],
+      [
+       64,
+       "        }",
+       ""
+      ],
+      [
+       65,
+       "        string s;",
+       ""
+      ],
+      [
+       66,
+       "        int litere = 0;",
+       ""
+      ],
+      [
+       67,
+       "        for (int l = 0; l < 26; l++) {",
+       ""
+      ],
+      [
+       68,
+       "            if (r[l] > 0) litere++;",
+       ""
+      ],
+      [
+       69,
+       "            if (s.size() < 20) s += string(min(r[l], 20LL), 'a' + l);",
+       ""
+      ],
+      [
+       70,
+       "        }",
+       ""
+      ],
+      [
+       71,
+       "        if (litere == 1) { fout << 1 << '\\n'; continue; }",
+       "O singură literă: un singur fel de a o scrie."
+      ],
+      [
+       72,
+       "        if (s.size() > 12) { fout << 0 << '\\n'; continue; }",
+       "Prea lung pentru generare: această sursă nu știe."
+      ],
+      [
+       73,
+       "        long long cate = 0;",
+       "`s` e deja sortat, adică cea mai mică permutare."
+      ],
+      [
+       74,
+       "        do cate++; while (next_permutation(s.begin(), s.end()));",
+       "`next_permutation` sare peste permutările identice, deci numără exact anagramele distincte."
+      ],
+      [
+       75,
+       "        fout << cate << '\\n';",
+       ""
+      ],
+      [
+       76,
+       "    }",
+       ""
+      ],
+      [
+       77,
+       "    if (C == 1)",
+       ""
+      ],
+      [
+       78,
+       "        for (int l = 0; l < 26; l++) fout << string(best[l], 'a' + l);",
+       ""
+      ],
+      [
+       79,
+       "    return 0;",
+       ""
+      ],
+      [
+       80,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 80,
+   "trecute": 22,
+   "oprita": "răspuns greșit pe 5 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "anagrame_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "cod": "#include <fstream>\n#include <string>\n#include <set>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"anagrame.in\");\nofstream fout(\"anagrame.out\");\n\nint C, N, M;\nstring A;\nlong long best[26];\nbool amBest = false;\n\nconst long long MOD = 1999999973;\nvector<long long> fact;\n\nlong long putere(long long b, long long e) {\n    long long r = 1;\n    b %= MOD;\n    while (e > 0) {\n        if (e & 1) r = r * b % MOD;\n        b = b * b % MOD;\n        e >>= 1;\n    }\n    return r;\n}\n\nbool maiMic(long long *s, long long *t) {\n    for (int l = 0; l < 26; l++) {\n        if (s[l] == t[l]) continue;\n        long long *mult = s[l] > t[l] ? s : t, *putin = s[l] > t[l] ? t : s;\n        bool continua = false;\n        for (int k = l + 1; k < 26; k++) if (putin[k] > 0) continua = true;\n        bool multMaiMic = continua;\n        return (mult == s) == multMaiMic;\n    }\n    return false;\n}\n\n\nset<int> poz[26];\n\nvoid ranges(int x, int y, long long *r) {\n    for (int l = 0; l < 26; l++) {\n        r[l] = 0;\n        auto it = poz[l].lower_bound(x);\n        if (it == poz[l].end() || *it > y) continue;\n        auto jt = poz[l].upper_bound(y);\n        --jt;\n        r[l] = *jt - *it;\n    }\n}\n\nint main() {\n    fin >> C >> N >> M >> A;\n    A = \" \" + A;\n    for (int i = 1; i <= N; i++) poz[A[i] - 'a'].insert(i);\n    fact.assign(26LL * N + 2, 1);\n    for (size_t k = 1; k < fact.size(); k++) fact[k] = fact[k - 1] * (long long)k % MOD;\n    for (int q = 0; q < M; q++) {\n        string a, b;\n        fin >> a >> b;\n        if (a[0] >= 'a' && a[0] <= 'z') {\n            int p = stoi(b);\n            poz[A[p] - 'a'].erase(p);\n            A[p] = a[0];\n            poz[A[p] - 'a'].insert(p);\n            continue;\n        }\n        long long r[26];\n        ranges(stoi(a), stoi(b), r);\n        if (C == 1) {\n            if (!amBest || maiMic(r, best)) {\n                for (int l = 0; l < 26; l++) best[l] = r[l];\n                amBest = true;\n            }\n            continue;\n        }\n        long long Nr = 0, K = 1;\n        for (int l = 0; l < 26; l++) {\n            Nr += r[l];\n            K = K * fact[r[l]] % MOD;\n        }\n        fout << fact[Nr] * putere(K, MOD - 2) % MOD << '\\n';\n    }\n    if (C == 1)\n        for (int l = 0; l < 26; l++) fout << string(best[l], 'a' + l);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă: mulțimile de poziții din sursa de 60 de puncte, iar pentru cerința 2 formula permutărilor cu repetiție, $N_r ! / (n_1 ! n_2 ! dots n_26 !)$, calculată modulo numărul prim $1 thin 999 thin 999 thin 973$.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "#include <set>",
+       ""
+      ],
+      [
+       4,
+       "#include <vector>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "ifstream fin(\"anagrame.in\");",
+       ""
+      ],
+      [
+       8,
+       "ofstream fout(\"anagrame.out\");",
+       ""
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "int C, N, M;",
+       ""
+      ],
+      [
+       11,
+       "string A;",
+       ""
+      ],
+      [
+       12,
+       "long long best[26];",
+       ""
+      ],
+      [
+       13,
+       "bool amBest = false;",
+       ""
+      ],
+      [
+       14,
+       "",
+       ""
+      ],
+      [
+       15,
+       "const long long MOD = 1999999973;",
+       ""
+      ],
+      [
+       16,
+       "vector<long long> fact;",
+       "Factorialele modulo `MOD`, până la $26 N$ (lungimea maximă a unui șir suport)."
+      ],
+      [
+       17,
+       "",
+       ""
+      ],
+      [
+       18,
+       "long long putere(long long b, long long e) {",
+       "$b^e mod \"MOD\"$. Produsele sunt sub $(2 dot 10^9)^2 = 4 dot 10^18$, deci încap în `long long`."
+      ],
+      [
+       19,
+       "    long long r = 1;",
+       ""
+      ],
+      [
+       20,
+       "    b %= MOD;",
+       ""
+      ],
+      [
+       21,
+       "    while (e > 0) {",
+       ""
+      ],
+      [
+       22,
+       "        if (e & 1) r = r * b % MOD;",
+       ""
+      ],
+      [
+       23,
+       "        b = b * b % MOD;",
+       ""
+      ],
+      [
+       24,
+       "        e >>= 1;",
+       ""
+      ],
+      [
+       25,
+       "    }",
+       ""
+      ],
+      [
+       26,
+       "    return r;",
+       ""
+      ],
+      [
+       27,
+       "}",
+       ""
+      ],
+      [
+       28,
+       "",
+       ""
+      ],
+      [
+       29,
+       "bool maiMic(long long *s, long long *t) {",
+       "Comparația din sursa de 24 de puncte."
+      ],
+      [
+       30,
+       "    for (int l = 0; l < 26; l++) {",
+       ""
+      ],
+      [
+       31,
+       "        if (s[l] == t[l]) continue;",
+       ""
+      ],
+      [
+       32,
+       "        long long *mult = s[l] > t[l] ? s : t, *putin = s[l] > t[l] ? t : s;",
+       ""
+      ],
+      [
+       33,
+       "        bool continua = false;",
+       ""
+      ],
+      [
+       34,
+       "        for (int k = l + 1; k < 26; k++) if (putin[k] > 0) continua = true;",
+       ""
+      ],
+      [
+       35,
+       "        bool multMaiMic = continua;",
+       ""
+      ],
+      [
+       36,
+       "        return (mult == s) == multMaiMic;",
+       ""
+      ],
+      [
+       37,
+       "    }",
+       ""
+      ],
+      [
+       38,
+       "    return false;",
+       ""
+      ],
+      [
+       39,
+       "}",
+       ""
+      ],
+      [
+       40,
+       "",
+       ""
+      ],
+      [
+       41,
+       "",
+       ""
+      ],
+      [
+       42,
+       "set<int> poz[26];",
+       "Pozițiile fiecărei litere, sortate (un `set` le ține ordonate și permite ștergeri și inserări în $O(log N)$)."
+      ],
+      [
+       43,
+       "",
+       ""
+      ],
+      [
+       44,
+       "void ranges(int x, int y, long long *r) {",
+       "Cele 26 de valori $\"range\"$ pentru $[x, y]$."
+      ],
+      [
+       45,
+       "    for (int l = 0; l < 26; l++) {",
+       ""
+      ],
+      [
+       46,
+       "        r[l] = 0;",
+       ""
+      ],
+      [
+       47,
+       "        auto it = poz[l].lower_bound(x);",
+       "Prima apariție $>= x$."
+      ],
+      [
+       48,
+       "        if (it == poz[l].end() || *it > y) continue;",
+       "Litera nu apare în $[x, y]$."
+      ],
+      [
+       49,
+       "        auto jt = poz[l].upper_bound(y);",
+       "Prima apariție $> y$…"
+      ],
+      [
+       50,
+       "        --jt;",
+       "…iar cea dinaintea ei e ultima $<= y$."
+      ],
+      [
+       51,
+       "        r[l] = *jt - *it;",
+       ""
+      ],
+      [
+       52,
+       "    }",
+       ""
+      ],
+      [
+       53,
+       "}",
+       ""
+      ],
+      [
+       54,
+       "",
+       ""
+      ],
+      [
+       55,
+       "int main() {",
+       ""
+      ],
+      [
+       56,
+       "    fin >> C >> N >> M >> A;",
+       ""
+      ],
+      [
+       57,
+       "    A = \" \" + A;",
+       ""
+      ],
+      [
+       58,
+       "    for (int i = 1; i <= N; i++) poz[A[i] - 'a'].insert(i);",
+       ""
+      ],
+      [
+       59,
+       "    fact.assign(26LL * N + 2, 1);",
+       ""
+      ],
+      [
+       60,
+       "    for (size_t k = 1; k < fact.size(); k++) fact[k] = fact[k - 1] * (long long)k % MOD;",
+       ""
+      ],
+      [
+       61,
+       "    for (int q = 0; q < M; q++) {",
+       ""
+      ],
+      [
+       62,
+       "        string a, b;",
+       ""
+      ],
+      [
+       63,
+       "        fin >> a >> b;",
+       ""
+      ],
+      [
+       64,
+       "        if (a[0] >= 'a' && a[0] <= 'z') {",
+       "Actualizare: mutăm poziția dintr-o mulțime în alta."
+      ],
+      [
+       65,
+       "            int p = stoi(b);",
+       ""
+      ],
+      [
+       66,
+       "            poz[A[p] - 'a'].erase(p);",
+       ""
+      ],
+      [
+       67,
+       "            A[p] = a[0];",
+       ""
+      ],
+      [
+       68,
+       "            poz[A[p] - 'a'].insert(p);",
+       ""
+      ],
+      [
+       69,
+       "            continue;",
+       ""
+      ],
+      [
+       70,
+       "        }",
+       ""
+      ],
+      [
+       71,
+       "        long long r[26];",
+       ""
+      ],
+      [
+       72,
+       "        ranges(stoi(a), stoi(b), r);",
+       ""
+      ],
+      [
+       73,
+       "        if (C == 1) {",
+       ""
+      ],
+      [
+       74,
+       "            if (!amBest || maiMic(r, best)) {",
+       ""
+      ],
+      [
+       75,
+       "                for (int l = 0; l < 26; l++) best[l] = r[l];",
+       ""
+      ],
+      [
+       76,
+       "                amBest = true;",
+       ""
+      ],
+      [
+       77,
+       "            }",
+       ""
+      ],
+      [
+       78,
+       "            continue;",
+       ""
+      ],
+      [
+       79,
+       "        }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Anagramele distincte ale unui șir cu $N_r$ litere, în care litera $l$ apare de $n_l$ ori: $N_r ! / (n_1 ! dots n_26 !)$. Împărțim înmulțind cu inversul numitorului: $K^(\"MOD\" - 2)$ (mica teoremă a lui Fermat; `MOD` e prim).",
+     "randuri": [
+      [
+       80,
+       "        long long Nr = 0, K = 1;",
+       ""
+      ],
+      [
+       81,
+       "        for (int l = 0; l < 26; l++) {",
+       ""
+      ],
+      [
+       82,
+       "            Nr += r[l];",
+       ""
+      ],
+      [
+       83,
+       "            K = K * fact[r[l]] % MOD;",
+       "Numitorul, produsul factorialelor."
+      ],
+      [
+       84,
+       "        }",
+       ""
+      ],
+      [
+       85,
+       "        fout << fact[Nr] * putere(K, MOD - 2) % MOD << '\\n';",
+       ""
+      ],
+      [
+       86,
+       "    }",
+       ""
+      ],
+      [
+       87,
+       "    if (C == 1)",
+       ""
+      ],
+      [
+       88,
+       "        for (int l = 0; l < 26; l++) fout << string(best[l], 'a' + l);",
+       ""
+      ],
+      [
+       89,
+       "    return 0;",
+       ""
+      ],
+      [
+       90,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 90,
+   "trecute": 27,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s24",
+  "s48",
+  "s60",
+  "s80",
+  "s100"
+ ],
+ "teste": 27,
+ "teste_app": 15,
+ "enunt": "Se consideră șirul de litere mici ale alfabetului englez #mi(\"A[1], \\\\ldots, A[N]\").\n\nFie succesiunea de caractere alăturate din șir #mi(\"A[x], A[x + 1],\\\\ldots, A[y]\"), unde #mi(\"1 \\\\leq x \\\\leq y \\\\leq N\"), pe care o notăm cu #mi(\"A[x, y]\").\nPentru oricare literă mică a alfabetului englez #mi(\"\\\\ell\"), definim #mi(\"\\\\text{range}(\\\\ell)\") ca fiind #mi(\"0\"), dacă #mi(\"\\\\ell\") apare cel mult o dată în #mi(\"A[x, y]\"). Altfel, valoarea #mi(\"\\\\text{range}(\\\\ell)\") este egală cu diferența dintre cea mai mare și cea mai mică poziție pe care litera #mi(\"\\\\ell\") apare în #mi(\"A[x, y]\").\n#strong[Șirul suport] asociat lui #mi(\"A[x, y]\") este șirul de caractere minim lexicografic ce conține fiecare literă #mi(\"\\\\ell\") de #mi(\"\\\\text{range}(\\\\ell)\") ori.\n\n\nDe exemplu, dacă șirul #mi(\"A\") este șirul #raw(\"abdacgacd\") și considerăm #mi(\"A[3, 8] = \\\\texttt{dacgac}\"), atunci #mi(\"\\\\text{range}(\\\\texttt{a})=5 - 2 = 3\") (pentru că, în #mi(\"A[3, 8]\"), litera #raw(\"a\") apare pe pozițiile #mi(\"2\") și #mi(\"5\")), #mi(\"\\\\text{range}(\\\\texttt{c})=6-3=3\") și #mi(\"\\\\text{range}(\\\\ell) = 0\") pentru toate celelalte litere #mi(\"\\\\ell \\\\in \\\\{\\\\texttt{b}, \\\\texttt{d}, \\\\texttt{e}, \\\\texttt{f}, \\\\texttt{g}, \\\\ldots, \\\\texttt{z}\\\\}\"). Șirul suport asociat lui #mi(\"A[3, 8]\") este, astfel, #raw(\"aaaccc\").\n\nUn șir de caractere #mi(\"S_1\") este o anagramă a șirului #mi(\"S_2\") dacă #mi(\"S_1\") este identic cu #mi(\"S_2\") sau dacă #mi(\"S_1\") se poate obține din #mi(\"S_2\") prin schimbarea ordinii caracterelor. De exemplu, șirul de caractere #raw(\"tamara\") este o anagramă a șirului #raw(\"armata\"). Două anagrame se consideră a fi distincte dacă ele diferă în cel puțin o poziție. De exemplu, șirul de caractere #raw(\"aab\") are trei anagrame distincte: #raw(\"aab\"), #raw(\"aba\"), #raw(\"baa\").\n\nAsupra șirului se efectuează două tipuri de operații:\n- Actualizare: dându\\-se litera #mi(\"c\") și poziția #mi(\"poz\"), se înlocuiește #mi(\"A[poz]\") cu #mi(\"c\").\n- Generare: dându\\-se perechea #mi(\"x, y\"), se generează șirul suport al lui #mi(\"A[x, y]\").\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nProblema are două cerințe, cerința de rezolvat fiind dată de #mi(\"C \\\\in \\\\{1, 2\\\\}\"). Pentru ambele cerințe, se dau șirul #mi(\"A\") și #mi(\"M\") operații care se vor efectua în ordine.\n#strong[Dacă #mi(\"\\\\bm{C = 1}\"):] determinați șirul suport minim lexicografic dintre cele obținute în urma tuturor operațiilor de generare. \n#strong[Dacă #mi(\"\\\\bm{C = 2}\"):] pentru fiecare operație de generare dată, determinați numărul de anagrame distincte ale șirului suport obținut, modulo #mi(\"1 \\\\ 999 \\\\ 999 \\\\ 973\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\n\nPe prima linie a fișierului de intrare #raw(\"anagrame.in\") se află numerele naturale #mi(\"C\"), #mi(\"N\") și #mi(\"M\"), unde #mi(\"C\") este numărul cerinței (#mi(\"1\") sau #mi(\"2\")), iar #mi(\"N\") și #mi(\"M\") au semnificația din enunț.\nPe a doua linie se află șirul #mi(\"A\"), cele #mi(\"N\") caractere ale sale nefiind separate prin spații. Pe fiecare dintre următoarele #mi(\"M\") linii se află datele care descriu câte o operație:\n\n- O operație de actualizare este descrisă prin caracterul #mi(\"c\") și un număr natural #mi(\"poz\"), cu semnificația din enunț.\n- O operație de generare este descrisă prin perechea #mi(\"x\"), #mi(\"y\") de numere naturale, cu semnificația din enunț.\n\nValorile aflate pe aceeași linie a fișierului de intrare sunt separate prin câte un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"anagrame.out\") conține:\n#strong[Dacă #mi(\"\\\\bm{C = 1}\"):] pe prima linie, șirul suport minim lexicografic cerut la cerința #mi(\"1\").\n#strong[Dacă #mi(\"\\\\bm{C = 2}\"):] pentru fiecare generare câte o linie, ce conține numărul cerut în cerința 2, în ordinea corespunzătoare generărilor date.\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1\\\\leq N, M \\\\leq 100 \\\\ 000\")\n- #mi(\"1\\\\leq x \\\\leq y \\\\leq N\")\n- Se garantează că, pentru oricare operație de generare din testele de evaluare, șirul suport va conține cel puțin un caracter.\n- În cadrul unei actualizări este permisă înlocuirea literei de pe poziția  #mi(\"poz\") cu ea însăși.\n- Șirul de caractere #mi(\"S[1], \\\\ldots, S[k]\") este lexicografic mai mic decât șirul #mi(\"T[1], \\\\ldots, T[\\\\ell]\") dacă (i)\\~#mi(\"k < \\\\ell\") și #mi(\"S[i] = T[i]\") pentru oricare #mi(\"1 \\\\leq i \\\\leq k\"), sau (ii)\\~există un #mi(\"1 \\\\leq i \\\\leq \\\\min(k,\\\\ell)\") astfel încât #mi(\"S[1] = T[1], \\\\ldots, S[i-1] = T[i-1]\") și #mi(\"S[i]<T[i]\").\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [8], [#mi(\"C=1\"); #mi(\"N \\\\leq 10 \\\\ 000\"); nu există actualizări, iar șirul #mi(\"A\") are toate literele identice], [2], [16], [#mi(\"C=1\"); #mi(\"1 \\\\leq N, M \\\\leq 500\")], [3], [24], [#mi(\"C=1\"); #mi(\"N \\\\leq 10 \\\\ 000\"); nu există actualizări], [4], [12], [#mi(\"C=1\")], [5], [8], [#mi(\"C=2\"); #mi(\"N \\\\leq 10 \\\\ 000\"); nu există actualizări, iar șirul #mi(\"A\") are toate literele identice], [6], [12], [#mi(\"C=2\"); #mi(\"y-x \\\\leq 5\"); #mi(\"1\\\\leq M \\\\leq 50\") și #mi(\"1 \\\\leq N \\\\leq 10 \\\\ 000\")], [7], [8], [#mi(\"C=2\"); #mi(\"N \\\\leq 10 \\\\ 000\"); înainte de toate actualizările și după fiecare actualizare,șirul #mi(\"A\") nu va conține alte litere în afară de #raw(\"a\") și #raw(\"b\")], [8], [12], [#mi(\"C=2\")])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"anagrame.in\", \"1 5 5\\nabcar\\nb 3\\n1 4\\nr 4\\nr 2\\n2 4\")\n\n#fisier(\"anagrame.out\", \"aaab\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nDupă prima actualizare, șirul #mi(\"A\") devine #raw(\"abbar\"). A doua operație este o generare. Șirul suport obținut pentru #raw(\"abba\") este #raw(\"aaab\"). După următoarele două actualizări, șirul #mi(\"A\") devine #raw(\"arbrr\"), iar șirul suport pentru #raw(\"rbr\") corespunzător celei de a doua generări este #raw(\"rr\"). Șirul suport minim lexicografic dintre cele două obținute este #raw(\"aaab\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n\n#fisier(\"anagrame.in\", \"2 5 5\\nabcar\\nb 3\\n1 4\\nr 4\\nr 2\\n2 4\")\n\n#fisier(\"anagrame.out\", \"4\\n1\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPentru prima generare #mi(\"(1,4)\") șirul suport obținut este #raw(\"aaab\"), care are patru anagrame distincte: #raw(\"aaab\"), #raw(\"aaba\"), #raw(\"abaa\"), #raw(\"baaa\"). După următoarele două operații, șirul suport pentru #raw(\"rbr\") este #raw(\"rr\"), care are o singură anagramă.\n\n",
+ "per_subtask": {
+  "1": 3,
+  "2": 5,
+  "3": 5,
+  "4": 3,
+  "5": 2,
+  "6": 4,
+  "7": 2,
+  "8": 3
+ }
+}

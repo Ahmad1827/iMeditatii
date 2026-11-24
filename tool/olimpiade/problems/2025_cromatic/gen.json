@@ -1,0 +1,895 @@
+{
+ "titlu": "Cromatic",
+ "titlu_doc": "Cromatic · OJI 2025 · rezolvare pe puncte",
+ "antet": "Cromatic · OJI 2025 · clasele XI–XII",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2025",
+ "subtitlu": "Clasele XI–XII · problema 2 · rezolvată pe puncte, linie cu linie",
+ "fisier": "cromatic",
+ "timp": "1 s",
+ "memorie": "256 MB",
+ "autor": "Szabó Zoltan",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 9,
+   "text": "#mi(\"c = 1\"), #mi(\"n \\\\le 20\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 7,
+   "text": "#mi(\"c = 1\"), #mi(\"21 \\\\le n \\\\le 300\\\\,000\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 10,
+   "text": "#mi(\"c = 2\"), #mi(\"p \\\\le n\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 10,
+   "text": "#mi(\"c = 2\"), #mi(\"NSC - p \\\\le n\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 10,
+   "text": "#mi(\"c = 2\"), #mi(\"n \\\\le 20\")"
+  },
+  {
+   "nr": 6,
+   "puncte": 12,
+   "text": "#mi(\"c = 2\"), #mi(\"21 \\\\le n \\\\le 300\\\\,000\")"
+  },
+  {
+   "nr": 7,
+   "puncte": 10,
+   "text": "#mi(\"c = 3\"), #mi(\"q \\\\le n\")"
+  },
+  {
+   "nr": 8,
+   "puncte": 10,
+   "text": "#mi(\"c = 3\"), #mi(\"NSC - q \\\\le n\")"
+  },
+  {
+   "nr": 9,
+   "puncte": 10,
+   "text": "#mi(\"c = 3\"), #mi(\"n \\\\le 20\")"
+  },
+  {
+   "nr": 10,
+   "puncte": 12,
+   "text": "#mi(\"c = 3\"), #mi(\"21 \\\\le n \\\\le 300\\\\,000\")"
+  }
+ ],
+ "surse": {
+  "s16": {
+   "nume": "s16",
+   "fisier": "cromatic_16.cpp",
+   "puncte": 16,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"cromatic.in\");\nofstream fout(\"cromatic.out\");\n\nconst long long MOD = 1000000007;\n\nint main() {\n    int c, n;\n    fin >> c >> n;\n    if (c != 1) return 0;\n    vector<long long> a(n);\n    for (auto &x : a) fin >> x;\n    sort(a.begin(), a.end());\n    for (int i = 1; i < n; i++)\n        if (a[i] == a[i - 1]) { fout << 0; return 0; }\n    long long r = 1;\n    for (int i = 1; i < n; i++) r = r * 2 % MOD;\n    fout << r;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1: $\"NSC\" = 0$ dacă două valori sunt egale, altfel $2^(n-1)$ (demonstrația e în ghid).",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"cromatic.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"cromatic.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "int main() {",
+       ""
+      ],
+      [
+       12,
+       "    int c, n;",
+       ""
+      ],
+      [
+       13,
+       "    fin >> c >> n;",
+       ""
+      ],
+      [
+       14,
+       "    if (c != 1) return 0;",
+       "Doar cerința 1."
+      ],
+      [
+       15,
+       "    vector<long long> a(n);",
+       ""
+      ],
+      [
+       16,
+       "    for (auto &x : a) fin >> x;",
+       ""
+      ],
+      [
+       17,
+       "    sort(a.begin(), a.end());",
+       "După sortare, valorile egale ajung alăturate."
+      ],
+      [
+       18,
+       "    for (int i = 1; i < n; i++)",
+       ""
+      ],
+      [
+       19,
+       "        if (a[i] == a[i - 1]) { fout << 0; return 0; }",
+       "O valoare repetată: niciun șir cromatic."
+      ],
+      [
+       20,
+       "    long long r = 1;",
+       ""
+      ],
+      [
+       21,
+       "    for (int i = 1; i < n; i++) r = r * 2 % MOD;",
+       "$2^(n - 1) mod (10^9 + 7)$."
+      ],
+      [
+       22,
+       "    fout << r;",
+       ""
+      ],
+      [
+       23,
+       "    return 0;",
+       ""
+      ],
+      [
+       24,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 24,
+   "trecute": 5,
+   "oprita": "răspuns greșit pe 28 teste"
+  },
+  "s36": {
+   "nume": "s36",
+   "fisier": "cromatic_36.cpp",
+   "puncte": 36,
+   "subtaskuri": [
+    1,
+    2,
+    5,
+    9
+   ],
+   "cod": "#include <fstream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"cromatic.in\");\nofstream fout(\"cromatic.out\");\n\nconst long long MOD = 1000000007;\nint c, n;\nlong long q;\nvector<long long> a, s, dat, gasit;\nvector<long long> cur;\nlong long nr = 0;\nbool gata = false;\n\nvoid gen(int jos, int sus) {\n    if (gata) return;\n    if ((int)cur.size() == n) {\n        nr++;\n        if (c == 2 && cur == dat) { fout << nr; gata = true; }\n        if (c == 3 && nr == q) { gasit = cur; gata = true; }\n        return;\n    }\n    if (jos >= 0) { cur.push_back(s[jos]); gen(jos - 1, sus); cur.pop_back(); }\n    if (sus < n) { cur.push_back(s[sus]); gen(jos, sus + 1); cur.pop_back(); }\n}\n\nint main() {\n    fin >> c;\n    if (c == 3) fin >> n >> q; else fin >> n;\n    a.resize(n);\n    for (auto &x : a) fin >> x;\n    s = a;\n    sort(s.begin(), s.end());\n    if (c == 1) {\n        for (int i = 1; i < n; i++) if (s[i] == s[i - 1]) { fout << 0; return 0; }\n        long long r = 1;\n        for (int i = 1; i < n; i++) r = r * 2 % MOD;\n        fout << r;\n        return 0;\n    }\n    if (n > 20) return 0;\n    dat = a;\n    for (int k = 0; k < n && !gata; k++) {\n        cur = {s[k]};\n        gen(k - 1, k + 1);\n    }\n    if (c == 3)\n        for (long long x : gasit) fout << x << ' ';\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1 ca în sursa de 16 puncte. Pentru $n <= 20$, cerințele 2 și 3 se rezolvă generând toate șirurile cromatice în ordine lexicografică (backtracking), numărându-le pe rând.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"cromatic.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"cromatic.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       10,
+       "int c, n;",
+       ""
+      ],
+      [
+       11,
+       "long long q;",
+       ""
+      ],
+      [
+       12,
+       "vector<long long> a, s, dat, gasit;",
+       "`s` = valorile sortate; `dat` = șirul citit (cerința 2); `gasit` = șirul găsit (cerința 3)."
+      ],
+      [
+       13,
+       "vector<long long> cur;",
+       ""
+      ],
+      [
+       14,
+       "long long nr = 0;",
+       "Al câtelea șir cromatic generăm acum."
+      ],
+      [
+       15,
+       "bool gata = false;",
+       ""
+      ],
+      [
+       16,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Construim șirul element cu element. După primul element, care are indicele $k$ în `s`, mai mici rămân `s[k-1], s[k-2], …`, iar mai mari `s[k+1], s[k+2], …`. Următorul element e fie următorul mai mic (`jos`), fie următorul mai mare (`sus`). Încercăm întâi pe cel mai mic, ca șirurile să iasă în ordine lexicografică.",
+     "randuri": [
+      [
+       17,
+       "void gen(int jos, int sus) {",
+       ""
+      ],
+      [
+       18,
+       "    if (gata) return;",
+       ""
+      ],
+      [
+       19,
+       "    if ((int)cur.size() == n) {",
+       "Un șir complet."
+      ],
+      [
+       20,
+       "        nr++;",
+       ""
+      ],
+      [
+       21,
+       "        if (c == 2 && cur == dat) { fout << nr; gata = true; }",
+       "L-am găsit pe cel citit: poziția lui e `nr`."
+      ],
+      [
+       22,
+       "        if (c == 3 && nr == q) { gasit = cur; gata = true; }",
+       "Al $q$-lea șir."
+      ],
+      [
+       23,
+       "        return;",
+       ""
+      ],
+      [
+       24,
+       "    }",
+       ""
+      ],
+      [
+       25,
+       "    if (jos >= 0) { cur.push_back(s[jos]); gen(jos - 1, sus); cur.pop_back(); }",
+       "Un element mai mic decât toate de până acum."
+      ],
+      [
+       26,
+       "    if (sus < n) { cur.push_back(s[sus]); gen(jos, sus + 1); cur.pop_back(); }",
+       "Un element mai mare decât toate."
+      ],
+      [
+       27,
+       "}",
+       ""
+      ],
+      [
+       28,
+       "",
+       ""
+      ],
+      [
+       29,
+       "int main() {",
+       ""
+      ],
+      [
+       30,
+       "    fin >> c;",
+       ""
+      ],
+      [
+       31,
+       "    if (c == 3) fin >> n >> q; else fin >> n;",
+       ""
+      ],
+      [
+       32,
+       "    a.resize(n);",
+       ""
+      ],
+      [
+       33,
+       "    for (auto &x : a) fin >> x;",
+       ""
+      ],
+      [
+       34,
+       "    s = a;",
+       ""
+      ],
+      [
+       35,
+       "    sort(s.begin(), s.end());",
+       ""
+      ],
+      [
+       36,
+       "    if (c == 1) {",
+       ""
+      ],
+      [
+       37,
+       "        for (int i = 1; i < n; i++) if (s[i] == s[i - 1]) { fout << 0; return 0; }",
+       ""
+      ],
+      [
+       38,
+       "        long long r = 1;",
+       ""
+      ],
+      [
+       39,
+       "        for (int i = 1; i < n; i++) r = r * 2 % MOD;",
+       ""
+      ],
+      [
+       40,
+       "        fout << r;",
+       ""
+      ],
+      [
+       41,
+       "        return 0;",
+       ""
+      ],
+      [
+       42,
+       "    }",
+       ""
+      ],
+      [
+       43,
+       "    if (n > 20) return 0;",
+       "Prea multe șiruri de generat."
+      ],
+      [
+       44,
+       "    dat = a;",
+       ""
+      ],
+      [
+       45,
+       "    for (int k = 0; k < n && !gata; k++) {",
+       "Primul element: în ordine crescătoare."
+      ],
+      [
+       46,
+       "        cur = {s[k]};",
+       ""
+      ],
+      [
+       47,
+       "        gen(k - 1, k + 1);",
+       ""
+      ],
+      [
+       48,
+       "    }",
+       ""
+      ],
+      [
+       49,
+       "    if (c == 3)",
+       ""
+      ],
+      [
+       50,
+       "        for (long long x : gasit) fout << x << ' ';",
+       ""
+      ],
+      [
+       51,
+       "    return 0;",
+       ""
+      ],
+      [
+       52,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 52,
+   "trecute": 15,
+   "oprita": "răspuns greșit pe 18 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "cromatic_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "cod": "#include <fstream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"cromatic.in\");\nofstream fout(\"cromatic.out\");\n\nconst long long MOD = 1000000007;\nconst long long CAP = 4000000000LL;\n\nlong long comb(long long m, long long r) {\n    if (r < 0 || r > m) return 0;\n    r = min(r, m - r);\n    long long v = 1;\n    for (long long i = 1; i <= r; i++) {\n        v = v * (m - r + i) / i;\n        if (v >= CAP) return CAP;\n    }\n    return v;\n}\n\nint main() {\n    int c, n;\n    long long q = 0;\n    fin >> c;\n    if (c == 3) fin >> n >> q; else fin >> n;\n    vector<long long> a(n);\n    for (auto &x : a) fin >> x;\n    vector<long long> s = a;\n    sort(s.begin(), s.end());\n    if (c == 1) {\n        for (int i = 1; i < n; i++) if (s[i] == s[i - 1]) { fout << 0; return 0; }\n        long long r = 1;\n        for (int i = 1; i < n; i++) r = r * 2 % MOD;\n        fout << r;\n        return 0;\n    }\n    if (c == 2) {\n        int k = lower_bound(s.begin(), s.end(), a[0]) - s.begin();\n        long long p = 0;\n        for (int j = 0; j < k; j++) p += comb(n - 1, j);\n        long long mn = a[0], mx = a[0];\n        int mici = k;\n        for (int i = 1; i < n; i++) {\n            int ramase = n - 1 - i;\n            if (a[i] < mn) { mn = a[i]; mici--; }\n            else {\n                mx = a[i];\n                if (mici > 0) p += comb(ramase, mici - 1);\n            }\n        }\n        fout << p + 1;\n        return 0;\n    }\n    int k = 0;\n    while (comb(n - 1, k) < q) { q -= comb(n - 1, k); k++; }\n    vector<long long> r = {s[k]};\n    int jos = k - 1, sus = k + 1, mici = k;\n    for (int i = 1; i < n; i++) {\n        int ramase = n - 1 - i;\n        long long cuM = (mici > 0) ? comb(ramase, mici - 1) : 0;\n        if (q <= cuM) { r.push_back(s[jos--]); mici--; }\n        else { q -= cuM; r.push_back(s[sus++]); }\n    }\n    for (long long x : r) fout << x << ' ';\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă. Un șir cromatic = primul element $s_k$ (al $k$-lea cel mai mic), urmat de un șir de $n - 1$ alegeri „mic” (M) sau „mare” (S), cu exact $k - 1$ alegeri M. Ordinea lexicografică a șirurilor e ordinea pe $k$, apoi ordinea pe șirurile de alegeri, cu M înaintea lui S. Pozițiile se numără cu combinări.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"cromatic.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"cromatic.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       10,
+       "const long long CAP = 4000000000LL;",
+       "Orice combinare peste această valoare o înlocuim cu ea: $p$ și $q$ sunt cel mult $10^9$, deci valorile mai mari nu contează."
+      ],
+      [
+       11,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "$C_m^r$, oprit la `CAP`. Calculăm $C_(m-r+1)^1, C_(m-r+2)^2, dots, C_m^r$, care cresc. Imediat ce trecem de `CAP`, ne oprim. Pentru $m$ mare asta se întâmplă după puțini pași.",
+     "randuri": [
+      [
+       12,
+       "long long comb(long long m, long long r) {",
+       ""
+      ],
+      [
+       13,
+       "    if (r < 0 || r > m) return 0;",
+       ""
+      ],
+      [
+       14,
+       "    r = min(r, m - r);",
+       "$C_m^r = C_m^(m - r)$; luăm varianta cu mai puțini pași."
+      ],
+      [
+       15,
+       "    long long v = 1;",
+       ""
+      ],
+      [
+       16,
+       "    for (long long i = 1; i <= r; i++) {",
+       ""
+      ],
+      [
+       17,
+       "        v = v * (m - r + i) / i;",
+       "$C_(m - r + i)^i = C_(m - r + i - 1)^(i - 1) dot (m - r + i) / i$, împărțire exactă. $v <= \"CAP\"$, deci produsul încape în `long long`."
+      ],
+      [
+       18,
+       "        if (v >= CAP) return CAP;",
+       ""
+      ],
+      [
+       19,
+       "    }",
+       ""
+      ],
+      [
+       20,
+       "    return v;",
+       ""
+      ],
+      [
+       21,
+       "}",
+       ""
+      ],
+      [
+       22,
+       "",
+       ""
+      ],
+      [
+       23,
+       "int main() {",
+       ""
+      ],
+      [
+       24,
+       "    int c, n;",
+       ""
+      ],
+      [
+       25,
+       "    long long q = 0;",
+       ""
+      ],
+      [
+       26,
+       "    fin >> c;",
+       ""
+      ],
+      [
+       27,
+       "    if (c == 3) fin >> n >> q; else fin >> n;",
+       ""
+      ],
+      [
+       28,
+       "    vector<long long> a(n);",
+       ""
+      ],
+      [
+       29,
+       "    for (auto &x : a) fin >> x;",
+       ""
+      ],
+      [
+       30,
+       "    vector<long long> s = a;",
+       ""
+      ],
+      [
+       31,
+       "    sort(s.begin(), s.end());",
+       ""
+      ],
+      [
+       32,
+       "    if (c == 1) {",
+       "Ca în sursa de 16 puncte."
+      ],
+      [
+       33,
+       "        for (int i = 1; i < n; i++) if (s[i] == s[i - 1]) { fout << 0; return 0; }",
+       ""
+      ],
+      [
+       34,
+       "        long long r = 1;",
+       ""
+      ],
+      [
+       35,
+       "        for (int i = 1; i < n; i++) r = r * 2 % MOD;",
+       ""
+      ],
+      [
+       36,
+       "        fout << r;",
+       ""
+      ],
+      [
+       37,
+       "        return 0;",
+       ""
+      ],
+      [
+       38,
+       "    }",
+       ""
+      ],
+      [
+       39,
+       "    if (c == 2) {",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Poziția șirului dat: toate șirurile cu primul element mai mic, plus șirurile cu același început care au M acolo unde al nostru are primul S diferit, plus 1.",
+     "randuri": [
+      [
+       40,
+       "        int k = lower_bound(s.begin(), s.end(), a[0]) - s.begin();",
+       "Primul element e $s_k$ (indice de la 0)."
+      ],
+      [
+       41,
+       "        long long p = 0;",
+       ""
+      ],
+      [
+       42,
+       "        for (int j = 0; j < k; j++) p += comb(n - 1, j);",
+       "Grupa cu primul element $s_j$ are $C_(n-1)^j$ șiruri."
+      ],
+      [
+       43,
+       "        long long mn = a[0], mx = a[0];",
+       ""
+      ],
+      [
+       44,
+       "        int mici = k;",
+       "Câte M mai trebuie puse."
+      ],
+      [
+       45,
+       "        for (int i = 1; i < n; i++) {",
+       ""
+      ],
+      [
+       46,
+       "            int ramase = n - 1 - i;",
+       "Pozițiile de după poziția $i$."
+      ],
+      [
+       47,
+       "            if (a[i] < mn) { mn = a[i]; mici--; }",
+       "Aici e un M: nu sare peste nimic."
+      ],
+      [
+       48,
+       "            else {",
+       "Aici e un S. Toate șirurile cu același început și M pe poziția $i$ sunt înaintea lui."
+      ],
+      [
+       49,
+       "                mx = a[i];",
+       ""
+      ],
+      [
+       50,
+       "                if (mici > 0) p += comb(ramase, mici - 1);",
+       "Cu M aici, mai rămân $\"mici\" - 1$ M pe $\"ramase\"$ poziții."
+      ],
+      [
+       51,
+       "            }",
+       ""
+      ],
+      [
+       52,
+       "        }",
+       ""
+      ],
+      [
+       53,
+       "        fout << p + 1;",
+       ""
+      ],
+      [
+       54,
+       "        return 0;",
+       ""
+      ],
+      [
+       55,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 3, invers: alegem grupa (primul element), apoi, poziție cu poziție, M dacă $q$ încape în șirurile care continuă cu M, altfel S și scădem câte am sărit.",
+     "randuri": [
+      [
+       56,
+       "    int k = 0;",
+       ""
+      ],
+      [
+       57,
+       "    while (comb(n - 1, k) < q) { q -= comb(n - 1, k); k++; }",
+       "Sărim grupe întregi."
+      ],
+      [
+       58,
+       "    vector<long long> r = {s[k]};",
+       ""
+      ],
+      [
+       59,
+       "    int jos = k - 1, sus = k + 1, mici = k;",
+       ""
+      ],
+      [
+       60,
+       "    for (int i = 1; i < n; i++) {",
+       ""
+      ],
+      [
+       61,
+       "        int ramase = n - 1 - i;",
+       ""
+      ],
+      [
+       62,
+       "        long long cuM = (mici > 0) ? comb(ramase, mici - 1) : 0;",
+       "Câte șiruri continuă cu M aici."
+      ],
+      [
+       63,
+       "        if (q <= cuM) { r.push_back(s[jos--]); mici--; }",
+       ""
+      ],
+      [
+       64,
+       "        else { q -= cuM; r.push_back(s[sus++]); }",
+       ""
+      ],
+      [
+       65,
+       "    }",
+       ""
+      ],
+      [
+       66,
+       "    for (long long x : r) fout << x << ' ';",
+       ""
+      ],
+      [
+       67,
+       "    return 0;",
+       ""
+      ],
+      [
+       68,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 68,
+   "trecute": 33,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s16",
+  "s36",
+  "s100"
+ ],
+ "teste": 33,
+ "teste_app": 22,
+ "enunt": "Fie #mi(\"a = (a_1, a_2, \\\\dots, a_n)\") un șir de #mi(\"n\") numere întregi. Pentru fiecare #mi(\"k \\\\in \\\\{1,2,\\\\dots,n\\\\}\"), definim #mi(\"min_k=\\\\min\\\\{a_1, a_2, \\\\dots ,a_k\\\\}\") și #mi(\"max_k=\\\\max\\\\{a_1, a_2, \\\\dots ,a_k\\\\}\"). Astfel, asociem șirului #mi(\"a\") un alt șir de intervale închise #mi(\"minmax = ([min_1, max_1], [min_2, max_2], \\\\dots, [min_n, max_n])\").\n\nVom spune că șirul #mi(\"a\") este un \\_șir cromatic\\_ dacă și numai dacă elementele șirului #mi(\"minmax\") sunt distincte două câte două, adică nu există două intervale identice în șir. \n\nDe exemplu, dacă #mi(\"a = (7, 4, 9)\"), atunci șirul #mi(\"minmax\") este #mi(\"\\\\Bigl([7,7], [4,7], [4,9]\\\\Bigr)\"). Cum nu există #mi(\"2\") intervale identice în #mi(\"minmax\"), șirul #mi(\"a\") este cromatic. În schimb, dacă #mi(\"a=(4,9,7)\"), atunci șirul #mi(\"minmax\") este #mi(\"\\\\Bigl([4,4], [4,9], [4,9]\\\\Bigr)\"). Intervalul #mi(\"[4, 9]\") se repetă, deci  șirul #mi(\"a\") #strong[nu] este cromatic. \n\nConsiderăm toate șirurile cromatice distincte ce se pot forma prin rearanjarea elementelor șirului #mi(\"a\") și le ordonăm lexicografic. Notăm cu #mi(\"NSC\") numărul de șiruri astfel obținute. De exemplu, dintre cele 6 permutări ale șirului #mi(\"a = (7,4,9)\"), numai #mi(\"NSC = 4\") sunt cromatice:\n\n+ #mi(\"(4, 7, 9)\"); \n+ #mi(\"(7, 4, 9)\");\n+ #mi(\"(7, 9, 4)\");\n+ #mi(\"(9, 7, 4)\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nDându\\-se un șir #mi(\"a\"), nu neapărat cromatic, să se determine:\n\n+ Numărul de șiruri cromatice #mi(\"NSC\") ce se pot forma prin rearanjarea elementelor șirului #mi(\"a\"). Întrucât acest număr poate fi foarte mare, se cere #mi(\"NSC\") modulo #mi(\"1 \\\\ 000 \\\\ 000 \\\\ 007\"). \n+ Știind că șirul #mi(\"a\") este cromatic, să se determine poziția #mi(\"p\\\\in\\\\left\\\\{1,2,\\\\dots,\\\\textit{NSC}\\\\right\\\\}\") a șirului #mi(\"a\") în lista ordonată lexicografic a tuturor permutărilor cromatice ale lui #mi(\"a\").\n+ Dat fiind #mi(\"q\\\\in\\\\left\\\\{1,2,\\\\dots,NSC\\\\right\\\\}\"), să se determine cel de\\-al #mi(\"q\")\\-lea șir cromatic în ordine lexicografică ce se poate obține prin rearanjarea elementelor șirului #mi(\"a\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"cromatic.in\") conține pe prima linie un număr natural #mi(\"c\\\\in\\\\left\\\\{1,2,3\\\\right\\\\}\"), reprezentând numărul cerinței de rezolvat: \n\n+ Dacă #mi(\"c = 1\"), pe linia a doua vom avea un număr natural #mi(\"n\"), iar pe linia a treia vom avea #mi(\"n\") numere naturale separate prin spații, reprezentând un șir #strong[nu neapărat cromatic]. \n+ Dacă #mi(\"c = 2\"), pe linia a doua vom avea un număr natural #mi(\"n\"), iar pe linia a treia vom avea #mi(\"n\") numere naturale separate prin spații, reprezentând un șir #strong[cromatic]. \n+ Dacă #mi(\"c = 3\"), linia a doua va conține numerele #mi(\"n\") și #mi(\"p\") separate prin spații, iar linia a treia va conține #mi(\"n\") numere distincte separate prin spații, reprezentând un șir #strong[nu neapărat cromatic]. \n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"cromatic.out\") trebuie să conțină o singură linie, pe care se va afișa, în funcție de numărul cerinței de rezolvat:\n\n+ Dacă #mi(\"c\") \\= #mi(\"1\"), numărul natural #mi(\"NSC\") modulo #mi(\"1 \\\\ 000 \\\\ 000 \\\\ 007\");\n+ Dacă #mi(\"c\") \\= #mi(\"2\"), numărul natural #mi(\"p\"), ce reprezintă poziția șirului #mi(\"a\") în lista ordonată lexicografic a tuturor șirurilor cromatice obținute prin rearanjarea elementelor șirului citit;\n+ Dacă #mi(\"c\") \\= #mi(\"3\"), un șir de #mi(\"n\") numere naturale, separate prin spații, ce reprezintă cel de\\-al #mi(\"q\")\\-lea șir cromatic în ordine lexicografică care se poate obține prin rearanjarea elementelor șirului #mi(\"a\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"2  \\\\leq n \\\\leq 300 \\\\ 000\")\n- #mi(\"-1 \\\\ 000 \\\\ 000 \\\\ 000 \\\\leq a_i \\\\leq 1 \\\\ 000 \\\\ 000 \\\\ 000\")\n- #mi(\"1  \\\\leq p, q \\\\leq 1 \\\\ 000 \\\\ 000 \\\\ 000\")\n- #mi(\"p,q\\\\in\\\\bigl\\\\{1,2,\\\\dots,\\\\textit{NSC}\\\\}\")\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [9], [#mi(\"c = 1, n \\\\leq 20\")], [2], [7], [#mi(\"c = 1, 21 \\\\leq n \\\\leq 300 \\\\ 000\")], [3], [10], [#mi(\"c = 2, 1\\\\leq p \\\\leq n\")], [4], [10], [#mi(\"c = 2, \\\\textit{NSC} - p \\\\leq n \")], [5], [10], [#mi(\"c = 2, n \\\\leq 20 \")], [6], [12], [#mi(\"c=2, 21 \\\\leq n \\\\leq 300 \\\\ 000\")], [7], [10], [#mi(\"c=3, 1 \\\\leq q \\\\leq n\")], [8], [10], [#mi(\"c=3, \\\\textit{NSC} - q \\\\leq n\")], [9], [10], [#mi(\"c=3, n \\\\leq 20\")], [10], [12], [#mi(\"c=3, 21 \\\\leq n \\\\leq 300 \\\\ 000\")])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"cromatic.in\", \"1\\n4\\n1 5 3 8\")\n\n#fisier(\"cromatic.out\", \"8\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nAvem 8 șiruri cromatice distincte:\n+ #mi(\"1 \\\\ 3 \\\\ 5 \\\\ 8\")\n+ #mi(\"3 \\\\ 1 \\\\ 5 \\\\ 8\")\n+ #mi(\"3 \\\\ 5 \\\\ 1 \\\\ 8\")\n+ #mi(\"3 \\\\ 5 \\\\ 8 \\\\ 1\")\n+ #mi(\"5 \\\\ 3 \\\\ 1 \\\\ 8\")\n+ #mi(\"5 \\\\ 3 \\\\ 8 \\\\ 1\")\n+ #mi(\"5 \\\\ 8 \\\\ 3 \\\\ 1\")\n+ #mi(\"8 \\\\ 5 \\\\ 3 \\\\ 1\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n\n#fisier(\"cromatic.in\", \"2\\n4\\n5 3 1 8\")\n\n#fisier(\"cromatic.out\", \"5\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nÎn lista ordonată lexicografic, șirul citit se găsește pe poziția #mi(\"5\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 3])\n\n\n\n#fisier(\"cromatic.in\", \"3\\n4 7\\n5 3 1 8\")\n\n#fisier(\"cromatic.out\", \"5 8 3 1\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nA #mi(\"7\")\\-a soluție în ordine lexicografică este #mi(\"5 \\\\ 8 \\\\ 3 \\\\ 1\").",
+ "per_subtask": {
+  "1": 3,
+  "2": 2,
+  "3": 3,
+  "4": 3,
+  "5": 4,
+  "6": 4,
+  "7": 3,
+  "8": 3,
+  "9": 4,
+  "10": 4
+ }
+}

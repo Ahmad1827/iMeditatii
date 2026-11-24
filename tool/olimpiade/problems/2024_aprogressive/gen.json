@@ -1,0 +1,1120 @@
+{
+ "titlu": "Aprogressive",
+ "titlu_doc": "Aprogressive · OJI 2024 · rezolvare pe puncte",
+ "antet": "Aprogressive · OJI 2024 · clasa a X-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2024",
+ "subtitlu": "Clasa a X-a · problema 1 · rezolvată pe puncte, linie cu linie",
+ "fisier": "aprogressive",
+ "timp": "0,5 s",
+ "memorie": "128 MB",
+ "autor": "Eugen Nodea",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 20,
+   "text": "#mi(\"c = 1\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 25,
+   "text": "#mi(\"c = 2\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 25,
+   "text": "#mi(\"c = 3\") și #mi(\"n, m \\\\le 512\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 30,
+   "text": "#mi(\"c = 3\")"
+  }
+ ],
+ "surse": {
+  "s20": {
+   "nume": "s20",
+   "fisier": "aprogressive_20.cpp",
+   "puncte": 20,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"aprogressive.in\");\nofstream fout(\"aprogressive.out\");\n\nint n, m;\nvector<vector<long long>> P;\nstring rez;\n\nbool progresie(vector<long long> v, long long &r) {\n    sort(v.begin(), v.end());\n    r = v[1] - v[0];\n    if (r == 0) return false;\n    for (size_t i = 2; i < v.size(); i++)\n        if (v[i] - v[i - 1] != r) return false;\n    return true;\n}\n\nvoid cinci(int x1, int y1, int x2, int y2, long long r) {\n    rez += \"(\" + to_string(x1) + \",\" + to_string(y1) + \",\" + to_string(x2) + \",\" + to_string(y2) + \",\" + to_string(r) + \")\";\n}\n\nvoid comprima(int x1, int y1, int x2, int y2) {\n    if (x1 == x2 || y1 == y2) { cinci(x1, y1, x2, y2, 0); return; }\n    vector<long long> S;\n    for (int i = x1; i <= x2; i++) S.push_back(P[i][y2] - P[i][y1 - 1]);\n    long long r;\n    if (progresie(S, r)) { cinci(x1, y1, x2, y2, r); return; }\n    int xm = (x1 + x2) / 2, ym = (y1 + y2) / 2;\n    rez += \"(\";\n    comprima(x1, y1, xm, ym);\n    comprima(x1, ym + 1, xm, y2);\n    comprima(xm + 1, y1, x2, ym);\n    comprima(xm + 1, ym + 1, x2, y2);\n    rez += \")\";\n}\n\nint main() {\n    int c;\n    fin >> c >> n >> m;\n    P.assign(n + 1, vector<long long>(m + 1, 0));\n    vector<vector<long long>> T(n + 1, vector<long long>(m + 1));\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= m; j++) {\n            fin >> T[i][j];\n            P[i][j] = P[i][j - 1] + T[i][j];\n        }\n    if (c == 1) {\n        long long mx = P[1][m];\n        for (int i = 2; i <= n; i++) mx = max(mx, P[i][m]);\n        for (int i = 1; i <= n; i++) if (P[i][m] == mx) fout << i << '\\n';\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Doar cerința 1: sumele pe linii, din sumele parțiale (ultima sumă parțială a liniei e suma ei).",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <string>",
+       ""
+      ],
+      [
+       4,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "ifstream fin(\"aprogressive.in\");",
+       ""
+      ],
+      [
+       8,
+       "ofstream fout(\"aprogressive.out\");",
+       ""
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "int n, m;",
+       ""
+      ],
+      [
+       11,
+       "vector<vector<long long>> P;",
+       "`P[i][j]` = suma primelor $j$ elemente de pe linia $i$ (sume parțiale pe linie)."
+      ],
+      [
+       12,
+       "string rez;",
+       "Forma comprimată, construită pe bucăți."
+      ],
+      [
+       13,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Se pot rearanja valorile în progresie aritmetică de rație nenulă? Sortăm: atunci rația e diferența primelor două, și toate diferențele dintre vecini trebuie să fie egale cu ea.",
+     "randuri": [
+      [
+       14,
+       "bool progresie(vector<long long> v, long long &r) {",
+       ""
+      ],
+      [
+       15,
+       "    sort(v.begin(), v.end());",
+       ""
+      ],
+      [
+       16,
+       "    r = v[1] - v[0];",
+       ""
+      ],
+      [
+       17,
+       "    if (r == 0) return false;",
+       "Rația trebuie să fie nenulă."
+      ],
+      [
+       18,
+       "    for (size_t i = 2; i < v.size(); i++)",
+       ""
+      ],
+      [
+       19,
+       "        if (v[i] - v[i - 1] != r) return false;",
+       ""
+      ],
+      [
+       20,
+       "    return true;",
+       ""
+      ],
+      [
+       21,
+       "}",
+       ""
+      ],
+      [
+       22,
+       "",
+       ""
+      ],
+      [
+       23,
+       "void cinci(int x1, int y1, int x2, int y2, long long r) {",
+       "Scrie $(x_1, y_1, x_2, y_2, r)$, fără spații."
+      ],
+      [
+       24,
+       "    rez += \"(\" + to_string(x1) + \",\" + to_string(y1) + \",\" + to_string(x2) + \",\" + to_string(y2) + \",\" + to_string(r) + \")\";",
+       ""
+      ],
+      [
+       25,
+       "}",
+       ""
+      ],
+      [
+       26,
+       "",
+       ""
+      ],
+      [
+       27,
+       "void comprima(int x1, int y1, int x2, int y2) {",
+       ""
+      ],
+      [
+       28,
+       "    if (x1 == x2 || y1 == y2) { cinci(x1, y1, x2, y2, 0); return; }",
+       "Submatrice linie sau coloană."
+      ],
+      [
+       29,
+       "    vector<long long> S;",
+       ""
+      ],
+      [
+       30,
+       "    for (int i = x1; i <= x2; i++) S.push_back(P[i][y2] - P[i][y1 - 1]);",
+       "Suma liniei $i$ între coloanele $y_1$ și $y_2$, în $O(1)$."
+      ],
+      [
+       31,
+       "    long long r;",
+       ""
+      ],
+      [
+       32,
+       "    if (progresie(S, r)) { cinci(x1, y1, x2, y2, r); return; }",
+       "Aprogressive: o singură paranteză."
+      ],
+      [
+       33,
+       "    int xm = (x1 + x2) / 2, ym = (y1 + y2) / 2;",
+       "Altfel o tăiem în patru, ca în figură."
+      ],
+      [
+       34,
+       "    rez += \"(\";",
+       ""
+      ],
+      [
+       35,
+       "    comprima(x1, y1, xm, ym);",
+       "A, stânga-sus."
+      ],
+      [
+       36,
+       "    comprima(x1, ym + 1, xm, y2);",
+       "B, dreapta-sus."
+      ],
+      [
+       37,
+       "    comprima(xm + 1, y1, x2, ym);",
+       "C, stânga-jos."
+      ],
+      [
+       38,
+       "    comprima(xm + 1, ym + 1, x2, y2);",
+       "D, dreapta-jos."
+      ],
+      [
+       39,
+       "    rez += \")\";",
+       ""
+      ],
+      [
+       40,
+       "}",
+       ""
+      ],
+      [
+       41,
+       "",
+       ""
+      ],
+      [
+       42,
+       "int main() {",
+       ""
+      ],
+      [
+       43,
+       "    int c;",
+       ""
+      ],
+      [
+       44,
+       "    fin >> c >> n >> m;",
+       ""
+      ],
+      [
+       45,
+       "    P.assign(n + 1, vector<long long>(m + 1, 0));",
+       ""
+      ],
+      [
+       46,
+       "    vector<vector<long long>> T(n + 1, vector<long long>(m + 1));",
+       ""
+      ],
+      [
+       47,
+       "    for (int i = 1; i <= n; i++)",
+       ""
+      ],
+      [
+       48,
+       "        for (int j = 1; j <= m; j++) {",
+       ""
+      ],
+      [
+       49,
+       "            fin >> T[i][j];",
+       ""
+      ],
+      [
+       50,
+       "            P[i][j] = P[i][j - 1] + T[i][j];",
+       ""
+      ],
+      [
+       51,
+       "        }",
+       ""
+      ],
+      [
+       52,
+       "    if (c == 1) {",
+       "Cerința 1: suma fiecărei linii e `P[i][m]`."
+      ],
+      [
+       53,
+       "        long long mx = P[1][m];",
+       ""
+      ],
+      [
+       54,
+       "        for (int i = 2; i <= n; i++) mx = max(mx, P[i][m]);",
+       ""
+      ],
+      [
+       55,
+       "        for (int i = 1; i <= n; i++) if (P[i][m] == mx) fout << i << '\\n';",
+       ""
+      ],
+      [
+       56,
+       "        return 0;",
+       ""
+      ],
+      [
+       57,
+       "    }",
+       ""
+      ],
+      [
+       58,
+       "    return 0;",
+       ""
+      ],
+      [
+       59,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 59,
+   "trecute": 5,
+   "oprita": "răspuns greșit pe 17 teste"
+  },
+  "s45": {
+   "nume": "s45",
+   "fisier": "aprogressive_45.cpp",
+   "puncte": 45,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"aprogressive.in\");\nofstream fout(\"aprogressive.out\");\n\nint n, m;\nvector<vector<long long>> P;\nstring rez;\n\nbool progresie(vector<long long> v, long long &r) {\n    sort(v.begin(), v.end());\n    r = v[1] - v[0];\n    if (r == 0) return false;\n    for (size_t i = 2; i < v.size(); i++)\n        if (v[i] - v[i - 1] != r) return false;\n    return true;\n}\n\nvoid cinci(int x1, int y1, int x2, int y2, long long r) {\n    rez += \"(\" + to_string(x1) + \",\" + to_string(y1) + \",\" + to_string(x2) + \",\" + to_string(y2) + \",\" + to_string(r) + \")\";\n}\n\nvoid comprima(int x1, int y1, int x2, int y2) {\n    if (x1 == x2 || y1 == y2) { cinci(x1, y1, x2, y2, 0); return; }\n    vector<long long> S;\n    for (int i = x1; i <= x2; i++) S.push_back(P[i][y2] - P[i][y1 - 1]);\n    long long r;\n    if (progresie(S, r)) { cinci(x1, y1, x2, y2, r); return; }\n    int xm = (x1 + x2) / 2, ym = (y1 + y2) / 2;\n    rez += \"(\";\n    comprima(x1, y1, xm, ym);\n    comprima(x1, ym + 1, xm, y2);\n    comprima(xm + 1, y1, x2, ym);\n    comprima(xm + 1, ym + 1, x2, y2);\n    rez += \")\";\n}\n\nint main() {\n    int c;\n    fin >> c >> n >> m;\n    P.assign(n + 1, vector<long long>(m + 1, 0));\n    vector<vector<long long>> T(n + 1, vector<long long>(m + 1));\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= m; j++) {\n            fin >> T[i][j];\n            P[i][j] = P[i][j - 1] + T[i][j];\n        }\n    if (c == 1) {\n        long long mx = P[1][m];\n        for (int i = 2; i <= n; i++) mx = max(mx, P[i][m]);\n        for (int i = 1; i <= n; i++) if (P[i][m] == mx) fout << i << '\\n';\n        return 0;\n    }\n    if (c == 2) {\n        bool vreuna = false;\n        for (int i = 1; i <= n; i++) {\n            long long r;\n            vector<long long> v(T[i].begin() + 1, T[i].end());\n            if (m >= 2 && progresie(v, r)) { fout << i << '\\n'; vreuna = true; }\n        }\n        if (!vreuna) fout << 0;\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerințele 1 și 2. Pentru cerința 2 verificăm fiecare linie cu funcția `progresie` (sortare, apoi diferențe egale).",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <string>",
+       ""
+      ],
+      [
+       4,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "ifstream fin(\"aprogressive.in\");",
+       ""
+      ],
+      [
+       8,
+       "ofstream fout(\"aprogressive.out\");",
+       ""
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "int n, m;",
+       ""
+      ],
+      [
+       11,
+       "vector<vector<long long>> P;",
+       "`P[i][j]` = suma primelor $j$ elemente de pe linia $i$ (sume parțiale pe linie)."
+      ],
+      [
+       12,
+       "string rez;",
+       "Forma comprimată, construită pe bucăți."
+      ],
+      [
+       13,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Se pot rearanja valorile în progresie aritmetică de rație nenulă? Sortăm: atunci rația e diferența primelor două, și toate diferențele dintre vecini trebuie să fie egale cu ea.",
+     "randuri": [
+      [
+       14,
+       "bool progresie(vector<long long> v, long long &r) {",
+       ""
+      ],
+      [
+       15,
+       "    sort(v.begin(), v.end());",
+       ""
+      ],
+      [
+       16,
+       "    r = v[1] - v[0];",
+       ""
+      ],
+      [
+       17,
+       "    if (r == 0) return false;",
+       "Rația trebuie să fie nenulă."
+      ],
+      [
+       18,
+       "    for (size_t i = 2; i < v.size(); i++)",
+       ""
+      ],
+      [
+       19,
+       "        if (v[i] - v[i - 1] != r) return false;",
+       ""
+      ],
+      [
+       20,
+       "    return true;",
+       ""
+      ],
+      [
+       21,
+       "}",
+       ""
+      ],
+      [
+       22,
+       "",
+       ""
+      ],
+      [
+       23,
+       "void cinci(int x1, int y1, int x2, int y2, long long r) {",
+       "Scrie $(x_1, y_1, x_2, y_2, r)$, fără spații."
+      ],
+      [
+       24,
+       "    rez += \"(\" + to_string(x1) + \",\" + to_string(y1) + \",\" + to_string(x2) + \",\" + to_string(y2) + \",\" + to_string(r) + \")\";",
+       ""
+      ],
+      [
+       25,
+       "}",
+       ""
+      ],
+      [
+       26,
+       "",
+       ""
+      ],
+      [
+       27,
+       "void comprima(int x1, int y1, int x2, int y2) {",
+       ""
+      ],
+      [
+       28,
+       "    if (x1 == x2 || y1 == y2) { cinci(x1, y1, x2, y2, 0); return; }",
+       "Submatrice linie sau coloană."
+      ],
+      [
+       29,
+       "    vector<long long> S;",
+       ""
+      ],
+      [
+       30,
+       "    for (int i = x1; i <= x2; i++) S.push_back(P[i][y2] - P[i][y1 - 1]);",
+       "Suma liniei $i$ între coloanele $y_1$ și $y_2$, în $O(1)$."
+      ],
+      [
+       31,
+       "    long long r;",
+       ""
+      ],
+      [
+       32,
+       "    if (progresie(S, r)) { cinci(x1, y1, x2, y2, r); return; }",
+       "Aprogressive: o singură paranteză."
+      ],
+      [
+       33,
+       "    int xm = (x1 + x2) / 2, ym = (y1 + y2) / 2;",
+       "Altfel o tăiem în patru, ca în figură."
+      ],
+      [
+       34,
+       "    rez += \"(\";",
+       ""
+      ],
+      [
+       35,
+       "    comprima(x1, y1, xm, ym);",
+       "A, stânga-sus."
+      ],
+      [
+       36,
+       "    comprima(x1, ym + 1, xm, y2);",
+       "B, dreapta-sus."
+      ],
+      [
+       37,
+       "    comprima(xm + 1, y1, x2, ym);",
+       "C, stânga-jos."
+      ],
+      [
+       38,
+       "    comprima(xm + 1, ym + 1, x2, y2);",
+       "D, dreapta-jos."
+      ],
+      [
+       39,
+       "    rez += \")\";",
+       ""
+      ],
+      [
+       40,
+       "}",
+       ""
+      ],
+      [
+       41,
+       "",
+       ""
+      ],
+      [
+       42,
+       "int main() {",
+       ""
+      ],
+      [
+       43,
+       "    int c;",
+       ""
+      ],
+      [
+       44,
+       "    fin >> c >> n >> m;",
+       ""
+      ],
+      [
+       45,
+       "    P.assign(n + 1, vector<long long>(m + 1, 0));",
+       ""
+      ],
+      [
+       46,
+       "    vector<vector<long long>> T(n + 1, vector<long long>(m + 1));",
+       ""
+      ],
+      [
+       47,
+       "    for (int i = 1; i <= n; i++)",
+       ""
+      ],
+      [
+       48,
+       "        for (int j = 1; j <= m; j++) {",
+       ""
+      ],
+      [
+       49,
+       "            fin >> T[i][j];",
+       ""
+      ],
+      [
+       50,
+       "            P[i][j] = P[i][j - 1] + T[i][j];",
+       ""
+      ],
+      [
+       51,
+       "        }",
+       ""
+      ],
+      [
+       52,
+       "    if (c == 1) {",
+       "Cerința 1: suma fiecărei linii e `P[i][m]`."
+      ],
+      [
+       53,
+       "        long long mx = P[1][m];",
+       ""
+      ],
+      [
+       54,
+       "        for (int i = 2; i <= n; i++) mx = max(mx, P[i][m]);",
+       ""
+      ],
+      [
+       55,
+       "        for (int i = 1; i <= n; i++) if (P[i][m] == mx) fout << i << '\\n';",
+       ""
+      ],
+      [
+       56,
+       "        return 0;",
+       ""
+      ],
+      [
+       57,
+       "    }",
+       ""
+      ],
+      [
+       58,
+       "    if (c == 2) {",
+       "Cerința 2: fiecare linie, privită ca șir."
+      ],
+      [
+       59,
+       "        bool vreuna = false;",
+       ""
+      ],
+      [
+       60,
+       "        for (int i = 1; i <= n; i++) {",
+       ""
+      ],
+      [
+       61,
+       "            long long r;",
+       ""
+      ],
+      [
+       62,
+       "            vector<long long> v(T[i].begin() + 1, T[i].end());",
+       ""
+      ],
+      [
+       63,
+       "            if (m >= 2 && progresie(v, r)) { fout << i << '\\n'; vreuna = true; }",
+       ""
+      ],
+      [
+       64,
+       "        }",
+       ""
+      ],
+      [
+       65,
+       "        if (!vreuna) fout << 0;",
+       ""
+      ],
+      [
+       66,
+       "        return 0;",
+       ""
+      ],
+      [
+       67,
+       "    }",
+       ""
+      ],
+      [
+       68,
+       "    return 0;",
+       ""
+      ],
+      [
+       69,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 69,
+   "trecute": 11,
+   "oprita": "răspuns greșit pe 11 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "aprogressive_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <fstream>\n#include <vector>\n#include <string>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"aprogressive.in\");\nofstream fout(\"aprogressive.out\");\n\nint n, m;\nvector<vector<long long>> P;\nstring rez;\n\nbool progresie(vector<long long> v, long long &r) {\n    sort(v.begin(), v.end());\n    r = v[1] - v[0];\n    if (r == 0) return false;\n    for (size_t i = 2; i < v.size(); i++)\n        if (v[i] - v[i - 1] != r) return false;\n    return true;\n}\n\nvoid cinci(int x1, int y1, int x2, int y2, long long r) {\n    rez += \"(\" + to_string(x1) + \",\" + to_string(y1) + \",\" + to_string(x2) + \",\" + to_string(y2) + \",\" + to_string(r) + \")\";\n}\n\nvoid comprima(int x1, int y1, int x2, int y2) {\n    if (x1 == x2 || y1 == y2) { cinci(x1, y1, x2, y2, 0); return; }\n    vector<long long> S;\n    for (int i = x1; i <= x2; i++) S.push_back(P[i][y2] - P[i][y1 - 1]);\n    long long r;\n    if (progresie(S, r)) { cinci(x1, y1, x2, y2, r); return; }\n    int xm = (x1 + x2) / 2, ym = (y1 + y2) / 2;\n    rez += \"(\";\n    comprima(x1, y1, xm, ym);\n    comprima(x1, ym + 1, xm, y2);\n    comprima(xm + 1, y1, x2, ym);\n    comprima(xm + 1, ym + 1, x2, y2);\n    rez += \")\";\n}\n\nint main() {\n    int c;\n    fin >> c >> n >> m;\n    P.assign(n + 1, vector<long long>(m + 1, 0));\n    vector<vector<long long>> T(n + 1, vector<long long>(m + 1));\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= m; j++) {\n            fin >> T[i][j];\n            P[i][j] = P[i][j - 1] + T[i][j];\n        }\n    if (c == 1) {\n        long long mx = P[1][m];\n        for (int i = 2; i <= n; i++) mx = max(mx, P[i][m]);\n        for (int i = 1; i <= n; i++) if (P[i][m] == mx) fout << i << '\\n';\n        return 0;\n    }\n    if (c == 2) {\n        bool vreuna = false;\n        for (int i = 1; i <= n; i++) {\n            long long r;\n            vector<long long> v(T[i].begin() + 1, T[i].end());\n            if (m >= 2 && progresie(v, r)) { fout << i << '\\n'; vreuna = true; }\n        }\n        if (!vreuna) fout << 0;\n        return 0;\n    }\n    comprima(1, 1, n, m);\n    fout << rez;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă: cerințele 1 și 2 direct, iar cerința 3 cu o funcție recursivă (divide et impera), exact după definiția din enunț.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <string>",
+       ""
+      ],
+      [
+       4,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "ifstream fin(\"aprogressive.in\");",
+       ""
+      ],
+      [
+       8,
+       "ofstream fout(\"aprogressive.out\");",
+       ""
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "int n, m;",
+       ""
+      ],
+      [
+       11,
+       "vector<vector<long long>> P;",
+       "`P[i][j]` = suma primelor $j$ elemente de pe linia $i$ (sume parțiale pe linie)."
+      ],
+      [
+       12,
+       "string rez;",
+       "Forma comprimată, construită pe bucăți."
+      ],
+      [
+       13,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Se pot rearanja valorile în progresie aritmetică de rație nenulă? Sortăm: atunci rația e diferența primelor două, și toate diferențele dintre vecini trebuie să fie egale cu ea.",
+     "randuri": [
+      [
+       14,
+       "bool progresie(vector<long long> v, long long &r) {",
+       ""
+      ],
+      [
+       15,
+       "    sort(v.begin(), v.end());",
+       ""
+      ],
+      [
+       16,
+       "    r = v[1] - v[0];",
+       ""
+      ],
+      [
+       17,
+       "    if (r == 0) return false;",
+       "Rația trebuie să fie nenulă."
+      ],
+      [
+       18,
+       "    for (size_t i = 2; i < v.size(); i++)",
+       ""
+      ],
+      [
+       19,
+       "        if (v[i] - v[i - 1] != r) return false;",
+       ""
+      ],
+      [
+       20,
+       "    return true;",
+       ""
+      ],
+      [
+       21,
+       "}",
+       ""
+      ],
+      [
+       22,
+       "",
+       ""
+      ],
+      [
+       23,
+       "void cinci(int x1, int y1, int x2, int y2, long long r) {",
+       "Scrie $(x_1, y_1, x_2, y_2, r)$, fără spații."
+      ],
+      [
+       24,
+       "    rez += \"(\" + to_string(x1) + \",\" + to_string(y1) + \",\" + to_string(x2) + \",\" + to_string(y2) + \",\" + to_string(r) + \")\";",
+       ""
+      ],
+      [
+       25,
+       "}",
+       ""
+      ],
+      [
+       26,
+       "",
+       ""
+      ],
+      [
+       27,
+       "void comprima(int x1, int y1, int x2, int y2) {",
+       ""
+      ],
+      [
+       28,
+       "    if (x1 == x2 || y1 == y2) { cinci(x1, y1, x2, y2, 0); return; }",
+       "Submatrice linie sau coloană."
+      ],
+      [
+       29,
+       "    vector<long long> S;",
+       ""
+      ],
+      [
+       30,
+       "    for (int i = x1; i <= x2; i++) S.push_back(P[i][y2] - P[i][y1 - 1]);",
+       "Suma liniei $i$ între coloanele $y_1$ și $y_2$, în $O(1)$."
+      ],
+      [
+       31,
+       "    long long r;",
+       ""
+      ],
+      [
+       32,
+       "    if (progresie(S, r)) { cinci(x1, y1, x2, y2, r); return; }",
+       "Aprogressive: o singură paranteză."
+      ],
+      [
+       33,
+       "    int xm = (x1 + x2) / 2, ym = (y1 + y2) / 2;",
+       "Altfel o tăiem în patru, ca în figură."
+      ],
+      [
+       34,
+       "    rez += \"(\";",
+       ""
+      ],
+      [
+       35,
+       "    comprima(x1, y1, xm, ym);",
+       "A, stânga-sus."
+      ],
+      [
+       36,
+       "    comprima(x1, ym + 1, xm, y2);",
+       "B, dreapta-sus."
+      ],
+      [
+       37,
+       "    comprima(xm + 1, y1, x2, ym);",
+       "C, stânga-jos."
+      ],
+      [
+       38,
+       "    comprima(xm + 1, ym + 1, x2, y2);",
+       "D, dreapta-jos."
+      ],
+      [
+       39,
+       "    rez += \")\";",
+       ""
+      ],
+      [
+       40,
+       "}",
+       ""
+      ],
+      [
+       41,
+       "",
+       ""
+      ],
+      [
+       42,
+       "int main() {",
+       ""
+      ],
+      [
+       43,
+       "    int c;",
+       ""
+      ],
+      [
+       44,
+       "    fin >> c >> n >> m;",
+       ""
+      ],
+      [
+       45,
+       "    P.assign(n + 1, vector<long long>(m + 1, 0));",
+       ""
+      ],
+      [
+       46,
+       "    vector<vector<long long>> T(n + 1, vector<long long>(m + 1));",
+       ""
+      ],
+      [
+       47,
+       "    for (int i = 1; i <= n; i++)",
+       ""
+      ],
+      [
+       48,
+       "        for (int j = 1; j <= m; j++) {",
+       ""
+      ],
+      [
+       49,
+       "            fin >> T[i][j];",
+       ""
+      ],
+      [
+       50,
+       "            P[i][j] = P[i][j - 1] + T[i][j];",
+       ""
+      ],
+      [
+       51,
+       "        }",
+       ""
+      ],
+      [
+       52,
+       "    if (c == 1) {",
+       "Cerința 1: suma fiecărei linii e `P[i][m]`."
+      ],
+      [
+       53,
+       "        long long mx = P[1][m];",
+       ""
+      ],
+      [
+       54,
+       "        for (int i = 2; i <= n; i++) mx = max(mx, P[i][m]);",
+       ""
+      ],
+      [
+       55,
+       "        for (int i = 1; i <= n; i++) if (P[i][m] == mx) fout << i << '\\n';",
+       ""
+      ],
+      [
+       56,
+       "        return 0;",
+       ""
+      ],
+      [
+       57,
+       "    }",
+       ""
+      ],
+      [
+       58,
+       "    if (c == 2) {",
+       "Cerința 2: fiecare linie, privită ca șir."
+      ],
+      [
+       59,
+       "        bool vreuna = false;",
+       ""
+      ],
+      [
+       60,
+       "        for (int i = 1; i <= n; i++) {",
+       ""
+      ],
+      [
+       61,
+       "            long long r;",
+       ""
+      ],
+      [
+       62,
+       "            vector<long long> v(T[i].begin() + 1, T[i].end());",
+       ""
+      ],
+      [
+       63,
+       "            if (m >= 2 && progresie(v, r)) { fout << i << '\\n'; vreuna = true; }",
+       ""
+      ],
+      [
+       64,
+       "        }",
+       ""
+      ],
+      [
+       65,
+       "        if (!vreuna) fout << 0;",
+       ""
+      ],
+      [
+       66,
+       "        return 0;",
+       ""
+      ],
+      [
+       67,
+       "    }",
+       ""
+      ],
+      [
+       68,
+       "    comprima(1, 1, n, m);",
+       ""
+      ],
+      [
+       69,
+       "    fout << rez;",
+       ""
+      ],
+      [
+       70,
+       "    return 0;",
+       ""
+      ],
+      [
+       71,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 71,
+   "trecute": 22,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s20",
+  "s45",
+  "s100"
+ ],
+ "teste": 22,
+ "teste_app": 12,
+ "enunt": "Se consideră matricea #mi(\"T\") cu #mi(\"n\") linii (numerotate de la #mi(\"1\") la #mi(\"n\")) și #mi(\"m\") coloane (numerotate de la #mi(\"1\") la #mi(\"m\")) ce conține numere întregi. \n\nO submatrice a matricei #mi(\"T\") este definită prin linia și coloana colțului stânga\\-sus #mi(\"(x_1,y_1)\"), respectiv linia și coloana colțului dreapta\\-jos #mi(\"(x_2,y_2)\"), cu #mi(\"1 \\\\leq x_1 \\\\leq x_2 \\\\leq n\") și #mi(\"1 \\\\leq y_1 \\\\leq y_2 \\\\leq m\") și conține toate elementele de pe pozițiile #mi(\"(x,y)\") ale matricei pentru care #mi(\"x_1 \\\\leq x \\\\leq x_2\") și #mi(\"y_1 \\\\leq y \\\\leq y_2\"). În particular, submatricea cu colțul stânga\\-sus în #mi(\"(1,1)\") și colțul dreapta\\-jos în #mi(\"(n,m)\") este identică cu matricea #mi(\"T\").\n\nPentru fiecare linie a unei submatrice date, se calculează suma pe linie prin adunarea elementelor aflate pe aceasta. Sumele obținute pentru fiecare dintre liniile acestei submatrice formează termenii unui șir, numit șirul #mi(\"S\") al sumelor pe linii. Spunem că submatricea este \\*aprogressive\\* dacă #mi(\"x_1 < x_2\") și #mi(\"y_1 < y_2\") și șirul #mi(\"S\") al sumelor pe linii poate fi rearanjat pentru a forma, cu toți  termenii săi,  o progresie aritmetică de rație #strong[nenulă] #mi(\"r\").\n\n#align(center, image(\"/problems/2024_aprogressive/matrice4x4.png\", width: 40%))\n\nForma comprimată a unei submatrice #mi(\"R\") cu colțul stânga\\-sus #mi(\"(x_1,y_1)\") și colțul dreapta\\-jos #mi(\"(x_2,y_2)\") se notează cu #mi(\"\\\\mathbb{C}(R)\") și se definește astfel:\n- dacă #mi(\"x_1 = x_2\") (este o submatrice linie) sau dacă #mi(\"y_1 = y_2\") (este o submatrice coloană) atunci forma sa comprimată este #mi(\"\\\\mathbb{C}(R)\")\\= #mi(\"(x_1,y_1,x_2,y_2,0)\"). În caz contrar,\n- dacă #mi(\"R\") este \\*aprogressive\\*, forma sa comprimată este #mi(\"\\\\mathbb{C}(R)\")\\= #mi(\"(x_1,y_1,x_2,y_2,r)\"). În caz contrar,\n- se împarte #mi(\"R\") în #mi(\"4\") submatrice #mi(\"A\"), #mi(\"B\"), #mi(\"C\"), #mi(\"D\") cu mulțimi disjuncte  de elemente după cum este ilustrat în figura alăturată, unde submatricea #mi(\"A\") are colțul stânga\\-sus în #mi(\"(x_1,y_1)\"), iar colțul dreapta\\-jos în #mi(\"(\\\\left[\\\\frac{x_1+x_2}{2}\\\\right], \\\\left[\\\\frac{y_1+y_2}{2}\\\\right])\"),  #mi(\"[x]\") reprezentând partea întreagă a numărului real #mi(\"x\"). Forma comprimată a submatricei #mi(\"R\") este definită recursiv  #mi(\"\\\\mathbb{C}(R)\") \\=#mi(\"(\\\\mathbb{C}(A), \\\\mathbb{C}(B), \\\\mathbb{C}(C), \\\\mathbb{C}(D))\").\n\nDe exemplu, matricea #mi(\"T\") din figura alăturată pentru că are #mi(\"n=5\"), #mi(\"m=5\"), #mi(\"x_1=1\"), #mi(\"y_1=1\"), #mi(\"x_2=5\"), #mi(\"y_2=5\") se comprimă urmând raționamentul de mai jos.\n\n#align(center, image(\"/problems/2024_aprogressive/matrice-originala.png\", width: 40%))\n\nPentru că nu este nici matrice\\-linie și nici matrice\\-coloană, se determină pentru matricea #mi(\"T\") șirul #mi(\"S\") al sumelor pe linii, anume: #mi(\"9,19,14,8,10\"). Pentru că nu este matrice \\*aprogressive\\*, matricea va fi împărțită în submatricele:\n- #mi(\"A\") – cu colțurile stânga\\-sus, respectiv dreapta\\-jos #mi(\"(1,1) \\u2013 (3,3)\");\n- #mi(\"B\") – cu colțurile stânga\\-sus, respectiv dreapta\\-jos #mi(\"(1,4) \\u2013 (3,5)\");\n- #mi(\"C\") – cu colțurile stânga\\-sus, respectiv dreapta\\-jos #mi(\"(4,1) \\u2013 (5,3)\");\n- #mi(\"D\") – cu colțurile stânga\\-sus, respectiv dreapta\\-jos #mi(\"(4,4) \\u2013 (5,5)\");\n\nPentru submatricea #mi(\"A\") șirul #mi(\"S\") al sumelor pe linii este: #mi(\"4,10,7\"), care, prin rearanjare, formează o progresie aritmetică cu rația #mi(\"r=3\"). Forma comprimată a submatricei #mi(\"A\") este #mi(\"\\\\mathbb{C}(A)\") \\= #mi(\"(1,1,3,3,3)\").\n\nPentru submatricea #mi(\"B\") șirul #mi(\"S\") al sumelor pe linii este: #mi(\"5,9,7\"), care, prin rearanjare, formează o progresie aritmetică cu rația #mi(\"r=2\"). Forma comprimată a submatricei #mi(\"B\") este #mi(\"\\\\mathbb{C}(B)\") \\= #mi(\"(1,4,3,5,2)\").\n\nPentru submatricea #mi(\"C\") șirul #mi(\"S\") al sumelor pe linii este: #mi(\"5,5\"), care, prin rearanjare, formează o progresie aritmetică dar cu rația #mi(\"r=0\"). Pentru această submatrice se reia procedeul de împărțire. Forma comprimată a submatricei #mi(\"C\") este #mi(\"\\\\mathbb{C}(C)\") \\= #mi(\"((4,1,4,2,0)(4,3,4,3,0)(5,1,5,2,0)(5,3,5,3,0))\").\n\nPentru submatricea #mi(\"D\") șirul #mi(\"S\") al sumelor pe linii este: #mi(\"3,5\"), care, prin reanjare formează o progresie aritmetică cu rația #mi(\"r=2\"). Forma comprimată a submatricei #mi(\"D\") este #mi(\"\\\\mathbb{C}(D)\") \\= #mi(\"(4,4,5,5,2)\").\n\nAstfel, forma comprimată a matricei #mi(\"T\") este: #mi(\"\\\\mathbb{C}(T) =\") #raw(\"((1,1,3,3,3)(1,4,3,5,2)((4,1,4,2,0)(4,3,4,3,0)(5,1,5,2,0)(5,3,5,3,0))(4,4,5,5,2))\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nCunoscând dimensiunile și elementele matricei #mi(\"T\") să se determine:\n\n- Indicii liniilor matricei #mi(\"T\") pentru care suma elementelor aflate pe fiecare dintre acestea este maximă.\n- Indicii liniilor matricei #mi(\"T\") pentru care elementele pot fi rearanjate astfel încât să formeze pe linia respectivă, o progresie aritmetică de rație nenulă.\n- Forma comprimată a matricei #mi(\"T\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"aprogressive.in\") conține pe prima linie numărul #mi(\"c\") reprezentând cerința care trebuie rezolvată. \nPe a doua linie se află numerele naturale #mi(\"n\") și #mi(\"m\") cu semnificația din enunț. \nPe fiecare dintre următoarele #mi(\"n\") linii se află câte #mi(\"m\") numere întregi ce reprezintă elementele matricei #mi(\"T\"). \nNumerele aflate pe aceeași linie a fișierului de intrare sunt separate prin câte un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"aprogressive.out\") va conține fie răspunsul pentru cerința #mi(\"1\") (dacă #mi(\"c=1\")), fie răspunsul pentru cerința #mi(\"2\") (dacă #mi(\"c=2\")), fie răspunsul pentru cerința #mi(\"3\") (dacă #mi(\"c=3\")).\n\nPentru cerința #mi(\"1\") se vor afișa, fiecare pe câte un rând, în #strong[ordine strict crescătoare], indicii determinați pentru cerința #mi(\"1\").\n\nPentru cerința #mi(\"2\") se vor afișa, fiecare pe câte un rând, în #strong[ordine strict crescătoare], indicii determinați pentru cerința #mi(\"2\"), iar dacă nu există linii care să respecte cerința, se va afișa #mi(\"0\").\n\nPentru cerința #mi(\"3\") se va afișa forma comprimată a matricei #mi(\"T\"),  pe un singur rând, fără spații, cu valorile separate prin câte o virgulă, încadrate corespunzător între paranteze rotunde.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"c \\\\in \\\\{1, 2, 3\\\\}\");\n- #mi(\"1 \\\\leq n, m \\\\leq 1 \\\\ 024\");\n- Elementele matricei #mi(\"T\") aparțin intervalului \\[#mi(\"-10^9, 10^{9}\")\\].\n\n\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [20], [#mi(\"c = 1\")], [2], [25], [#mi(\"c = 2\")], [3], [25], [#mi(\"c = 3\") și #mi(\"n, m \\\\leq 512\")], [4], [30], [#mi(\"c = 3\")])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"aprogressive.in\", \"1\\n3 4\\n6 3 7 4\\n3 1 4 2\\n2 6 4 8\")\n\n#fisier(\"aprogressive.out\", \"1\\n3\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\n#mi(\"c=1\"), #mi(\"n=3\"), #mi(\"m=4\"). Se rezolvă cerința #mi(\"1\").\nSuma pe linia #mi(\"1\") este egală cu #mi(\"20\"). Suma pe linia #mi(\"2\") este egală cu #mi(\"10\"). Suma pe linia #mi(\"3\") este egală cu #mi(\"20\").\nSe afișează indicii liniilor #mi(\"1\") și #mi(\"3\"), în această ordine, deoarece pe aceste linii suma este maximă.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n\n#fisier(\"aprogressive.in\", \"2\\n3 4\\n6 3 7 4\\n3 1 4 2\\n2 6 4 8\")\n\n#fisier(\"aprogressive.out\", \"2\\n3\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\n#mi(\"c=2\"), #mi(\"n=3\"), #mi(\"m=4\"). Se rezolvă cerința #mi(\"2\").\nElementele liniei #mi(\"2\") pot fi rearanjate astfel încât să formeze o progresie aritmetică cu rația #mi(\"r=1\"): #mi(\"1, 2, 3, 4\").\nElementele liniei #mi(\"3\") pot fi rearanjate astfel încât să formeze o progresie aritmetică cu rația #mi(\"r=2\"): #mi(\"2, 4, 6, 8\").\nSe afișează indicii liniilor #mi(\"2\") și #mi(\"3\"), în această ordine.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 3])\n\n\n\n#fisier(\"aprogressive.in\", \"3\\n5 5\\n2 1 1 3 2\\n3 2 5 4 5\\n1 4 2 1 6\\n2 2 1 2 1\\n1 3 1 2 3\")\n\n#fisier(\"aprogressive.out\", \"((1,1,3,3,3)(1,4,3,5,2)((4,1,4,2,0)(4,3,4,3,0)(5,1,5,2,0)(5,3,5,3,0))(4,4,5,5,2))\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\n#mi(\"c=3\"), #mi(\"n=5\"), #mi(\"m=5\"). Se rezolvă cerința #mi(\"3\").\nRăspunsul de la această cerință se afisează pe o singură linie în fișierul de ieșire.\nEtapele de obținere a răspunsului sunt explicate în enunț.\n\n",
+ "per_subtask": {
+  "1": 5,
+  "2": 6,
+  "3": 6,
+  "4": 5
+ }
+}

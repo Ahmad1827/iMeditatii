@@ -1,0 +1,17 @@
+{
+  "id": "3016", "an": 2025, "clasa": "XI-XII", "nr": 1, "titlu": "Aventura", "fisier": "aventura",
+  "timp": "2,5 s", "memorie": "256 MB", "autor": "Andrei-Cristian Ivan", "dificultate": "ușoară", "tl": 3.0, "fire": 4,
+  "indiciu": "Ține pentru fiecare nivel câte niveluri necompletate îl blochează (gradul). Pune într-o coadă nivelurile cu gradul 0; când completezi unul, scade gradul nivelurilor care îl aveau în listă și pune în coadă pe cele ajunse la 0 (sortare topologică, algoritmul lui Kahn).",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 17, "text": "$1 \\le N \\le 10$"},
+    {"nr": 2, "puncte": 19, "text": "dependențele circulare au lungime exact 2, $N \\le 2\\,000$"},
+    {"nr": 3, "puncte": 33, "text": "$1 \\le N \\le 2\\,000$"},
+    {"nr": 4, "puncte": 31, "text": "fără restricții suplimentare"}
+  ],
+  "surse": [
+    {"nume": "s17", "fisier": "aventura_17.cpp", "puncte": 17, "subtaskuri": [1]},
+    {"nume": "s69", "fisier": "aventura_69.cpp", "puncte": 69, "subtaskuri": [1, 2, 3]},
+    {"nume": "s100", "fisier": "aventura_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4]}
+  ],
+  "oficiala": "s100"
+}

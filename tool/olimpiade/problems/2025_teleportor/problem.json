@@ -1,0 +1,17 @@
+{
+  "id": "3011", "an": 2025, "clasa": "IX", "nr": 2, "titlu": "Teleportor", "fisier": "teleportor",
+  "timp": "0,6 s", "memorie": "128 MB", "autor": "Bogdan-Ioan Popa", "dificultate": "medie", "tl": 1.2,
+  "indiciu": "Trecerea de la camerele cu x la cele cu x + 1 cere o teleportare doar dacă nicio cameră cu x nu e vecină cu una cu x + 1 (tunelurile leagă oricum toate camerele cu x). Răspunsul e K − 1 − P, unde P = câte valori x au o pereche vecină (x, x + 1). Ține F[x] = numărul de perechi vecine (x, x + 1) și actualizează-l la fiecare schimbare doar pentru cei 4 vecini.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 29, "text": "$N, K, Q \\le 50$"},
+    {"nr": 2, "puncte": 23, "text": "$N, Q \\le 100$"},
+    {"nr": 3, "puncte": 20, "text": "$K = N^2 - 1$"},
+    {"nr": 4, "puncte": 28, "text": "fără restricții suplimentare"}
+  ],
+  "surse": [
+    {"nume": "s29", "fisier": "teleportor_29.cpp", "puncte": 29, "subtaskuri": [1]},
+    {"nume": "s52", "fisier": "teleportor_52.cpp", "puncte": 52, "subtaskuri": [1, 2]},
+    {"nume": "s100", "fisier": "teleportor_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4]}
+  ],
+  "oficiala": "s100"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "3020", "an": 2024, "clasa": "IX", "nr": 2, "titlu": "Santinele", "fisier": "santinele",
+  "timp": "0,1 s", "memorie": "128 MB", "autor": "Cristian Frâncu", "dificultate": "medie", "tl": 0.3,
+  "indiciu": "Primul vârf trebuie vegheat de o santinelă aflată printre primele K + 1 vârfuri, iar cea mai bună alegere e cel mai din dreapta maxim dintre ele. Pune-o acolo, vezi până unde veghează spre dreapta și repetă de la primul vârf nevegheat (greedy).",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 14, "text": "$C = 1$"},
+    {"nr": 2, "puncte": 14, "text": "$C = 2$, $N$ par, $K = N / 2$"},
+    {"nr": 3, "puncte": 16, "text": "$C = 2$, $h_1 < h_2 < \\cdots < h_N$"},
+    {"nr": 4, "puncte": 13, "text": "$C = 2$, șirul crește strict până la un vârf $p$ și apoi scade strict"},
+    {"nr": 5, "puncte": 14, "text": "$C = 2$, $N \\le 15$"},
+    {"nr": 6, "puncte": 29, "text": "$C = 2$, fără restricții suplimentare"}
+  ],
+  "surse": [
+    {"nume": "s14", "fisier": "santinele_14.cpp", "puncte": 14, "subtaskuri": [1]},
+    {"nume": "s28", "fisier": "santinele_28.cpp", "puncte": 28, "subtaskuri": [1, 2]},
+    {"nume": "s44", "fisier": "santinele_44.cpp", "puncte": 44, "subtaskuri": [1, 2, 3]},
+    {"nume": "s57", "fisier": "santinele_57.cpp", "puncte": 57, "subtaskuri": [1, 2, 3, 4]},
+    {"nume": "s71", "fisier": "santinele_71.cpp", "puncte": 71, "subtaskuri": [1, 2, 3, 4, 5]},
+    {"nume": "s100", "fisier": "santinele_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6]}
+  ],
+  "oficiala": "s100"
+}

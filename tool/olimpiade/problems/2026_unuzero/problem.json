@@ -1,0 +1,25 @@
+{
+  "id": "3004", "an": 2026, "clasa": "X", "nr": 1, "titlu": "Unuzero", "fisier": "unuzero",
+  "timp": "0,2 s", "memorie": "64 MB", "autor": "Mihai Bunget", "dificultate": "grea", "tl": 0.4,
+  "indiciu": "Nu construi matricea: lucrează doar cu cele Q poziții. Vecinii poziției p sunt p − 1, p + 1 (pe aceeași linie), p − N și p + N; existența lor se verifică prin căutare binară în șirul sortat P. Pentru K copii, adaugă copiile una câte una și urmărește doar cum se leagă grupurile de la marginea de jos a unei copii cu cele de sus ale următoarei; după câteva copii, fiecare copie nouă adaugă același număr de grupuri.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 65, "text": "$M = 1$, $1 \\le N \\le 100$, $K = 1$, $Q = 2$"},
+    {"nr": 2, "puncte": 3, "text": "$M = 1$, $1 \\le N \\le 100\\,000$, $K = 1$"},
+    {"nr": 3, "puncte": 2, "text": "$M = 1$, $1 \\le N \\le 100\\,000$"},
+    {"nr": 4, "puncte": 7, "text": "$1 \\le M, N \\le 1\\,000$, $K = 1$"},
+    {"nr": 5, "puncte": 2, "text": "$M = 1$"},
+    {"nr": 6, "puncte": 4, "text": "$1 \\le M \\cdot K \\le 1\\,000$, $1 \\le N \\le 1\\,000$"},
+    {"nr": 7, "puncte": 5, "text": "$K = 1$"},
+    {"nr": 8, "puncte": 6, "text": "$1 \\le M, N \\le 1\\,000$"},
+    {"nr": 9, "puncte": 6, "text": "fără alte restricții"}
+  ],
+  "surse": [
+    {"nume": "s65", "fisier": "unuzero_65.cpp", "puncte": 65, "subtaskuri": [1]},
+    {"nume": "s72", "fisier": "unuzero_72.cpp", "puncte": 72, "subtaskuri": [1, 2, 3, 5]},
+    {"nume": "s83", "fisier": "unuzero_83.cpp", "puncte": 83, "subtaskuri": [1, 2, 3, 4, 5, 6]},
+    {"nume": "s88", "fisier": "unuzero_88.cpp", "puncte": 88, "subtaskuri": [1, 2, 3, 4, 5, 6, 7]},
+    {"nume": "sform", "fisier": "unuzero_formula.cpp", "puncte": 88, "subtaskuri": [1, 2, 3, 4, 5, 6, 7]},
+    {"nume": "s100", "fisier": "unuzero_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6, 7, 8, 9]}
+  ],
+  "oficiala": "s100"
+}

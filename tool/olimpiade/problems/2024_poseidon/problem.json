@@ -1,0 +1,20 @@
+{
+  "id": "3024", "an": 2024, "clasa": "X", "nr": 3, "titlu": "Poseidon", "fisier": "poseidon",
+  "timp": "0,5 s", "memorie": "128 MB", "autor": "Ioana Gabor", "dificultate": "medie", "tl": 1.0,
+  "indiciu": "Insulele se găsesc cu un fill. Pe o insulă cu k comori, mutările cerute sunt permutările fără puncte fixe (deranjamentele): D(k) = (k − 1)(D(k − 1) + D(k − 2)), cu D(0) = 1, D(1) = 0. Insulele sunt independente, deci răspunsul e produsul.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 5, "text": "$c = 1$ și există o singură insulă"},
+    {"nr": 2, "puncte": 10, "text": "$c = 1$ și $n = 1$"},
+    {"nr": 3, "puncte": 26, "text": "$c = 1$"},
+    {"nr": 4, "puncte": 13, "text": "$c = 2$ și $n_c \\le 4$"},
+    {"nr": 5, "puncte": 17, "text": "$c = 2$ și $n_c \\le 8$"},
+    {"nr": 6, "puncte": 29, "text": "$c = 2$"}
+  ],
+  "surse": [
+    {"nume": "s41", "fisier": "poseidon_41.cpp", "puncte": 41, "subtaskuri": [1, 2, 3]},
+    {"nume": "s54", "fisier": "poseidon_54.cpp", "puncte": 54, "subtaskuri": [1, 2, 3, 4]},
+    {"nume": "s71", "fisier": "poseidon_71.cpp", "puncte": 71, "subtaskuri": [1, 2, 3, 4, 5]},
+    {"nume": "s100", "fisier": "poseidon_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6]}
+  ],
+  "oficiala": "s100"
+}

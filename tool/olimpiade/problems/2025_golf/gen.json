@@ -1,0 +1,1903 @@
+{
+ "titlu": "Golf",
+ "titlu_doc": "Golf · OJI 2025 · rezolvare pe puncte",
+ "antet": "Golf · OJI 2025 · clasa a X-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2025",
+ "subtitlu": "Clasa a X-a · problema 1 · rezolvată pe puncte, linie cu linie",
+ "fisier": "golf",
+ "timp": "0,4 s",
+ "memorie": "256 MB",
+ "autor": "Andrei Onuț",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 27,
+   "text": "#mi(\"T = 1\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 7,
+   "text": "#mi(\"T = 2\") și există o singură insulă"
+  },
+  {
+   "nr": 3,
+   "puncte": 15,
+   "text": "#mi(\"T = 2\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 14,
+   "text": "#mi(\"T = 3\") și #mi(\"n, m, Q \\\\le 200\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 9,
+   "text": "#mi(\"T = 3\") și #mi(\"Q \\\\le 2\\\\,000\")"
+  },
+  {
+   "nr": 6,
+   "puncte": 28,
+   "text": "#mi(\"T = 3\")"
+  }
+ ],
+ "surse": {
+  "s27": {
+   "nume": "s27",
+   "fisier": "golf_27.cpp",
+   "puncte": 27,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\n#include <string>\nusing namespace std;\n\nifstream fin(\"golf.in\");\nofstream fout(\"golf.out\");\n\nint main() {\n    int T, n, m;\n    fin >> T >> n >> m;\n    long long E = 0;\n    for (int i = 0; i < n; i++) {\n        string linie;\n        fin >> linie;\n        for (char c : linie)\n            if (c == '1') E++;\n    }\n    if (T == 1) fout << E;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1: numărăm caracterele `1`. Nu trebuie să ținem matricea.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"golf.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"golf.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    int T, n, m;",
+       ""
+      ],
+      [
+       10,
+       "    fin >> T >> n >> m;",
+       ""
+      ],
+      [
+       11,
+       "    long long E = 0;",
+       "Câte celule cu pământ am văzut."
+      ],
+      [
+       12,
+       "    for (int i = 0; i < n; i++) {",
+       ""
+      ],
+      [
+       13,
+       "        string linie;",
+       ""
+      ],
+      [
+       14,
+       "        fin >> linie;",
+       "O linie a matricei, fără spații: un singur cuvânt de $m$ caractere."
+      ],
+      [
+       15,
+       "        for (char c : linie)",
+       ""
+      ],
+      [
+       16,
+       "            if (c == '1') E++;",
+       ""
+      ],
+      [
+       17,
+       "    }",
+       ""
+      ],
+      [
+       18,
+       "    if (T == 1) fout << E;",
+       ""
+      ],
+      [
+       19,
+       "    return 0;",
+       ""
+      ],
+      [
+       20,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 20,
+   "trecute": 7,
+   "oprita": "răspuns greșit pe 18 teste"
+  },
+  "s34": {
+   "nume": "s34",
+   "fisier": "golf_34.cpp",
+   "puncte": 34,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\n#include <string>\nusing namespace std;\n\nifstream fin(\"golf.in\");\nofstream fout(\"golf.out\");\n\nint main() {\n    int T, n, m;\n    fin >> T >> n >> m;\n    long long E = 0;\n    for (int i = 0; i < n; i++) {\n        string linie;\n        fin >> linie;\n        for (char c : linie) if (c == '1') E++;\n    }\n    if (T == 1) fout << E;\n    if (T == 2) fout << 1;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Plus subtaskul 2: dacă golful are o singură insulă, ea e cea mai mare și e singura cu numărul maxim de celule. Răspunsul e 1.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"golf.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"golf.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    int T, n, m;",
+       ""
+      ],
+      [
+       10,
+       "    fin >> T >> n >> m;",
+       ""
+      ],
+      [
+       11,
+       "    long long E = 0;",
+       ""
+      ],
+      [
+       12,
+       "    for (int i = 0; i < n; i++) {",
+       ""
+      ],
+      [
+       13,
+       "        string linie;",
+       ""
+      ],
+      [
+       14,
+       "        fin >> linie;",
+       ""
+      ],
+      [
+       15,
+       "        for (char c : linie) if (c == '1') E++;",
+       ""
+      ],
+      [
+       16,
+       "    }",
+       ""
+      ],
+      [
+       17,
+       "    if (T == 1) fout << E;",
+       ""
+      ],
+      [
+       18,
+       "    if (T == 2) fout << 1;",
+       "Corect doar când e garantată o singură insulă."
+      ],
+      [
+       19,
+       "    return 0;",
+       ""
+      ],
+      [
+       20,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 20,
+   "trecute": 11,
+   "oprita": "răspuns greșit pe 14 teste"
+  },
+  "s49": {
+   "nume": "s49",
+   "fisier": "golf_49.cpp",
+   "puncte": 49,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"golf.in\");\nofstream fout(\"golf.out\");\n\nint n, m;\nvector<string> A;\nstruct Insula { long long marime; int cmin, cmax, lmin, lmax; };\nvector<Insula> ins;\nvector<int> coada;\n\nvoid fill(int i, int j) {\n    Insula I = {0, j, j, i, i};\n    coada.clear();\n    coada.push_back(i * m + j);\n    A[i][j] = '2';\n    for (size_t k = 0; k < coada.size(); k++) {\n        int x = coada[k] / m, y = coada[k] % m;\n        I.marime++;\n        I.cmin = min(I.cmin, y); I.cmax = max(I.cmax, y);\n        I.lmin = min(I.lmin, x); I.lmax = max(I.lmax, x);\n        int dx[4] = {-1, 1, 0, 0}, dy[4] = {0, 0, -1, 1};\n        for (int d = 0; d < 4; d++) {\n            int a = x + dx[d], b = y + dy[d];\n            if (a >= 0 && a < n && b >= 0 && b < m && A[a][b] == '1') {\n                A[a][b] = '2';\n                coada.push_back(a * m + b);\n            }\n        }\n    }\n    ins.push_back(I);\n}\n\nint main() {\n    int T;\n    fin >> T >> n >> m;\n    A.resize(n);\n    long long E = 0;\n    for (int i = 0; i < n; i++) {\n        fin >> A[i];\n        for (char c : A[i]) if (c == '1') E++;\n    }\n    if (T == 1) { fout << E; return 0; }\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++)\n            if (A[i][j] == '1') fill(i, j);\n    if (T == 2) {\n        long long mx = 0, cate = 0;\n        for (auto &I : ins) {\n            if (I.marime > mx) { mx = I.marime; cate = 1; }\n            else if (I.marime == mx) cate++;\n        }\n        fout << cate;\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 2 în general: găsim toate insulele cu un fill și numărăm câte au mărimea maximă. Funcția `fill` ține deja și marginile insulelor, de care avem nevoie abia la cerința 3.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "#include <vector>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"golf.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"golf.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int n, m;",
+       ""
+      ],
+      [
+       10,
+       "vector<string> A;",
+       "Golful; celulele vizitate le schimbăm în `2`."
+      ],
+      [
+       11,
+       "struct Insula { long long marime; int cmin, cmax, lmin, lmax; };",
+       ""
+      ],
+      [
+       12,
+       "vector<Insula> ins;",
+       ""
+      ],
+      [
+       13,
+       "vector<int> coada;",
+       ""
+      ],
+      [
+       14,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Fill pornind din celula $(i, j)$: vizităm toată insula și îi aflăm mărimea și marginile.",
+     "randuri": [
+      [
+       15,
+       "void fill(int i, int j) {",
+       ""
+      ],
+      [
+       16,
+       "    Insula I = {0, j, j, i, i};",
+       ""
+      ],
+      [
+       17,
+       "    coada.clear();",
+       ""
+      ],
+      [
+       18,
+       "    coada.push_back(i * m + j);",
+       "O celulă e ținută ca un singur număr, linie $dot m$ + coloană."
+      ],
+      [
+       19,
+       "    A[i][j] = '2';",
+       "Marcată ca vizitată imediat ce intră în coadă, ca să nu intre de două ori."
+      ],
+      [
+       20,
+       "    for (size_t k = 0; k < coada.size(); k++) {",
+       "Coada crește cât timp o parcurgem."
+      ],
+      [
+       21,
+       "        int x = coada[k] / m, y = coada[k] % m;",
+       ""
+      ],
+      [
+       22,
+       "        I.marime++;",
+       ""
+      ],
+      [
+       23,
+       "        I.cmin = min(I.cmin, y); I.cmax = max(I.cmax, y);",
+       "Marginile insulei."
+      ],
+      [
+       24,
+       "        I.lmin = min(I.lmin, x); I.lmax = max(I.lmax, x);",
+       ""
+      ],
+      [
+       25,
+       "        int dx[4] = {-1, 1, 0, 0}, dy[4] = {0, 0, -1, 1};",
+       ""
+      ],
+      [
+       26,
+       "        for (int d = 0; d < 4; d++) {",
+       ""
+      ],
+      [
+       27,
+       "            int a = x + dx[d], b = y + dy[d];",
+       ""
+      ],
+      [
+       28,
+       "            if (a >= 0 && a < n && b >= 0 && b < m && A[a][b] == '1') {",
+       "Pământ nevizitat."
+      ],
+      [
+       29,
+       "                A[a][b] = '2';",
+       ""
+      ],
+      [
+       30,
+       "                coada.push_back(a * m + b);",
+       ""
+      ],
+      [
+       31,
+       "            }",
+       ""
+      ],
+      [
+       32,
+       "        }",
+       ""
+      ],
+      [
+       33,
+       "    }",
+       ""
+      ],
+      [
+       34,
+       "    ins.push_back(I);",
+       ""
+      ],
+      [
+       35,
+       "}",
+       ""
+      ],
+      [
+       36,
+       "",
+       ""
+      ],
+      [
+       37,
+       "int main() {",
+       ""
+      ],
+      [
+       38,
+       "    int T;",
+       ""
+      ],
+      [
+       39,
+       "    fin >> T >> n >> m;",
+       ""
+      ],
+      [
+       40,
+       "    A.resize(n);",
+       ""
+      ],
+      [
+       41,
+       "    long long E = 0;",
+       ""
+      ],
+      [
+       42,
+       "    for (int i = 0; i < n; i++) {",
+       ""
+      ],
+      [
+       43,
+       "        fin >> A[i];",
+       ""
+      ],
+      [
+       44,
+       "        for (char c : A[i]) if (c == '1') E++;",
+       ""
+      ],
+      [
+       45,
+       "    }",
+       ""
+      ],
+      [
+       46,
+       "    if (T == 1) { fout << E; return 0; }",
+       "Cerința 1, ca înainte."
+      ],
+      [
+       47,
+       "    for (int i = 0; i < n; i++)",
+       ""
+      ],
+      [
+       48,
+       "        for (int j = 0; j < m; j++)",
+       ""
+      ],
+      [
+       49,
+       "            if (A[i][j] == '1') fill(i, j);",
+       "Pământ nevizitat: o insulă nouă."
+      ],
+      [
+       50,
+       "    if (T == 2) {",
+       ""
+      ],
+      [
+       51,
+       "        long long mx = 0, cate = 0;",
+       ""
+      ],
+      [
+       52,
+       "        for (auto &I : ins) {",
+       ""
+      ],
+      [
+       53,
+       "            if (I.marime > mx) { mx = I.marime; cate = 1; }",
+       "Un maxim nou."
+      ],
+      [
+       54,
+       "            else if (I.marime == mx) cate++;",
+       "Încă o insulă la fel de mare."
+      ],
+      [
+       55,
+       "        }",
+       ""
+      ],
+      [
+       56,
+       "        fout << cate;",
+       "0 dacă nu există nicio insulă."
+      ],
+      [
+       57,
+       "        return 0;",
+       ""
+      ],
+      [
+       58,
+       "    }",
+       ""
+      ],
+      [
+       59,
+       "    return 0;",
+       ""
+      ],
+      [
+       60,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 60,
+   "trecute": 13,
+   "oprita": "răspuns greșit pe 12 teste"
+  },
+  "s63": {
+   "nume": "s63",
+   "fisier": "golf_63.cpp",
+   "puncte": 63,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <fstream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"golf.in\");\nofstream fout(\"golf.out\");\n\nint n, m;\nvector<string> A;\nstruct Insula { long long marime; int cmin, cmax, lmin, lmax; };\nvector<Insula> ins;\nvector<int> coada;\n\nvoid fill(int i, int j) {\n    Insula I = {0, j, j, i, i};\n    coada.clear();\n    coada.push_back(i * m + j);\n    A[i][j] = '2';\n    for (size_t k = 0; k < coada.size(); k++) {\n        int x = coada[k] / m, y = coada[k] % m;\n        I.marime++;\n        I.cmin = min(I.cmin, y); I.cmax = max(I.cmax, y);\n        I.lmin = min(I.lmin, x); I.lmax = max(I.lmax, x);\n        int dx[4] = {-1, 1, 0, 0}, dy[4] = {0, 0, -1, 1};\n        for (int d = 0; d < 4; d++) {\n            int a = x + dx[d], b = y + dy[d];\n            if (a >= 0 && a < n && b >= 0 && b < m && A[a][b] == '1') {\n                A[a][b] = '2';\n                coada.push_back(a * m + b);\n            }\n        }\n    }\n    ins.push_back(I);\n}\n\nint main() {\n    int T;\n    fin >> T >> n >> m;\n    A.resize(n);\n    long long E = 0;\n    for (int i = 0; i < n; i++) {\n        fin >> A[i];\n        for (char c : A[i]) if (c == '1') E++;\n    }\n    if (T == 1) { fout << E; return 0; }\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++)\n            if (A[i][j] == '1') fill(i, j);\n    if (T == 2) {\n        long long mx = 0, cate = 0;\n        for (auto &I : ins) {\n            if (I.marime > mx) { mx = I.marime; cate = 1; }\n            else if (I.marime == mx) cate++;\n        }\n        fout << cate;\n        return 0;\n    }\n    int Q;\n    fin >> Q;\n    for (int q = 0; q < Q; q++) {\n        char t;\n        int p;\n        fin >> t >> p;\n        p--;\n        long long a = 0, b = 0;\n        for (auto &I : ins) {\n            int mn = (t == 'C') ? I.cmin : I.lmin, mx = (t == 'C') ? I.cmax : I.lmax;\n            if (mx < p) a += I.marime;\n            else if (mn > p) b += I.marime;\n        }\n        fout << a * b << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 3 direct: pentru fiecare întrebare trecem prin toate insulele și verificăm pentru fiecare dacă e la stânga, respectiv la dreapta.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "#include <vector>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"golf.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"golf.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int n, m;",
+       ""
+      ],
+      [
+       10,
+       "vector<string> A;",
+       "Golful; celulele vizitate le schimbăm în `2`."
+      ],
+      [
+       11,
+       "struct Insula { long long marime; int cmin, cmax, lmin, lmax; };",
+       ""
+      ],
+      [
+       12,
+       "vector<Insula> ins;",
+       ""
+      ],
+      [
+       13,
+       "vector<int> coada;",
+       ""
+      ],
+      [
+       14,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Fill pornind din celula $(i, j)$: vizităm toată insula și îi aflăm mărimea și marginile.",
+     "randuri": [
+      [
+       15,
+       "void fill(int i, int j) {",
+       ""
+      ],
+      [
+       16,
+       "    Insula I = {0, j, j, i, i};",
+       ""
+      ],
+      [
+       17,
+       "    coada.clear();",
+       ""
+      ],
+      [
+       18,
+       "    coada.push_back(i * m + j);",
+       "O celulă e ținută ca un singur număr, linie $dot m$ + coloană."
+      ],
+      [
+       19,
+       "    A[i][j] = '2';",
+       "Marcată ca vizitată imediat ce intră în coadă, ca să nu intre de două ori."
+      ],
+      [
+       20,
+       "    for (size_t k = 0; k < coada.size(); k++) {",
+       "Coada crește cât timp o parcurgem."
+      ],
+      [
+       21,
+       "        int x = coada[k] / m, y = coada[k] % m;",
+       ""
+      ],
+      [
+       22,
+       "        I.marime++;",
+       ""
+      ],
+      [
+       23,
+       "        I.cmin = min(I.cmin, y); I.cmax = max(I.cmax, y);",
+       "Marginile insulei."
+      ],
+      [
+       24,
+       "        I.lmin = min(I.lmin, x); I.lmax = max(I.lmax, x);",
+       ""
+      ],
+      [
+       25,
+       "        int dx[4] = {-1, 1, 0, 0}, dy[4] = {0, 0, -1, 1};",
+       ""
+      ],
+      [
+       26,
+       "        for (int d = 0; d < 4; d++) {",
+       ""
+      ],
+      [
+       27,
+       "            int a = x + dx[d], b = y + dy[d];",
+       ""
+      ],
+      [
+       28,
+       "            if (a >= 0 && a < n && b >= 0 && b < m && A[a][b] == '1') {",
+       "Pământ nevizitat."
+      ],
+      [
+       29,
+       "                A[a][b] = '2';",
+       ""
+      ],
+      [
+       30,
+       "                coada.push_back(a * m + b);",
+       ""
+      ],
+      [
+       31,
+       "            }",
+       ""
+      ],
+      [
+       32,
+       "        }",
+       ""
+      ],
+      [
+       33,
+       "    }",
+       ""
+      ],
+      [
+       34,
+       "    ins.push_back(I);",
+       ""
+      ],
+      [
+       35,
+       "}",
+       ""
+      ],
+      [
+       36,
+       "",
+       ""
+      ],
+      [
+       37,
+       "int main() {",
+       ""
+      ],
+      [
+       38,
+       "    int T;",
+       ""
+      ],
+      [
+       39,
+       "    fin >> T >> n >> m;",
+       ""
+      ],
+      [
+       40,
+       "    A.resize(n);",
+       ""
+      ],
+      [
+       41,
+       "    long long E = 0;",
+       ""
+      ],
+      [
+       42,
+       "    for (int i = 0; i < n; i++) {",
+       ""
+      ],
+      [
+       43,
+       "        fin >> A[i];",
+       ""
+      ],
+      [
+       44,
+       "        for (char c : A[i]) if (c == '1') E++;",
+       ""
+      ],
+      [
+       45,
+       "    }",
+       ""
+      ],
+      [
+       46,
+       "    if (T == 1) { fout << E; return 0; }",
+       "Cerința 1, ca înainte."
+      ],
+      [
+       47,
+       "    for (int i = 0; i < n; i++)",
+       ""
+      ],
+      [
+       48,
+       "        for (int j = 0; j < m; j++)",
+       ""
+      ],
+      [
+       49,
+       "            if (A[i][j] == '1') fill(i, j);",
+       "Pământ nevizitat: o insulă nouă."
+      ],
+      [
+       50,
+       "    if (T == 2) {",
+       ""
+      ],
+      [
+       51,
+       "        long long mx = 0, cate = 0;",
+       ""
+      ],
+      [
+       52,
+       "        for (auto &I : ins) {",
+       ""
+      ],
+      [
+       53,
+       "            if (I.marime > mx) { mx = I.marime; cate = 1; }",
+       "Un maxim nou."
+      ],
+      [
+       54,
+       "            else if (I.marime == mx) cate++;",
+       "Încă o insulă la fel de mare."
+      ],
+      [
+       55,
+       "        }",
+       ""
+      ],
+      [
+       56,
+       "        fout << cate;",
+       "0 dacă nu există nicio insulă."
+      ],
+      [
+       57,
+       "        return 0;",
+       ""
+      ],
+      [
+       58,
+       "    }",
+       ""
+      ],
+      [
+       59,
+       "    int Q;",
+       ""
+      ],
+      [
+       60,
+       "    fin >> Q;",
+       ""
+      ],
+      [
+       61,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       62,
+       "        char t;",
+       ""
+      ],
+      [
+       63,
+       "        int p;",
+       ""
+      ],
+      [
+       64,
+       "        fin >> t >> p;",
+       ""
+      ],
+      [
+       65,
+       "        p--;",
+       "În program coloanele și liniile încep de la 0."
+      ],
+      [
+       66,
+       "        long long a = 0, b = 0;",
+       ""
+      ],
+      [
+       67,
+       "        for (auto &I : ins) {",
+       "Toate insulele, la fiecare întrebare."
+      ],
+      [
+       68,
+       "            int mn = (t == 'C') ? I.cmin : I.lmin, mx = (t == 'C') ? I.cmax : I.lmax;",
+       ""
+      ],
+      [
+       69,
+       "            if (mx < p) a += I.marime;",
+       "Toată insula e înainte de $p$."
+      ],
+      [
+       70,
+       "            else if (mn > p) b += I.marime;",
+       "Toată insula e după $p$."
+      ],
+      [
+       71,
+       "        }",
+       ""
+      ],
+      [
+       72,
+       "        fout << a * b << '\\n';",
+       ""
+      ],
+      [
+       73,
+       "    }",
+       ""
+      ],
+      [
+       74,
+       "    return 0;",
+       ""
+      ],
+      [
+       75,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 75,
+   "trecute": 20,
+   "oprita": "timp depășit pe 5 teste"
+  },
+  "s72": {
+   "nume": "s72",
+   "fisier": "golf_72.cpp",
+   "puncte": 72,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "cod": "#include <fstream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"golf.in\");\nofstream fout(\"golf.out\");\n\nint n, m;\nvector<string> A;\nstruct Insula { long long marime; int cmin, cmax, lmin, lmax; };\nvector<Insula> ins;\nvector<int> coada;\n\nvoid fill(int i, int j) {\n    Insula I = {0, j, j, i, i};\n    coada.clear();\n    coada.push_back(i * m + j);\n    A[i][j] = '2';\n    for (size_t k = 0; k < coada.size(); k++) {\n        int x = coada[k] / m, y = coada[k] % m;\n        I.marime++;\n        I.cmin = min(I.cmin, y); I.cmax = max(I.cmax, y);\n        I.lmin = min(I.lmin, x); I.lmax = max(I.lmax, x);\n        int dx[4] = {-1, 1, 0, 0}, dy[4] = {0, 0, -1, 1};\n        for (int d = 0; d < 4; d++) {\n            int a = x + dx[d], b = y + dy[d];\n            if (a >= 0 && a < n && b >= 0 && b < m && A[a][b] == '1') {\n                A[a][b] = '2';\n                coada.push_back(a * m + b);\n            }\n        }\n    }\n    ins.push_back(I);\n}\n\nint main() {\n    int T;\n    fin >> T >> n >> m;\n    A.resize(n);\n    long long E = 0;\n    for (int i = 0; i < n; i++) {\n        fin >> A[i];\n        for (char c : A[i]) if (c == '1') E++;\n    }\n    if (T == 1) { fout << E; return 0; }\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++)\n            if (A[i][j] == '1') fill(i, j);\n    if (T == 2) {\n        long long mx = 0, cate = 0;\n        for (auto &I : ins) {\n            if (I.marime > mx) { mx = I.marime; cate = 1; }\n            else if (I.marime == mx) cate++;\n        }\n        fout << cate;\n        return 0;\n    }\n    vector<long long> stC(m + 2, 0), drC(m + 2, 0), susL(n + 2, 0), josL(n + 2, 0);\n    for (auto &I : ins) {\n        stC[I.cmax + 1] += I.marime;\n        drC[I.cmin + 1] += I.marime;\n        susL[I.lmax + 1] += I.marime;\n        josL[I.lmin + 1] += I.marime;\n    }\n    int Q;\n    fin >> Q;\n    for (int q = 0; q < Q; q++) {\n        char t;\n        int p;\n        fin >> t >> p;\n        long long a = 0, b = 0;\n        vector<long long> &S = (t == 'C') ? stC : susL, &D = (t == 'C') ? drC : josL;\n        int lim = (t == 'C') ? m : n;\n        for (int c = 1; c < p; c++) a += S[c];\n        for (int c = p + 1; c <= lim; c++) b += D[c];\n        fout << a * b << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Mai repede: grupăm insulele după coloana (linia) lor maximă și minimă. Atunci o întrebare înseamnă două sume pe un vector de lungime $m$ (sau $n$), nu o trecere prin toate insulele.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "#include <vector>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"golf.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"golf.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int n, m;",
+       ""
+      ],
+      [
+       10,
+       "vector<string> A;",
+       "Golful; celulele vizitate le schimbăm în `2`."
+      ],
+      [
+       11,
+       "struct Insula { long long marime; int cmin, cmax, lmin, lmax; };",
+       ""
+      ],
+      [
+       12,
+       "vector<Insula> ins;",
+       ""
+      ],
+      [
+       13,
+       "vector<int> coada;",
+       ""
+      ],
+      [
+       14,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Fill pornind din celula $(i, j)$: vizităm toată insula și îi aflăm mărimea și marginile.",
+     "randuri": [
+      [
+       15,
+       "void fill(int i, int j) {",
+       ""
+      ],
+      [
+       16,
+       "    Insula I = {0, j, j, i, i};",
+       ""
+      ],
+      [
+       17,
+       "    coada.clear();",
+       ""
+      ],
+      [
+       18,
+       "    coada.push_back(i * m + j);",
+       "O celulă e ținută ca un singur număr, linie $dot m$ + coloană."
+      ],
+      [
+       19,
+       "    A[i][j] = '2';",
+       "Marcată ca vizitată imediat ce intră în coadă, ca să nu intre de două ori."
+      ],
+      [
+       20,
+       "    for (size_t k = 0; k < coada.size(); k++) {",
+       "Coada crește cât timp o parcurgem."
+      ],
+      [
+       21,
+       "        int x = coada[k] / m, y = coada[k] % m;",
+       ""
+      ],
+      [
+       22,
+       "        I.marime++;",
+       ""
+      ],
+      [
+       23,
+       "        I.cmin = min(I.cmin, y); I.cmax = max(I.cmax, y);",
+       "Marginile insulei."
+      ],
+      [
+       24,
+       "        I.lmin = min(I.lmin, x); I.lmax = max(I.lmax, x);",
+       ""
+      ],
+      [
+       25,
+       "        int dx[4] = {-1, 1, 0, 0}, dy[4] = {0, 0, -1, 1};",
+       ""
+      ],
+      [
+       26,
+       "        for (int d = 0; d < 4; d++) {",
+       ""
+      ],
+      [
+       27,
+       "            int a = x + dx[d], b = y + dy[d];",
+       ""
+      ],
+      [
+       28,
+       "            if (a >= 0 && a < n && b >= 0 && b < m && A[a][b] == '1') {",
+       "Pământ nevizitat."
+      ],
+      [
+       29,
+       "                A[a][b] = '2';",
+       ""
+      ],
+      [
+       30,
+       "                coada.push_back(a * m + b);",
+       ""
+      ],
+      [
+       31,
+       "            }",
+       ""
+      ],
+      [
+       32,
+       "        }",
+       ""
+      ],
+      [
+       33,
+       "    }",
+       ""
+      ],
+      [
+       34,
+       "    ins.push_back(I);",
+       ""
+      ],
+      [
+       35,
+       "}",
+       ""
+      ],
+      [
+       36,
+       "",
+       ""
+      ],
+      [
+       37,
+       "int main() {",
+       ""
+      ],
+      [
+       38,
+       "    int T;",
+       ""
+      ],
+      [
+       39,
+       "    fin >> T >> n >> m;",
+       ""
+      ],
+      [
+       40,
+       "    A.resize(n);",
+       ""
+      ],
+      [
+       41,
+       "    long long E = 0;",
+       ""
+      ],
+      [
+       42,
+       "    for (int i = 0; i < n; i++) {",
+       ""
+      ],
+      [
+       43,
+       "        fin >> A[i];",
+       ""
+      ],
+      [
+       44,
+       "        for (char c : A[i]) if (c == '1') E++;",
+       ""
+      ],
+      [
+       45,
+       "    }",
+       ""
+      ],
+      [
+       46,
+       "    if (T == 1) { fout << E; return 0; }",
+       "Cerința 1, ca înainte."
+      ],
+      [
+       47,
+       "    for (int i = 0; i < n; i++)",
+       ""
+      ],
+      [
+       48,
+       "        for (int j = 0; j < m; j++)",
+       ""
+      ],
+      [
+       49,
+       "            if (A[i][j] == '1') fill(i, j);",
+       "Pământ nevizitat: o insulă nouă."
+      ],
+      [
+       50,
+       "    if (T == 2) {",
+       ""
+      ],
+      [
+       51,
+       "        long long mx = 0, cate = 0;",
+       ""
+      ],
+      [
+       52,
+       "        for (auto &I : ins) {",
+       ""
+      ],
+      [
+       53,
+       "            if (I.marime > mx) { mx = I.marime; cate = 1; }",
+       "Un maxim nou."
+      ],
+      [
+       54,
+       "            else if (I.marime == mx) cate++;",
+       "Încă o insulă la fel de mare."
+      ],
+      [
+       55,
+       "        }",
+       ""
+      ],
+      [
+       56,
+       "        fout << cate;",
+       "0 dacă nu există nicio insulă."
+      ],
+      [
+       57,
+       "        return 0;",
+       ""
+      ],
+      [
+       58,
+       "    }",
+       ""
+      ],
+      [
+       59,
+       "    vector<long long> stC(m + 2, 0), drC(m + 2, 0), susL(n + 2, 0), josL(n + 2, 0);",
+       "Ca în sursa de 100 de puncte, dar fără sume parțiale."
+      ],
+      [
+       60,
+       "    for (auto &I : ins) {",
+       ""
+      ],
+      [
+       61,
+       "        stC[I.cmax + 1] += I.marime;",
+       ""
+      ],
+      [
+       62,
+       "        drC[I.cmin + 1] += I.marime;",
+       ""
+      ],
+      [
+       63,
+       "        susL[I.lmax + 1] += I.marime;",
+       ""
+      ],
+      [
+       64,
+       "        josL[I.lmin + 1] += I.marime;",
+       ""
+      ],
+      [
+       65,
+       "    }",
+       ""
+      ],
+      [
+       66,
+       "    int Q;",
+       ""
+      ],
+      [
+       67,
+       "    fin >> Q;",
+       ""
+      ],
+      [
+       68,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       69,
+       "        char t;",
+       ""
+      ],
+      [
+       70,
+       "        int p;",
+       ""
+      ],
+      [
+       71,
+       "        fin >> t >> p;",
+       ""
+      ],
+      [
+       72,
+       "        long long a = 0, b = 0;",
+       ""
+      ],
+      [
+       73,
+       "        vector<long long> &S = (t == 'C') ? stC : susL, &D = (t == 'C') ? drC : josL;",
+       "Vectorii direcției cerute."
+      ],
+      [
+       74,
+       "        int lim = (t == 'C') ? m : n;",
+       ""
+      ],
+      [
+       75,
+       "        for (int c = 1; c < p; c++) a += S[c];",
+       "Insulele care se termină înainte de $p$."
+      ],
+      [
+       76,
+       "        for (int c = p + 1; c <= lim; c++) b += D[c];",
+       "Insulele care încep după $p$."
+      ],
+      [
+       77,
+       "        fout << a * b << '\\n';",
+       ""
+      ],
+      [
+       78,
+       "    }",
+       ""
+      ],
+      [
+       79,
+       "    return 0;",
+       ""
+      ],
+      [
+       80,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 80,
+   "trecute": 23,
+   "oprita": "timp depășit pe 2 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "golf_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cod": "#include <fstream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"golf.in\");\nofstream fout(\"golf.out\");\n\nint n, m;\nvector<string> A;\nstruct Insula { long long marime; int cmin, cmax, lmin, lmax; };\nvector<Insula> ins;\nvector<int> coada;\n\nvoid fill(int i, int j) {\n    Insula I = {0, j, j, i, i};\n    coada.clear();\n    coada.push_back(i * m + j);\n    A[i][j] = '2';\n    for (size_t k = 0; k < coada.size(); k++) {\n        int x = coada[k] / m, y = coada[k] % m;\n        I.marime++;\n        I.cmin = min(I.cmin, y); I.cmax = max(I.cmax, y);\n        I.lmin = min(I.lmin, x); I.lmax = max(I.lmax, x);\n        int dx[4] = {-1, 1, 0, 0}, dy[4] = {0, 0, -1, 1};\n        for (int d = 0; d < 4; d++) {\n            int a = x + dx[d], b = y + dy[d];\n            if (a >= 0 && a < n && b >= 0 && b < m && A[a][b] == '1') {\n                A[a][b] = '2';\n                coada.push_back(a * m + b);\n            }\n        }\n    }\n    ins.push_back(I);\n}\n\nint main() {\n    int T;\n    fin >> T >> n >> m;\n    A.resize(n);\n    long long E = 0;\n    for (int i = 0; i < n; i++) {\n        fin >> A[i];\n        for (char c : A[i]) if (c == '1') E++;\n    }\n    if (T == 1) { fout << E; return 0; }\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++)\n            if (A[i][j] == '1') fill(i, j);\n    if (T == 2) {\n        long long mx = 0, cate = 0;\n        for (auto &I : ins) {\n            if (I.marime > mx) { mx = I.marime; cate = 1; }\n            else if (I.marime == mx) cate++;\n        }\n        fout << cate;\n        return 0;\n    }\n    vector<long long> stC(m + 2, 0), drC(m + 2, 0), susL(n + 2, 0), josL(n + 2, 0);\n    for (auto &I : ins) {\n        stC[I.cmax + 1] += I.marime;\n        drC[I.cmin + 1] += I.marime;\n        susL[I.lmax + 1] += I.marime;\n        josL[I.lmin + 1] += I.marime;\n    }\n    for (int c = 1; c <= m; c++) stC[c] += stC[c - 1];\n    for (int c = m; c >= 1; c--) drC[c] += drC[c + 1];\n    for (int l = 1; l <= n; l++) susL[l] += susL[l - 1];\n    for (int l = n; l >= 1; l--) josL[l] += josL[l + 1];\n    int Q;\n    fin >> Q;\n    for (int q = 0; q < Q; q++) {\n        char t;\n        int p;\n        fin >> t >> p;\n        long long a, b;\n        if (t == 'C') { a = stC[p - 1]; b = drC[p + 1]; }\n        else { a = susL[p - 1]; b = josL[p + 1]; }\n        fout << a * b << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă. Găsim insulele cu un fill (cu o coadă) și ținem, pentru fiecare, mărimea și coloanele și liniile extreme. Apoi fiecare întrebare se rezolvă în $O(1)$, cu sume parțiale.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "#include <vector>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"golf.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"golf.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int n, m;",
+       ""
+      ],
+      [
+       10,
+       "vector<string> A;",
+       "Golful; celulele vizitate le schimbăm în `2`."
+      ],
+      [
+       11,
+       "struct Insula { long long marime; int cmin, cmax, lmin, lmax; };",
+       ""
+      ],
+      [
+       12,
+       "vector<Insula> ins;",
+       ""
+      ],
+      [
+       13,
+       "vector<int> coada;",
+       ""
+      ],
+      [
+       14,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Fill pornind din celula $(i, j)$: vizităm toată insula și îi aflăm mărimea și marginile.",
+     "randuri": [
+      [
+       15,
+       "void fill(int i, int j) {",
+       ""
+      ],
+      [
+       16,
+       "    Insula I = {0, j, j, i, i};",
+       ""
+      ],
+      [
+       17,
+       "    coada.clear();",
+       ""
+      ],
+      [
+       18,
+       "    coada.push_back(i * m + j);",
+       "O celulă e ținută ca un singur număr, linie $dot m$ + coloană."
+      ],
+      [
+       19,
+       "    A[i][j] = '2';",
+       "Marcată ca vizitată imediat ce intră în coadă, ca să nu intre de două ori."
+      ],
+      [
+       20,
+       "    for (size_t k = 0; k < coada.size(); k++) {",
+       "Coada crește cât timp o parcurgem."
+      ],
+      [
+       21,
+       "        int x = coada[k] / m, y = coada[k] % m;",
+       ""
+      ],
+      [
+       22,
+       "        I.marime++;",
+       ""
+      ],
+      [
+       23,
+       "        I.cmin = min(I.cmin, y); I.cmax = max(I.cmax, y);",
+       "Marginile insulei."
+      ],
+      [
+       24,
+       "        I.lmin = min(I.lmin, x); I.lmax = max(I.lmax, x);",
+       ""
+      ],
+      [
+       25,
+       "        int dx[4] = {-1, 1, 0, 0}, dy[4] = {0, 0, -1, 1};",
+       ""
+      ],
+      [
+       26,
+       "        for (int d = 0; d < 4; d++) {",
+       ""
+      ],
+      [
+       27,
+       "            int a = x + dx[d], b = y + dy[d];",
+       ""
+      ],
+      [
+       28,
+       "            if (a >= 0 && a < n && b >= 0 && b < m && A[a][b] == '1') {",
+       "Pământ nevizitat."
+      ],
+      [
+       29,
+       "                A[a][b] = '2';",
+       ""
+      ],
+      [
+       30,
+       "                coada.push_back(a * m + b);",
+       ""
+      ],
+      [
+       31,
+       "            }",
+       ""
+      ],
+      [
+       32,
+       "        }",
+       ""
+      ],
+      [
+       33,
+       "    }",
+       ""
+      ],
+      [
+       34,
+       "    ins.push_back(I);",
+       ""
+      ],
+      [
+       35,
+       "}",
+       ""
+      ],
+      [
+       36,
+       "",
+       ""
+      ],
+      [
+       37,
+       "int main() {",
+       ""
+      ],
+      [
+       38,
+       "    int T;",
+       ""
+      ],
+      [
+       39,
+       "    fin >> T >> n >> m;",
+       ""
+      ],
+      [
+       40,
+       "    A.resize(n);",
+       ""
+      ],
+      [
+       41,
+       "    long long E = 0;",
+       ""
+      ],
+      [
+       42,
+       "    for (int i = 0; i < n; i++) {",
+       ""
+      ],
+      [
+       43,
+       "        fin >> A[i];",
+       ""
+      ],
+      [
+       44,
+       "        for (char c : A[i]) if (c == '1') E++;",
+       ""
+      ],
+      [
+       45,
+       "    }",
+       ""
+      ],
+      [
+       46,
+       "    if (T == 1) { fout << E; return 0; }",
+       "Cerința 1, ca înainte."
+      ],
+      [
+       47,
+       "    for (int i = 0; i < n; i++)",
+       ""
+      ],
+      [
+       48,
+       "        for (int j = 0; j < m; j++)",
+       ""
+      ],
+      [
+       49,
+       "            if (A[i][j] == '1') fill(i, j);",
+       "Pământ nevizitat: o insulă nouă."
+      ],
+      [
+       50,
+       "    if (T == 2) {",
+       ""
+      ],
+      [
+       51,
+       "        long long mx = 0, cate = 0;",
+       ""
+      ],
+      [
+       52,
+       "        for (auto &I : ins) {",
+       ""
+      ],
+      [
+       53,
+       "            if (I.marime > mx) { mx = I.marime; cate = 1; }",
+       "Un maxim nou."
+      ],
+      [
+       54,
+       "            else if (I.marime == mx) cate++;",
+       "Încă o insulă la fel de mare."
+      ],
+      [
+       55,
+       "        }",
+       ""
+      ],
+      [
+       56,
+       "        fout << cate;",
+       "0 dacă nu există nicio insulă."
+      ],
+      [
+       57,
+       "        return 0;",
+       ""
+      ],
+      [
+       58,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 3. `st[c]` = suma mărimilor insulelor a căror coloană maximă este $c$; `dr[c]` = la fel, pentru coloana minimă. O insulă e la stânga coloanei $p$ $<=>$ coloana ei maximă e $< p$. Deci $a$ e suma lui `st` pe $1..p-1$, iar $b$ suma lui `dr` pe $p+1..m$. Cu sume parțiale, fiecare e o singură scădere. Pentru linii, la fel.",
+     "randuri": [
+      [
+       59,
+       "    vector<long long> stC(m + 2, 0), drC(m + 2, 0), susL(n + 2, 0), josL(n + 2, 0);",
+       ""
+      ],
+      [
+       60,
+       "    for (auto &I : ins) {",
+       ""
+      ],
+      [
+       61,
+       "        stC[I.cmax + 1] += I.marime;",
+       "Indici de la 1, ca în enunț."
+      ],
+      [
+       62,
+       "        drC[I.cmin + 1] += I.marime;",
+       ""
+      ],
+      [
+       63,
+       "        susL[I.lmax + 1] += I.marime;",
+       ""
+      ],
+      [
+       64,
+       "        josL[I.lmin + 1] += I.marime;",
+       ""
+      ],
+      [
+       65,
+       "    }",
+       ""
+      ],
+      [
+       66,
+       "    for (int c = 1; c <= m; c++) stC[c] += stC[c - 1];",
+       "Sume pe prefixe: `stC[c]` = insulele cu coloana maximă $<= c$."
+      ],
+      [
+       67,
+       "    for (int c = m; c >= 1; c--) drC[c] += drC[c + 1];",
+       "Sume pe sufixe: `drC[c]` = insulele cu coloana minimă $>= c$."
+      ],
+      [
+       68,
+       "    for (int l = 1; l <= n; l++) susL[l] += susL[l - 1];",
+       ""
+      ],
+      [
+       69,
+       "    for (int l = n; l >= 1; l--) josL[l] += josL[l + 1];",
+       ""
+      ],
+      [
+       70,
+       "    int Q;",
+       ""
+      ],
+      [
+       71,
+       "    fin >> Q;",
+       ""
+      ],
+      [
+       72,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       73,
+       "        char t;",
+       ""
+      ],
+      [
+       74,
+       "        int p;",
+       ""
+      ],
+      [
+       75,
+       "        fin >> t >> p;",
+       ""
+      ],
+      [
+       76,
+       "        long long a, b;",
+       ""
+      ],
+      [
+       77,
+       "        if (t == 'C') { a = stC[p - 1]; b = drC[p + 1]; }",
+       "Strict la stânga și strict la dreapta coloanei $p$."
+      ],
+      [
+       78,
+       "        else { a = susL[p - 1]; b = josL[p + 1]; }",
+       ""
+      ],
+      [
+       79,
+       "        fout << a * b << '\\n';",
+       "Până la $(5 dot 10^5)^2$, deci `long long`."
+      ],
+      [
+       80,
+       "    }",
+       ""
+      ],
+      [
+       81,
+       "    return 0;",
+       ""
+      ],
+      [
+       82,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 82,
+   "trecute": 25,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s27",
+  "s34",
+  "s49",
+  "s63",
+  "s72",
+  "s100"
+ ],
+ "teste": 25,
+ "teste_app": 16,
+ "enunt": "#align(center, image(\"/problems/2025_golf/golf.png\", width: 40%))\n\nPrivit din satelit, #strong[Golful Biscayne] (Florida) este format din #mi(\"n \\\\times m\") celule pătratice, fiecare celulă fiind umplută fie cu pământ, fie cu apă.\nCelulele umplute cu pământ sunt grupate în insule: două celule umplute cu pământ fac parte din aceeași insulă dacă și numai dacă se poate ajunge de la una la cealaltă prin deplasare (în sus, jos, stânga sau dreapta) doar pe pământ.\n\nGolful poate fi văzut, astfel, ca o matrice #mi(\"A\") cu #mi(\"n\") linii și #mi(\"m\") coloane (numerotate de la 1), unde #mi(\"A_{ij} = 1\") dacă celula de pe linia #mi(\"i\") și coloana #mi(\"j\") este umplută cu pământ și #mi(\"A_{ij} = 0\") dacă este umplută cu apă.\n\nSpunem că o insulă se află la stânga unei coloane #mi(\"c\") dacă și numai dacă #strong[toate] celulele ce intră în alcătuirea insulei sunt #strong[strict] la stânga coloanei #mi(\"c\"), adică sunt situate pe coloane strict mai mici decât #mi(\"c\"). Analog, stabilim dacă o insulă se află la dreapta unei coloane #mi(\"c\"), respectiv deasupra sau dedesubtul unei linii #mi(\"l\"). De exemplu, în desenul de mai sus, insulele #mi(\"A\"), #mi(\"B\") și #mi(\"C\") sunt la stânga coloanei 7, insula #mi(\"E\") este la dreapta coloanei 7, iar insula #mi(\"D\") nu este nici la stânga, nici la dreapta coloanei 7. De asemenea, insulele #mi(\"A\") și #mi(\"B\") sunt deasupra liniei 3, iar insulele #mi(\"C\"), #mi(\"D\") și #mi(\"E\") sunt dedesubtul liniei 4. Mai mult, insulele #mi(\"C\"), #mi(\"D\") și #mi(\"E\") nu sunt nici deasupra, nici dedesubtul liniei #mi(\"5\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nProblema are trei cerințe, cerința de rezolvat fiind dată de #mi(\"T \\\\in \\\\{1, 2, 3\\\\}\").\n\n- #mi(\"\\\\bm{T = 1}\"). Determinați numărul de celule din golf ce sunt umplute cu pământ.\n- #mi(\"\\\\bm{T = 2}\"). Determinați numărul de insule din golf ce conțin un număr maxim de celule. Dacă nu există nicio insulă, atunci valoarea acestui număr este #mi(\"0\").\n- #mi(\"\\\\bm{T = 3}\"). Se dau, în ordine, #mi(\"Q\") interogări, fiecare fiind descrisă printr\\-o literă și un număr natural nenul #mi(\"p\"). Determinați valoarea produsului #mi(\"a \\\\times b\"), știind că:\n - Dacă litera este #raw(\"C\"), atunci #mi(\"a\") reprezintă numărul de celule din toate insulele ce se află la stânga coloanei #mi(\"p\") (#mi(\"1 \\\\leq p \\\\leq m)\") și #mi(\"b\") numărul de celule din toate insulele ce se află la dreapta coloanei #mi(\"p\").\n - Dacă litera este #raw(\"L\"), atunci #mi(\"a\") reprezintă numărul de celule din toate insulele ce se află deasupra liniei #mi(\"p\") (#mi(\"1 \\\\leq p \\\\leq n)\") și #mi(\"b\") numărul de celule din toate insulele ce se află dedesubtul liniei #mi(\"p\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"golf.in\") conține pe prima linie, separate prin câte un spațiu, numerele #mi(\"T\"), #mi(\"n\") și #mi(\"m\"), unde #mi(\"T\") reprezintă numărul cerinței care trebuie rezolvată, iar #mi(\"n\") și #mi(\"m\") au semnificația din enunț. Pe următoarele #mi(\"n\") linii se află valorile matricei #mi(\"A\"); în cadrul unei linii a matricei, valorile #strong[nu] sunt separate între ele prin spații. Dacă #mi(\"T = 3\"), următoarea linie conține numărul natural nenul #mi(\"Q\"), iar pe fiecare dintre următoarele #mi(\"Q\") linii se află câte o literă și un număr natural nenul, separate prin câte un spațiu, reprezentând descrierile celor #mi(\"Q\") interogări.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nConținutul fișierului de ieșire #raw(\"golf.out\") depinde de #mi(\"T\"). \nDacă #mi(\"T \\\\in \\\\{1, 2\\\\}\"), fișierul conține doar numărul determinat pentru cerința #mi(\"T\").\nDacă #mi(\"T = 3\"), fișierul conține #mi(\"Q\") numere, fiecare pe câte o linie, reprezentând, în ordine, valorile produselor determinate pentru interogările date.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\leq n, m \\\\leq 1 \\\\ 000\").\n- #mi(\"A_{ij} \\\\in \\\\{0, 1\\\\}\"), pentru fiecare #mi(\"(i, j)\"): #mi(\"1 \\\\leq i \\\\leq n\") și #mi(\"1 \\\\leq j \\\\leq m\").\n- Dacă #mi(\"T = 3\"), atunci #mi(\"1 \\\\leq Q \\\\leq 600 \\\\ 000\").\n- O insulă poate fi formată dintr\\-o singură celulă.\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [27], [#mi(\"T = 1\")], [2], [7], [#mi(\"T = 2\") și există o singură insulă în golf], [3], [15], [#mi(\"T = 2\")], [4], [14], [#mi(\"T = 3\") și #mi(\"n, m, Q \\\\leq 200\")], [5], [9], [#mi(\"T = 3\") și #mi(\"Q \\\\leq 2 \\\\ 000\")], [6], [28], [#mi(\"T = 3\")])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"golf.in\", \"1 7 11\\n11110000000\\n01101100000\\n00000000000\\n00000000000\\n11100111011\\n01000100001\\n01000000000\")\n\n#fisier(\"golf.out\", \"20\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nExemplul corespunde cu desenul de mai sus. #strong[Golful Biscayne] are #mi(\"20\") de celule umplute cu pământ.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n\n#fisier(\"golf.in\", \"2 7 11\\n11110000000\\n01101100000\\n00000000000\\n00000000000\\n11100111011\\n01000100001\\n01000000000\")\n\n#fisier(\"golf.out\", \"1\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nInsula #mi(\"A\") conține #mi(\"6\") celule, iar toate celelalte insule conțin cel mult #mi(\"5\") celule, așadar răspunsul este #mi(\"1\").\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 3])\n\n\n\n#fisier(\"golf.in\", \"3 7 11\\n11110000000\\n01101100000\\n00000000000\\n00000000000\\n11100111011\\n01000100001\\n01000000000\\n2\\nC 7\\nL 4\")\n\n#fisier(\"golf.out\", \"39\\n96\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPentru prima interogare, insulele #mi(\"A\"), #mi(\"B\") și #mi(\"C\"), cu #mi(\"13\") celule (în total), sunt la stânga coloanei #mi(\"7\"), iar insula #mi(\"E\"), cu #mi(\"3\") celule, este la dreapta coloanei #mi(\"7\"). Deci, produsul cerut este #mi(\"13 \\\\times 3 = 39\").\n\nPentru a doua interogare, insulele #mi(\"A\") și #mi(\"B\"), cu #mi(\"8\") celule, sunt deasupra liniei #mi(\"4\"), iar insulele #mi(\"C\"), #mi(\"D\") și #mi(\"E\"), cu #mi(\"12\") celule, sunt dedesubtul liniei. Deci, produsul cerut este #mi(\"8 \\\\times 12 = 96\").\n",
+ "per_subtask": {
+  "1": 7,
+  "2": 2,
+  "3": 4,
+  "4": 4,
+  "5": 2,
+  "6": 6
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "3013", "an": 2025, "clasa": "X", "nr": 1, "titlu": "Golf", "fisier": "golf",
+  "timp": "0,4 s", "memorie": "256 MB", "autor": "Andrei Onuț", "dificultate": "medie", "tl": 0.5,
+  "indiciu": "Găsește insulele cu un fill (coadă) și ține pentru fiecare mărimea și coloanele/liniile extreme. O insulă e la stânga coloanei p dacă cea mai mare coloană a ei e < p. Adună mărimile insulelor după coloana lor maximă (și minimă), fă sume parțiale, iar fiecare întrebare devine O(1).",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 27, "text": "$T = 1$"},
+    {"nr": 2, "puncte": 7, "text": "$T = 2$ și există o singură insulă"},
+    {"nr": 3, "puncte": 15, "text": "$T = 2$"},
+    {"nr": 4, "puncte": 14, "text": "$T = 3$ și $n, m, Q \\le 200$"},
+    {"nr": 5, "puncte": 9, "text": "$T = 3$ și $Q \\le 2\\,000$"},
+    {"nr": 6, "puncte": 28, "text": "$T = 3$"}
+  ],
+  "surse": [
+    {"nume": "s27", "fisier": "golf_27.cpp", "puncte": 27, "subtaskuri": [1]},
+    {"nume": "s34", "fisier": "golf_34.cpp", "puncte": 34, "subtaskuri": [1, 2]},
+    {"nume": "s49", "fisier": "golf_49.cpp", "puncte": 49, "subtaskuri": [1, 2, 3]},
+    {"nume": "s63", "fisier": "golf_63.cpp", "puncte": 63, "subtaskuri": [1, 2, 3, 4]},
+    {"nume": "s72", "fisier": "golf_72.cpp", "puncte": 72, "subtaskuri": [1, 2, 3, 4, 5]},
+    {"nume": "s100", "fisier": "golf_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6]}
+  ],
+  "oficiala": "s100"
+}

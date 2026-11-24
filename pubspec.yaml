@@ -126,6 +126,7 @@ flutter:
     - assets/images/
     - assets/bac/
     - assets/acadnet/
+    - assets/olimpiade/
   fonts:
     # Inter (SIL OFL 1.1), cut down to Latin, Romanian, Greek and symbols: the text of the whole
     # site. It comes with the app so the first page is drawn in it (fetched from Google Fonts,

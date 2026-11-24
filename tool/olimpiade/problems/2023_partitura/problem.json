@@ -1,0 +1,18 @@
+{
+  "id": "3029", "an": 2023, "clasa": "IX", "nr": 2, "titlu": "Partitura", "fisier": "partitura",
+  "timp": "0,3 s", "memorie": "64 MB", "autor": "Mihaela Cismaru", "dificultate": "medie", "tl": 0.6,
+  "indiciu": "Notele cele mai scurte trebuie împerecheate între ele (două de 1/2^x fac una de 1/2^(x−1)), iar suma pătratelor e maximă când le împerechezi în ordinea înălțimilor: cea mai înaltă cu următoarea etc. Repetă de la durata cea mai mică spre 1/2, tratând fiecare pereche ca o notă nouă cu înălțimea sumă.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 20, "text": "$n \\le 4$, $x = 1$"},
+    {"nr": 2, "puncte": 22, "text": "$x = 1$"},
+    {"nr": 3, "puncte": 17, "text": "toate notele au aceeași valoare $x$"},
+    {"nr": 4, "puncte": 41, "text": "fără restricții suplimentare"}
+  ],
+  "surse": [
+    {"nume": "s20", "fisier": "partitura_20.cpp", "puncte": 20, "subtaskuri": [1]},
+    {"nume": "s42", "fisier": "partitura_42.cpp", "puncte": 42, "subtaskuri": [1, 2]},
+    {"nume": "s59", "fisier": "partitura_59.cpp", "puncte": 59, "subtaskuri": [1, 2, 3]},
+    {"nume": "s100", "fisier": "partitura_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4]}
+  ],
+  "oficiala": "s100"
+}

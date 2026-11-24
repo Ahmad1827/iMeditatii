@@ -1,0 +1,1581 @@
+{
+ "titlu": "Bitsir",
+ "titlu_doc": "Bitsir · OJI 2025 · rezolvare pe puncte",
+ "antet": "Bitsir · OJI 2025 · clasa a X-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2025",
+ "subtitlu": "Clasa a X-a · problema 2 · rezolvată pe puncte, linie cu linie",
+ "fisier": "bitsir",
+ "timp": "0,1 s",
+ "memorie": "256 MB",
+ "autor": "Alexandru Dobleagă",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 9,
+   "text": "#mi(\"X = Y = M_1 = \\\\cdots = M_N = 0\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 9,
+   "text": "#mi(\"X = 1\"), #mi(\"Y = M_1 = \\\\cdots = M_N = 0\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 9,
+   "text": "#mi(\"N \\\\cdot X \\\\le 20\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 18,
+   "text": "#mi(\"X = 0\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 12,
+   "text": "#mi(\"N \\\\le 4\"), #mi(\"X \\\\le 63\")"
+  },
+  {
+   "nr": 6,
+   "puncte": 15,
+   "text": "#mi(\"N = 2\"), #mi(\"X \\\\le 2^{23} - 1\")"
+  },
+  {
+   "nr": 7,
+   "puncte": 12,
+   "text": "#mi(\"X, Y, M_i \\\\le 1\")"
+  },
+  {
+   "nr": 8,
+   "puncte": 16,
+   "text": "fără restricții suplimentare"
+  }
+ ],
+ "surse": {
+  "s18": {
+   "nume": "s18",
+   "fisier": "bitsir_18.cpp",
+   "puncte": 18,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"bitsir.in\");\nofstream fout(\"bitsir.out\");\n\nconst long long MOD = 1000000007;\n\nint main() {\n    long long N, X, Y;\n    fin >> N >> X >> Y;\n    if (X == 0) {\n        fout << \"DA\\n1\\n\";\n        return 0;\n    }\n    long long p = 1;\n    for (int i = 1; i < N; i++) p = p * 2 % MOD;\n    long long r = (p - 1 + MOD) % MOD;\n    if (N == 1) fout << \"NU\\n0\\n\";\n    else fout << \"DA\\n\" << r << '\\n';\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Subtaskurile 1 și 2 au răspunsuri directe, fără să privim șirul $M$ (e plin de 0).",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"bitsir.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"bitsir.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int main() {",
+       ""
+      ],
+      [
+       10,
+       "    long long N, X, Y;",
+       ""
+      ],
+      [
+       11,
+       "    fin >> N >> X >> Y;",
+       ""
+      ],
+      [
+       12,
+       "    if (X == 0) {",
+       "Subtaskul 1: OR-ul e 0, deci toate $A_i = 0$. XOR-ul lor e 0 = $Y$: exact un șir bun."
+      ],
+      [
+       13,
+       "        fout << \"DA\\n1\\n\";",
+       ""
+      ],
+      [
+       14,
+       "        return 0;",
+       ""
+      ],
+      [
+       15,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Subtaskul 2 ($X = 1$, $Y = 0$): fiecare $A_i$ e 0 sau 1. OR-ul cere cel puțin un 1, XOR-ul cere un număr par de 1. Submulțimile de mărime pară ale unei mulțimi cu $N$ elemente sunt $2^(N-1)$; scădem mulțimea vidă.",
+     "randuri": [
+      [
+       16,
+       "    long long p = 1;",
+       ""
+      ],
+      [
+       17,
+       "    for (int i = 1; i < N; i++) p = p * 2 % MOD;",
+       "$2^(N - 1) mod (10^9 + 7)$."
+      ],
+      [
+       18,
+       "    long long r = (p - 1 + MOD) % MOD;",
+       "Minus 1; adunăm `MOD` ca să nu iasă negativ."
+      ],
+      [
+       19,
+       "    if (N == 1) fout << \"NU\\n0\\n\";",
+       "Cu un singur element nu există un număr par și nenul de 1."
+      ],
+      [
+       20,
+       "    else fout << \"DA\\n\" << r << '\\n';",
+       ""
+      ],
+      [
+       21,
+       "    return 0;",
+       ""
+      ],
+      [
+       22,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 22,
+   "trecute": 10,
+   "oprita": "răspuns greșit pe 17 teste"
+  },
+  "s45": {
+   "nume": "s45",
+   "fisier": "bitsir_45.cpp",
+   "puncte": 45,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"bitsir.in\");\nofstream fout(\"bitsir.out\");\n\nconst long long MOD = 1000000007;\nlong long N, X, Y, M[100005];\nlong long cate = 0;\n\nvoid cauta(int i, long long sau, long long xr) {\n    if (i == N) {\n        if (sau == X && xr == Y) cate++;\n        return;\n    }\n    for (long long v = 0; v <= X; v++)\n        if ((v & M[i]) == M[i] && (v | X) == X)\n            cauta(i + 1, sau | v, xr ^ v);\n}\n\nint main() {\n    fin >> N >> X >> Y;\n    for (int i = 0; i < N; i++) fin >> M[i];\n    if (X == 0) {\n        if (Y == 0) fout << \"DA\\n1\\n\"; else fout << \"NU\\n0\\n\";\n        return 0;\n    }\n    bool doarZero = (Y == 0);\n    for (int i = 0; i < N; i++) if (M[i]) doarZero = false;\n    if (X == 1 && doarZero) {\n        long long p = 1;\n        for (int i = 1; i < N; i++) p = p * 2 % MOD;\n        if (N == 1) fout << \"NU\\n0\\n\"; else fout << \"DA\\n\" << (p - 1 + MOD) % MOD << '\\n';\n        return 0;\n    }\n    double total = 1;\n    for (int i = 0; i < N; i++) total *= (X + 1);\n    if (total <= 2000000) {\n        cauta(0, 0, 0);\n        if (cate > 0) fout << \"DA\\n\" << cate % MOD << '\\n'; else fout << \"NU\\n0\\n\";\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Forța brută: încercăm toate șirurile cu valori între 0 și $X$, pentru $N dot X <= 20$. Plus cazurile directe: $X = 0$ (subtaskurile 1 și 4) și subtaskul 2.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"bitsir.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"bitsir.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       8,
+       "long long N, X, Y, M[100005];",
+       ""
+      ],
+      [
+       9,
+       "long long cate = 0;",
+       "Câte șiruri bune a găsit căutarea."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "void cauta(int i, long long sau, long long xr) {",
+       "Am ales $A_0, dots, A_(i-1)$; `sau` și `xr` sunt OR-ul și XOR-ul lor."
+      ],
+      [
+       12,
+       "    if (i == N) {",
+       "Un șir complet."
+      ],
+      [
+       13,
+       "        if (sau == X && xr == Y) cate++;",
+       ""
+      ],
+      [
+       14,
+       "        return;",
+       ""
+      ],
+      [
+       15,
+       "    }",
+       ""
+      ],
+      [
+       16,
+       "    for (long long v = 0; v <= X; v++)",
+       "$A_i <= X$, altfel OR-ul ar depăși $X$."
+      ],
+      [
+       17,
+       "        if ((v & M[i]) == M[i] && (v | X) == X)",
+       "$A_i$ conține toți biții lui $M_i$ și doar biți din $X$."
+      ],
+      [
+       18,
+       "            cauta(i + 1, sau | v, xr ^ v);",
+       ""
+      ],
+      [
+       19,
+       "}",
+       ""
+      ],
+      [
+       20,
+       "",
+       ""
+      ],
+      [
+       21,
+       "int main() {",
+       ""
+      ],
+      [
+       22,
+       "    fin >> N >> X >> Y;",
+       ""
+      ],
+      [
+       23,
+       "    for (int i = 0; i < N; i++) fin >> M[i];",
+       ""
+      ],
+      [
+       24,
+       "    if (X == 0) {",
+       "Subtaskurile 1 și 4: toate $A_i = 0$, deci XOR-ul e 0. Un șir bun dacă $Y = 0$, altfel niciunul."
+      ],
+      [
+       25,
+       "        if (Y == 0) fout << \"DA\\n1\\n\"; else fout << \"NU\\n0\\n\";",
+       ""
+      ],
+      [
+       26,
+       "        return 0;",
+       ""
+      ],
+      [
+       27,
+       "    }",
+       ""
+      ],
+      [
+       28,
+       "    bool doarZero = (Y == 0);",
+       ""
+      ],
+      [
+       29,
+       "    for (int i = 0; i < N; i++) if (M[i]) doarZero = false;",
+       ""
+      ],
+      [
+       30,
+       "    if (X == 1 && doarZero) {",
+       "Subtaskul 2, ca în sursa de 18 puncte."
+      ],
+      [
+       31,
+       "        long long p = 1;",
+       ""
+      ],
+      [
+       32,
+       "        for (int i = 1; i < N; i++) p = p * 2 % MOD;",
+       ""
+      ],
+      [
+       33,
+       "        if (N == 1) fout << \"NU\\n0\\n\"; else fout << \"DA\\n\" << (p - 1 + MOD) % MOD << '\\n';",
+       ""
+      ],
+      [
+       34,
+       "        return 0;",
+       ""
+      ],
+      [
+       35,
+       "    }",
+       ""
+      ],
+      [
+       36,
+       "    double total = 1;",
+       ""
+      ],
+      [
+       37,
+       "    for (int i = 0; i < N; i++) total *= (X + 1);",
+       "Câte șiruri ar încerca forța brută, cel mult."
+      ],
+      [
+       38,
+       "    if (total <= 2000000) {",
+       "Destul de puține: le încercăm pe toate."
+      ],
+      [
+       39,
+       "        cauta(0, 0, 0);",
+       ""
+      ],
+      [
+       40,
+       "        if (cate > 0) fout << \"DA\\n\" << cate % MOD << '\\n'; else fout << \"NU\\n0\\n\";",
+       ""
+      ],
+      [
+       41,
+       "        return 0;",
+       ""
+      ],
+      [
+       42,
+       "    }",
+       ""
+      ],
+      [
+       43,
+       "    return 0;",
+       ""
+      ],
+      [
+       44,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 44,
+   "trecute": 15,
+   "oprita": "răspuns greșit pe 12 teste"
+  },
+  "s57": {
+   "nume": "s57",
+   "fisier": "bitsir_57.cpp",
+   "puncte": 57,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"bitsir.in\");\nofstream fout(\"bitsir.out\");\n\nconst long long MOD = 1000000007;\nlong long N, X, Y, M[100005];\nlong long cate = 0;\n\nvoid cauta(int i, long long sau, long long xr) {\n    if (i == N) {\n        if (sau == X && xr == Y) cate++;\n        return;\n    }\n    for (long long v = 0; v <= X; v++)\n        if ((v & M[i]) == M[i] && (v | X) == X)\n            cauta(i + 1, sau | v, xr ^ v);\n}\n\nint main() {\n    fin >> N >> X >> Y;\n    for (int i = 0; i < N; i++) fin >> M[i];\n    if (X == 0) {\n        if (Y == 0) fout << \"DA\\n1\\n\"; else fout << \"NU\\n0\\n\";\n        return 0;\n    }\n    bool doarZero = (Y == 0);\n    for (int i = 0; i < N; i++) if (M[i]) doarZero = false;\n    if (X == 1 && doarZero) {\n        long long p = 1;\n        for (int i = 1; i < N; i++) p = p * 2 % MOD;\n        if (N == 1) fout << \"NU\\n0\\n\"; else fout << \"DA\\n\" << (p - 1 + MOD) % MOD << '\\n';\n        return 0;\n    }\n    double total = 1;\n    for (int i = 0; i < N; i++) total *= (X + 1);\n    if (total <= 20000000) {\n        cauta(0, 0, 0);\n        if (cate > 0) fout << \"DA\\n\" << cate % MOD << '\\n'; else fout << \"NU\\n0\\n\";\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Aceeași forță brută, folosită ori de câte ori numărul de șiruri $(X + 1)^N$ e mic (de exemplu $N <= 4$, $X <= 63$: $64^4 approx 1\",\"7 dot 10^7$).",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"bitsir.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"bitsir.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       8,
+       "long long N, X, Y, M[100005];",
+       ""
+      ],
+      [
+       9,
+       "long long cate = 0;",
+       "Câte șiruri bune a găsit căutarea."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "void cauta(int i, long long sau, long long xr) {",
+       "Am ales $A_0, dots, A_(i-1)$; `sau` și `xr` sunt OR-ul și XOR-ul lor."
+      ],
+      [
+       12,
+       "    if (i == N) {",
+       "Un șir complet."
+      ],
+      [
+       13,
+       "        if (sau == X && xr == Y) cate++;",
+       ""
+      ],
+      [
+       14,
+       "        return;",
+       ""
+      ],
+      [
+       15,
+       "    }",
+       ""
+      ],
+      [
+       16,
+       "    for (long long v = 0; v <= X; v++)",
+       "$A_i <= X$, altfel OR-ul ar depăși $X$."
+      ],
+      [
+       17,
+       "        if ((v & M[i]) == M[i] && (v | X) == X)",
+       "$A_i$ conține toți biții lui $M_i$ și doar biți din $X$."
+      ],
+      [
+       18,
+       "            cauta(i + 1, sau | v, xr ^ v);",
+       ""
+      ],
+      [
+       19,
+       "}",
+       ""
+      ],
+      [
+       20,
+       "",
+       ""
+      ],
+      [
+       21,
+       "int main() {",
+       ""
+      ],
+      [
+       22,
+       "    fin >> N >> X >> Y;",
+       ""
+      ],
+      [
+       23,
+       "    for (int i = 0; i < N; i++) fin >> M[i];",
+       ""
+      ],
+      [
+       24,
+       "    if (X == 0) {",
+       "Subtaskurile 1 și 4: toate $A_i = 0$, deci XOR-ul e 0. Un șir bun dacă $Y = 0$, altfel niciunul."
+      ],
+      [
+       25,
+       "        if (Y == 0) fout << \"DA\\n1\\n\"; else fout << \"NU\\n0\\n\";",
+       ""
+      ],
+      [
+       26,
+       "        return 0;",
+       ""
+      ],
+      [
+       27,
+       "    }",
+       ""
+      ],
+      [
+       28,
+       "    bool doarZero = (Y == 0);",
+       ""
+      ],
+      [
+       29,
+       "    for (int i = 0; i < N; i++) if (M[i]) doarZero = false;",
+       ""
+      ],
+      [
+       30,
+       "    if (X == 1 && doarZero) {",
+       "Subtaskul 2, ca în sursa de 18 puncte."
+      ],
+      [
+       31,
+       "        long long p = 1;",
+       ""
+      ],
+      [
+       32,
+       "        for (int i = 1; i < N; i++) p = p * 2 % MOD;",
+       ""
+      ],
+      [
+       33,
+       "        if (N == 1) fout << \"NU\\n0\\n\"; else fout << \"DA\\n\" << (p - 1 + MOD) % MOD << '\\n';",
+       ""
+      ],
+      [
+       34,
+       "        return 0;",
+       ""
+      ],
+      [
+       35,
+       "    }",
+       ""
+      ],
+      [
+       36,
+       "    double total = 1;",
+       ""
+      ],
+      [
+       37,
+       "    for (int i = 0; i < N; i++) total *= (X + 1);",
+       "Câte șiruri ar încerca forța brută, cel mult."
+      ],
+      [
+       38,
+       "    if (total <= 20000000) {",
+       "Destul de puține: le încercăm pe toate."
+      ],
+      [
+       39,
+       "        cauta(0, 0, 0);",
+       ""
+      ],
+      [
+       40,
+       "        if (cate > 0) fout << \"DA\\n\" << cate % MOD << '\\n'; else fout << \"NU\\n0\\n\";",
+       ""
+      ],
+      [
+       41,
+       "        return 0;",
+       ""
+      ],
+      [
+       42,
+       "    }",
+       ""
+      ],
+      [
+       43,
+       "    return 0;",
+       ""
+      ],
+      [
+       44,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 44,
+   "trecute": 16,
+   "oprita": "răspuns greșit pe 11 teste"
+  },
+  "s72": {
+   "nume": "s72",
+   "fisier": "bitsir_72.cpp",
+   "puncte": 72,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"bitsir.in\");\nofstream fout(\"bitsir.out\");\n\nconst long long MOD = 1000000007;\nlong long N, X, Y, M[100005];\nlong long cate = 0;\n\nvoid cauta(int i, long long sau, long long xr) {\n    if (i == N) {\n        if (sau == X && xr == Y) cate++;\n        return;\n    }\n    for (long long v = 0; v <= X; v++)\n        if ((v & M[i]) == M[i] && (v | X) == X)\n            cauta(i + 1, sau | v, xr ^ v);\n}\n\nint main() {\n    fin >> N >> X >> Y;\n    for (int i = 0; i < N; i++) fin >> M[i];\n    if (X == 0) {\n        if (Y == 0) fout << \"DA\\n1\\n\"; else fout << \"NU\\n0\\n\";\n        return 0;\n    }\n    bool doarZero = (Y == 0);\n    for (int i = 0; i < N; i++) if (M[i]) doarZero = false;\n    if (X == 1 && doarZero) {\n        long long p = 1;\n        for (int i = 1; i < N; i++) p = p * 2 % MOD;\n        if (N == 1) fout << \"NU\\n0\\n\"; else fout << \"DA\\n\" << (p - 1 + MOD) % MOD << '\\n';\n        return 0;\n    }\n    double total = 1;\n    for (int i = 0; i < N; i++) total *= (X + 1);\n    if (total <= 20000000) {\n        cauta(0, 0, 0);\n        if (cate > 0) fout << \"DA\\n\" << cate % MOD << '\\n'; else fout << \"NU\\n0\\n\";\n        return 0;\n    }\n    if (N == 2) {\n        long long c = 0;\n        for (long long a = 0; a <= X; a++) {\n            long long b = Y ^ a;\n            if ((a | b) == X && (a & M[0]) == M[0] && (b & M[1]) == M[1]) c++;\n        }\n        if (c > 0) fout << \"DA\\n\" << c % MOD << '\\n'; else fout << \"NU\\n0\\n\";\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Plus cazul $N = 2$, rezolvat în $O(X)$ cu proprietatea XOR-ului.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"bitsir.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"bitsir.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       8,
+       "long long N, X, Y, M[100005];",
+       ""
+      ],
+      [
+       9,
+       "long long cate = 0;",
+       "Câte șiruri bune a găsit căutarea."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "void cauta(int i, long long sau, long long xr) {",
+       "Am ales $A_0, dots, A_(i-1)$; `sau` și `xr` sunt OR-ul și XOR-ul lor."
+      ],
+      [
+       12,
+       "    if (i == N) {",
+       "Un șir complet."
+      ],
+      [
+       13,
+       "        if (sau == X && xr == Y) cate++;",
+       ""
+      ],
+      [
+       14,
+       "        return;",
+       ""
+      ],
+      [
+       15,
+       "    }",
+       ""
+      ],
+      [
+       16,
+       "    for (long long v = 0; v <= X; v++)",
+       "$A_i <= X$, altfel OR-ul ar depăși $X$."
+      ],
+      [
+       17,
+       "        if ((v & M[i]) == M[i] && (v | X) == X)",
+       "$A_i$ conține toți biții lui $M_i$ și doar biți din $X$."
+      ],
+      [
+       18,
+       "            cauta(i + 1, sau | v, xr ^ v);",
+       ""
+      ],
+      [
+       19,
+       "}",
+       ""
+      ],
+      [
+       20,
+       "",
+       ""
+      ],
+      [
+       21,
+       "int main() {",
+       ""
+      ],
+      [
+       22,
+       "    fin >> N >> X >> Y;",
+       ""
+      ],
+      [
+       23,
+       "    for (int i = 0; i < N; i++) fin >> M[i];",
+       ""
+      ],
+      [
+       24,
+       "    if (X == 0) {",
+       "Subtaskurile 1 și 4: toate $A_i = 0$, deci XOR-ul e 0. Un șir bun dacă $Y = 0$, altfel niciunul."
+      ],
+      [
+       25,
+       "        if (Y == 0) fout << \"DA\\n1\\n\"; else fout << \"NU\\n0\\n\";",
+       ""
+      ],
+      [
+       26,
+       "        return 0;",
+       ""
+      ],
+      [
+       27,
+       "    }",
+       ""
+      ],
+      [
+       28,
+       "    bool doarZero = (Y == 0);",
+       ""
+      ],
+      [
+       29,
+       "    for (int i = 0; i < N; i++) if (M[i]) doarZero = false;",
+       ""
+      ],
+      [
+       30,
+       "    if (X == 1 && doarZero) {",
+       "Subtaskul 2, ca în sursa de 18 puncte."
+      ],
+      [
+       31,
+       "        long long p = 1;",
+       ""
+      ],
+      [
+       32,
+       "        for (int i = 1; i < N; i++) p = p * 2 % MOD;",
+       ""
+      ],
+      [
+       33,
+       "        if (N == 1) fout << \"NU\\n0\\n\"; else fout << \"DA\\n\" << (p - 1 + MOD) % MOD << '\\n';",
+       ""
+      ],
+      [
+       34,
+       "        return 0;",
+       ""
+      ],
+      [
+       35,
+       "    }",
+       ""
+      ],
+      [
+       36,
+       "    double total = 1;",
+       ""
+      ],
+      [
+       37,
+       "    for (int i = 0; i < N; i++) total *= (X + 1);",
+       "Câte șiruri ar încerca forța brută, cel mult."
+      ],
+      [
+       38,
+       "    if (total <= 20000000) {",
+       "Destul de puține: le încercăm pe toate."
+      ],
+      [
+       39,
+       "        cauta(0, 0, 0);",
+       ""
+      ],
+      [
+       40,
+       "        if (cate > 0) fout << \"DA\\n\" << cate % MOD << '\\n'; else fout << \"NU\\n0\\n\";",
+       ""
+      ],
+      [
+       41,
+       "        return 0;",
+       ""
+      ],
+      [
+       42,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "$N = 2$: dacă știm $A_1$, $A_2$ e determinat de XOR: $A_1 \"XOR\" A_2 = Y => A_2 = Y \"XOR\" A_1$. Încercăm toate cele $X + 1$ valori ale lui $A_1$ și verificăm restul condițiilor.",
+     "randuri": [
+      [
+       43,
+       "    if (N == 2) {",
+       ""
+      ],
+      [
+       44,
+       "        long long c = 0;",
+       ""
+      ],
+      [
+       45,
+       "        for (long long a = 0; a <= X; a++) {",
+       ""
+      ],
+      [
+       46,
+       "            long long b = Y ^ a;",
+       ""
+      ],
+      [
+       47,
+       "            if ((a | b) == X && (a & M[0]) == M[0] && (b & M[1]) == M[1]) c++;",
+       ""
+      ],
+      [
+       48,
+       "        }",
+       ""
+      ],
+      [
+       49,
+       "        if (c > 0) fout << \"DA\\n\" << c % MOD << '\\n'; else fout << \"NU\\n0\\n\";",
+       ""
+      ],
+      [
+       50,
+       "        return 0;",
+       ""
+      ],
+      [
+       51,
+       "    }",
+       ""
+      ],
+      [
+       52,
+       "    return 0;",
+       ""
+      ],
+      [
+       53,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 53,
+   "trecute": 19,
+   "oprita": "răspuns greșit pe 8 teste"
+  },
+  "s84": {
+   "nume": "s84",
+   "fisier": "bitsir_84.cpp",
+   "puncte": 84,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"bitsir.in\");\nofstream fout(\"bitsir.out\");\n\nconst long long MOD = 1000000007;\nlong long N, X, Y, M[100005];\nlong long cate = 0;\n\nvoid cauta(int i, long long sau, long long xr) {\n    if (i == N) {\n        if (sau == X && xr == Y) cate++;\n        return;\n    }\n    for (long long v = 0; v <= X; v++)\n        if ((v & M[i]) == M[i] && (v | X) == X)\n            cauta(i + 1, sau | v, xr ^ v);\n}\n\nint main() {\n    fin >> N >> X >> Y;\n    for (int i = 0; i < N; i++) fin >> M[i];\n    if (X == 0) {\n        if (Y == 0) fout << \"DA\\n1\\n\"; else fout << \"NU\\n0\\n\";\n        return 0;\n    }\n    bool doarZero = (Y == 0);\n    for (int i = 0; i < N; i++) if (M[i]) doarZero = false;\n    if (X == 1 && doarZero) {\n        long long p = 1;\n        for (int i = 1; i < N; i++) p = p * 2 % MOD;\n        if (N == 1) fout << \"NU\\n0\\n\"; else fout << \"DA\\n\" << (p - 1 + MOD) % MOD << '\\n';\n        return 0;\n    }\n    double total = 1;\n    for (int i = 0; i < N; i++) total *= (X + 1);\n    if (total <= 20000000) {\n        cauta(0, 0, 0);\n        if (cate > 0) fout << \"DA\\n\" << cate % MOD << '\\n'; else fout << \"NU\\n0\\n\";\n        return 0;\n    }\n    if (N == 2) {\n        long long c = 0;\n        for (long long a = 0; a <= X; a++) {\n            long long b = Y ^ a;\n            if ((a | b) == X && (a & M[0]) == M[0] && (b & M[1]) == M[1]) c++;\n        }\n        if (c > 0) fout << \"DA\\n\" << c % MOD << '\\n'; else fout << \"NU\\n0\\n\";\n        return 0;\n    }\n    if (X <= 1 && Y <= 1) {\n        long long F = 0;\n        for (int i = 0; i < N; i++) F += M[i];\n        long long liberi = N - F, c;\n        if (liberi == 0) c = (F % 2 == Y) ? 1 : 0;\n        else {\n            c = 1;\n            for (int k = 1; k < liberi; k++) c = c * 2 % MOD;\n            if (F == 0 && Y == 0) c = (c - 1 + MOD) % MOD;\n        }\n        if (c > 0) fout << \"DA\\n\" << c << '\\n'; else fout << \"NU\\n0\\n\";\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Plus cazul în care toate numerele sunt 0 sau 1 (subtaskul 7), cu o formulă.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"bitsir.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"bitsir.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       8,
+       "long long N, X, Y, M[100005];",
+       ""
+      ],
+      [
+       9,
+       "long long cate = 0;",
+       "Câte șiruri bune a găsit căutarea."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "void cauta(int i, long long sau, long long xr) {",
+       "Am ales $A_0, dots, A_(i-1)$; `sau` și `xr` sunt OR-ul și XOR-ul lor."
+      ],
+      [
+       12,
+       "    if (i == N) {",
+       "Un șir complet."
+      ],
+      [
+       13,
+       "        if (sau == X && xr == Y) cate++;",
+       ""
+      ],
+      [
+       14,
+       "        return;",
+       ""
+      ],
+      [
+       15,
+       "    }",
+       ""
+      ],
+      [
+       16,
+       "    for (long long v = 0; v <= X; v++)",
+       "$A_i <= X$, altfel OR-ul ar depăși $X$."
+      ],
+      [
+       17,
+       "        if ((v & M[i]) == M[i] && (v | X) == X)",
+       "$A_i$ conține toți biții lui $M_i$ și doar biți din $X$."
+      ],
+      [
+       18,
+       "            cauta(i + 1, sau | v, xr ^ v);",
+       ""
+      ],
+      [
+       19,
+       "}",
+       ""
+      ],
+      [
+       20,
+       "",
+       ""
+      ],
+      [
+       21,
+       "int main() {",
+       ""
+      ],
+      [
+       22,
+       "    fin >> N >> X >> Y;",
+       ""
+      ],
+      [
+       23,
+       "    for (int i = 0; i < N; i++) fin >> M[i];",
+       ""
+      ],
+      [
+       24,
+       "    if (X == 0) {",
+       "Subtaskurile 1 și 4: toate $A_i = 0$, deci XOR-ul e 0. Un șir bun dacă $Y = 0$, altfel niciunul."
+      ],
+      [
+       25,
+       "        if (Y == 0) fout << \"DA\\n1\\n\"; else fout << \"NU\\n0\\n\";",
+       ""
+      ],
+      [
+       26,
+       "        return 0;",
+       ""
+      ],
+      [
+       27,
+       "    }",
+       ""
+      ],
+      [
+       28,
+       "    bool doarZero = (Y == 0);",
+       ""
+      ],
+      [
+       29,
+       "    for (int i = 0; i < N; i++) if (M[i]) doarZero = false;",
+       ""
+      ],
+      [
+       30,
+       "    if (X == 1 && doarZero) {",
+       "Subtaskul 2, ca în sursa de 18 puncte."
+      ],
+      [
+       31,
+       "        long long p = 1;",
+       ""
+      ],
+      [
+       32,
+       "        for (int i = 1; i < N; i++) p = p * 2 % MOD;",
+       ""
+      ],
+      [
+       33,
+       "        if (N == 1) fout << \"NU\\n0\\n\"; else fout << \"DA\\n\" << (p - 1 + MOD) % MOD << '\\n';",
+       ""
+      ],
+      [
+       34,
+       "        return 0;",
+       ""
+      ],
+      [
+       35,
+       "    }",
+       ""
+      ],
+      [
+       36,
+       "    double total = 1;",
+       ""
+      ],
+      [
+       37,
+       "    for (int i = 0; i < N; i++) total *= (X + 1);",
+       "Câte șiruri ar încerca forța brută, cel mult."
+      ],
+      [
+       38,
+       "    if (total <= 20000000) {",
+       "Destul de puține: le încercăm pe toate."
+      ],
+      [
+       39,
+       "        cauta(0, 0, 0);",
+       ""
+      ],
+      [
+       40,
+       "        if (cate > 0) fout << \"DA\\n\" << cate % MOD << '\\n'; else fout << \"NU\\n0\\n\";",
+       ""
+      ],
+      [
+       41,
+       "        return 0;",
+       ""
+      ],
+      [
+       42,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "$N = 2$: dacă știm $A_1$, $A_2$ e determinat de XOR: $A_1 \"XOR\" A_2 = Y => A_2 = Y \"XOR\" A_1$. Încercăm toate cele $X + 1$ valori ale lui $A_1$ și verificăm restul condițiilor.",
+     "randuri": [
+      [
+       43,
+       "    if (N == 2) {",
+       ""
+      ],
+      [
+       44,
+       "        long long c = 0;",
+       ""
+      ],
+      [
+       45,
+       "        for (long long a = 0; a <= X; a++) {",
+       ""
+      ],
+      [
+       46,
+       "            long long b = Y ^ a;",
+       ""
+      ],
+      [
+       47,
+       "            if ((a | b) == X && (a & M[0]) == M[0] && (b & M[1]) == M[1]) c++;",
+       ""
+      ],
+      [
+       48,
+       "        }",
+       ""
+      ],
+      [
+       49,
+       "        if (c > 0) fout << \"DA\\n\" << c % MOD << '\\n'; else fout << \"NU\\n0\\n\";",
+       ""
+      ],
+      [
+       50,
+       "        return 0;",
+       ""
+      ],
+      [
+       51,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Numere de 0 și 1 (subtaskul 7). Cei cu $M_i = 1$ sunt obligați 1 ($F$ bucăți). Dintre ceilalți $N - F$ alegem care sunt 1, astfel încât numărul total de 1 să aibă paritatea lui $Y$ și, dacă $X = 1$, să existe cel puțin un 1.",
+     "randuri": [
+      [
+       52,
+       "    if (X <= 1 && Y <= 1) {",
+       ""
+      ],
+      [
+       53,
+       "        long long F = 0;",
+       ""
+      ],
+      [
+       54,
+       "        for (int i = 0; i < N; i++) F += M[i];",
+       ""
+      ],
+      [
+       55,
+       "        long long liberi = N - F, c;",
+       ""
+      ],
+      [
+       56,
+       "        if (liberi == 0) c = (F % 2 == Y) ? 1 : 0;",
+       "Nu avem ce alege."
+      ],
+      [
+       57,
+       "        else {",
+       ""
+      ],
+      [
+       58,
+       "            c = 1;",
+       ""
+      ],
+      [
+       59,
+       "            for (int k = 1; k < liberi; k++) c = c * 2 % MOD;",
+       "$2^(\"liberi\" - 1)$: submulțimile de o anumită paritate."
+      ],
+      [
+       60,
+       "            if (F == 0 && Y == 0) c = (c - 1 + MOD) % MOD;",
+       "Fără submulțimea vidă: OR-ul trebuie să fie 1."
+      ],
+      [
+       61,
+       "        }",
+       ""
+      ],
+      [
+       62,
+       "        if (c > 0) fout << \"DA\\n\" << c << '\\n'; else fout << \"NU\\n0\\n\";",
+       ""
+      ],
+      [
+       63,
+       "        return 0;",
+       ""
+      ],
+      [
+       64,
+       "    }",
+       ""
+      ],
+      [
+       65,
+       "    return 0;",
+       ""
+      ],
+      [
+       66,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 66,
+   "trecute": 21,
+   "oprita": "răspuns greșit pe 6 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "bitsir_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"bitsir.in\");\nofstream fout(\"bitsir.out\");\n\nconst long long MOD = 1000000007;\nlong long M[100005];\nlong long pw[100005];\n\nint main() {\n    long long N, X, Y;\n    fin >> N >> X >> Y;\n    for (int i = 0; i < N; i++) fin >> M[i];\n    pw[0] = 1;\n    for (int k = 1; k <= N; k++) pw[k] = pw[k - 1] * 2 % MOD;\n    long long rez = 1;\n    bool exista = true;\n    for (int b = 0; b < 30; b++) {\n        int x = (X >> b) & 1, y = (Y >> b) & 1;\n        long long F = 0;\n        for (int i = 0; i < N; i++) F += (M[i] >> b) & 1;\n        long long liberi = N - F;\n        long long c;\n        if (x == 0) {\n            c = (F == 0 && y == 0) ? 1 : 0;\n        } else {\n            if (liberi == 0) c = (F % 2 == y) ? 1 : 0;\n            else {\n                c = pw[liberi - 1];\n                if (F == 0 && y == 0) c = (c - 1 + MOD) % MOD;\n            }\n        }\n        if (c == 0) exista = false;\n        rez = rez * c % MOD;\n    }\n    if (exista) fout << \"DA\\n\" << rez << '\\n';\n    else fout << \"NU\\n0\\n\";\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă. Fiecare condiție privește fiecare bit separat: bitul $b$ al lui $A_1 \"OR\" dots \"OR\" A_N$ depinde doar de biții $b$ ai numerelor $A_i$. Rezolvăm deci 30 de probleme cu 0 și 1 și înmulțim răspunsurile.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"bitsir.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"bitsir.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       8,
+       "long long M[100005];",
+       ""
+      ],
+      [
+       9,
+       "long long pw[100005];",
+       "$2^k mod (10^9 + 7)$."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "int main() {",
+       ""
+      ],
+      [
+       12,
+       "    long long N, X, Y;",
+       ""
+      ],
+      [
+       13,
+       "    fin >> N >> X >> Y;",
+       ""
+      ],
+      [
+       14,
+       "    for (int i = 0; i < N; i++) fin >> M[i];",
+       ""
+      ],
+      [
+       15,
+       "    pw[0] = 1;",
+       ""
+      ],
+      [
+       16,
+       "    for (int k = 1; k <= N; k++) pw[k] = pw[k - 1] * 2 % MOD;",
+       ""
+      ],
+      [
+       17,
+       "    long long rez = 1;",
+       ""
+      ],
+      [
+       18,
+       "    bool exista = true;",
+       "Ținem separat dacă există șiruri bune, ca să nu depindem de rest (un rest 0 nu înseamnă neapărat 0 șiruri)."
+      ],
+      [
+       19,
+       "    for (int b = 0; b < 30; b++) {",
+       ""
+      ],
+      [
+       20,
+       "        int x = (X >> b) & 1, y = (Y >> b) & 1;",
+       "Bitul $b$ al lui $X$ și al lui $Y$."
+      ],
+      [
+       21,
+       "        long long F = 0;",
+       "Câte $M_i$ au bitul $b$: acolo $A_i$ e obligat să aibă bitul 1."
+      ],
+      [
+       22,
+       "        for (int i = 0; i < N; i++) F += (M[i] >> b) & 1;",
+       ""
+      ],
+      [
+       23,
+       "        long long liberi = N - F;",
+       "Pozițiile unde bitul lui $A_i$ e la alegere."
+      ],
+      [
+       24,
+       "        long long c;",
+       "În câte feluri alegem bitul $b$ pentru toate numerele."
+      ],
+      [
+       25,
+       "        if (x == 0) {",
+       "OR-ul are bitul 0: toți biții trebuie să fie 0."
+      ],
+      [
+       26,
+       "            c = (F == 0 && y == 0) ? 1 : 0;",
+       "Posibil doar dacă nu e niciunul obligat și XOR-ul cerut e 0."
+      ],
+      [
+       27,
+       "        } else {",
+       ""
+      ],
+      [
+       28,
+       "            if (liberi == 0) c = (F % 2 == y) ? 1 : 0;",
+       "Totul e fixat: numărul de 1 e $F$, trebuie să aibă paritatea lui $y$."
+      ],
+      [
+       29,
+       "            else {",
+       ""
+      ],
+      [
+       30,
+       "                c = pw[liberi - 1];",
+       "Dintre $\"liberi\"$ poziții, jumătate din submulțimi au paritatea dorită: $2^(\"liberi\" - 1)$."
+      ],
+      [
+       31,
+       "                if (F == 0 && y == 0) c = (c - 1 + MOD) % MOD;",
+       "Submulțimea vidă ar da zero biți de 1, dar OR-ul cere cel puțin unul."
+      ],
+      [
+       32,
+       "            }",
+       ""
+      ],
+      [
+       33,
+       "        }",
+       ""
+      ],
+      [
+       34,
+       "        if (c == 0) exista = false;",
+       ""
+      ],
+      [
+       35,
+       "        rez = rez * c % MOD;",
+       "Alegerile pentru biți diferiți sunt independente: se înmulțesc."
+      ],
+      [
+       36,
+       "    }",
+       ""
+      ],
+      [
+       37,
+       "    if (exista) fout << \"DA\\n\" << rez << '\\n';",
+       ""
+      ],
+      [
+       38,
+       "    else fout << \"NU\\n0\\n\";",
+       ""
+      ],
+      [
+       39,
+       "    return 0;",
+       ""
+      ],
+      [
+       40,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 40,
+   "trecute": 27,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s18",
+  "s45",
+  "s57",
+  "s72",
+  "s84",
+  "s100"
+ ],
+ "teste": 27,
+ "teste_app": 24,
+ "enunt": "Considerăm numerele naturale #mi(\"N\"), #mi(\"X\"), #mi(\"Y\"), #mi(\"M_1, M_2, \\\\ldots, M_N\"). Șirul de numere naturale #mi(\"A_1, A_2, \\\\ldots, A_N\") este numit #strong[bun] dacă următoarele condiții sunt satisfăcute simultan:\n- #mi(\"A_1 \\\\text{ OR } A_2 \\\\text{ OR } \\\\ldots \\\\text{ OR } A_N = X\"), unde #mi(\"\\\\text{ OR }\") reprezintă operația \\\"sau pe biți\\\".\n- #mi(\"A_1 \\\\text{ XOR } A_2 \\\\text{ XOR } \\\\ldots \\\\text{ XOR } A_N = Y\"), unde #mi(\"\\\\text{ XOR }\") reprezintă operația \\\"sau exclusiv pe biți\\\".\n- #mi(\"A_i \\\\text{ AND } M_i = M_i\"), pentru #mi(\"1 \\\\leq i \\\\leq N\"), unde #mi(\"\\\\text{ AND }\") reprezintă operația \\\"și pe biți\\\".\n\nSe dau #mi(\"N\"), #mi(\"X\"), #mi(\"Y\") și #mi(\"M_{1}, M_{2}, \\\\ldots, M_{N}\"), cu semnificația din enunț.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nSă se determine dacă există șiruri bune, respectiv să se determine numărul de șiruri bune, modulo #mi(\"1 \\\\ 000 \\\\ 000 \\\\ 007\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"bitsir.in\") conține pe prima linie trei numere naturale #mi(\"N\"), #mi(\"X\") și #mi(\"Y\"), și pe a doua linie numerele naturale #mi(\"M_{1}, M_{2}, \\\\ldots, M_{N}\"). Numerele aflate pe aceeași linie a fișierului sunt separate prin câte un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"bitsir.out\") conține #strong[exact] două linii. Fișierul conține pe prima linie mesajul #raw(\"DA\"), dacă există șiruri bune, sau mesajul #raw(\"NU\") în caz contrar, iar pe a doua linie numărul de șiruri bune determinat. Valoarea de pe a doua linie a fișierului trebuie să fie un număr natural cuprins în intervalul #mi(\"[0, 1 \\\\ 000 \\\\ 000 \\\\ 006]\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\leq N \\\\leq 100 \\\\ 000\");\n- #mi(\"0 \\\\leq X, Y \\\\leq 2^{30}-1\");\n- #mi(\"0 \\\\leq M_i \\\\leq X\");\n- Dacă prima linie a fișierului de ieșire este corectă, dar a doua linie a fișierului de ieșire nu este corectă, se acordă #mi(\"50\\\\%\") din punctajul corespunzător testului respectiv.\n- #strong[Dacă prima linie a fișierului de ieșire nu este corectă], se acordă #mi(\"0\\\\%\") din punctajul corespunzător testului respectiv.\n- Operația #mi(\"\\\\text{OR}\") este reprezentată în C\\/C\\+\\+ prin #raw(\"|\"). Spre exemplu, #mi(\"12 \\\\text{ OR } 10 = 14\").\n- Operația #mi(\"\\\\text{XOR}\") este reprezentată în în C\\/C\\+\\+ prin #raw(\"^\"). Spre exemplu, #mi(\"12 \\\\text{ XOR } 10 = 6\").\n- Operația #mi(\"\\\\text{AND}\") este reprezentată în C\\/C\\+\\+ prin #raw(\"&\"). Spre exemplu, #mi(\"12 \\\\text{ AND } 10 = 8\").\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [9], [#mi(\"X = Y = M_1 = M_2 = \\\\cdots = M_N = 0\")], [2], [9], [#mi(\"X = 1, Y = M_1 = M_2 = \\\\cdots = M_N = 0\")], [3], [9], [#mi(\"N \\\\cdot X \\\\leq 20\")], [4], [18], [#mi(\"X = 0\")], [5], [12], [#mi(\"N \\\\leq 4\"),  #mi(\" X \\\\leq 63\")], [6], [15], [#mi(\"N = 2\"),  #mi(\"X \\\\leq 2^{23}-1\")], [7], [12], [#mi(\"0 \\\\leq X, Y, M_1, M_2, \\\\ldots, M_N \\\\leq 1\")], [8], [16], [Fără restricții suplimentare])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"bitsir.in\", \"3 11 10\\n8 2 0\")\n\n#fisier(\"bitsir.out\", \"DA\\n12\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nȘirurile bune sunt:\n- #mi(\"8, 3, 1\");\n- #mi(\"8, 11, 9\");\n- #mi(\"9, 2, 1\");\n- #mi(\"9, 3, 0\");\n- #mi(\"9, 10, 9\");\n- #mi(\"9, 11, 8\");\n- #mi(\"10, 3, 3\");\n- #mi(\"10, 11, 11\");\n- #mi(\"11, 2, 3\");\n- #mi(\"11, 3, 2\");\n- #mi(\"11, 10, 11\");\n- #mi(\"11, 11, 10\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n\n#fisier(\"bitsir.in\", \"3 7 5\\n2 3 6\")\n\n#fisier(\"bitsir.out\", \"NU\\n0\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nNu există șiruri bune.\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 3])\n\n\n\n#fisier(\"bitsir.in\", \"10 31 24\\n5 17 1 6 0 30 12 15 8 23\")\n\n#fisier(\"bitsir.out\", \"DA\\n8388608\")\n",
+ "per_subtask": {
+  "1": 3,
+  "2": 3,
+  "3": 3,
+  "4": 2,
+  "5": 3,
+  "6": 3,
+  "7": 4,
+  "8": 6
+ }
+}

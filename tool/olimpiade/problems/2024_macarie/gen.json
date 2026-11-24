@@ -1,0 +1,1377 @@
+{
+ "titlu": "Macarie",
+ "titlu_doc": "Macarie · OJI 2024 · rezolvare pe puncte",
+ "antet": "Macarie · OJI 2024 · clasa a IX-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2024",
+ "subtitlu": "Clasa a IX-a · problema 1 · rezolvată pe puncte, linie cu linie",
+ "fisier": "macarie",
+ "timp": "0,4 s",
+ "memorie": "64 MB",
+ "autor": "Daniela Lica",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 23,
+   "text": "toate valorile din fișier sunt #mi(\"\\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 18,
+   "text": "toate valorile #mi(\"A_i\") sunt numere prime"
+  },
+  {
+   "nr": 3,
+   "puncte": 23,
+   "text": "#mi(\"N \\\\le 10\\\\,000\"), #mi(\"Poz_i \\\\le 2\\\\,000\\\\,000\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 15,
+   "text": "#mi(\"Poz_i \\\\le 2\\\\,000\\\\,000\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 21,
+   "text": "fără restricții suplimentare"
+  }
+ ],
+ "surse": {
+  "s23": {
+   "nume": "s23",
+   "fisier": "macarie_23.cpp",
+   "puncte": 23,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"macarie.in\");\nofstream fout(\"macarie.out\");\n\nint main() {\n    int N, Q;\n    fin >> N >> Q;\n    vector<int> A(N);\n    int mx = 0;\n    for (auto &a : A) { fin >> a; if (a > mx) mx = a; }\n    vector<int> D;\n    for (int x = 1; x <= mx; x++)\n        for (int a : A)\n            if (a % x == 0) D.push_back(x);\n    for (int q = 0; q < Q; q++) {\n        long long p;\n        fin >> p;\n        fout << D[p - 1] << ' ';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Valori mici: construim șirul $D$ direct. Pentru fiecare $x$ de la 1 la cea mai mare valoare, în ordine, îl adăugăm în $D$ de câte ori divide un element din $A$. Așa $D$ iese gata sortat.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"macarie.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"macarie.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    int N, Q;",
+       ""
+      ],
+      [
+       10,
+       "    fin >> N >> Q;",
+       ""
+      ],
+      [
+       11,
+       "    vector<int> A(N);",
+       ""
+      ],
+      [
+       12,
+       "    int mx = 0;",
+       ""
+      ],
+      [
+       13,
+       "    for (auto &a : A) { fin >> a; if (a > mx) mx = a; }",
+       ""
+      ],
+      [
+       14,
+       "    vector<int> D;",
+       ""
+      ],
+      [
+       15,
+       "    for (int x = 1; x <= mx; x++)",
+       "Divizorii, în ordine crescătoare."
+      ],
+      [
+       16,
+       "        for (int a : A)",
+       ""
+      ],
+      [
+       17,
+       "            if (a % x == 0) D.push_back(x);",
+       "$x$ divide $a$: încă o apariție a lui $x$ în $D$."
+      ],
+      [
+       18,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       19,
+       "        long long p;",
+       ""
+      ],
+      [
+       20,
+       "        fin >> p;",
+       ""
+      ],
+      [
+       21,
+       "        fout << D[p - 1] << ' ';",
+       "Pozițiile din enunț încep de la 1."
+      ],
+      [
+       22,
+       "    }",
+       ""
+      ],
+      [
+       23,
+       "    return 0;",
+       ""
+      ],
+      [
+       24,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 24,
+   "trecute": 8,
+   "oprita": "timp depășit pe 16 teste"
+  },
+  "s41": {
+   "nume": "s41",
+   "fisier": "macarie_41.cpp",
+   "puncte": 41,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\nusing namespace std;\n\nconst int V = 1000000;\nint N, Q;\nvector<int> A;\nint f[V + 1];\n\nstatic char buf[1 << 16];\nint lung, poz;\nFILE *in;\nlong long citeste() {\n    long long x = 0;\n    int c;\n    do { if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; } c = buf[poz++]; } while (c < '0' || c > '9');\n    while (c >= '0' && c <= '9') {\n        x = x * 10 + (c - '0');\n        if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; if (lung <= 0) break; }\n        c = buf[poz++];\n    }\n    return x;\n}\n\nint main() {\n    in = fopen(\"macarie.in\", \"r\");\n    FILE *out = fopen(\"macarie.out\", \"w\");\n    N = citeste(); Q = citeste();\n    A.resize(N);\n    int mx = 0;\n    for (auto &a : A) { a = citeste(); f[a]++; if (a > mx) mx = a; }\n    if (mx <= 1000 && N <= 1000) {\n        vector<int> D;\n        for (int x = 1; x <= mx; x++)\n            for (int a : A) if (a % x == 0) D.push_back(x);\n        for (int q = 0; q < Q; q++) fprintf(out, \"%d \", D[citeste() - 1]);\n        return 0;\n    }\n    {\n        vector<char> compus(mx + 1, 0);\n        for (int i = 2; (long long)i * i <= mx; i++)\n            if (!compus[i]) for (int j = i * i; j <= mx; j += i) compus[j] = 1;\n        bool toatePrime = true;\n        for (int a : A) if (a < 2 || compus[a]) toatePrime = false;\n        if (toatePrime) {\n            vector<int> D(N, 1);\n            for (int v = 2; v <= mx; v++)\n                for (int k = 0; k < f[v]; k++) D.push_back(v);\n            for (int q = 0; q < Q; q++) fprintf(out, \"%d \", D[citeste() - 1]);\n            return 0;\n        }\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Sursa de 23 de puncte, plus cazul în care toate valorile sunt prime.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "const int V = 1000000;",
+       ""
+      ],
+      [
+       6,
+       "int N, Q;",
+       ""
+      ],
+      [
+       7,
+       "vector<int> A;",
+       ""
+      ],
+      [
+       8,
+       "int f[V + 1];",
+       "`f[v]` = de câte ori apare valoarea $v$ în $A$."
+      ],
+      [
+       9,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Intrarea are până la un milion de numere, deci o citim cu `fread` și extragem numerele de mână.",
+     "randuri": [
+      [
+       10,
+       "static char buf[1 << 16];",
+       ""
+      ],
+      [
+       11,
+       "int lung, poz;",
+       ""
+      ],
+      [
+       12,
+       "FILE *in;",
+       ""
+      ],
+      [
+       13,
+       "long long citeste() {",
+       ""
+      ],
+      [
+       14,
+       "    long long x = 0;",
+       ""
+      ],
+      [
+       15,
+       "    int c;",
+       ""
+      ],
+      [
+       16,
+       "    do { if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; } c = buf[poz++]; } while (c < '0' || c > '9');",
+       ""
+      ],
+      [
+       17,
+       "    while (c >= '0' && c <= '9') {",
+       ""
+      ],
+      [
+       18,
+       "        x = x * 10 + (c - '0');",
+       ""
+      ],
+      [
+       19,
+       "        if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; if (lung <= 0) break; }",
+       ""
+      ],
+      [
+       20,
+       "        c = buf[poz++];",
+       ""
+      ],
+      [
+       21,
+       "    }",
+       ""
+      ],
+      [
+       22,
+       "    return x;",
+       ""
+      ],
+      [
+       23,
+       "}",
+       ""
+      ],
+      [
+       24,
+       "",
+       ""
+      ],
+      [
+       25,
+       "int main() {",
+       ""
+      ],
+      [
+       26,
+       "    in = fopen(\"macarie.in\", \"r\");",
+       ""
+      ],
+      [
+       27,
+       "    FILE *out = fopen(\"macarie.out\", \"w\");",
+       ""
+      ],
+      [
+       28,
+       "    N = citeste(); Q = citeste();",
+       ""
+      ],
+      [
+       29,
+       "    A.resize(N);",
+       ""
+      ],
+      [
+       30,
+       "    int mx = 0;",
+       ""
+      ],
+      [
+       31,
+       "    for (auto &a : A) { a = citeste(); f[a]++; if (a > mx) mx = a; }",
+       ""
+      ],
+      [
+       32,
+       "    if (mx <= 1000 && N <= 1000) {",
+       "Subtaskul 1: construim $D$ ca în sursa de 23 de puncte."
+      ],
+      [
+       33,
+       "        vector<int> D;",
+       ""
+      ],
+      [
+       34,
+       "        for (int x = 1; x <= mx; x++)",
+       ""
+      ],
+      [
+       35,
+       "            for (int a : A) if (a % x == 0) D.push_back(x);",
+       ""
+      ],
+      [
+       36,
+       "        for (int q = 0; q < Q; q++) fprintf(out, \"%d \", D[citeste() - 1]);",
+       ""
+      ],
+      [
+       37,
+       "        return 0;",
+       ""
+      ],
+      [
+       38,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Subtaskul 2: un număr prim $p$ are doar divizorii 1 și $p$. Deci $D$ are întâi $N$ de 1, apoi valorile din $A$, sortate. Sortarea o facem cu vectorul de frecvență `f`.",
+     "randuri": [
+      [
+       39,
+       "    {",
+       ""
+      ],
+      [
+       40,
+       "        vector<char> compus(mx + 1, 0);",
+       "Ciurul lui Eratostene, ca să verificăm că toate sunt prime."
+      ],
+      [
+       41,
+       "        for (int i = 2; (long long)i * i <= mx; i++)",
+       ""
+      ],
+      [
+       42,
+       "            if (!compus[i]) for (int j = i * i; j <= mx; j += i) compus[j] = 1;",
+       ""
+      ],
+      [
+       43,
+       "        bool toatePrime = true;",
+       ""
+      ],
+      [
+       44,
+       "        for (int a : A) if (a < 2 || compus[a]) toatePrime = false;",
+       ""
+      ],
+      [
+       45,
+       "        if (toatePrime) {",
+       ""
+      ],
+      [
+       46,
+       "            vector<int> D(N, 1);",
+       "Cei $N$ de 1."
+      ],
+      [
+       47,
+       "            for (int v = 2; v <= mx; v++)",
+       ""
+      ],
+      [
+       48,
+       "                for (int k = 0; k < f[v]; k++) D.push_back(v);",
+       "Apoi valorile, crescător."
+      ],
+      [
+       49,
+       "            for (int q = 0; q < Q; q++) fprintf(out, \"%d \", D[citeste() - 1]);",
+       ""
+      ],
+      [
+       50,
+       "            return 0;",
+       ""
+      ],
+      [
+       51,
+       "        }",
+       ""
+      ],
+      [
+       52,
+       "    }",
+       ""
+      ],
+      [
+       53,
+       "    return 0;",
+       ""
+      ],
+      [
+       54,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 54,
+   "trecute": 11,
+   "oprita": "răspuns greșit pe 13 teste"
+  },
+  "s64": {
+   "nume": "s64",
+   "fisier": "macarie_64.cpp",
+   "puncte": 64,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\nusing namespace std;\n\nconst int V = 1000000;\nint N, Q;\nvector<int> A;\nint f[V + 1];\n\nstatic char buf[1 << 16];\nint lung, poz;\nFILE *in;\nlong long citeste() {\n    long long x = 0;\n    int c;\n    do { if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; } c = buf[poz++]; } while (c < '0' || c > '9');\n    while (c >= '0' && c <= '9') {\n        x = x * 10 + (c - '0');\n        if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; if (lung <= 0) break; }\n        c = buf[poz++];\n    }\n    return x;\n}\n\nint main() {\n    in = fopen(\"macarie.in\", \"r\");\n    FILE *out = fopen(\"macarie.out\", \"w\");\n    N = citeste(); Q = citeste();\n    A.resize(N);\n    int mx = 0;\n    for (auto &a : A) { a = citeste(); f[a]++; if (a > mx) mx = a; }\n    if (mx <= 1000 && N <= 1000) {\n        vector<int> D;\n        for (int x = 1; x <= mx; x++)\n            for (int a : A) if (a % x == 0) D.push_back(x);\n        for (int q = 0; q < Q; q++) fprintf(out, \"%d \", D[citeste() - 1]);\n        return 0;\n    }\n    {\n        vector<char> compus(mx + 1, 0);\n        for (int i = 2; (long long)i * i <= mx; i++)\n            if (!compus[i]) for (int j = i * i; j <= mx; j += i) compus[j] = 1;\n        bool toatePrime = true;\n        for (int a : A) if (a < 2 || compus[a]) toatePrime = false;\n        if (toatePrime) {\n            vector<int> D(N, 1);\n            for (int v = 2; v <= mx; v++)\n                for (int k = 0; k < f[v]; k++) D.push_back(v);\n            for (int q = 0; q < Q; q++) fprintf(out, \"%d \", D[citeste() - 1]);\n            return 0;\n        }\n    }\n    if (N <= 10000) {\n        vector<int> cnt(mx + 1, 0);\n        for (int a : A)\n            for (int d = 1; d * d <= a; d++)\n                if (a % d == 0) { cnt[d]++; if (d != a / d) cnt[a / d]++; }\n        vector<int> D;\n        for (int x = 1; x <= mx && D.size() < 2000000; x++)\n            for (int k = 0; k < cnt[x] && D.size() < 2000000; k++) D.push_back(x);\n        for (int q = 0; q < Q; q++) fprintf(out, \"%d \", D[citeste() - 1]);\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Plus subtaskul 3: divizorii fiecărui element, găsiți în $O(sqrt(a))$.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "const int V = 1000000;",
+       ""
+      ],
+      [
+       6,
+       "int N, Q;",
+       ""
+      ],
+      [
+       7,
+       "vector<int> A;",
+       ""
+      ],
+      [
+       8,
+       "int f[V + 1];",
+       "`f[v]` = de câte ori apare valoarea $v$ în $A$."
+      ],
+      [
+       9,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Intrarea are până la un milion de numere, deci o citim cu `fread` și extragem numerele de mână.",
+     "randuri": [
+      [
+       10,
+       "static char buf[1 << 16];",
+       ""
+      ],
+      [
+       11,
+       "int lung, poz;",
+       ""
+      ],
+      [
+       12,
+       "FILE *in;",
+       ""
+      ],
+      [
+       13,
+       "long long citeste() {",
+       ""
+      ],
+      [
+       14,
+       "    long long x = 0;",
+       ""
+      ],
+      [
+       15,
+       "    int c;",
+       ""
+      ],
+      [
+       16,
+       "    do { if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; } c = buf[poz++]; } while (c < '0' || c > '9');",
+       ""
+      ],
+      [
+       17,
+       "    while (c >= '0' && c <= '9') {",
+       ""
+      ],
+      [
+       18,
+       "        x = x * 10 + (c - '0');",
+       ""
+      ],
+      [
+       19,
+       "        if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; if (lung <= 0) break; }",
+       ""
+      ],
+      [
+       20,
+       "        c = buf[poz++];",
+       ""
+      ],
+      [
+       21,
+       "    }",
+       ""
+      ],
+      [
+       22,
+       "    return x;",
+       ""
+      ],
+      [
+       23,
+       "}",
+       ""
+      ],
+      [
+       24,
+       "",
+       ""
+      ],
+      [
+       25,
+       "int main() {",
+       ""
+      ],
+      [
+       26,
+       "    in = fopen(\"macarie.in\", \"r\");",
+       ""
+      ],
+      [
+       27,
+       "    FILE *out = fopen(\"macarie.out\", \"w\");",
+       ""
+      ],
+      [
+       28,
+       "    N = citeste(); Q = citeste();",
+       ""
+      ],
+      [
+       29,
+       "    A.resize(N);",
+       ""
+      ],
+      [
+       30,
+       "    int mx = 0;",
+       ""
+      ],
+      [
+       31,
+       "    for (auto &a : A) { a = citeste(); f[a]++; if (a > mx) mx = a; }",
+       ""
+      ],
+      [
+       32,
+       "    if (mx <= 1000 && N <= 1000) {",
+       "Subtaskul 1: construim $D$ ca în sursa de 23 de puncte."
+      ],
+      [
+       33,
+       "        vector<int> D;",
+       ""
+      ],
+      [
+       34,
+       "        for (int x = 1; x <= mx; x++)",
+       ""
+      ],
+      [
+       35,
+       "            for (int a : A) if (a % x == 0) D.push_back(x);",
+       ""
+      ],
+      [
+       36,
+       "        for (int q = 0; q < Q; q++) fprintf(out, \"%d \", D[citeste() - 1]);",
+       ""
+      ],
+      [
+       37,
+       "        return 0;",
+       ""
+      ],
+      [
+       38,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Subtaskul 2: un număr prim $p$ are doar divizorii 1 și $p$. Deci $D$ are întâi $N$ de 1, apoi valorile din $A$, sortate. Sortarea o facem cu vectorul de frecvență `f`.",
+     "randuri": [
+      [
+       39,
+       "    {",
+       ""
+      ],
+      [
+       40,
+       "        vector<char> compus(mx + 1, 0);",
+       "Ciurul lui Eratostene, ca să verificăm că toate sunt prime."
+      ],
+      [
+       41,
+       "        for (int i = 2; (long long)i * i <= mx; i++)",
+       ""
+      ],
+      [
+       42,
+       "            if (!compus[i]) for (int j = i * i; j <= mx; j += i) compus[j] = 1;",
+       ""
+      ],
+      [
+       43,
+       "        bool toatePrime = true;",
+       ""
+      ],
+      [
+       44,
+       "        for (int a : A) if (a < 2 || compus[a]) toatePrime = false;",
+       ""
+      ],
+      [
+       45,
+       "        if (toatePrime) {",
+       ""
+      ],
+      [
+       46,
+       "            vector<int> D(N, 1);",
+       "Cei $N$ de 1."
+      ],
+      [
+       47,
+       "            for (int v = 2; v <= mx; v++)",
+       ""
+      ],
+      [
+       48,
+       "                for (int k = 0; k < f[v]; k++) D.push_back(v);",
+       "Apoi valorile, crescător."
+      ],
+      [
+       49,
+       "            for (int q = 0; q < Q; q++) fprintf(out, \"%d \", D[citeste() - 1]);",
+       ""
+      ],
+      [
+       50,
+       "            return 0;",
+       ""
+      ],
+      [
+       51,
+       "        }",
+       ""
+      ],
+      [
+       52,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Subtaskul 3 ($N <= 10 thin 000$): divizorii fiecărui element, găsiți până la $sqrt(a)$ (perechi $d$ și $a / d$), numărați în `cnt`. Apoi $D$ se scrie din `cnt`, doar până la poziția 2 000 000 (mai departe nu se întreabă).",
+     "randuri": [
+      [
+       53,
+       "    if (N <= 10000) {",
+       ""
+      ],
+      [
+       54,
+       "        vector<int> cnt(mx + 1, 0);",
+       ""
+      ],
+      [
+       55,
+       "        for (int a : A)",
+       ""
+      ],
+      [
+       56,
+       "            for (int d = 1; d * d <= a; d++)",
+       ""
+      ],
+      [
+       57,
+       "                if (a % d == 0) { cnt[d]++; if (d != a / d) cnt[a / d]++; }",
+       "Perechea $(d, a / d)$; un pătrat perfect nu se numără de două ori."
+      ],
+      [
+       58,
+       "        vector<int> D;",
+       ""
+      ],
+      [
+       59,
+       "        for (int x = 1; x <= mx && D.size() < 2000000; x++)",
+       ""
+      ],
+      [
+       60,
+       "            for (int k = 0; k < cnt[x] && D.size() < 2000000; k++) D.push_back(x);",
+       ""
+      ],
+      [
+       61,
+       "        for (int q = 0; q < Q; q++) fprintf(out, \"%d \", D[citeste() - 1]);",
+       ""
+      ],
+      [
+       62,
+       "        return 0;",
+       ""
+      ],
+      [
+       63,
+       "    }",
+       ""
+      ],
+      [
+       64,
+       "    return 0;",
+       ""
+      ],
+      [
+       65,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 65,
+   "trecute": 16,
+   "oprita": "răspuns greșit pe 8 teste"
+  },
+  "s79": {
+   "nume": "s79",
+   "fisier": "macarie_79.cpp",
+   "puncte": 79,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\nusing namespace std;\n\nconst int V = 1000000;\nint N, Q;\nvector<int> A;\nint f[V + 1];\n\nstatic char buf[1 << 16];\nint lung, poz;\nFILE *in;\nlong long citeste() {\n    long long x = 0;\n    int c;\n    do { if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; } c = buf[poz++]; } while (c < '0' || c > '9');\n    while (c >= '0' && c <= '9') {\n        x = x * 10 + (c - '0');\n        if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; if (lung <= 0) break; }\n        c = buf[poz++];\n    }\n    return x;\n}\n\nint main() {\n    in = fopen(\"macarie.in\", \"r\");\n    FILE *out = fopen(\"macarie.out\", \"w\");\n    N = citeste(); Q = citeste();\n    A.resize(N);\n    int mx = 0;\n    for (auto &a : A) { a = citeste(); f[a]++; if (a > mx) mx = a; }\n    vector<long long> cnt(mx + 1, 0);\n    for (int d = 1; d <= mx; d++)\n        for (int m = d; m <= mx; m += d) cnt[d] += f[m];\n    vector<int> D;\n    for (int x = 1; x <= mx && D.size() < 2000000; x++)\n        for (long long k = 0; k < cnt[x] && D.size() < 2000000; k++) D.push_back(x);\n    for (int q = 0; q < Q; q++) {\n        long long p = citeste();\n        fprintf(out, \"%d \", p <= 2000000 ? D[p - 1] : 0);\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Numărăm divizorii tuturor elementelor deodată, prin multipli (ca la ciur), apoi scriem $D$ până la poziția 2 000 000.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "const int V = 1000000;",
+       ""
+      ],
+      [
+       6,
+       "int N, Q;",
+       ""
+      ],
+      [
+       7,
+       "vector<int> A;",
+       ""
+      ],
+      [
+       8,
+       "int f[V + 1];",
+       "`f[v]` = de câte ori apare valoarea $v$ în $A$."
+      ],
+      [
+       9,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Intrarea are până la un milion de numere, deci o citim cu `fread` și extragem numerele de mână.",
+     "randuri": [
+      [
+       10,
+       "static char buf[1 << 16];",
+       ""
+      ],
+      [
+       11,
+       "int lung, poz;",
+       ""
+      ],
+      [
+       12,
+       "FILE *in;",
+       ""
+      ],
+      [
+       13,
+       "long long citeste() {",
+       ""
+      ],
+      [
+       14,
+       "    long long x = 0;",
+       ""
+      ],
+      [
+       15,
+       "    int c;",
+       ""
+      ],
+      [
+       16,
+       "    do { if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; } c = buf[poz++]; } while (c < '0' || c > '9');",
+       ""
+      ],
+      [
+       17,
+       "    while (c >= '0' && c <= '9') {",
+       ""
+      ],
+      [
+       18,
+       "        x = x * 10 + (c - '0');",
+       ""
+      ],
+      [
+       19,
+       "        if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; if (lung <= 0) break; }",
+       ""
+      ],
+      [
+       20,
+       "        c = buf[poz++];",
+       ""
+      ],
+      [
+       21,
+       "    }",
+       ""
+      ],
+      [
+       22,
+       "    return x;",
+       ""
+      ],
+      [
+       23,
+       "}",
+       ""
+      ],
+      [
+       24,
+       "",
+       ""
+      ],
+      [
+       25,
+       "int main() {",
+       ""
+      ],
+      [
+       26,
+       "    in = fopen(\"macarie.in\", \"r\");",
+       ""
+      ],
+      [
+       27,
+       "    FILE *out = fopen(\"macarie.out\", \"w\");",
+       ""
+      ],
+      [
+       28,
+       "    N = citeste(); Q = citeste();",
+       ""
+      ],
+      [
+       29,
+       "    A.resize(N);",
+       ""
+      ],
+      [
+       30,
+       "    int mx = 0;",
+       ""
+      ],
+      [
+       31,
+       "    for (auto &a : A) { a = citeste(); f[a]++; if (a > mx) mx = a; }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "`cnt[d]` = câte elemente din $A$ sunt multipli ai lui $d$ = suma frecvențelor $f[d] + f[2d] + f[3d] + dots$. Pentru toți $d$, asta înseamnă $V / 1 + V / 2 + dots + V / V approx V ln V approx 1\",\"4 dot 10^7$ pași, ca la ciurul lui Eratostene.",
+     "randuri": [
+      [
+       32,
+       "    vector<long long> cnt(mx + 1, 0);",
+       ""
+      ],
+      [
+       33,
+       "    for (int d = 1; d <= mx; d++)",
+       ""
+      ],
+      [
+       34,
+       "        for (int m = d; m <= mx; m += d) cnt[d] += f[m];",
+       ""
+      ],
+      [
+       35,
+       "    vector<int> D;",
+       ""
+      ],
+      [
+       36,
+       "    for (int x = 1; x <= mx && D.size() < 2000000; x++)",
+       ""
+      ],
+      [
+       37,
+       "        for (long long k = 0; k < cnt[x] && D.size() < 2000000; k++) D.push_back(x);",
+       "$x$ apare în $D$ de `cnt[x]` ori."
+      ],
+      [
+       38,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       39,
+       "        long long p = citeste();",
+       ""
+      ],
+      [
+       40,
+       "        fprintf(out, \"%d \", p <= 2000000 ? D[p - 1] : 0);",
+       "Mai departe nu am scris $D$: această sursă nu știe."
+      ],
+      [
+       41,
+       "    }",
+       ""
+      ],
+      [
+       42,
+       "    return 0;",
+       ""
+      ],
+      [
+       43,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 43,
+   "trecute": 20,
+   "oprita": "răspuns greșit pe 4 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "macarie_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\nusing namespace std;\n\nconst int V = 1000000;\nint N, Q;\nvector<int> A;\nint f[V + 1];\n\nstatic char buf[1 << 16];\nint lung, poz;\nFILE *in;\nlong long citeste() {\n    long long x = 0;\n    int c;\n    do { if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; } c = buf[poz++]; } while (c < '0' || c > '9');\n    while (c >= '0' && c <= '9') {\n        x = x * 10 + (c - '0');\n        if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; if (lung <= 0) break; }\n        c = buf[poz++];\n    }\n    return x;\n}\n\nint main() {\n    in = fopen(\"macarie.in\", \"r\");\n    FILE *out = fopen(\"macarie.out\", \"w\");\n    N = citeste(); Q = citeste();\n    A.resize(N);\n    int mx = 0;\n    for (auto &a : A) { a = citeste(); f[a]++; if (a > mx) mx = a; }\n    vector<long long> cnt(mx + 1, 0);\n    for (int d = 1; d <= mx; d++)\n        for (int m = d; m <= mx; m += d) cnt[d] += f[m];\n    for (int d = 1; d <= mx; d++) cnt[d] += cnt[d - 1];\n    for (int q = 0; q < Q; q++) {\n        long long p = citeste();\n        int st = 1, dr = mx;\n        while (st < dr) {\n            int mij = (st + dr) / 2;\n            if (cnt[mij] >= p) dr = mij;\n            else st = mij + 1;\n        }\n        fprintf(out, \"%d \", st);\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă: fără șirul $D$ (poate avea sute de milioane de termeni). Numărăm divizorii prin multipli, ca în sursa de 79 de puncte, apoi facem sume parțiale și căutăm binar fiecare poziție.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "const int V = 1000000;",
+       ""
+      ],
+      [
+       6,
+       "int N, Q;",
+       ""
+      ],
+      [
+       7,
+       "vector<int> A;",
+       ""
+      ],
+      [
+       8,
+       "int f[V + 1];",
+       "`f[v]` = de câte ori apare valoarea $v$ în $A$."
+      ],
+      [
+       9,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Intrarea are până la un milion de numere, deci o citim cu `fread` și extragem numerele de mână.",
+     "randuri": [
+      [
+       10,
+       "static char buf[1 << 16];",
+       ""
+      ],
+      [
+       11,
+       "int lung, poz;",
+       ""
+      ],
+      [
+       12,
+       "FILE *in;",
+       ""
+      ],
+      [
+       13,
+       "long long citeste() {",
+       ""
+      ],
+      [
+       14,
+       "    long long x = 0;",
+       ""
+      ],
+      [
+       15,
+       "    int c;",
+       ""
+      ],
+      [
+       16,
+       "    do { if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; } c = buf[poz++]; } while (c < '0' || c > '9');",
+       ""
+      ],
+      [
+       17,
+       "    while (c >= '0' && c <= '9') {",
+       ""
+      ],
+      [
+       18,
+       "        x = x * 10 + (c - '0');",
+       ""
+      ],
+      [
+       19,
+       "        if (poz == lung) { lung = fread(buf, 1, sizeof(buf), in); poz = 0; if (lung <= 0) break; }",
+       ""
+      ],
+      [
+       20,
+       "        c = buf[poz++];",
+       ""
+      ],
+      [
+       21,
+       "    }",
+       ""
+      ],
+      [
+       22,
+       "    return x;",
+       ""
+      ],
+      [
+       23,
+       "}",
+       ""
+      ],
+      [
+       24,
+       "",
+       ""
+      ],
+      [
+       25,
+       "int main() {",
+       ""
+      ],
+      [
+       26,
+       "    in = fopen(\"macarie.in\", \"r\");",
+       ""
+      ],
+      [
+       27,
+       "    FILE *out = fopen(\"macarie.out\", \"w\");",
+       ""
+      ],
+      [
+       28,
+       "    N = citeste(); Q = citeste();",
+       ""
+      ],
+      [
+       29,
+       "    A.resize(N);",
+       ""
+      ],
+      [
+       30,
+       "    int mx = 0;",
+       ""
+      ],
+      [
+       31,
+       "    for (auto &a : A) { a = citeste(); f[a]++; if (a > mx) mx = a; }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "`cnt[d]` = câte elemente din $A$ sunt multipli ai lui $d$ = suma frecvențelor $f[d] + f[2d] + f[3d] + dots$. Pentru toți $d$, asta înseamnă $V / 1 + V / 2 + dots + V / V approx V ln V approx 1\",\"4 dot 10^7$ pași, ca la ciurul lui Eratostene.",
+     "randuri": [
+      [
+       32,
+       "    vector<long long> cnt(mx + 1, 0);",
+       ""
+      ],
+      [
+       33,
+       "    for (int d = 1; d <= mx; d++)",
+       ""
+      ],
+      [
+       34,
+       "        for (int m = d; m <= mx; m += d) cnt[d] += f[m];",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "`cnt[d]` devine suma parțială: câți termeni din $D$ sunt $<= d$, adică ultima poziție a lui $d$ în $D$. Răspunsul pentru poziția $p$ e cel mai mic $d$ cu `cnt[d]` $>= p$. Șirul sumelor e crescător, deci căutăm binar.",
+     "randuri": [
+      [
+       35,
+       "    for (int d = 1; d <= mx; d++) cnt[d] += cnt[d - 1];",
+       ""
+      ],
+      [
+       36,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       37,
+       "        long long p = citeste();",
+       ""
+      ],
+      [
+       38,
+       "        int st = 1, dr = mx;",
+       "Răspunsul e între 1 și cea mai mare valoare."
+      ],
+      [
+       39,
+       "        while (st < dr) {",
+       ""
+      ],
+      [
+       40,
+       "            int mij = (st + dr) / 2;",
+       ""
+      ],
+      [
+       41,
+       "            if (cnt[mij] >= p) dr = mij;",
+       "Până la `mij` sunt deja cel puțin $p$ termeni: răspunsul e cel mult `mij`."
+      ],
+      [
+       42,
+       "            else st = mij + 1;",
+       ""
+      ],
+      [
+       43,
+       "        }",
+       ""
+      ],
+      [
+       44,
+       "        fprintf(out, \"%d \", st);",
+       ""
+      ],
+      [
+       45,
+       "    }",
+       ""
+      ],
+      [
+       46,
+       "    return 0;",
+       ""
+      ],
+      [
+       47,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 47,
+   "trecute": 24,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s23",
+  "s41",
+  "s64",
+  "s79",
+  "s100"
+ ],
+ "teste": 24,
+ "teste_app": 7,
+ "enunt": "Macarie a primit o nouă temă la informatică, având următorul enunț:\n\n\nSe consideră un șir de numere naturale nenule, #mi(\"A\") cu #mi(\"N\") elemente. Fie șirul crescător #mi(\"D\") format din toți divizorii naturali, nu neapărat distincți, ai elementelor din #mi(\"A\"). De exemplu, pentru #mi(\"N=4\") și #mi(\"A=(6, 2, 3, 2)\"), avem șirul #mi(\"D=(1,1,1,1,2,2,2,3,3,6)\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nCunoscându\\-se un șir #mi(\"Poz\") format din #mi(\"Q\") numere naturale nenule, reprezentând poziții din șirul #mi(\"D\"), să se determine, pentru fiecare dintre acestea, elementul corespunzător din șirul #mi(\"D\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nPe prima linie a fișierului de intrare #raw(\"macarie.in\") se află numerele naturale #mi(\"N\") și #mi(\"Q\").\nPe a doua linie se află #mi(\"N\") numere naturale nenule, reprezentând, în ordine, termenii șirului #mi(\"A\"). \nPe a treia linie se află #mi(\"Q\") numere naturale nenule, reprezentând, în ordine, elementele șirului #mi(\"Poz\"). Numerele aflate pe aceeași linie a fișierului de intrare sunt separate prin câte un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nPe prima linie a fișierului de ieșire #raw(\"macarie.out\") se află #mi(\"Q\") numere naturale nenule, separate prin câte un spațiu, reprezentând elemente din #mi(\"D\"), în ordinea în care pozițiile lor apar în șirul #mi(\"Poz\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1\\\\leq N \\\\leq 1 \\\\ 000 \\\\ 000\"), #mi(\"1\\\\leq Q \\\\leq 100 \\\\ 000\");\n- Numerotarea elementelor în cadrul șirurilor #mi(\"A\"), #mi(\"D\") și #mi(\"Poz\") se face începând de la #mi(\"1\").\n- #mi(\"1 \\\\leq A_i \\\\leq 1 \\\\ 000 \\\\ 000\") pentru #mi(\"1 \\\\leq i \\\\leq N\"). Termenii șirului #mi(\"A\") nu sunt neapărat distincți.\n- #mi(\"1 \\\\leq Poz_i \\\\leq |D|\") pentru #mi(\"1 \\\\leq i \\\\leq Q\"), unde #mi(\"|D|\") este lungimea șirului #mi(\"D\").\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [23], [Toate valorile din fișierul de intrare sunt #mi(\"\\\\leq 1 \\\\ 000\")], [2], [18], [Toate valorile #mi(\"A_i\") sunt numere prime], [3], [23], [#mi(\"N \\\\leq 10 \\\\ 000\"), #mi(\"Poz_i \\\\leq 2 \\\\ 000 \\\\ 000\")], [4], [15], [#mi(\"Poz_i\\\\leq 2 \\\\ 000 \\\\ 000\")], [5], [21], [Fără restricții suplimentare.])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"macarie.in\", \"4 5 \\n32 42 49 21\\n2 5 9 7 17\")\n\n#fisier(\"macarie.out\", \"1 2 4 3 21\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\n#mi(\"N = 4\") și #mi(\"Q = 5\"). #mi(\"A = (32, 42, 49, 21)\") și #mi(\"D = (1, \\\\underline{1}, 1, 1, \\\\underline{2}, 2, \\\\underline{3}, 3, \\\\underline{4}, 6, 7, 7, 7, 8, 14, 16, \\\\underline{21}, 21, 32, 42, 49)\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n\n#fisier(\"macarie.in\", \"5 4\\n24 56 8 490 28\\n35 25 28 38\")\n\n#fisier(\"macarie.out\", \"70 12 14 490\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\n#mi(\"N = 5\"), #mi(\"Q = 4\") și #mi(\"D[35] = 70\"), #mi(\"D[25] = 12\"), #mi(\"D[28] = 14\"), #mi(\"D[38] = 490\").\n\n",
+ "per_subtask": {
+  "1": 7,
+  "2": 4,
+  "3": 5,
+  "4": 3,
+  "5": 5
+ }
+}

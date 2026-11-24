@@ -1,0 +1,578 @@
+{
+ "titlu": "Trafalet",
+ "titlu_doc": "Trafalet · OJI 2024 · rezolvare pe puncte",
+ "antet": "Trafalet · OJI 2024 · clasa a IX-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2024",
+ "subtitlu": "Clasa a IX-a · problema 3 · rezolvată pe puncte, linie cu linie",
+ "fisier": "trafalet",
+ "timp": "0,5 s",
+ "memorie": "128 MB",
+ "autor": "Toma Ariciu",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 40,
+   "text": "#mi(\"N, M \\\\le 50\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 28,
+   "text": "#mi(\"N, M \\\\le 150\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 32,
+   "text": "fără restricții suplimentare (#mi(\"N, M \\\\le 500\"))"
+  }
+ ],
+ "surse": {
+  "s40": {
+   "nume": "s40",
+   "fisier": "trafalet_40.cpp",
+   "puncte": 40,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"trafalet.in\");\nofstream fout(\"trafalet.out\");\n\nint N, M;\nlong long a[505][505];\n\nint main() {\n    fin >> N >> M;\n    for (int i = 1; i <= N; i++)\n        for (int j = 1; j <= M; j++) {\n            fin >> a[i][j];\n            if ((i + j) % 2 == 1) a[i][j] = -a[i][j];\n        }\n    long long best = 0;\n    for (int l1 = 1; l1 <= N; l1++)\n        for (int c1 = 1; c1 <= M; c1++)\n            for (int l2 = l1; l2 <= N; l2++)\n                for (int c2 = c1; c2 <= M; c2++) {\n                    long long s = 0;\n                    for (int i = l1; i <= l2; i++)\n                        for (int j = c1; j <= c2; j++) s += a[i][j];\n                    if (s < 0) s = -s;\n                    if (s > best) best = s;\n                }\n    fout << best;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Încercăm toate submatricele și, pentru fiecare, adunăm valorile cu semn: plus pe celulele albe, minus pe cele negre. Punctajul cel mai bun pentru o submatrice e modulul acestei sume (vopsim în alb dacă suma e pozitivă, în negru dacă e negativă).",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"trafalet.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"trafalet.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int N, M;",
+       ""
+      ],
+      [
+       8,
+       "long long a[505][505];",
+       "Valorile, cu semnul deja pus."
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "int main() {",
+       ""
+      ],
+      [
+       11,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       12,
+       "    for (int i = 1; i <= N; i++)",
+       ""
+      ],
+      [
+       13,
+       "        for (int j = 1; j <= M; j++) {",
+       ""
+      ],
+      [
+       14,
+       "            fin >> a[i][j];",
+       ""
+      ],
+      [
+       15,
+       "            if ((i + j) % 2 == 1) a[i][j] = -a[i][j];",
+       "Tabla de șah: celulele cu $i + j$ impar au cealaltă culoare. Care culoare e „albă” nu contează, pentru că luăm modulul."
+      ],
+      [
+       16,
+       "        }",
+       ""
+      ],
+      [
+       17,
+       "    long long best = 0;",
+       ""
+      ],
+      [
+       18,
+       "    for (int l1 = 1; l1 <= N; l1++)",
+       ""
+      ],
+      [
+       19,
+       "        for (int c1 = 1; c1 <= M; c1++)",
+       ""
+      ],
+      [
+       20,
+       "            for (int l2 = l1; l2 <= N; l2++)",
+       ""
+      ],
+      [
+       21,
+       "                for (int c2 = c1; c2 <= M; c2++) {",
+       "Submatricea $(l_1, c_1) - (l_2, c_2)$."
+      ],
+      [
+       22,
+       "                    long long s = 0;",
+       ""
+      ],
+      [
+       23,
+       "                    for (int i = l1; i <= l2; i++)",
+       ""
+      ],
+      [
+       24,
+       "                        for (int j = c1; j <= c2; j++) s += a[i][j];",
+       ""
+      ],
+      [
+       25,
+       "                    if (s < 0) s = -s;",
+       "Modulul."
+      ],
+      [
+       26,
+       "                    if (s > best) best = s;",
+       ""
+      ],
+      [
+       27,
+       "                }",
+       ""
+      ],
+      [
+       28,
+       "    fout << best;",
+       ""
+      ],
+      [
+       29,
+       "    return 0;",
+       ""
+      ],
+      [
+       30,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 30,
+   "trecute": 10,
+   "oprita": "timp depășit pe 10 teste"
+  },
+  "s68": {
+   "nume": "s68",
+   "fisier": "trafalet_68.cpp",
+   "puncte": 68,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"trafalet.in\");\nofstream fout(\"trafalet.out\");\n\nint N, M;\nlong long S[505][505];\n\nint main() {\n    fin >> N >> M;\n    for (int i = 1; i <= N; i++)\n        for (int j = 1; j <= M; j++) {\n            long long x;\n            fin >> x;\n            if ((i + j) % 2 == 1) x = -x;\n            S[i][j] = x + S[i - 1][j] + S[i][j - 1] - S[i - 1][j - 1];\n        }\n    long long best = 0;\n    for (int l1 = 1; l1 <= N; l1++)\n        for (int l2 = l1; l2 <= N; l2++)\n            for (int c1 = 1; c1 <= M; c1++)\n                for (int c2 = c1; c2 <= M; c2++) {\n                    long long s = S[l2][c2] - S[l1 - 1][c2] - S[l2][c1 - 1] + S[l1 - 1][c1 - 1];\n                    if (s < 0) s = -s;\n                    if (s > best) best = s;\n                }\n    fout << best;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Aceleași submatrice, dar suma fiecăreia vine din sume parțiale pe matrice, în $O(1)$.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"trafalet.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"trafalet.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int N, M;",
+       ""
+      ],
+      [
+       8,
+       "long long S[505][505];",
+       "`S[i][j]` = suma cu semn a dreptunghiului $(1, 1) - (i, j)$."
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "int main() {",
+       ""
+      ],
+      [
+       11,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       12,
+       "    for (int i = 1; i <= N; i++)",
+       ""
+      ],
+      [
+       13,
+       "        for (int j = 1; j <= M; j++) {",
+       ""
+      ],
+      [
+       14,
+       "            long long x;",
+       ""
+      ],
+      [
+       15,
+       "            fin >> x;",
+       ""
+      ],
+      [
+       16,
+       "            if ((i + j) % 2 == 1) x = -x;",
+       ""
+      ],
+      [
+       17,
+       "            S[i][j] = x + S[i - 1][j] + S[i][j - 1] - S[i - 1][j - 1];",
+       "Sume parțiale pe matrice."
+      ],
+      [
+       18,
+       "        }",
+       ""
+      ],
+      [
+       19,
+       "    long long best = 0;",
+       ""
+      ],
+      [
+       20,
+       "    for (int l1 = 1; l1 <= N; l1++)",
+       ""
+      ],
+      [
+       21,
+       "        for (int l2 = l1; l2 <= N; l2++)",
+       ""
+      ],
+      [
+       22,
+       "            for (int c1 = 1; c1 <= M; c1++)",
+       ""
+      ],
+      [
+       23,
+       "                for (int c2 = c1; c2 <= M; c2++) {",
+       ""
+      ],
+      [
+       24,
+       "                    long long s = S[l2][c2] - S[l1 - 1][c2] - S[l2][c1 - 1] + S[l1 - 1][c1 - 1];",
+       ""
+      ],
+      [
+       25,
+       "                    if (s < 0) s = -s;",
+       ""
+      ],
+      [
+       26,
+       "                    if (s > best) best = s;",
+       ""
+      ],
+      [
+       27,
+       "                }",
+       ""
+      ],
+      [
+       28,
+       "    fout << best;",
+       ""
+      ],
+      [
+       29,
+       "    return 0;",
+       ""
+      ],
+      [
+       30,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 30,
+   "trecute": 15,
+   "oprita": "timp depășit pe 5 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "trafalet_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"trafalet.in\");\nofstream fout(\"trafalet.out\");\n\nint N, M;\nlong long col[505];\nlong long a[505][505];\n\nint main() {\n    fin >> N >> M;\n    for (int i = 1; i <= N; i++)\n        for (int j = 1; j <= M; j++) {\n            fin >> a[i][j];\n            if ((i + j) % 2 == 1) a[i][j] = -a[i][j];\n        }\n    long long best = 0;\n    for (int l1 = 1; l1 <= N; l1++) {\n        for (int j = 1; j <= M; j++) col[j] = 0;\n        for (int l2 = l1; l2 <= N; l2++) {\n            for (int j = 1; j <= M; j++) col[j] += a[l2][j];\n            long long P = 0, mx = 0, mn = 0;\n            for (int j = 1; j <= M; j++) {\n                P += col[j];\n                if (P > mx) mx = P;\n                if (P < mn) mn = P;\n            }\n            if (mx - mn > best) best = mx - mn;\n        }\n    }\n    fout << best;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă. Fixăm linia de sus $l_1$ și pe cea de jos $l_2$. Atunci fiecare coloană contribuie cu suma ei între aceste linii, iar problema devine: într-un șir de $M$ numere, cea mai mare sumă în modul a unei secvențe.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"trafalet.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"trafalet.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int N, M;",
+       ""
+      ],
+      [
+       8,
+       "long long col[505];",
+       "`col[j]` = suma cu semn a coloanei $j$, între liniile $l_1$ și $l_2$."
+      ],
+      [
+       9,
+       "long long a[505][505];",
+       ""
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "int main() {",
+       ""
+      ],
+      [
+       12,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       13,
+       "    for (int i = 1; i <= N; i++)",
+       ""
+      ],
+      [
+       14,
+       "        for (int j = 1; j <= M; j++) {",
+       ""
+      ],
+      [
+       15,
+       "            fin >> a[i][j];",
+       ""
+      ],
+      [
+       16,
+       "            if ((i + j) % 2 == 1) a[i][j] = -a[i][j];",
+       ""
+      ],
+      [
+       17,
+       "        }",
+       ""
+      ],
+      [
+       18,
+       "    long long best = 0;",
+       ""
+      ],
+      [
+       19,
+       "    for (int l1 = 1; l1 <= N; l1++) {",
+       ""
+      ],
+      [
+       20,
+       "        for (int j = 1; j <= M; j++) col[j] = 0;",
+       "Începem cu nicio linie."
+      ],
+      [
+       21,
+       "        for (int l2 = l1; l2 <= N; l2++) {",
+       ""
+      ],
+      [
+       22,
+       "            for (int j = 1; j <= M; j++) col[j] += a[l2][j];",
+       "Adăugăm linia $l_2$: așa nu recalculăm coloanele de la zero."
+      ]
+     ]
+    },
+    {
+     "text": "Suma secvenței $c_1..c_2$ e $P_(c_2) - P_(c_1 - 1)$, unde $P$ sunt sumele parțiale ale lui `col` (cu $P_0 = 0$). Cea mai mare diferență în modul dintre două sume parțiale e (cea mai mare) $-$ (cea mai mică), oricare ar fi ordinea lor.",
+     "randuri": [
+      [
+       23,
+       "            long long P = 0, mx = 0, mn = 0;",
+       "$P_0 = 0$ intră și el la maxim și minim."
+      ],
+      [
+       24,
+       "            for (int j = 1; j <= M; j++) {",
+       ""
+      ],
+      [
+       25,
+       "                P += col[j];",
+       ""
+      ],
+      [
+       26,
+       "                if (P > mx) mx = P;",
+       ""
+      ],
+      [
+       27,
+       "                if (P < mn) mn = P;",
+       ""
+      ],
+      [
+       28,
+       "            }",
+       ""
+      ],
+      [
+       29,
+       "            if (mx - mn > best) best = mx - mn;",
+       ""
+      ],
+      [
+       30,
+       "        }",
+       ""
+      ],
+      [
+       31,
+       "    }",
+       ""
+      ],
+      [
+       32,
+       "    fout << best;",
+       ""
+      ],
+      [
+       33,
+       "    return 0;",
+       ""
+      ],
+      [
+       34,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 34,
+   "trecute": 20,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s40",
+  "s68",
+  "s100"
+ ],
+ "teste": 20,
+ "teste_app": 15,
+ "enunt": "David este mare zugrav și nu se duce nicăieri fără trafaletul său magic. El are la dispoziție o matrice #mi(\"A\") cu #mi(\"N\") linii și #mi(\"M\") coloane, care este colorată în alb și negru, asemenea unei table de șah. Fiecare celulă a matricei conține o valoare asociată.\n\nDavid vopsește o submatrice cu alb sau negru la alegere. Trafaletul adună automat (pentru că este magic) valorile din celulele vopsite care nu își schimbă culoarea, și scade valorile din celulele vopsite care își schimbă culoarea. Rezultatul acestui calcul este punctajul lui David.\n\nO submatrice a unei matrice #mi(\"A\") cu #mi(\"N\") linii și #mi(\"M\") coloane este descrisă de două celule din matrice, colțul stânga\\-sus #mi(\"(l_1,c_1)\") și colțul dreapta\\-jos #mi(\"(l_2,c_2)\") al submatricei. Submatricea conține elementele #mi(\"A[l][c]\") pentru #mi(\"1 \\\\leq l_1 \\\\leq l \\\\leq l_2 \\\\leq N\") și #mi(\"1 \\\\leq c_1 \\\\leq c \\\\leq c_2\\\\leq M\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nCum David nu a reușit până acum să combine zugrăvitul și programarea, vă roagă pe voi să îl ajutați să obțină punctajul maxim!\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nPe prima linie a fișierului de intrare #raw(\"trafalet.in\") se află două numere, #mi(\"N\") și #mi(\"M\").\nPe următoarele #mi(\"N\") linii se află câte #mi(\"M\") numere naturale, reprezentând elementele matricei #mi(\"A\"). Numerele aflate pe aceeași linie a fișierului de intrare sunt separate prin câte un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"trafalet.out\") conține punctajul maxim pe care îl poate obține David.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\leq N, M  \\\\leq 500\").\n- Valorile din celulele matricei #mi(\"A\") sunt numere naturale mai mici decât #mi(\"1 \\\\ 000 \\\\ 000 \\\\ 000\").\n\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [40], [#mi(\"N, M \\\\leq 50\")], [2], [28], [#mi(\"N, M \\\\leq 150\")], [3], [32], [Fără restricții suplimentare.])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"trafalet.in\", \"3 3 \\n1 2 1\\n3 5 2\\n1 2 4\")\n\n#fisier(\"trafalet.out\", \"5\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nÎn figura de mai jos submatricea selectată (indicată de un chenar albastru) este vopsită în alb.  \nPunctajul este #mi(\"5 = 5 - 2 - 2 + 4\"), și acest punctaj este maxim. Această soluție #strong[nu] este unică.\n\n#align(center, image(\"/problems/2024_trafalet/trafalet_ex_1.png\", width: 66%))\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n\n#fisier(\"trafalet.in\", \"4 5\\n6 2 8 1 5\\n4 9 7 3 2\\n1 5 3 6 8\\n7 3 2 9 4\")\n\n#fisier(\"trafalet.out\", \"19\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nÎn figura de mai jos submatricea selectată (indicată de un chenar albastru) este vopsită în alb.  \nPunctajul este #mi(\"19 = -2 + 8 - 1 + 5 + 9 - 7 + 3 - 2 - 5 + 3 - 6 + 8 + 3 - 2 + 9 - 4\"), și acest punctaj este maxim.\n\n#align(center, image(\"/problems/2024_trafalet/trafalet_ex_2.png\", width: 66%))\n",
+ "per_subtask": {
+  "1": 8,
+  "2": 6,
+  "3": 6
+ }
+}

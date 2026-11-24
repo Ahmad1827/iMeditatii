@@ -1,0 +1,23 @@
+{
+  "id": "3005", "an": 2026, "clasa": "X", "nr": 2, "titlu": "Înghețata", "fisier": "inghetata",
+  "timp": "0,5 s", "memorie": "64 MB", "autor": "Matei Benchea", "dificultate": "grea", "tl": 1.0,
+  "indiciu": "Numărul de moduri de a cumpăra g înghețate din k arome, fiecare aromă cel puțin o dată, este C(g − 1, k − 1) (stele și bare). Capetele grupului lui i se află ținând o stivă cu cele cel mult 31 de valori distincte ale lui lcm(A_j, …, A_i): grupul merge spre stânga cât timp acest lcm divide A_i.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 60, "text": "$C = 1$ și $1 \\le N \\le 1\\,000$"},
+    {"nr": 2, "puncte": 4, "text": "$C = 2$, $N \\le 500$, $Q \\le 500$"},
+    {"nr": 3, "puncte": 4, "text": "$C = 2$, $N \\le 2\\,000$, $Q \\le 2\\,000$, $st = dr$"},
+    {"nr": 4, "puncte": 3, "text": "$C = 2$, $A_1 = A_2 = \\cdots = A_N$"},
+    {"nr": 5, "puncte": 9, "text": "$C = 2$, toate $A_i$ sunt puteri ale lui $2$"},
+    {"nr": 6, "puncte": 3, "text": "$C = 2$, $1 \\le st \\le dr \\le \\min(2, |G_i|)$"},
+    {"nr": 7, "puncte": 4, "text": "$C = 2$, $\\max(1, |G_i| - 1) \\le st \\le dr \\le |G_i|$"},
+    {"nr": 8, "puncte": 13, "text": "$C = 2$, fără alte restricții"}
+  ],
+  "surse": [
+    {"nume": "s60", "fisier": "inghetata_60.cpp", "puncte": 60, "subtaskuri": [1]},
+    {"nume": "s68", "fisier": "inghetata_68.cpp", "puncte": 68, "subtaskuri": [1, 2, 3]},
+    {"nume": "s75", "fisier": "inghetata_75.cpp", "puncte": 75, "subtaskuri": [1, 2, 3, 6, 7]},
+    {"nume": "s80", "fisier": "inghetata_80.cpp", "puncte": 80, "subtaskuri": [1, 2, 3, 4, 5]},
+    {"nume": "s100", "fisier": "inghetata_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6, 7, 8]}
+  ],
+  "oficiala": "s100"
+}

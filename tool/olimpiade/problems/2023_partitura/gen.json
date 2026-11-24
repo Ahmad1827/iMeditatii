@@ -1,0 +1,592 @@
+{
+ "titlu": "Partitura",
+ "titlu_doc": "Partitura · OJI 2023 · rezolvare pe puncte",
+ "antet": "Partitura · OJI 2023 · clasa a IX-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2023",
+ "subtitlu": "Clasa a IX-a · problema 2 · rezolvată pe puncte, linie cu linie",
+ "fisier": "partitura",
+ "timp": "0,3 s",
+ "memorie": "64 MB",
+ "autor": "Mihaela Cismaru",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 20,
+   "text": "#mi(\"n \\\\le 4\"), #mi(\"x = 1\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 22,
+   "text": "#mi(\"x = 1\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 17,
+   "text": "toate notele au aceeași valoare #mi(\"x\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 41,
+   "text": "fără restricții suplimentare"
+  }
+ ],
+ "surse": {
+  "s20": {
+   "nume": "s20",
+   "fisier": "partitura_20.cpp",
+   "puncte": 20,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <cstdio>\n\nint main() {\n    FILE *in = fopen(\"partitura.in\", \"r\"), *out = fopen(\"partitura.out\", \"w\");\n    int n, x;\n    long long y[5];\n    fscanf(in, \"%d\", &n);\n    for (int i = 0; i < n; i++) fscanf(in, \"%d %lld\", &x, &y[i]);\n    long long best;\n    if (n == 2) best = (y[0] + y[1]) * (y[0] + y[1]);\n    else {\n        long long a = (y[0] + y[1]) * (y[0] + y[1]) + (y[2] + y[3]) * (y[2] + y[3]);\n        long long b = (y[0] + y[2]) * (y[0] + y[2]) + (y[1] + y[3]) * (y[1] + y[3]);\n        long long c = (y[0] + y[3]) * (y[0] + y[3]) + (y[1] + y[2]) * (y[1] + y[2]);\n        best = a;\n        if (b > best) best = b;\n        if (c > best) best = c;\n    }\n    fprintf(out, \"%lld\", best);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "$n <= 4$ și toate notele de $1 / 2$: grupurile sunt perechi. Încercăm toate împerecherile.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "",
+       ""
+      ],
+      [
+       3,
+       "int main() {",
+       ""
+      ],
+      [
+       4,
+       "    FILE *in = fopen(\"partitura.in\", \"r\"), *out = fopen(\"partitura.out\", \"w\");",
+       ""
+      ],
+      [
+       5,
+       "    int n, x;",
+       ""
+      ],
+      [
+       6,
+       "    long long y[5];",
+       ""
+      ],
+      [
+       7,
+       "    fscanf(in, \"%d\", &n);",
+       ""
+      ],
+      [
+       8,
+       "    for (int i = 0; i < n; i++) fscanf(in, \"%d %lld\", &x, &y[i]);",
+       ""
+      ],
+      [
+       9,
+       "    long long best;",
+       ""
+      ],
+      [
+       10,
+       "    if (n == 2) best = (y[0] + y[1]) * (y[0] + y[1]);",
+       "O singură pereche."
+      ],
+      [
+       11,
+       "    else {",
+       "Patru note: trei moduri de a le împărți în două perechi."
+      ],
+      [
+       12,
+       "        long long a = (y[0] + y[1]) * (y[0] + y[1]) + (y[2] + y[3]) * (y[2] + y[3]);",
+       ""
+      ],
+      [
+       13,
+       "        long long b = (y[0] + y[2]) * (y[0] + y[2]) + (y[1] + y[3]) * (y[1] + y[3]);",
+       ""
+      ],
+      [
+       14,
+       "        long long c = (y[0] + y[3]) * (y[0] + y[3]) + (y[1] + y[2]) * (y[1] + y[2]);",
+       ""
+      ],
+      [
+       15,
+       "        best = a;",
+       ""
+      ],
+      [
+       16,
+       "        if (b > best) best = b;",
+       ""
+      ],
+      [
+       17,
+       "        if (c > best) best = c;",
+       ""
+      ],
+      [
+       18,
+       "    }",
+       ""
+      ],
+      [
+       19,
+       "    fprintf(out, \"%lld\", best);",
+       ""
+      ],
+      [
+       20,
+       "    return 0;",
+       ""
+      ],
+      [
+       21,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 21,
+   "trecute": 5,
+   "oprita": "răspuns greșit pe 1 test, eroare la rulare pe 16 teste"
+  },
+  "s42": {
+   "nume": "s42",
+   "fisier": "partitura_42.cpp",
+   "puncte": 42,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <algorithm>\n#include <functional>\nusing namespace std;\n\nint main() {\n    FILE *in = fopen(\"partitura.in\", \"r\"), *out = fopen(\"partitura.out\", \"w\");\n    int n;\n    fscanf(in, \"%d\", &n);\n    vector<long long> y(n);\n    for (int i = 0; i < n; i++) { int x; fscanf(in, \"%d %lld\", &x, &y[i]); }\n    sort(y.begin(), y.end(), greater<long long>());\n    unsigned long long scor = 0;\n    for (int i = 0; i + 1 < n; i += 2)\n        scor += (unsigned long long)(y[i] + y[i + 1]) * (y[i] + y[i + 1]);\n    fprintf(out, \"%llu\", scor);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Toate notele de $1 / 2$: perechi. Sortăm descrescător și le împerechem pe rând (cea mai înaltă cu a doua etc.), ceea ce dă suma maximă de pătrate (demonstrația e în ghid).",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "#include <functional>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int main() {",
+       ""
+      ],
+      [
+       8,
+       "    FILE *in = fopen(\"partitura.in\", \"r\"), *out = fopen(\"partitura.out\", \"w\");",
+       ""
+      ],
+      [
+       9,
+       "    int n;",
+       ""
+      ],
+      [
+       10,
+       "    fscanf(in, \"%d\", &n);",
+       ""
+      ],
+      [
+       11,
+       "    vector<long long> y(n);",
+       ""
+      ],
+      [
+       12,
+       "    for (int i = 0; i < n; i++) { int x; fscanf(in, \"%d %lld\", &x, &y[i]); }",
+       ""
+      ],
+      [
+       13,
+       "    sort(y.begin(), y.end(), greater<long long>());",
+       ""
+      ],
+      [
+       14,
+       "    unsigned long long scor = 0;",
+       ""
+      ],
+      [
+       15,
+       "    for (int i = 0; i + 1 < n; i += 2)",
+       ""
+      ],
+      [
+       16,
+       "        scor += (unsigned long long)(y[i] + y[i + 1]) * (y[i] + y[i + 1]);",
+       ""
+      ],
+      [
+       17,
+       "    fprintf(out, \"%llu\", scor);",
+       ""
+      ],
+      [
+       18,
+       "    return 0;",
+       ""
+      ],
+      [
+       19,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 19,
+   "trecute": 9,
+   "oprita": "răspuns greșit pe 13 teste"
+  },
+  "s59": {
+   "nume": "s59",
+   "fisier": "partitura_59.cpp",
+   "puncte": 59,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <algorithm>\n#include <functional>\nusing namespace std;\n\nint main() {\n    FILE *in = fopen(\"partitura.in\", \"r\"), *out = fopen(\"partitura.out\", \"w\");\n    int n, x = 1;\n    fscanf(in, \"%d\", &n);\n    vector<long long> y(n);\n    for (int i = 0; i < n; i++) fscanf(in, \"%d %lld\", &x, &y[i]);\n    sort(y.begin(), y.end(), greater<long long>());\n    int g = 1 << x;\n    unsigned long long scor = 0;\n    for (int i = 0; i < n; i += g) {\n        long long s = 0;\n        for (int k = i; k < i + g && k < n; k++) s += y[k];\n        scor += (unsigned long long)s * s;\n    }\n    fprintf(out, \"%llu\", scor);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Toate notele au aceeași durată $1 / 2^x$: un grup are exact $2^x$ note. Împerecherea repetată în ordine descrescătoare pune în același grup blocuri consecutive de $2^x$ note, din șirul sortat descrescător.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "#include <functional>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int main() {",
+       ""
+      ],
+      [
+       8,
+       "    FILE *in = fopen(\"partitura.in\", \"r\"), *out = fopen(\"partitura.out\", \"w\");",
+       ""
+      ],
+      [
+       9,
+       "    int n, x = 1;",
+       ""
+      ],
+      [
+       10,
+       "    fscanf(in, \"%d\", &n);",
+       ""
+      ],
+      [
+       11,
+       "    vector<long long> y(n);",
+       ""
+      ],
+      [
+       12,
+       "    for (int i = 0; i < n; i++) fscanf(in, \"%d %lld\", &x, &y[i]);",
+       "Toate au același $x$; îl păstrăm pe ultimul."
+      ],
+      [
+       13,
+       "    sort(y.begin(), y.end(), greater<long long>());",
+       ""
+      ],
+      [
+       14,
+       "    int g = 1 << x;",
+       "Note într-un grup."
+      ],
+      [
+       15,
+       "    unsigned long long scor = 0;",
+       ""
+      ],
+      [
+       16,
+       "    for (int i = 0; i < n; i += g) {",
+       ""
+      ],
+      [
+       17,
+       "        long long s = 0;",
+       ""
+      ],
+      [
+       18,
+       "        for (int k = i; k < i + g && k < n; k++) s += y[k];",
+       "Suma blocului."
+      ],
+      [
+       19,
+       "        scor += (unsigned long long)s * s;",
+       ""
+      ],
+      [
+       20,
+       "    }",
+       ""
+      ],
+      [
+       21,
+       "    fprintf(out, \"%llu\", scor);",
+       ""
+      ],
+      [
+       22,
+       "    return 0;",
+       ""
+      ],
+      [
+       23,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 23,
+   "trecute": 14,
+   "oprita": "răspuns greșit pe 8 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "partitura_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <algorithm>\n#include <functional>\nusing namespace std;\n\nint main() {\n    FILE *in = fopen(\"partitura.in\", \"r\"), *out = fopen(\"partitura.out\", \"w\");\n    int n;\n    fscanf(in, \"%d\", &n);\n    vector<vector<long long>> nivel(19);\n    for (int i = 0; i < n; i++) {\n        int x, y;\n        fscanf(in, \"%d %d\", &x, &y);\n        nivel[x].push_back(y);\n    }\n    unsigned long long scor = 0;\n    for (int x = 18; x >= 1; x--) {\n        vector<long long> &v = nivel[x];\n        sort(v.begin(), v.end(), greater<long long>());\n        for (size_t i = 0; i + 1 < v.size(); i += 2) {\n            long long s = v[i] + v[i + 1];\n            if (x == 1) scor += (unsigned long long)s * s;\n            else nivel[x - 1].push_back(s);\n        }\n    }\n    fprintf(out, \"%llu\", scor);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă. Pornim de la durata cea mai mică, $1 / 2^18$, și urcăm. Pe fiecare nivel, notele se împerechează în ordinea descrescătoare a înălțimii: cea mai înaltă cu a doua, a treia cu a patra și așa mai departe. Fiecare pereche devine o notă de pe nivelul de deasupra (durată dublă), cu înălțimea sumă. La nivelul $1 / 2$, perechile sunt grupurile finale.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "#include <functional>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int main() {",
+       ""
+      ],
+      [
+       8,
+       "    FILE *in = fopen(\"partitura.in\", \"r\"), *out = fopen(\"partitura.out\", \"w\");",
+       ""
+      ],
+      [
+       9,
+       "    int n;",
+       ""
+      ],
+      [
+       10,
+       "    fscanf(in, \"%d\", &n);",
+       ""
+      ],
+      [
+       11,
+       "    vector<vector<long long>> nivel(19);",
+       "`nivel[x]` = înălțimile notelor de durată $1 / 2^x$."
+      ],
+      [
+       12,
+       "    for (int i = 0; i < n; i++) {",
+       ""
+      ],
+      [
+       13,
+       "        int x, y;",
+       ""
+      ],
+      [
+       14,
+       "        fscanf(in, \"%d %d\", &x, &y);",
+       ""
+      ],
+      [
+       15,
+       "        nivel[x].push_back(y);",
+       ""
+      ],
+      [
+       16,
+       "    }",
+       ""
+      ],
+      [
+       17,
+       "    unsigned long long scor = 0;",
+       "Până la $(3 dot 10^9)^2 = 9 dot 10^18$: încape doar în `unsigned long long`."
+      ],
+      [
+       18,
+       "    for (int x = 18; x >= 1; x--) {",
+       ""
+      ],
+      [
+       19,
+       "        vector<long long> &v = nivel[x];",
+       ""
+      ],
+      [
+       20,
+       "        sort(v.begin(), v.end(), greater<long long>());",
+       "Descrescător după înălțime."
+      ],
+      [
+       21,
+       "        for (size_t i = 0; i + 1 < v.size(); i += 2) {",
+       "Numărul e par: altfel n-ar exista o împărțire (enunțul o garantează)."
+      ],
+      [
+       22,
+       "            long long s = v[i] + v[i + 1];",
+       "Perechea: două note de $1 / 2^x$ fac una de $1 / 2^(x-1)$."
+      ],
+      [
+       23,
+       "            if (x == 1) scor += (unsigned long long)s * s;",
+       "Pe nivelul $1 / 2$, perechea e un grup de durată 1."
+      ],
+      [
+       24,
+       "            else nivel[x - 1].push_back(s);",
+       "Altfel, o notă nouă pe nivelul de deasupra."
+      ],
+      [
+       25,
+       "        }",
+       ""
+      ],
+      [
+       26,
+       "    }",
+       ""
+      ],
+      [
+       27,
+       "    fprintf(out, \"%llu\", scor);",
+       ""
+      ],
+      [
+       28,
+       "    return 0;",
+       ""
+      ],
+      [
+       29,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 29,
+   "trecute": 22,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s20",
+  "s42",
+  "s59",
+  "s100"
+ ],
+ "teste": 22,
+ "teste_app": 11,
+ "enunt": "#align(center, image(\"/problems/2023_partitura/partitura.png\", width: 50%))\n\nMihai s\\-a decis în sfârșit să compună o melodie. Fără să știe de unde să înceapă, a scris pe o foaie #mi(\"n\") note muzicale. Fiecare notă muzicală este definită de două valori reprezentând durata și înălțimea acesteia astfel:\n- #strong[durata] este exprimată printr\\-o fracție de forma #mi(\"\\\\displaystyle \\\\frac{1}{2^x}\"), unde #mi(\"x\") este un număr natural nenul;\n- #strong[înălțimea] este exprimată printr\\-un număr natural nenul #mi(\"y\").\n\nDurata unui grup de note este egală cu suma duratelor notelor din grup. Pentru a compune o melodie corect din punct de vedere muzical, el trebuie să distribuie toate notele în grupuri disjuncte, astfel încât durata fiecărui grup să fie #mi(\"1\"). Mihai definește #strong[scorul unui grup] de note ca fiind suma înălțimilor tuturor notelor din grup, ridicată la pătrat. De asemenea, el definește #strong[scorul unei melodii] ca fiind suma scorurilor tuturor grupurilor de note formate\ncare pot forma un grup.\n\nMihai vrea să afle care este scorul maxim al unei melodii pe care îl poate obține după gruparea tuturor notelor date.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nDându\\-se #mi(\"n\") note sub forma a #mi(\"n\") perechi de numere, #mi(\"x\") și #mi(\"y\"), să se afișeze scorul maxim ce poate fi obținut după gruparea tuturor notelor date în grupuri disjuncte.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"partitura.in\") va conține pe prima linie un număr natural #mi(\"n\"), reprezentând numărul de note, iar pe următoarele #mi(\"n\") linii se vor afla câte două numere naturale #mi(\"x\") și #mi(\"y\") separate prin câte un spațiu, cu semnificația din enunț, pentru fiecare din cele #mi(\"n\") note.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"partitura.out\") va conține un singur număr natural reprezentând scorul maxim cerut.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n- #mi(\"1 \\\\leq n \\\\leq 300 \\\\ 000\");\n- #mi(\"1 \\\\leq x \\\\leq 18\");\n- #mi(\"1 \\\\leq y \\\\leq 10 \\\\ 000\");\n- Se garantează că se pot distribui toate notele date în grupuri de durată #mi(\"1\").\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [20], [#mi(\"n \\\\leq 4\"), #mi(\"x = 1\")], [2], [22], [#mi(\"x = 1\")], [3], [17], [toate notele au aceeași valoare #mi(\"x\")], [4], [41], [fără restricții suplimentare])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"partitura.in\", \"5\\n2 3\\n3 2\\n2 1\\n2 2\\n3 5\")\n\n#fisier(\"partitura.out\", \"169\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPentru a determina scorul maxim al unei melodii, singura soluție posibilă se obține prin formarea unui singur grup.\n\nAcesta este format din toate notele și are durata #mi(\"\\\\displaystyle \\\\frac{1}{2^2}+\\\\frac{1}{2^3}+\\\\frac{1}{2^2}+\\\\frac{1}{2^2}+\\\\frac{1}{2^3}=1\") și scorul #mi(\"(3+2+1+2+5)^2 = 169\").\n\nScorul melodiei este, de asemenea, #mi(\"169\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n#fisier(\"partitura.in\", \"6\\n1 3\\n2 2\\n1 4\\n2 2\\n2 2\\n2 2\")\n\n#fisier(\"partitura.out\", \"113\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPentru a determina scorul maxim al unei melodii, o soluție posibilă se obține prin formarea a două grupuri.\n\nPrimul grup este format din prima, a doua și a patra notă și are durata #mi(\"\\\\displaystyle \\\\frac{1}{2}+\\\\frac{1}{2^2}+\\\\frac{1}{2^2}=1\") și scorul #mi(\"(3+2+2)^2=49\").\n\nAl doilea grup este format din a treia, a cincea și a șasea notă și are durata #mi(\"\\\\displaystyle \\\\frac{1}{2}+\\\\frac{1}{2^2}+\\\\frac{1}{2^2}=1\") și are scorul #mi(\"(4+2+2)^2=64\").\n\nScorul melodiei este #mi(\"49+64=113\") și este maximul care se poate obține pentru aceste note.\n",
+ "per_subtask": {
+  "1": 4,
+  "2": 4,
+  "3": 4,
+  "4": 10
+ }
+}

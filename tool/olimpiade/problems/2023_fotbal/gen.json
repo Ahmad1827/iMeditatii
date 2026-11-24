@@ -1,0 +1,947 @@
+{
+ "titlu": "Fotbal",
+ "titlu_doc": "Fotbal · OJI 2023 · rezolvare pe puncte",
+ "antet": "Fotbal · OJI 2023 · clasa a X-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2023",
+ "subtitlu": "Clasa a X-a · problema 3 · rezolvată pe puncte, linie cu linie",
+ "fisier": "fotbal",
+ "timp": "0,3 s",
+ "memorie": "32 MB",
+ "autor": "Vlad-Mihai Bogdan",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 25,
+   "text": "#mi(\"K = 2\") și #mi(\"N \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 17,
+   "text": "#mi(\"K = 2\") și cel mult 5 copii stângaci"
+  },
+  {
+   "nr": 3,
+   "puncte": 33,
+   "text": "#mi(\"2 \\\\le K \\\\le N \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 25,
+   "text": "fără restricții suplimentare"
+  }
+ ],
+ "surse": {
+  "s25": {
+   "nume": "s25",
+   "fisier": "fotbal_25.cpp",
+   "puncte": 25,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <algorithm>\n#include <queue>\nusing namespace std;\n\nconst long long MOD = 1000000009;\nint N, K;\nvector<long long> st, dr;\nvector<int> f;\n\nint main() {\n    FILE *in = fopen(\"fotbal.in\", \"r\"), *out = fopen(\"fotbal.out\", \"w\");\n    fscanf(in, \"%d %d\", &N, &K);\n    st.resize(N); dr.resize(N); f.resize(N);\n    for (int i = 0; i < N; i++) fscanf(in, \"%lld %lld %d\", &st[i], &dr[i], &f[i]);\n    if (K == 2 && N <= 1000) {\n        long long r = 0;\n        for (int i = 0; i < N; i++)\n            for (int j = i + 1; j < N; j++)\n                if (f[i] != f[j] && max(st[i], st[j]) <= min(dr[i], dr[j])) r++;\n        fprintf(out, \"%lld\", r % MOD);\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "$K = 2$, $N <= 1000$: încercăm toate perechile.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "#include <queue>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const long long MOD = 1000000009;",
+       ""
+      ],
+      [
+       8,
+       "int N, K;",
+       ""
+      ],
+      [
+       9,
+       "vector<long long> st, dr;",
+       ""
+      ],
+      [
+       10,
+       "vector<int> f;",
+       ""
+      ],
+      [
+       11,
+       "",
+       ""
+      ],
+      [
+       12,
+       "int main() {",
+       ""
+      ],
+      [
+       13,
+       "    FILE *in = fopen(\"fotbal.in\", \"r\"), *out = fopen(\"fotbal.out\", \"w\");",
+       ""
+      ],
+      [
+       14,
+       "    fscanf(in, \"%d %d\", &N, &K);",
+       ""
+      ],
+      [
+       15,
+       "    st.resize(N); dr.resize(N); f.resize(N);",
+       ""
+      ],
+      [
+       16,
+       "    for (int i = 0; i < N; i++) fscanf(in, \"%lld %lld %d\", &st[i], &dr[i], &f[i]);",
+       ""
+      ],
+      [
+       17,
+       "    if (K == 2 && N <= 1000) {",
+       "Toate perechile: culori diferite și intervale care se ating."
+      ],
+      [
+       18,
+       "        long long r = 0;",
+       ""
+      ],
+      [
+       19,
+       "        for (int i = 0; i < N; i++)",
+       ""
+      ],
+      [
+       20,
+       "            for (int j = i + 1; j < N; j++)",
+       ""
+      ],
+      [
+       21,
+       "                if (f[i] != f[j] && max(st[i], st[j]) <= min(dr[i], dr[j])) r++;",
+       "Două intervale se suprapun $<=>$ cel mai mare început $<=$ cel mai mic sfârșit."
+      ],
+      [
+       22,
+       "        fprintf(out, \"%lld\", r % MOD);",
+       ""
+      ],
+      [
+       23,
+       "        return 0;",
+       ""
+      ],
+      [
+       24,
+       "    }",
+       ""
+      ],
+      [
+       25,
+       "    return 0;",
+       ""
+      ],
+      [
+       26,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 26,
+   "trecute": 5,
+   "oprita": "răspuns greșit pe 17 teste"
+  },
+  "s42": {
+   "nume": "s42",
+   "fisier": "fotbal_42.cpp",
+   "puncte": 42,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <algorithm>\n#include <queue>\nusing namespace std;\n\nconst long long MOD = 1000000009;\nint N, K;\nvector<long long> st, dr;\nvector<int> f;\n\nint main() {\n    FILE *in = fopen(\"fotbal.in\", \"r\"), *out = fopen(\"fotbal.out\", \"w\");\n    fscanf(in, \"%d %d\", &N, &K);\n    st.resize(N); dr.resize(N); f.resize(N);\n    for (int i = 0; i < N; i++) fscanf(in, \"%lld %lld %d\", &st[i], &dr[i], &f[i]);\n    if (K == 2 && N <= 1000) {\n        long long r = 0;\n        for (int i = 0; i < N; i++)\n            for (int j = i + 1; j < N; j++)\n                if (f[i] != f[j] && max(st[i], st[j]) <= min(dr[i], dr[j])) r++;\n        fprintf(out, \"%lld\", r % MOD);\n        return 0;\n    }\n    if (K == 2) {\n        long long r = 0;\n        for (int i = 0; i < N; i++) {\n            if (f[i] != 0) continue;\n            for (int j = 0; j < N; j++)\n                if (f[j] == 1 && max(st[i], st[j]) <= min(dr[i], dr[j])) r++;\n        }\n        fprintf(out, \"%lld\", r % MOD);\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "$K = 2$: perechile pentru $N$ mic, iar pentru $N$ mare, cu puțini stângaci, perechile stângaci–dreptaci.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "#include <queue>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const long long MOD = 1000000009;",
+       ""
+      ],
+      [
+       8,
+       "int N, K;",
+       ""
+      ],
+      [
+       9,
+       "vector<long long> st, dr;",
+       ""
+      ],
+      [
+       10,
+       "vector<int> f;",
+       ""
+      ],
+      [
+       11,
+       "",
+       ""
+      ],
+      [
+       12,
+       "int main() {",
+       ""
+      ],
+      [
+       13,
+       "    FILE *in = fopen(\"fotbal.in\", \"r\"), *out = fopen(\"fotbal.out\", \"w\");",
+       ""
+      ],
+      [
+       14,
+       "    fscanf(in, \"%d %d\", &N, &K);",
+       ""
+      ],
+      [
+       15,
+       "    st.resize(N); dr.resize(N); f.resize(N);",
+       ""
+      ],
+      [
+       16,
+       "    for (int i = 0; i < N; i++) fscanf(in, \"%lld %lld %d\", &st[i], &dr[i], &f[i]);",
+       ""
+      ],
+      [
+       17,
+       "    if (K == 2 && N <= 1000) {",
+       "Toate perechile: culori diferite și intervale care se ating."
+      ],
+      [
+       18,
+       "        long long r = 0;",
+       ""
+      ],
+      [
+       19,
+       "        for (int i = 0; i < N; i++)",
+       ""
+      ],
+      [
+       20,
+       "            for (int j = i + 1; j < N; j++)",
+       ""
+      ],
+      [
+       21,
+       "                if (f[i] != f[j] && max(st[i], st[j]) <= min(dr[i], dr[j])) r++;",
+       "Două intervale se suprapun $<=>$ cel mai mare început $<=$ cel mai mic sfârșit."
+      ],
+      [
+       22,
+       "        fprintf(out, \"%lld\", r % MOD);",
+       ""
+      ],
+      [
+       23,
+       "        return 0;",
+       ""
+      ],
+      [
+       24,
+       "    }",
+       ""
+      ],
+      [
+       25,
+       "    if (K == 2) {",
+       "Subtaskul 2: fiecare echipă are exact un stângaci. Pentru fiecare stângaci, numărăm dreptacii compatibili: $O(N dot \"stângaci\")$."
+      ],
+      [
+       26,
+       "        long long r = 0;",
+       ""
+      ],
+      [
+       27,
+       "        for (int i = 0; i < N; i++) {",
+       ""
+      ],
+      [
+       28,
+       "            if (f[i] != 0) continue;",
+       ""
+      ],
+      [
+       29,
+       "            for (int j = 0; j < N; j++)",
+       ""
+      ],
+      [
+       30,
+       "                if (f[j] == 1 && max(st[i], st[j]) <= min(dr[i], dr[j])) r++;",
+       ""
+      ],
+      [
+       31,
+       "        }",
+       ""
+      ],
+      [
+       32,
+       "        fprintf(out, \"%lld\", r % MOD);",
+       ""
+      ],
+      [
+       33,
+       "        return 0;",
+       ""
+      ],
+      [
+       34,
+       "    }",
+       ""
+      ],
+      [
+       35,
+       "    return 0;",
+       ""
+      ],
+      [
+       36,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 36,
+   "trecute": 9,
+   "oprita": "timp depășit pe 1 test, răspuns greșit pe 12 teste"
+  },
+  "s75": {
+   "nume": "s75",
+   "fisier": "fotbal_75.cpp",
+   "puncte": 75,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <algorithm>\n#include <queue>\nusing namespace std;\n\nconst long long MOD = 1000000009;\nint N, K;\nvector<long long> st, dr;\nvector<int> f;\nvector<vector<long long>> P;\nlong long C(long long n, long long k) { return (k < 0 || k > n) ? 0 : P[n][k]; }\n\nint main() {\n    FILE *in = fopen(\"fotbal.in\", \"r\"), *out = fopen(\"fotbal.out\", \"w\");\n    fscanf(in, \"%d %d\", &N, &K);\n    st.resize(N); dr.resize(N); f.resize(N);\n    for (int i = 0; i < N; i++) fscanf(in, \"%lld %lld %d\", &st[i], &dr[i], &f[i]);\n    if (K == 2 && N > 1000) {\n        long long r = 0;\n        for (int i = 0; i < N; i++) {\n            if (f[i] != 0) continue;\n            for (int j = 0; j < N; j++)\n                if (f[j] == 1 && max(st[i], st[j]) <= min(dr[i], dr[j])) r++;\n        }\n        fprintf(out, \"%lld\", r % MOD);\n        return 0;\n    }\n    if (N > 1000) return 0;\n    P.assign(N + 1, vector<long long>(N + 1, 0));\n    for (int n = 0; n <= N; n++) {\n        P[n][0] = 1;\n        for (int k = 1; k <= n; k++) P[n][k] = (P[n - 1][k - 1] + P[n - 1][k]) % MOD;\n    }\n    vector<int> ord(N);\n    for (int i = 0; i < N; i++) ord[i] = i;\n    sort(ord.begin(), ord.end(), [&](int a, int b) { return st[a] < st[b]; });\n    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> activ;\n    long long cnt[2] = {0, 0};\n    long long r = 0;\n    for (int i : ord) {\n        while (!activ.empty() && activ.top().first < st[i]) {\n            cnt[activ.top().second]--;\n            activ.pop();\n        }\n        long long toate = C(cnt[0] + cnt[1], K - 1), aceeasi = C(cnt[f[i]], K - 1);\n        r = (r + toate - aceeasi + MOD) % MOD;\n        cnt[f[i]]++;\n        activ.push({dr[i], f[i]});\n    }\n    fprintf(out, \"%lld\", r);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Baleiere după capătul stâng (explicată în ghid), cu combinările din triunghiul lui Pascal ($N <= 1000$). Pentru $K = 2$ cu $N$ mare, perechile prin stângaci din sursa de 42 de puncte.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "#include <queue>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const long long MOD = 1000000009;",
+       ""
+      ],
+      [
+       8,
+       "int N, K;",
+       ""
+      ],
+      [
+       9,
+       "vector<long long> st, dr;",
+       ""
+      ],
+      [
+       10,
+       "vector<int> f;",
+       ""
+      ],
+      [
+       11,
+       "vector<vector<long long>> P;",
+       "Triunghiul lui Pascal, pentru $N <= 1000$."
+      ],
+      [
+       12,
+       "long long C(long long n, long long k) { return (k < 0 || k > n) ? 0 : P[n][k]; }",
+       ""
+      ],
+      [
+       13,
+       "",
+       ""
+      ],
+      [
+       14,
+       "int main() {",
+       ""
+      ],
+      [
+       15,
+       "    FILE *in = fopen(\"fotbal.in\", \"r\"), *out = fopen(\"fotbal.out\", \"w\");",
+       ""
+      ],
+      [
+       16,
+       "    fscanf(in, \"%d %d\", &N, &K);",
+       ""
+      ],
+      [
+       17,
+       "    st.resize(N); dr.resize(N); f.resize(N);",
+       ""
+      ],
+      [
+       18,
+       "    for (int i = 0; i < N; i++) fscanf(in, \"%lld %lld %d\", &st[i], &dr[i], &f[i]);",
+       ""
+      ],
+      [
+       19,
+       "    if (K == 2 && N > 1000) {",
+       "Subtaskul 2: fiecare echipă are exact un stângaci. Pentru fiecare stângaci, numărăm dreptacii compatibili: $O(N dot \"stângaci\")$."
+      ],
+      [
+       20,
+       "        long long r = 0;",
+       ""
+      ],
+      [
+       21,
+       "        for (int i = 0; i < N; i++) {",
+       ""
+      ],
+      [
+       22,
+       "            if (f[i] != 0) continue;",
+       ""
+      ],
+      [
+       23,
+       "            for (int j = 0; j < N; j++)",
+       ""
+      ],
+      [
+       24,
+       "                if (f[j] == 1 && max(st[i], st[j]) <= min(dr[i], dr[j])) r++;",
+       ""
+      ],
+      [
+       25,
+       "        }",
+       ""
+      ],
+      [
+       26,
+       "        fprintf(out, \"%lld\", r % MOD);",
+       ""
+      ],
+      [
+       27,
+       "        return 0;",
+       ""
+      ],
+      [
+       28,
+       "    }",
+       ""
+      ],
+      [
+       29,
+       "    if (N > 1000) return 0;",
+       "Triunghiul ar fi prea mare."
+      ],
+      [
+       30,
+       "    P.assign(N + 1, vector<long long>(N + 1, 0));",
+       ""
+      ],
+      [
+       31,
+       "    for (int n = 0; n <= N; n++) {",
+       ""
+      ],
+      [
+       32,
+       "        P[n][0] = 1;",
+       ""
+      ],
+      [
+       33,
+       "        for (int k = 1; k <= n; k++) P[n][k] = (P[n - 1][k - 1] + P[n - 1][k]) % MOD;",
+       ""
+      ],
+      [
+       34,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Baleiere după capătul stâng. Fiecare echipă o numărăm o singură dată: la membrul ei care vine ultimul în ordinea sortată. Când ajungem la intervalul $i$, „active” sunt intervalele dinaintea lui care încă se întind până la $s t_i$ (au $d r >= s t_i$). Ele, împreună cu $i$, au un punct comun: $s t_i$.",
+     "randuri": [
+      [
+       35,
+       "    vector<int> ord(N);",
+       ""
+      ],
+      [
+       36,
+       "    for (int i = 0; i < N; i++) ord[i] = i;",
+       ""
+      ],
+      [
+       37,
+       "    sort(ord.begin(), ord.end(), [&](int a, int b) { return st[a] < st[b]; });",
+       ""
+      ],
+      [
+       38,
+       "    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> activ;",
+       "(capăt drept, culoare), cel mai mic capăt drept în vârf."
+      ],
+      [
+       39,
+       "    long long cnt[2] = {0, 0};",
+       "Câte intervale active de fiecare culoare."
+      ],
+      [
+       40,
+       "    long long r = 0;",
+       ""
+      ],
+      [
+       41,
+       "    for (int i : ord) {",
+       ""
+      ],
+      [
+       42,
+       "        while (!activ.empty() && activ.top().first < st[i]) {",
+       "Intervalele care s-au terminat înainte de $s t_i$ nu mai pot fi în echipă cu $i$ (nici cu cele de după)."
+      ],
+      [
+       43,
+       "            cnt[activ.top().second]--;",
+       ""
+      ],
+      [
+       44,
+       "            activ.pop();",
+       ""
+      ],
+      [
+       45,
+       "        }",
+       ""
+      ],
+      [
+       46,
+       "        long long toate = C(cnt[0] + cnt[1], K - 1), aceeasi = C(cnt[f[i]], K - 1);",
+       "Restul de $K - 1$ dintre cele active, minus cazurile în care toți au culoarea lui $i$."
+      ],
+      [
+       47,
+       "        r = (r + toate - aceeasi + MOD) % MOD;",
+       ""
+      ],
+      [
+       48,
+       "        cnt[f[i]]++;",
+       ""
+      ],
+      [
+       49,
+       "        activ.push({dr[i], f[i]});",
+       ""
+      ],
+      [
+       50,
+       "    }",
+       ""
+      ],
+      [
+       51,
+       "    fprintf(out, \"%lld\", r);",
+       ""
+      ],
+      [
+       52,
+       "    return 0;",
+       ""
+      ],
+      [
+       53,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 53,
+   "trecute": 15,
+   "oprita": "timp depășit pe 1 test, răspuns greșit pe 6 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "fotbal_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <algorithm>\n#include <queue>\nusing namespace std;\n\nconst long long MOD = 1000000009;\nint N, K;\nvector<long long> st, dr;\nvector<int> f;\nvector<long long> fct, inv;\nlong long putere(long long b, long long e) {\n    long long r = 1; b %= MOD;\n    while (e > 0) { if (e & 1) r = r * b % MOD; b = b * b % MOD; e >>= 1; }\n    return r;\n}\nlong long C(long long n, long long k) { return (k < 0 || k > n) ? 0 : fct[n] * inv[k] % MOD * inv[n - k] % MOD; }\n\nint main() {\n    FILE *in = fopen(\"fotbal.in\", \"r\"), *out = fopen(\"fotbal.out\", \"w\");\n    fscanf(in, \"%d %d\", &N, &K);\n    st.resize(N); dr.resize(N); f.resize(N);\n    for (int i = 0; i < N; i++) fscanf(in, \"%lld %lld %d\", &st[i], &dr[i], &f[i]);\n    fct.assign(N + 1, 1); inv.assign(N + 1, 1);\n    for (int i = 1; i <= N; i++) fct[i] = fct[i - 1] * i % MOD;\n    inv[N] = putere(fct[N], MOD - 2);\n    for (int i = N; i >= 1; i--) inv[i - 1] = inv[i] * i % MOD;\n    vector<int> ord(N);\n    for (int i = 0; i < N; i++) ord[i] = i;\n    sort(ord.begin(), ord.end(), [&](int a, int b) { return st[a] < st[b]; });\n    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> activ;\n    long long cnt[2] = {0, 0};\n    long long r = 0;\n    for (int i : ord) {\n        while (!activ.empty() && activ.top().first < st[i]) {\n            cnt[activ.top().second]--;\n            activ.pop();\n        }\n        long long toate = C(cnt[0] + cnt[1], K - 1), aceeasi = C(cnt[f[i]], K - 1);\n        r = (r + toate - aceeasi + MOD) % MOD;\n        cnt[f[i]]++;\n        activ.push({dr[i], f[i]});\n    }\n    fprintf(out, \"%lld\", r);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă: baleierea după capătul stâng, cu combinări din factoriale și inverse modulare.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "#include <queue>",
+       ""
+      ],
+      [
+       5,
+       "using namespace std;",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const long long MOD = 1000000009;",
+       ""
+      ],
+      [
+       8,
+       "int N, K;",
+       ""
+      ],
+      [
+       9,
+       "vector<long long> st, dr;",
+       ""
+      ],
+      [
+       10,
+       "vector<int> f;",
+       ""
+      ],
+      [
+       11,
+       "vector<long long> fct, inv;",
+       "Factoriale și inversele lor, modulo $10^9 + 9$ (prim)."
+      ],
+      [
+       12,
+       "long long putere(long long b, long long e) {",
+       ""
+      ],
+      [
+       13,
+       "    long long r = 1; b %= MOD;",
+       ""
+      ],
+      [
+       14,
+       "    while (e > 0) { if (e & 1) r = r * b % MOD; b = b * b % MOD; e >>= 1; }",
+       ""
+      ],
+      [
+       15,
+       "    return r;",
+       ""
+      ],
+      [
+       16,
+       "}",
+       ""
+      ],
+      [
+       17,
+       "long long C(long long n, long long k) { return (k < 0 || k > n) ? 0 : fct[n] * inv[k] % MOD * inv[n - k] % MOD; }",
+       ""
+      ],
+      [
+       18,
+       "",
+       ""
+      ],
+      [
+       19,
+       "int main() {",
+       ""
+      ],
+      [
+       20,
+       "    FILE *in = fopen(\"fotbal.in\", \"r\"), *out = fopen(\"fotbal.out\", \"w\");",
+       ""
+      ],
+      [
+       21,
+       "    fscanf(in, \"%d %d\", &N, &K);",
+       ""
+      ],
+      [
+       22,
+       "    st.resize(N); dr.resize(N); f.resize(N);",
+       ""
+      ],
+      [
+       23,
+       "    for (int i = 0; i < N; i++) fscanf(in, \"%lld %lld %d\", &st[i], &dr[i], &f[i]);",
+       ""
+      ],
+      [
+       24,
+       "    fct.assign(N + 1, 1); inv.assign(N + 1, 1);",
+       ""
+      ],
+      [
+       25,
+       "    for (int i = 1; i <= N; i++) fct[i] = fct[i - 1] * i % MOD;",
+       ""
+      ],
+      [
+       26,
+       "    inv[N] = putere(fct[N], MOD - 2);",
+       "Mica teoremă a lui Fermat."
+      ],
+      [
+       27,
+       "    for (int i = N; i >= 1; i--) inv[i - 1] = inv[i] * i % MOD;",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Baleiere după capătul stâng. Fiecare echipă o numărăm o singură dată: la membrul ei care vine ultimul în ordinea sortată. Când ajungem la intervalul $i$, „active” sunt intervalele dinaintea lui care încă se întind până la $s t_i$ (au $d r >= s t_i$). Ele, împreună cu $i$, au un punct comun: $s t_i$.",
+     "randuri": [
+      [
+       28,
+       "    vector<int> ord(N);",
+       ""
+      ],
+      [
+       29,
+       "    for (int i = 0; i < N; i++) ord[i] = i;",
+       ""
+      ],
+      [
+       30,
+       "    sort(ord.begin(), ord.end(), [&](int a, int b) { return st[a] < st[b]; });",
+       ""
+      ],
+      [
+       31,
+       "    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> activ;",
+       "(capăt drept, culoare), cel mai mic capăt drept în vârf."
+      ],
+      [
+       32,
+       "    long long cnt[2] = {0, 0};",
+       "Câte intervale active de fiecare culoare."
+      ],
+      [
+       33,
+       "    long long r = 0;",
+       ""
+      ],
+      [
+       34,
+       "    for (int i : ord) {",
+       ""
+      ],
+      [
+       35,
+       "        while (!activ.empty() && activ.top().first < st[i]) {",
+       "Intervalele care s-au terminat înainte de $s t_i$ nu mai pot fi în echipă cu $i$ (nici cu cele de după)."
+      ],
+      [
+       36,
+       "            cnt[activ.top().second]--;",
+       ""
+      ],
+      [
+       37,
+       "            activ.pop();",
+       ""
+      ],
+      [
+       38,
+       "        }",
+       ""
+      ],
+      [
+       39,
+       "        long long toate = C(cnt[0] + cnt[1], K - 1), aceeasi = C(cnt[f[i]], K - 1);",
+       "Restul de $K - 1$ dintre cele active, minus cazurile în care toți au culoarea lui $i$."
+      ],
+      [
+       40,
+       "        r = (r + toate - aceeasi + MOD) % MOD;",
+       ""
+      ],
+      [
+       41,
+       "        cnt[f[i]]++;",
+       ""
+      ],
+      [
+       42,
+       "        activ.push({dr[i], f[i]});",
+       ""
+      ],
+      [
+       43,
+       "    }",
+       ""
+      ],
+      [
+       44,
+       "    fprintf(out, \"%lld\", r);",
+       ""
+      ],
+      [
+       45,
+       "    return 0;",
+       ""
+      ],
+      [
+       46,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 46,
+   "trecute": 22,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s25",
+  "s42",
+  "s75",
+  "s100"
+ ],
+ "teste": 22,
+ "teste_app": 11,
+ "enunt": "Cei #mi(\"N\") copii de la școala generală vor să formeze o echipă de fotbal compusă din #mi(\"K\") elevi, dintre care cel puțin unul stângaci și cel puțin unul dreptaci. Pentru fiecare copil #mi(\"i\") (de la #mi(\"0\") la #mi(\"N-1\")) se cunoaște intervalul de timp în care acesta este disponibil pentru a face parte din echipă, sub forma unei perechi, #mi(\"[start_{i}, end_{i}]\"), cât și dacă este stângaci sau dreptaci. #mi(\"K\") copii pot juca în aceeași echipa dacă intervalele de timp în care aceștia sunt disponibili se suprapun în cel puțin un punct (moment de timp).\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nSe cere numărul de moduri în care se poate alcătui o echipă cu #mi(\"K\") dintre cei #mi(\"N\") elevi; deoarece acest număr poate să fie foarte mare, el se va afișa modulo #mi(\"10^9+9\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nPe prima linie din fișierul #raw(\"fotbal.in\") se găsesc numerele #mi(\"N\") și #mi(\"K\"). Pe următoarele #mi(\"N\") linii, se găsesc câte 3 numere naturale, #mi(\"start_{i}\"), #mi(\"end_{i}\"), #mi(\"f_{i}\"), unde #mi(\"[start_{i}, end_{i}]\") reprezintă intervalul de timp în care al #mi(\"i\")\\-lea copil este disponibil pentru a face parte din echipă, iar #mi(\"f_{i}\") reprezintă piciorul cu care joacă al #mi(\"i\")\\-lea copil, #mi(\"f_{i}=1\") dacă al #mi(\"i\")\\-lea copil este dreptaci și #mi(\"f_{i}=0\") dacă al #mi(\"i\")\\-lea copil este stângaci.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul #raw(\"fotbal.out\") va conține doar numărul de moduri cerut, în forma precizată în cerință. \n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"2 \\\\leq K \\\\leq N \\\\leq 100 \\\\ 000\");\n- #mi(\"0 \\\\leq start_{i} \\\\leq end_{i} \\\\leq 1 \\\\ 000 \\\\ 000 \\\\ 000\"), pentru orice #mi(\"i\") de la #mi(\"0\") la #mi(\"N-1\");\n- #mi(\"f_{i} \\\\in \\\\{0, 1\\\\}\"), pentru orice #mi(\"i\") de la #mi(\"0\") la #mi(\"N-1\");\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [25], [#mi(\"K = 2\") și #mi(\"2 \\\\le N \\\\le 1 \\\\ 000\")], [2], [17], [#mi(\"K = 2\") și cel mult #mi(\"5\") copii stângaci], [3], [33], [#mi(\"2 \\\\leq K \\\\leq N \\\\leq 1 \\\\ 000\")], [4], [25], [fără restricții suplimentare])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplu])\n\n\n#fisier(\"fotbal.in\", \"5 2\\n1 8 0\\n2 5 1\\n3 7 0\\n0 9 1\\n6 12 0\")\n\n#fisier(\"fotbal.out\", \"5\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPosibilele echipe sunt #mi(\"(0, 1)\"), #mi(\"(0, 3)\"), #mi(\"(1, 2)\"), #mi(\"(2, 3)\"), #mi(\"(3, 4)\"). Nu putem forma, de exemplu, echipa #mi(\"(2, 4)\") deoarece ambii copii sunt stângaci. Totodată, nu putem forma echipa #mi(\"(1, 4)\"), deoarece intervalele de timp în care cei doi copii sunt disponibili nu se suprapun în niciun punct.\n",
+ "per_subtask": {
+  "1": 5,
+  "2": 4,
+  "3": 6,
+  "4": 7
+ }
+}

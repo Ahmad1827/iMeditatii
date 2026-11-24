@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'app_link.dart';
 import 'statement.dart';
 import 'statement_sheet.dart';
 import 'statement_text.dart';
@@ -89,6 +90,7 @@ class _ProblemStatementState extends State<ProblemStatement> {
             ...[_cOrigin(source, pictures), const SizedBox(height: 16)]
           else if (parts.body.isNotEmpty)
             ...[Align(alignment: Alignment.centerRight, child: _cSheetButton()), const SizedBox(height: 10)],
+          if (_str(['ghid']) != null) ...[_cGuide(_str(['ghid'])!), const SizedBox(height: 16)],
           if (_str(['nota_examen']) != null) ...[_cExamNote(_str(['nota_examen'])!), const SizedBox(height: 16)],
           if (_file != null) ...[
             PbAlert(
@@ -143,7 +145,7 @@ class _ProblemStatementState extends State<ProblemStatement> {
             if (pictures.isNotEmpty) ...[
               const SizedBox(width: 8),
               PbButton(
-                text: source != null && source.startsWith('AcadNet') ? 'Figurile' : 'Subiectul original',
+                text: source != null && (source.startsWith('AcadNet') || source.startsWith('OJI')) ? 'Figurile' : 'Subiectul original',
                 icon: Icons.image_outlined,
                 variant: PbVariant.outlineSecondary,
                 size: PbSize.sm,
@@ -153,6 +155,56 @@ class _ProblemStatementState extends State<ProblemStatement> {
               const SizedBox(width: 8),
               _cSheetButton(),
             ],
+          ],
+        ),
+      );
+
+  /// An olympiad problem's guide (web/materiale/oji/): every subtask's
+  /// solution, from the first points to 100, explained line by line.
+  Widget _cGuide(String path) => Container(
+        padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+        decoration: BoxDecoration(
+          color: Pb.primary.withOpacity(0.07),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: Pb.primary.withOpacity(0.35)),
+        ),
+        child: Wrap(
+          spacing: 12,
+          runSpacing: 10,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          alignment: WrapAlignment.spaceBetween,
+          children: [
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.picture_as_pdf_outlined, size: 20, color: Pb.primary),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Rezolvarea pe puncte', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Pb.text)),
+                        const SizedBox(height: 2),
+                        Text(
+                          'O soluție pentru fiecare punctaj, de la primul subtask la 100 de puncte, explicată linie cu linie.',
+                          style: TextStyle(fontSize: 13, color: Pb.muted, height: 1.4),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            PbButton(
+              text: 'Deschide PDF-ul',
+              icon: Icons.open_in_new,
+              variant: PbVariant.primary,
+              size: PbSize.sm,
+              onPressed: () => launchInNewTab(path),
+            ),
           ],
         ),
       );

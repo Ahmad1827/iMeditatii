@@ -1,0 +1,22 @@
+{
+  "id": "3008", "an": 2026, "clasa": "XI-XII", "nr": 2, "titlu": "Rotații", "fisier": "rotatii",
+  "timp": "0,3 s", "memorie": "256 MB", "autor": "Matteo-Alexandru Verzotti", "dificultate": "medie", "tl": 0.6,
+  "checker": "rotatii",
+  "indiciu": "Rotațiile nu schimbă distanța Manhattan până la origine, iar fiecare translație o schimbă cu exact 1. Deci (a, b) e accesibil în N pași exact când |a| + |b| ≤ N și are aceeași paritate cu N. Pentru cerința 3 mergi înapoi de la (a, b): la fiecare pas alege rotația care lasă un punct încă accesibil cu pașii rămași.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 29, "text": "$C = 1$ și $rot_i = 0$"},
+    {"nr": 2, "puncte": 27, "text": "$C = 1$"},
+    {"nr": 3, "puncte": 9, "text": "$C = 2$"},
+    {"nr": 4, "puncte": 12, "text": "$C = 3$ și $N \\le 100$"},
+    {"nr": 5, "puncte": 9, "text": "$C = 3$ și $N \\le 1\\,000$"},
+    {"nr": 6, "puncte": 14, "text": "$C = 3$"}
+  ],
+  "surse": [
+    {"nume": "s29", "fisier": "rotatii_29.cpp", "puncte": 29, "subtaskuri": [1]},
+    {"nume": "s56", "fisier": "rotatii_56.cpp", "puncte": 56, "subtaskuri": [1, 2]},
+    {"nume": "s65", "fisier": "rotatii_65.cpp", "puncte": 65, "subtaskuri": [1, 2, 3]},
+    {"nume": "s77", "fisier": "rotatii_77.cpp", "puncte": 77, "subtaskuri": [1, 2, 3, 4]},
+    {"nume": "s100", "fisier": "rotatii_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6]}
+  ],
+  "oficiala": "s100"
+}

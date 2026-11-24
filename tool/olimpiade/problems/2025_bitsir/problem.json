@@ -1,0 +1,24 @@
+{
+  "id": "3014", "an": 2025, "clasa": "X", "nr": 2, "titlu": "Bitsir", "fisier": "bitsir",
+  "timp": "0,1 s", "memorie": "256 MB", "autor": "Alexandru Dobleagă", "dificultate": "medie", "tl": 0.3,
+  "indiciu": "OR, XOR și AND lucrează pe fiecare bit separat, deci problema se rupe în 30 de probleme cu numere de 0 și 1. Pentru un bit: cei cu M_i = 1 sunt obligați 1, iar dintre ceilalți f alegi o submulțime de paritatea potrivită (2^(f−1) moduri). Răspunsul e produsul celor 30 de numere.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 9, "text": "$X = Y = M_1 = \\cdots = M_N = 0$"},
+    {"nr": 2, "puncte": 9, "text": "$X = 1$, $Y = M_1 = \\cdots = M_N = 0$"},
+    {"nr": 3, "puncte": 9, "text": "$N \\cdot X \\le 20$"},
+    {"nr": 4, "puncte": 18, "text": "$X = 0$"},
+    {"nr": 5, "puncte": 12, "text": "$N \\le 4$, $X \\le 63$"},
+    {"nr": 6, "puncte": 15, "text": "$N = 2$, $X \\le 2^{23} - 1$"},
+    {"nr": 7, "puncte": 12, "text": "$X, Y, M_i \\le 1$"},
+    {"nr": 8, "puncte": 16, "text": "fără restricții suplimentare"}
+  ],
+  "surse": [
+    {"nume": "s18", "fisier": "bitsir_18.cpp", "puncte": 18, "subtaskuri": [1, 2]},
+    {"nume": "s45", "fisier": "bitsir_45.cpp", "puncte": 45, "subtaskuri": [1, 2, 3, 4]},
+    {"nume": "s57", "fisier": "bitsir_57.cpp", "puncte": 57, "subtaskuri": [1, 2, 3, 4, 5]},
+    {"nume": "s72", "fisier": "bitsir_72.cpp", "puncte": 72, "subtaskuri": [1, 2, 3, 4, 5, 6]},
+    {"nume": "s84", "fisier": "bitsir_84.cpp", "puncte": 84, "subtaskuri": [1, 2, 3, 4, 5, 6, 7]},
+    {"nume": "s100", "fisier": "bitsir_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6, 7, 8]}
+  ],
+  "oficiala": "s100"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "3034", "an": 2023, "clasa": "XI-XII", "nr": 1, "titlu": "Parcare", "fisier": "parcare",
+  "timp": "0,25 s", "memorie": "256 MB", "autor": "Bogdan Sitaru", "dificultate": "ușoară", "tl": 0.5,
+  "checker": "parcare",
+  "indiciu": "Ține locurile libere într-un min-heap și mașinile parcate într-un heap după ora plecării. La sosirea unei mașini, scoate întâi toate mașinile plecate înainte (eliberându-le locurile), apoi dă-i orice loc liber, sau −1.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 24, "text": "$s_i + 1 = p_i$ (fiecare mașină stă exact o secundă)"},
+    {"nr": 2, "puncte": 26, "text": "toate mașinile vin înainte ca vreuna să plece"},
+    {"nr": 3, "puncte": 26, "text": "$N \\le 1\\,000$"},
+    {"nr": 4, "puncte": 24, "text": "fără restricții suplimentare"}
+  ],
+  "surse": [
+    {"nume": "s24", "fisier": "parcare_24.cpp", "puncte": 24, "subtaskuri": [1]},
+    {"nume": "s50", "fisier": "parcare_50.cpp", "puncte": 50, "subtaskuri": [1, 2]},
+    {"nume": "s76", "fisier": "parcare_76.cpp", "puncte": 76, "subtaskuri": [1, 2, 3]},
+    {"nume": "s100", "fisier": "parcare_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4]}
+  ],
+  "oficiala": "s100"
+}

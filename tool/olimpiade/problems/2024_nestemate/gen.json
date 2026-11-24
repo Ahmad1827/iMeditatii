@@ -1,0 +1,1141 @@
+{
+ "titlu": "Nestemate",
+ "titlu_doc": "Nestemate · OJI 2024 · rezolvare pe puncte",
+ "antet": "Nestemate · OJI 2024 · clasele XI–XII",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2024",
+ "subtitlu": "Clasele XI–XII · problema 2 · rezolvată pe puncte, linie cu linie",
+ "fisier": "nestemate",
+ "timp": "0,6 s",
+ "memorie": "64 MB",
+ "autor": "Mihaela Cismaru",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 11,
+   "text": "dacă există soluție, e o singură transformare, #mi(\"N \\\\le 10\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 13,
+   "text": "dacă există soluție, cel mult două transformări, #mi(\"N \\\\le 10\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 16,
+   "text": "dacă există soluție, cel mult trei transformări, #mi(\"N \\\\le 10\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 10,
+   "text": "#mi(\"N \\\\le 10\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 10,
+   "text": "#mi(\"N \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 6,
+   "puncte": 13,
+   "text": "fiecare valoare apare la cel mult 3 nestemate"
+  },
+  {
+   "nr": 7,
+   "puncte": 27,
+   "text": "fără restricții suplimentare"
+  }
+ ],
+ "surse": {
+  "s11": {
+   "nume": "s11",
+   "fisier": "nestemate_11.cpp",
+   "puncte": 11,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"nestemate.in\");\nofstream fout(\"nestemate.out\");\n\nint N, A, B;\nvector<int> X, Y, Z;\n\nbool comun(int a, int b) {\n    int u[3] = {X[a], Y[a], Z[a]}, v[3] = {X[b], Y[b], Z[b]};\n    for (int p = 0; p < 3; p++)\n        for (int q = 0; q < 3; q++)\n            if (u[p] == v[q]) return true;\n    return false;\n}\n\nint main() {\n    int T;\n    fin >> T;\n    for (int t = 0; t < T; t++) {\n        fin >> N >> A >> B;\n        X.resize(N + 1); Y.resize(N + 1); Z.resize(N + 1);\n        for (int i = 1; i <= N; i++) fin >> X[i] >> Y[i] >> Z[i];\n        fout << (comun(A, B) ? 1 : -1) << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Subtaskul 1: dacă se poate, se poate dintr-o transformare. Verificăm doar dacă $A$ și $B$ au o valoare comună.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"nestemate.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"nestemate.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int N, A, B;",
+       ""
+      ],
+      [
+       9,
+       "vector<int> X, Y, Z;",
+       ""
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "bool comun(int a, int b) {",
+       "Au cele două nestemate o valoare în comun (oricare cu oricare)?"
+      ],
+      [
+       12,
+       "    int u[3] = {X[a], Y[a], Z[a]}, v[3] = {X[b], Y[b], Z[b]};",
+       ""
+      ],
+      [
+       13,
+       "    for (int p = 0; p < 3; p++)",
+       ""
+      ],
+      [
+       14,
+       "        for (int q = 0; q < 3; q++)",
+       ""
+      ],
+      [
+       15,
+       "            if (u[p] == v[q]) return true;",
+       ""
+      ],
+      [
+       16,
+       "    return false;",
+       ""
+      ],
+      [
+       17,
+       "}",
+       ""
+      ],
+      [
+       18,
+       "",
+       ""
+      ],
+      [
+       19,
+       "int main() {",
+       ""
+      ],
+      [
+       20,
+       "    int T;",
+       ""
+      ],
+      [
+       21,
+       "    fin >> T;",
+       ""
+      ],
+      [
+       22,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       23,
+       "        fin >> N >> A >> B;",
+       ""
+      ],
+      [
+       24,
+       "        X.resize(N + 1); Y.resize(N + 1); Z.resize(N + 1);",
+       ""
+      ],
+      [
+       25,
+       "        for (int i = 1; i <= N; i++) fin >> X[i] >> Y[i] >> Z[i];",
+       ""
+      ],
+      [
+       26,
+       "        fout << (comun(A, B) ? 1 : -1) << '\\n';",
+       "O transformare dacă au o valoare comună; altfel subtaskul garantează că nu se poate deloc."
+      ],
+      [
+       27,
+       "    }",
+       ""
+      ],
+      [
+       28,
+       "    return 0;",
+       ""
+      ],
+      [
+       29,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 29,
+   "trecute": 3,
+   "oprita": "răspuns greșit pe 20 teste"
+  },
+  "s40": {
+   "nume": "s40",
+   "fisier": "nestemate_40.cpp",
+   "puncte": 40,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"nestemate.in\");\nofstream fout(\"nestemate.out\");\n\nint N, A, B;\nvector<int> X, Y, Z;\n\nbool comun(int a, int b) {\n    int u[3] = {X[a], Y[a], Z[a]}, v[3] = {X[b], Y[b], Z[b]};\n    for (int p = 0; p < 3; p++)\n        for (int q = 0; q < 3; q++)\n            if (u[p] == v[q]) return true;\n    return false;\n}\n\nint main() {\n    int T;\n    fin >> T;\n    for (int t = 0; t < T; t++) {\n        fin >> N >> A >> B;\n        X.resize(N + 1); Y.resize(N + 1); Z.resize(N + 1);\n        for (int i = 1; i <= N; i++) fin >> X[i] >> Y[i] >> Z[i];\n        int r = -1;\n        if (comun(A, B)) r = 1;\n        for (int i = 1; i <= N && r == -1; i++)\n            if (comun(A, i) && comun(i, B)) r = 2;\n        for (int i = 1; i <= N && r == -1; i++)\n            for (int j = 1; j <= N && r == -1; j++)\n                if (comun(A, i) && comun(i, j) && comun(j, B)) r = 3;\n        fout << r << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Subtaskurile 1–3: încercăm 1, 2 și 3 transformări, cu toate nestematele intermediare posibile ($N <= 10$).",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"nestemate.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"nestemate.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int N, A, B;",
+       ""
+      ],
+      [
+       9,
+       "vector<int> X, Y, Z;",
+       ""
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "bool comun(int a, int b) {",
+       "Au cele două nestemate o valoare în comun (oricare cu oricare)?"
+      ],
+      [
+       12,
+       "    int u[3] = {X[a], Y[a], Z[a]}, v[3] = {X[b], Y[b], Z[b]};",
+       ""
+      ],
+      [
+       13,
+       "    for (int p = 0; p < 3; p++)",
+       ""
+      ],
+      [
+       14,
+       "        for (int q = 0; q < 3; q++)",
+       ""
+      ],
+      [
+       15,
+       "            if (u[p] == v[q]) return true;",
+       ""
+      ],
+      [
+       16,
+       "    return false;",
+       ""
+      ],
+      [
+       17,
+       "}",
+       ""
+      ],
+      [
+       18,
+       "",
+       ""
+      ],
+      [
+       19,
+       "int main() {",
+       ""
+      ],
+      [
+       20,
+       "    int T;",
+       ""
+      ],
+      [
+       21,
+       "    fin >> T;",
+       ""
+      ],
+      [
+       22,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       23,
+       "        fin >> N >> A >> B;",
+       ""
+      ],
+      [
+       24,
+       "        X.resize(N + 1); Y.resize(N + 1); Z.resize(N + 1);",
+       ""
+      ],
+      [
+       25,
+       "        for (int i = 1; i <= N; i++) fin >> X[i] >> Y[i] >> Z[i];",
+       ""
+      ],
+      [
+       26,
+       "        int r = -1;",
+       ""
+      ],
+      [
+       27,
+       "        if (comun(A, B)) r = 1;",
+       "Direct."
+      ],
+      [
+       28,
+       "        for (int i = 1; i <= N && r == -1; i++)",
+       "Prin o nestemată intermediară."
+      ],
+      [
+       29,
+       "            if (comun(A, i) && comun(i, B)) r = 2;",
+       ""
+      ],
+      [
+       30,
+       "        for (int i = 1; i <= N && r == -1; i++)",
+       "Prin două intermediare, $A -> i -> j -> B$."
+      ],
+      [
+       31,
+       "            for (int j = 1; j <= N && r == -1; j++)",
+       ""
+      ],
+      [
+       32,
+       "                if (comun(A, i) && comun(i, j) && comun(j, B)) r = 3;",
+       ""
+      ],
+      [
+       33,
+       "        fout << r << '\\n';",
+       ""
+      ],
+      [
+       34,
+       "    }",
+       ""
+      ],
+      [
+       35,
+       "    return 0;",
+       ""
+      ],
+      [
+       36,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 36,
+   "trecute": 10,
+   "oprita": "timp depășit pe 8 teste, răspuns greșit pe 5 teste"
+  },
+  "s60": {
+   "nume": "s60",
+   "fisier": "nestemate_60.cpp",
+   "puncte": 60,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"nestemate.in\");\nofstream fout(\"nestemate.out\");\n\nint N, A, B;\nvector<int> X, Y, Z;\n\nbool comun(int a, int b) {\n    int u[3] = {X[a], Y[a], Z[a]}, v[3] = {X[b], Y[b], Z[b]};\n    for (int p = 0; p < 3; p++)\n        for (int q = 0; q < 3; q++)\n            if (u[p] == v[q]) return true;\n    return false;\n}\n\nint main() {\n    int T;\n    fin >> T;\n    for (int t = 0; t < T; t++) {\n        fin >> N >> A >> B;\n        X.resize(N + 1); Y.resize(N + 1); Z.resize(N + 1);\n        for (int i = 1; i <= N; i++) fin >> X[i] >> Y[i] >> Z[i];\n        vector<int> dist(N + 1, -1), coada = {A};\n        dist[A] = 0;\n        for (size_t k = 0; k < coada.size(); k++) {\n            int x = coada[k];\n            for (int y = 1; y <= N; y++)\n                if (dist[y] == -1 && comun(x, y)) { dist[y] = dist[x] + 1; coada.push_back(y); }\n        }\n        fout << dist[B] << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Parcurgere în lățime pe graful nestematelor, cu vecinii găsiți prin verificarea tuturor perechilor.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"nestemate.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"nestemate.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int N, A, B;",
+       ""
+      ],
+      [
+       9,
+       "vector<int> X, Y, Z;",
+       ""
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "bool comun(int a, int b) {",
+       "Au cele două nestemate o valoare în comun (oricare cu oricare)?"
+      ],
+      [
+       12,
+       "    int u[3] = {X[a], Y[a], Z[a]}, v[3] = {X[b], Y[b], Z[b]};",
+       ""
+      ],
+      [
+       13,
+       "    for (int p = 0; p < 3; p++)",
+       ""
+      ],
+      [
+       14,
+       "        for (int q = 0; q < 3; q++)",
+       ""
+      ],
+      [
+       15,
+       "            if (u[p] == v[q]) return true;",
+       ""
+      ],
+      [
+       16,
+       "    return false;",
+       ""
+      ],
+      [
+       17,
+       "}",
+       ""
+      ],
+      [
+       18,
+       "",
+       ""
+      ],
+      [
+       19,
+       "int main() {",
+       ""
+      ],
+      [
+       20,
+       "    int T;",
+       ""
+      ],
+      [
+       21,
+       "    fin >> T;",
+       ""
+      ],
+      [
+       22,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       23,
+       "        fin >> N >> A >> B;",
+       ""
+      ],
+      [
+       24,
+       "        X.resize(N + 1); Y.resize(N + 1); Z.resize(N + 1);",
+       ""
+      ],
+      [
+       25,
+       "        for (int i = 1; i <= N; i++) fin >> X[i] >> Y[i] >> Z[i];",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Graful: nestematele sunt noduri, iar două sunt legate dacă au o valoare comună. Numărul minim de transformări e distanța de la $A$ la $B$, găsită cu o parcurgere în lățime (BFS). Vecinii îi aflăm verificând toate perechile: $O(N^2)$.",
+     "randuri": [
+      [
+       26,
+       "        vector<int> dist(N + 1, -1), coada = {A};",
+       ""
+      ],
+      [
+       27,
+       "        dist[A] = 0;",
+       ""
+      ],
+      [
+       28,
+       "        for (size_t k = 0; k < coada.size(); k++) {",
+       ""
+      ],
+      [
+       29,
+       "            int x = coada[k];",
+       ""
+      ],
+      [
+       30,
+       "            for (int y = 1; y <= N; y++)",
+       ""
+      ],
+      [
+       31,
+       "                if (dist[y] == -1 && comun(x, y)) { dist[y] = dist[x] + 1; coada.push_back(y); }",
+       ""
+      ],
+      [
+       32,
+       "        }",
+       ""
+      ],
+      [
+       33,
+       "        fout << dist[B] << '\\n';",
+       "$-1$ dacă $B$ nu a fost atins."
+      ],
+      [
+       34,
+       "    }",
+       ""
+      ],
+      [
+       35,
+       "    return 0;",
+       ""
+      ],
+      [
+       36,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 36,
+   "trecute": 15,
+   "oprita": "timp depășit pe 8 teste"
+  },
+  "s73": {
+   "nume": "s73",
+   "fisier": "nestemate_73.cpp",
+   "puncte": 73,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"nestemate.in\");\nofstream fout(\"nestemate.out\");\n\nint N, A, B;\nvector<int> X, Y, Z;\n\nbool comun(int a, int b) {\n    int u[3] = {X[a], Y[a], Z[a]}, v[3] = {X[b], Y[b], Z[b]};\n    for (int p = 0; p < 3; p++)\n        for (int q = 0; q < 3; q++)\n            if (u[p] == v[q]) return true;\n    return false;\n}\n\nint main() {\n    int T;\n    fin >> T;\n    for (int t = 0; t < T; t++) {\n        fin >> N >> A >> B;\n        X.resize(N + 1); Y.resize(N + 1); Z.resize(N + 1);\n        for (int i = 1; i <= N; i++) fin >> X[i] >> Y[i] >> Z[i];\n        const int V = 500000;\n        vector<vector<int>> cu(V + 1);\n        for (int i = 1; i <= N; i++) {\n            int v[3] = {X[i], Y[i], Z[i]};\n            for (int p = 0; p < 3; p++)\n                if (cu[v[p]].empty() || cu[v[p]].back() != i) cu[v[p]].push_back(i);\n        }\n        vector<vector<int>> vec(N + 1);\n        for (int val = 1; val <= V; val++)\n            for (size_t a = 0; a < cu[val].size(); a++)\n                for (size_t b = a + 1; b < cu[val].size(); b++) {\n                    vec[cu[val][a]].push_back(cu[val][b]);\n                    vec[cu[val][b]].push_back(cu[val][a]);\n                }\n        vector<int> dist(N + 1, -1), coada = {A};\n        dist[A] = 0;\n        for (size_t k = 0; k < coada.size(); k++) {\n            int x = coada[k];\n            for (int y : vec[x])\n                if (dist[y] == -1) { dist[y] = dist[x] + 1; coada.push_back(y); }\n        }\n        fout << dist[B] << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Aceeași parcurgere, dar muchiile se construiesc din listele valorilor, nu din toate perechile.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"nestemate.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"nestemate.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int N, A, B;",
+       ""
+      ],
+      [
+       9,
+       "vector<int> X, Y, Z;",
+       ""
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "bool comun(int a, int b) {",
+       "Au cele două nestemate o valoare în comun (oricare cu oricare)?"
+      ],
+      [
+       12,
+       "    int u[3] = {X[a], Y[a], Z[a]}, v[3] = {X[b], Y[b], Z[b]};",
+       ""
+      ],
+      [
+       13,
+       "    for (int p = 0; p < 3; p++)",
+       ""
+      ],
+      [
+       14,
+       "        for (int q = 0; q < 3; q++)",
+       ""
+      ],
+      [
+       15,
+       "            if (u[p] == v[q]) return true;",
+       ""
+      ],
+      [
+       16,
+       "    return false;",
+       ""
+      ],
+      [
+       17,
+       "}",
+       ""
+      ],
+      [
+       18,
+       "",
+       ""
+      ],
+      [
+       19,
+       "int main() {",
+       ""
+      ],
+      [
+       20,
+       "    int T;",
+       ""
+      ],
+      [
+       21,
+       "    fin >> T;",
+       ""
+      ],
+      [
+       22,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       23,
+       "        fin >> N >> A >> B;",
+       ""
+      ],
+      [
+       24,
+       "        X.resize(N + 1); Y.resize(N + 1); Z.resize(N + 1);",
+       ""
+      ],
+      [
+       25,
+       "        for (int i = 1; i <= N; i++) fin >> X[i] >> Y[i] >> Z[i];",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Muchiile din valori: pentru fiecare valoare, lista nestematelor care o conțin; nestematele dintr-o listă sunt legate două câte două. Când o valoare apare la cel mult 3 nestemate, muchiile sunt puține.",
+     "randuri": [
+      [
+       26,
+       "        const int V = 500000;",
+       ""
+      ],
+      [
+       27,
+       "        vector<vector<int>> cu(V + 1);",
+       ""
+      ],
+      [
+       28,
+       "        for (int i = 1; i <= N; i++) {",
+       ""
+      ],
+      [
+       29,
+       "            int v[3] = {X[i], Y[i], Z[i]};",
+       ""
+      ],
+      [
+       30,
+       "            for (int p = 0; p < 3; p++)",
+       ""
+      ],
+      [
+       31,
+       "                if (cu[v[p]].empty() || cu[v[p]].back() != i) cu[v[p]].push_back(i);",
+       "Fără dubluri dacă o nestemată are aceeași valoare de mai multe ori."
+      ],
+      [
+       32,
+       "        }",
+       ""
+      ],
+      [
+       33,
+       "        vector<vector<int>> vec(N + 1);",
+       ""
+      ],
+      [
+       34,
+       "        for (int val = 1; val <= V; val++)",
+       ""
+      ],
+      [
+       35,
+       "            for (size_t a = 0; a < cu[val].size(); a++)",
+       ""
+      ],
+      [
+       36,
+       "                for (size_t b = a + 1; b < cu[val].size(); b++) {",
+       "Toate perechile din listă: $O(k^2)$ pentru $k$ nestemate."
+      ],
+      [
+       37,
+       "                    vec[cu[val][a]].push_back(cu[val][b]);",
+       ""
+      ],
+      [
+       38,
+       "                    vec[cu[val][b]].push_back(cu[val][a]);",
+       ""
+      ],
+      [
+       39,
+       "                }",
+       ""
+      ],
+      [
+       40,
+       "        vector<int> dist(N + 1, -1), coada = {A};",
+       ""
+      ],
+      [
+       41,
+       "        dist[A] = 0;",
+       ""
+      ],
+      [
+       42,
+       "        for (size_t k = 0; k < coada.size(); k++) {",
+       ""
+      ],
+      [
+       43,
+       "            int x = coada[k];",
+       ""
+      ],
+      [
+       44,
+       "            for (int y : vec[x])",
+       ""
+      ],
+      [
+       45,
+       "                if (dist[y] == -1) { dist[y] = dist[x] + 1; coada.push_back(y); }",
+       ""
+      ],
+      [
+       46,
+       "        }",
+       ""
+      ],
+      [
+       47,
+       "        fout << dist[B] << '\\n';",
+       ""
+      ],
+      [
+       48,
+       "    }",
+       ""
+      ],
+      [
+       49,
+       "    return 0;",
+       ""
+      ],
+      [
+       50,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 50,
+   "trecute": 22,
+   "oprita": "timp depășit pe 1 test"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "nestemate_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\nusing namespace std;\n\nconst int V = 500000;\nvector<int> cu[V + 1];\nbool folosita[V + 1];\n\nint main() {\n    FILE *in = fopen(\"nestemate.in\", \"r\"), *out = fopen(\"nestemate.out\", \"w\");\n    int T;\n    fscanf(in, \"%d\", &T);\n    for (int t = 0; t < T; t++) {\n        int N, A, B;\n        fscanf(in, \"%d %d %d\", &N, &A, &B);\n        vector<int> val(3 * (N + 1));\n        for (int i = 1; i <= N; i++)\n            for (int p = 0; p < 3; p++) {\n                fscanf(in, \"%d\", &val[3 * i + p]);\n                cu[val[3 * i + p]].push_back(i);\n            }\n        vector<int> dist(N + 1, -1), coada = {A};\n        dist[A] = 0;\n        for (size_t k = 0; k < coada.size() && dist[B] == -1; k++) {\n            int x = coada[k];\n            for (int p = 0; p < 3; p++) {\n                int v = val[3 * x + p];\n                if (folosita[v]) continue;\n                folosita[v] = true;\n                for (int y : cu[v])\n                    if (dist[y] == -1) { dist[y] = dist[x] + 1; coada.push_back(y); }\n            }\n        }\n        fprintf(out, \"%d\\n\", dist[B]);\n        for (int i = 1; i <= N; i++)\n            for (int p = 0; p < 3; p++) { cu[val[3 * i + p]].clear(); folosita[val[3 * i + p]] = false; }\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă: parcurgere în lățime fără să construim muchiile. O valoare comună cu multe nestemate ar da milioane de muchii. Dar toate nestematele care conțin valoarea $v$ se ating din prima nestemată care o conține, deci lista lui $v$ trebuie parcursă o singură dată.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "const int V = 500000;",
+       ""
+      ],
+      [
+       6,
+       "vector<int> cu[V + 1];",
+       "`cu[v]` = nestematele care conțin valoarea $v$."
+      ],
+      [
+       7,
+       "bool folosita[V + 1];",
+       "Lista valorii a fost deja parcursă?"
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int main() {",
+       ""
+      ],
+      [
+       10,
+       "    FILE *in = fopen(\"nestemate.in\", \"r\"), *out = fopen(\"nestemate.out\", \"w\");",
+       ""
+      ],
+      [
+       11,
+       "    int T;",
+       ""
+      ],
+      [
+       12,
+       "    fscanf(in, \"%d\", &T);",
+       ""
+      ],
+      [
+       13,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       14,
+       "        int N, A, B;",
+       ""
+      ],
+      [
+       15,
+       "        fscanf(in, \"%d %d %d\", &N, &A, &B);",
+       ""
+      ],
+      [
+       16,
+       "        vector<int> val(3 * (N + 1));",
+       "Cele trei valori ale nestematei $i$: `val[3i]`, `val[3i+1]`, `val[3i+2]`."
+      ],
+      [
+       17,
+       "        for (int i = 1; i <= N; i++)",
+       ""
+      ],
+      [
+       18,
+       "            for (int p = 0; p < 3; p++) {",
+       ""
+      ],
+      [
+       19,
+       "                fscanf(in, \"%d\", &val[3 * i + p]);",
+       ""
+      ],
+      [
+       20,
+       "                cu[val[3 * i + p]].push_back(i);",
+       ""
+      ],
+      [
+       21,
+       "            }",
+       ""
+      ],
+      [
+       22,
+       "        vector<int> dist(N + 1, -1), coada = {A};",
+       ""
+      ],
+      [
+       23,
+       "        dist[A] = 0;",
+       ""
+      ],
+      [
+       24,
+       "        for (size_t k = 0; k < coada.size() && dist[B] == -1; k++) {",
+       ""
+      ],
+      [
+       25,
+       "            int x = coada[k];",
+       ""
+      ],
+      [
+       26,
+       "            for (int p = 0; p < 3; p++) {",
+       ""
+      ],
+      [
+       27,
+       "                int v = val[3 * x + p];",
+       ""
+      ],
+      [
+       28,
+       "                if (folosita[v]) continue;",
+       "Lista lui $v$ a fost deja parcursă: toate nestematele ei au distanța aflată."
+      ],
+      [
+       29,
+       "                folosita[v] = true;",
+       ""
+      ],
+      [
+       30,
+       "                for (int y : cu[v])",
+       ""
+      ],
+      [
+       31,
+       "                    if (dist[y] == -1) { dist[y] = dist[x] + 1; coada.push_back(y); }",
+       "Un vecin nou, la o transformare de $x$."
+      ],
+      [
+       32,
+       "            }",
+       ""
+      ],
+      [
+       33,
+       "        }",
+       ""
+      ],
+      [
+       34,
+       "        fprintf(out, \"%d\\n\", dist[B]);",
+       ""
+      ],
+      [
+       35,
+       "        for (int i = 1; i <= N; i++)",
+       "Curățăm listele și marcajele pentru testul următor (doar valorile folosite, ca să nu trecem prin toate cele 500 000)."
+      ],
+      [
+       36,
+       "            for (int p = 0; p < 3; p++) { cu[val[3 * i + p]].clear(); folosita[val[3 * i + p]] = false; }",
+       ""
+      ],
+      [
+       37,
+       "    }",
+       ""
+      ],
+      [
+       38,
+       "    return 0;",
+       ""
+      ],
+      [
+       39,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 39,
+   "trecute": 23,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s11",
+  "s40",
+  "s60",
+  "s73",
+  "s100"
+ ],
+ "teste": 23,
+ "teste_app": 15,
+ "enunt": "Dominic este un alchimist renumit pentru experimentele sale cu pietre preţioase. De\\-a lungul carierei sale a reușit să strângă o colecție de #mi(\"N\") nestemate pe care le\\-a numerotat de la #mi(\"1\") la #mi(\"N\"). Conform studiilor sale, aspectul fiecărei nestemate este caracterizat prin trei întregi #mi(\"X\"), #mi(\"Y\") și #mi(\"Z\") reprezentând culoarea, claritatea şi strălucirea acesteia.\n\nDominic a descoperit o metodă secretă prin care poate face o nestemată din colecția sa să capete aspectul unei alte nestemate din colecţie. Metoda are însă o slăbiciune, reuşind dacă şi numai dacă cel puţin una din valorile primei nestemate este egală cu cel puţin una dintre valorile celeilalte nestemate, dar este irelevant dacă proprietatea pe care o reprezintă cele două valori coincide. De exemplu, nestemata #mi(\"(1, 3, 4)\") poate fi transformată în nestemata #mi(\"(3, 2, 2)\") deoarece ambele au una din proprietăţi egală cu #mi(\"3\").\n\nCurioasă să\\-i testeze abilităţile de alchimist, Regina a ales două pietre din colecţie numerotate cu #mi(\"A\") şi #mi(\"B\") şi i\\-a ordonat să facă piatra #mi(\"A\") să capete aspectul pietrei #mi(\"B\"). Dominic trebuie să îndeplinească sarcina aplicând transformări succesive asupra pietrei #mi(\"A\"), căreia îi va schimba proprietățile de fiecare dată. Deoarece regina pare un pic nerăbdătoare, el speră să reuşească folosind un număr cât mai mic de transformări. Dominic vă roagă pe voi să aflaţi dacă porunca reginei poate fi realizată, iar în caz afirmativ, care este numărul minim de transformări necesare în acest sens.\n\n#strong[Atenţie!] În cazul în care procesul este posibil, aspectele intermediare ale pietrei #mi(\"A\") până când ajunge să arate ca #mi(\"B\") vor corespunde altor pietre din colecţie.\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nSe dau numărul de teste #mi(\"T\") şi pentru fiecare test #mi(\"N\"), #mi(\"A\") şi #mi(\"B\") şi proprietăţilor celor #mi(\"N\") nestemate din colecţia lui Dominic. Se cere să se afle numărul minim de transformări necesare (dacă este posibil).\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nPrima linie a fişierului de intrare #raw(\"nestemate.in\") conţine #mi(\"T\"), numărul de teste. Pentru fiecare test regăsim pe prima linie numărul întreg #mi(\"N\"), pe a doua linie numerele întregi #mi(\"A\") şi #mi(\"B\"), iar pe următoarele #mi(\"N\") linii câte trei valori întregi #mi(\"X\"), #mi(\"Y\") și #mi(\"Z\") descriind nestematele.\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"nestemate.out\") trebuie să conțină #mi(\"T\") linii, câte una pentru fiecare test dat, conţinând numărul minim de transformări necesare sau #raw(\"\\u22121\") dacă procesul nu poate fi realizat.\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\leq T \\\\leq 5\");\n- #mi(\"2 \\\\leq N \\\\leq 100 \\\\ 000\");\n- #mi(\"1 \\\\leq A, B \\\\leq N\") și #mi(\"A \\\\neq B\");\n- #mi(\"1 \\\\leq X, Y, Z, \\\\leq 500 \\\\ 000\");\n- #mi(\"1 \\\\leq\") Suma valorilor #mi(\"N\") din toate cele #mi(\"T\") teste #mi(\"\\\\leq 300 \\\\ 000\");\n- Se garantează că este necesară cel puțin o transformare (pietrele #mi(\"A\") și #mi(\"B\") nu au același aspect).\n\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [11], [Se garantează că, dacă există soluție, se poate ajunge la rezultat prin exact o transformare și #mi(\"N \\\\leq 10\").], [2], [13], [Se garantează că, dacă există soluție, se poate ajunge la rezultat prin maxim două transformări și #mi(\"N \\\\leq 10\").], [3], [16], [Se garantează că, dacă există soluție, se poate ajunge la rezultat prin maxim trei transformări și #mi(\"N \\\\leq 10\").], [4], [10], [#mi(\"N \\\\leq 10\")], [5], [10], [#mi(\"N \\\\leq 1 \\\\ 000\")], [6], [13], [Se garantează că o valoare apare în configuraţia a maxim #mi(\"3\") nestemate distincte.], [7], [27], [Fără restricții suplimentare.])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplu])\n\n\n#fisier(\"nestemate.in\", \"2\\n4\\n1 2\\n2 1 1\\n5 3 6\\n4 3 5\\n3 2 7\\n4\\n1 3\\n2 1 1\\n2 2 2\\n4 3 5\\n2 2 7\")\n\n#fisier(\"nestemate.out\", \"2\\n-1\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPentru primul test se foloseşte nestemata #mi(\"4\") aşa cum este reprezentat în desenul de mai jos pentru a transforma piatra #mi(\"1\") în piatra #mi(\"2\").\n\nPentru al doilea test procesul de transformare nu poate fi realizat, deci se afişează #raw(\"\\u22121\").\n\n#align(center, image(\"/problems/2024_nestemate/nestemate_ex.png\", width: 45%))\n\nTransformarea #mi(\"(2, 1, 1) \\\\rightarrow (3, 2, 7)\") este validă deoarece #mi(\"2 \\\\in \\\\{2, 1, 1\\\\} \\\\cap \\\\{3, 2, 7\\\\}\").\nTransformarea #mi(\"(3, 2, 7) \\\\rightarrow (5, 3, 6)\") este validă deoarece #mi(\"3 \\\\in \\\\{3, 2, 7\\\\} \\\\cap \\\\{5, 3, 6\\\\}\").\n\n",
+ "per_subtask": {
+  "1": 3,
+  "2": 3,
+  "3": 3,
+  "4": 3,
+  "5": 3,
+  "6": 3,
+  "7": 5
+ }
+}

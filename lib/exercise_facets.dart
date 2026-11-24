@@ -47,7 +47,7 @@ class ExFacets {
       }
       return 'AcadNet';
     }
-    if (f.contains('olimpiad') || f.contains('(oji)') || c.contains('olimpiad')) return 'Olimpiadă';
+    if (f.contains('olimpiad') || f.contains('(oji)') || f.startsWith('oji') || c.contains('olimpiad')) return 'Olimpiadă';
     if (f.contains('antrenament')) return 'Antrenament';
     if (f.isNotEmpty) return 'Problemă clasică';
     return 'Exercițiu';
@@ -60,10 +60,11 @@ class ExFacets {
     'nationala': 'națională',
   };
 
-  /// The classes a contest problem is for ("9–10", "11–12"), when said.
+  /// The classes a contest problem is for ("9–10", "11–12", "IX"), when said.
   static String? classes(String sursa) {
     final m = RegExp(r'clasele\s+([0-9IVX]+\s*[–-]\s*[0-9IVX]+)').firstMatch(sursa);
-    return m?.group(1)?.replaceAll(' ', '').replaceAll('-', '–');
+    if (m != null) return m.group(1)!.replaceAll(' ', '').replaceAll('-', '–');
+    return RegExp(r'clasa a ([IVX]+)-a').firstMatch(sursa)?.group(1);
   }
 
   /// The order the kinds are offered in: the papers of the year first.

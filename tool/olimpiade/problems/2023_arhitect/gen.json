@@ -1,0 +1,305 @@
+{
+ "titlu": "Arhitect",
+ "titlu_doc": "Arhitect · OJI 2023 · rezolvare pe puncte",
+ "antet": "Arhitect · OJI 2023 · clasa a X-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2023",
+ "subtitlu": "Clasa a X-a · problema 1 · rezolvată pe puncte, linie cu linie",
+ "fisier": "arhitect",
+ "timp": "0,3 s",
+ "memorie": "32 MB",
+ "autor": "Paul Diac",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 40,
+   "text": "segmentele sunt paralele cu #mi(\"Ox\"), #mi(\"Oy\") sau cu bisectoarele"
+  },
+  {
+   "nr": 2,
+   "puncte": 60,
+   "text": "fără restricții suplimentare"
+  }
+ ],
+ "surse": {
+  "s40": {
+   "nume": "s40",
+   "fisier": "arhitect_40.cpp",
+   "puncte": 40,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <cstdio>\n\nint main() {\n    FILE *in = fopen(\"arhitect.in\", \"r\"), *out = fopen(\"arhitect.out\", \"w\");\n    int N;\n    fscanf(in, \"%d\", &N);\n    int axe = 0, diag = 0;\n    for (int i = 0; i < N; i++) {\n        long long x1, y1, x2, y2;\n        fscanf(in, \"%lld %lld %lld %lld\", &x1, &y1, &x2, &y2);\n        if (x1 == x2 || y1 == y2) axe++;\n        else diag++;\n    }\n    fprintf(out, \"%d\", axe > diag ? axe : diag);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Segmentele sunt doar orizontale, verticale sau la $45°$. O rotație aliniază fie toate orizontalele și verticalele (rotația 0), fie toate diagonalele (rotația de $45°$). Răspunsul e maximul dintre cele două grupe.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "",
+       ""
+      ],
+      [
+       3,
+       "int main() {",
+       ""
+      ],
+      [
+       4,
+       "    FILE *in = fopen(\"arhitect.in\", \"r\"), *out = fopen(\"arhitect.out\", \"w\");",
+       ""
+      ],
+      [
+       5,
+       "    int N;",
+       ""
+      ],
+      [
+       6,
+       "    fscanf(in, \"%d\", &N);",
+       ""
+      ],
+      [
+       7,
+       "    int axe = 0, diag = 0;",
+       ""
+      ],
+      [
+       8,
+       "    for (int i = 0; i < N; i++) {",
+       ""
+      ],
+      [
+       9,
+       "        long long x1, y1, x2, y2;",
+       ""
+      ],
+      [
+       10,
+       "        fscanf(in, \"%lld %lld %lld %lld\", &x1, &y1, &x2, &y2);",
+       ""
+      ],
+      [
+       11,
+       "        if (x1 == x2 || y1 == y2) axe++;",
+       "Deja aliniat."
+      ],
+      [
+       12,
+       "        else diag++;",
+       "Paralel cu o bisectoare."
+      ],
+      [
+       13,
+       "    }",
+       ""
+      ],
+      [
+       14,
+       "    fprintf(out, \"%d\", axe > diag ? axe : diag);",
+       ""
+      ],
+      [
+       15,
+       "    return 0;",
+       ""
+      ],
+      [
+       16,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 16,
+   "trecute": 7,
+   "oprita": "răspuns greșit pe 8 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "arhitect_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nlong long cmmdc(long long a, long long b) { while (b) { long long r = a % b; a = b; b = r; } return a; }\n\nint main() {\n    FILE *in = fopen(\"arhitect.in\", \"r\"), *out = fopen(\"arhitect.out\", \"w\");\n    int N;\n    fscanf(in, \"%d\", &N);\n    vector<pair<long long, long long>> d(N);\n    for (int i = 0; i < N; i++) {\n        long long x1, y1, x2, y2;\n        fscanf(in, \"%lld %lld %lld %lld\", &x1, &y1, &x2, &y2);\n        long long dx = x2 - x1, dy = y2 - y1;\n        while (!(dx > 0 && dy >= 0)) { long long t = dx; dx = -dy; dy = t; }\n        long long g = cmmdc(dx, dy);\n        d[i] = {dx / g, dy / g};\n    }\n    sort(d.begin(), d.end());\n    int best = 0;\n    for (int i = 0, j; i < N; i = j) {\n        for (j = i; j < N && d[j] == d[i]; j++);\n        best = max(best, j - i);\n    }\n    fprintf(out, \"%d\", best);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă. După o rotație, un segment e aliniat dacă direcția lui devine orizontală sau verticală. Două segmente pot fi aliniate de aceeași rotație $<=>$ direcțiile lor sunt paralele sau perpendiculare. Grupăm direcțiile după această relație și luăm grupul cel mai mare.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "long long cmmdc(long long a, long long b) { while (b) { long long r = a % b; a = b; b = r; } return a; }",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    FILE *in = fopen(\"arhitect.in\", \"r\"), *out = fopen(\"arhitect.out\", \"w\");",
+       ""
+      ],
+      [
+       10,
+       "    int N;",
+       ""
+      ],
+      [
+       11,
+       "    fscanf(in, \"%d\", &N);",
+       ""
+      ],
+      [
+       12,
+       "    vector<pair<long long, long long>> d(N);",
+       ""
+      ],
+      [
+       13,
+       "    for (int i = 0; i < N; i++) {",
+       ""
+      ],
+      [
+       14,
+       "        long long x1, y1, x2, y2;",
+       ""
+      ],
+      [
+       15,
+       "        fscanf(in, \"%lld %lld %lld %lld\", &x1, &y1, &x2, &y2);",
+       ""
+      ],
+      [
+       16,
+       "        long long dx = x2 - x1, dy = y2 - y1;",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Forma standard a direcției. O rotație cu $90°$ duce $(d x, d y)$ în $(-d y, d x)$, iar o direcție nu are sens, deci $(d x, d y)$ și $(-d x, -d y)$ sunt la fel. Rotim până când $d x > 0$ și $d y >= 0$ (exact o rotație din cele patru ajunge acolo), apoi împărțim la cmmdc.",
+     "randuri": [
+      [
+       17,
+       "        while (!(dx > 0 && dy >= 0)) { long long t = dx; dx = -dy; dy = t; }",
+       ""
+      ],
+      [
+       18,
+       "        long long g = cmmdc(dx, dy);",
+       ""
+      ],
+      [
+       19,
+       "        d[i] = {dx / g, dy / g};",
+       ""
+      ],
+      [
+       20,
+       "    }",
+       ""
+      ],
+      [
+       21,
+       "    sort(d.begin(), d.end());",
+       "Formele egale ajung alăturate."
+      ],
+      [
+       22,
+       "    int best = 0;",
+       ""
+      ],
+      [
+       23,
+       "    for (int i = 0, j; i < N; i = j) {",
+       ""
+      ],
+      [
+       24,
+       "        for (j = i; j < N && d[j] == d[i]; j++);",
+       ""
+      ],
+      [
+       25,
+       "        best = max(best, j - i);",
+       "Câte segmente au aceeași formă."
+      ],
+      [
+       26,
+       "    }",
+       ""
+      ],
+      [
+       27,
+       "    fprintf(out, \"%d\", best);",
+       ""
+      ],
+      [
+       28,
+       "    return 0;",
+       ""
+      ],
+      [
+       29,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 29,
+   "trecute": 15,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s40",
+  "s100"
+ ],
+ "teste": 15,
+ "teste_app": 7,
+ "enunt": "#align(center, image(\"/problems/2023_arhitect/arhitect.jpg\", width: 30%))\n\nConstrucția unei noi clădiri a fost finalizată! Frank, celebrul arhitect a  făcut o poză cu fațada. Nu este chiar mulțumit de poză deoarece a observat o înclinație a pozei relativ la orizontală. Asta se poate repara printr\\-o rotație, iar Frank se întreabă dacă procesul de îndreptare nu ar putea fi automatizat.\n\nCu acest scop, imaginea este transformată într\\-o mulțime de segmente din plan, detectate automat cu algoritmi speciali, ca în imaginea din dreapta. Segmentele care se obțin sunt identificate prin cele două extremități, puncte având coordonate numere naturale, în sistemul \\*xOy\\*: (#mi(\"x_1\"), #mi(\"y_1\")), (#mi(\"x_2\"), #mi(\"y_2\")). Un segment este numit \\*aliniat\\* cu axele dacă este orizontal (paralel cu axa \\*Ox\\*, deci #mi(\"y_1=y_2\")) sau vertical (paralel cu axa \\*Oy\\*, deci #mi(\"x_1=x_2\")).\nPrin rotația imaginii în ansamblu, o parte dintre segmente devin \\*aliniate\\* cu cele două axe.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nScrieți un program care pentru o mulțime de segmente determină numărul maxim de segmente care se pot \\*alinia\\*, prin rotirea cu un același unghi a tuturor segmentelor. Unghiul de rotație poate fi orice număr real.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFişierul de intrare #raw(\"arhitect.in\") conţine pe prima linie numărul de segmente #mi(\"N\") și pe următoarele #mi(\"N\") linii câte patru numere întregi separate prin câte un spațiu #mi(\"x_1\"), #mi(\"y_1\"), #mi(\"x_2\"), #mi(\"y_2\"), în această ordine, cu semnificația din enunț, coordonatele ce definesc extremitățile segmentelor.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"arhitect.out\") conține pe prima linie numărul maxim de segmente determinat.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\leq N \\\\leq 100 \\\\ 000\") și #mi(\"1 \\\\leq x_1, y_1, x_2, y_2 \\\\leq 1 \\\\ 000 \\\\ 000 \\\\ 000\");\n- Toate segmentele au lungime nenulă;\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [40], [segmentele sunt paralele cu \\*Ox\\*, \\*Oy\\* sau cu bisectoarele axelor], [2], [60], [fără restricții suplimentare])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"arhitect.in\", \"3\\n1 1 1 3\\n4 1 1 4\\n5 2 7 4\")\n\n#fisier(\"arhitect.out\", \"2\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nSegmentele inițiale sunt paralele cu axele sau bisectoarele. \nDacă rotim imaginea cu 45° de grade, al doilea segment devine vertical iar ultimul orizontal. Putem alinia maximum 2 segmente.\n\n#align(center, image(\"/problems/2023_arhitect/ex1_v2.jpg\", width: 45%))\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n#fisier(\"arhitect.in\", \"6\\n1 7 9 9\\n4 5 8 6\\n9 3 4 2\\n2 7 3 2\\n9 2 8 6\\n5 2 4 6\")\n\n#fisier(\"arhitect.out\", \"4\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPot fi aliniate maximum 4 segmente, și anume:\n#fisier(\"\", \"1 7 9 9\\n4 5 8 6\\n9 2 8 6\\n5 2 4 6\")\n",
+ "per_subtask": {
+  "1": 6,
+  "2": 9
+ }
+}

@@ -213,8 +213,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
       if (!mounted) return;
       setState(() {
         allExercises = List.of(fetched);
-        availableGrades = tempGrades.toList()
-          ..sort((a, b) => (int.tryParse(a) ?? 99).compareTo(int.tryParse(b) ?? 99));
+        availableGrades = tempGrades.toList()..sort(compareGrades);
 
         if (!availableGrades.contains(selectedGrade) && availableGrades.isNotEmpty) {
           selectedGrade = availableGrades.first;

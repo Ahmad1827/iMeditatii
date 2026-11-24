@@ -1,0 +1,1607 @@
+{
+ "titlu": "Knight",
+ "titlu_doc": "Knight · OJI 2026 · rezolvare pe puncte",
+ "antet": "Knight · OJI 2026 · clasele XI–XII",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2026",
+ "subtitlu": "Clasele XI–XII · problema 1 · rezolvată pe puncte, linie cu linie",
+ "fisier": "knight",
+ "timp": "1 s",
+ "memorie": "256 MB",
+ "autor": "Lucian-Andrei Badea",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 56,
+   "text": "#mi(\"C = 1\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 9,
+   "text": "#mi(\"C = 2\") și #mi(\"N \\\\le 100\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 6,
+   "text": "#mi(\"C = 2\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 5,
+   "text": "#mi(\"C = 3\") și #mi(\"N \\\\le 100\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 8,
+   "text": "#mi(\"C = 3\") și pentru fiecare pereche numărul de trasee este nenul"
+  },
+  {
+   "nr": 6,
+   "puncte": 6,
+   "text": "#mi(\"C = 3\") și pentru fiecare pereche #mi(\"p_b = 1\")"
+  },
+  {
+   "nr": 7,
+   "puncte": 10,
+   "text": "#mi(\"C = 3\")"
+  }
+ ],
+ "surse": {
+  "s56": {
+   "nume": "s56",
+   "fisier": "knight_56.cpp",
+   "puncte": 56,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"knight.in\");\nofstream fout(\"knight.out\");\n\nint fii[200005];\n\nint main() {\n    int C, N;\n    fin >> C >> N;\n    for (int i = 2; i <= N; i++) {\n        int p;\n        fin >> p;\n        fii[p]++;\n    }\n    if (C != 1) return 0;\n    int cate = 0;\n    for (int x = 1; x <= N; x++)\n        if (fii[x] == 1) cate++;\n    fout << cate;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1: numărăm fiii fiecărui nod din vectorul de părinți, apoi nodurile cu exact un fiu.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"knight.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"knight.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int fii[200005];",
+       "`fii[x]` = câți fii are nodul $x$."
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int main() {",
+       ""
+      ],
+      [
+       10,
+       "    int C, N;",
+       ""
+      ],
+      [
+       11,
+       "    fin >> C >> N;",
+       ""
+      ],
+      [
+       12,
+       "    for (int i = 2; i <= N; i++) {",
+       "Nodul 1 e rădăcina și nu are părinte; părinții încep de la nodul 2."
+      ],
+      [
+       13,
+       "        int p;",
+       ""
+      ],
+      [
+       14,
+       "        fin >> p;",
+       ""
+      ],
+      [
+       15,
+       "        fii[p]++;",
+       "$i$ e un fiu al lui $p$."
+      ],
+      [
+       16,
+       "    }",
+       ""
+      ],
+      [
+       17,
+       "    if (C != 1) return 0;",
+       "Doar cerința 1."
+      ],
+      [
+       18,
+       "    int cate = 0;",
+       ""
+      ],
+      [
+       19,
+       "    for (int x = 1; x <= N; x++)",
+       ""
+      ],
+      [
+       20,
+       "        if (fii[x] == 1) cate++;",
+       ""
+      ],
+      [
+       21,
+       "    fout << cate;",
+       ""
+      ],
+      [
+       22,
+       "    return 0;",
+       ""
+      ],
+      [
+       23,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 23,
+   "trecute": 11,
+   "oprita": "răspuns greșit pe 12 teste"
+  },
+  "s76": {
+   "nume": "s76",
+   "fisier": "knight_76.cpp",
+   "puncte": 76,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"knight.in\");\nofstream fout(\"knight.out\");\n\nconst long long MOD = 1000000007;\nint N;\nint p[200005], fii[200005], adanc[200005];\nint nr1[200005];\nint tin[200005], tout[200005];\nvector<int> copii[200005];\n\nvoid dfs() {\n    vector<pair<int, int>> st;\n    int timp = 0;\n    st.push_back({1, 0});\n    tin[1] = timp++;\n    while (!st.empty()) {\n        int x = st.back().first;\n        int &k = st.back().second;\n        if (k < (int)copii[x].size()) {\n            int y = copii[x][k++];\n            tin[y] = timp++;\n            st.push_back({y, 0});\n        } else {\n            tout[x] = timp++;\n            st.pop_back();\n        }\n    }\n}\n\nbool stramos(int x, int y) {\n    return tin[x] <= tin[y] && tout[y] <= tout[x];\n}\n\nbool accesibil(int a, int b) {\n    if (b == 1) return false;\n    if (adanc[b] >= adanc[a]) return false;\n    if (!stramos(p[b], a)) return false;\n    if (stramos(b, a)) return false;\n    int pp = p[p[a]];\n    return nr1[pp] - nr1[p[b]] == 0;\n}\n\nint main() {\n    int C;\n    fin >> C >> N;\n    for (int i = 2; i <= N; i++) {\n        fin >> p[i];\n        fii[p[i]]++;\n        copii[p[i]].push_back(i);\n    }\n    if (C == 1) {\n        int cate = 0;\n        for (int x = 1; x <= N; x++) if (fii[x] == 1) cate++;\n        fout << cate;\n        return 0;\n    }\n    nr1[1] = (fii[1] == 1);\n    for (int i = 2; i <= N; i++) {\n        adanc[i] = adanc[p[i]] + 1;\n        nr1[i] = nr1[p[i]] + (fii[i] == 1);\n    }\n    dfs();\n    int Q;\n    fin >> Q;\n    for (int q = 0; q < Q; q++) {\n        int a, b;\n        fin >> a >> b;\n        bool ok = accesibil(a, b);\n        if (C == 2) { fout << (ok ? 1 : 0) << '\\n'; continue; }\n        if (!ok) { fout << 0 << '\\n'; continue; }\n        long long r = 1;\n        for (int x = p[p[a]]; x != p[b]; x = p[x])\n            r = r * (fii[x] - 1) % MOD;\n        fout << r << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 2 pentru orice $N$, cu testele de strămoș făcute în $O(1)$. Pentru cerința 3, mergem pe lanț de la $a$ în sus și înmulțim. E corect, dar durează cât lungimea lanțului la fiecare întrebare.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"knight.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"knight.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       9,
+       "int N;",
+       ""
+      ],
+      [
+       10,
+       "int p[200005], fii[200005], adanc[200005];",
+       "Părintele, numărul de fii și adâncimea (rădăcina are adâncimea 0)."
+      ],
+      [
+       11,
+       "int nr1[200005];",
+       "Câte noduri cu exact un fiu sunt pe lanțul de la $x$ la rădăcină (inclusiv $x$)."
+      ],
+      [
+       12,
+       "int tin[200005], tout[200005];",
+       "Momentele de intrare și de ieșire din $x$ într-o parcurgere în adâncime."
+      ],
+      [
+       13,
+       "vector<int> copii[200005];",
+       ""
+      ],
+      [
+       14,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Parcurgerea în adâncime (DFS), cu o stivă proprie: un lanț de $200 thin 000$ de noduri ar umple stiva programului dacă am scrie-o recursiv.",
+     "randuri": [
+      [
+       15,
+       "void dfs() {",
+       ""
+      ],
+      [
+       16,
+       "    vector<pair<int, int>> st;",
+       "(nod, câți fii ai lui am vizitat deja)."
+      ],
+      [
+       17,
+       "    int timp = 0;",
+       ""
+      ],
+      [
+       18,
+       "    st.push_back({1, 0});",
+       ""
+      ],
+      [
+       19,
+       "    tin[1] = timp++;",
+       ""
+      ],
+      [
+       20,
+       "    while (!st.empty()) {",
+       ""
+      ],
+      [
+       21,
+       "        int x = st.back().first;",
+       ""
+      ],
+      [
+       22,
+       "        int &k = st.back().second;",
+       ""
+      ],
+      [
+       23,
+       "        if (k < (int)copii[x].size()) {",
+       "Mai are fii nevizitați: intrăm în următorul."
+      ],
+      [
+       24,
+       "            int y = copii[x][k++];",
+       ""
+      ],
+      [
+       25,
+       "            tin[y] = timp++;",
+       ""
+      ],
+      [
+       26,
+       "            st.push_back({y, 0});",
+       ""
+      ],
+      [
+       27,
+       "        } else {",
+       "Toți fiii au fost vizitați: ieșim din $x$."
+      ],
+      [
+       28,
+       "            tout[x] = timp++;",
+       ""
+      ],
+      [
+       29,
+       "            st.pop_back();",
+       ""
+      ],
+      [
+       30,
+       "        }",
+       ""
+      ],
+      [
+       31,
+       "    }",
+       ""
+      ],
+      [
+       32,
+       "}",
+       ""
+      ],
+      [
+       33,
+       "",
+       ""
+      ],
+      [
+       34,
+       "bool stramos(int x, int y) {",
+       "Este $x$ strămoș al lui $y$ (sau chiar $y$)?"
+      ],
+      [
+       35,
+       "    return tin[x] <= tin[y] && tout[y] <= tout[x];",
+       "Am intrat în $y$ după $x$ și am ieșit din $y$ înainte de $x$."
+      ],
+      [
+       36,
+       "}",
+       ""
+      ],
+      [
+       37,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Condițiile din ghid: $b$ nu e rădăcina, e mai sus decât $a$, părintele lui $b$ e strămoș al lui $a$, $b$ nu e strămoș al lui $a$, iar pe lanțul de la bunicul lui $a$ până sub părintele lui $b$ niciun nod nu are un singur fiu.",
+     "randuri": [
+      [
+       38,
+       "bool accesibil(int a, int b) {",
+       ""
+      ],
+      [
+       39,
+       "    if (b == 1) return false;",
+       "Rădăcina nu are părinte, deci nu se poate ajunge în ea."
+      ],
+      [
+       40,
+       "    if (adanc[b] >= adanc[a]) return false;",
+       "Fiecare mutare urcă un nivel: $b$ trebuie să fie mai sus."
+      ],
+      [
+       41,
+       "    if (!stramos(p[b], a)) return false;",
+       "Toate mutările coboară în fii ai strămoșilor lui $a$."
+      ],
+      [
+       42,
+       "    if (stramos(b, a)) return false;",
+       "Mutarea nu poate coborî înapoi în nodul din care a urcat."
+      ],
+      [
+       43,
+       "    int pp = p[p[a]];",
+       "Bunicul lui $a$: există, pentru că $\"adânc\"(a) >= \"adânc\"(b) + 1 >= 2$."
+      ],
+      [
+       44,
+       "    return nr1[pp] - nr1[p[b]] == 0;",
+       "Câte noduri cu un singur fiu sunt pe lanțul de la bunicul lui $a$ până sub $p_b$."
+      ],
+      [
+       45,
+       "}",
+       ""
+      ],
+      [
+       46,
+       "",
+       ""
+      ],
+      [
+       47,
+       "int main() {",
+       ""
+      ],
+      [
+       48,
+       "    int C;",
+       ""
+      ],
+      [
+       49,
+       "    fin >> C >> N;",
+       ""
+      ],
+      [
+       50,
+       "    for (int i = 2; i <= N; i++) {",
+       ""
+      ],
+      [
+       51,
+       "        fin >> p[i];",
+       ""
+      ],
+      [
+       52,
+       "        fii[p[i]]++;",
+       ""
+      ],
+      [
+       53,
+       "        copii[p[i]].push_back(i);",
+       ""
+      ],
+      [
+       54,
+       "    }",
+       ""
+      ],
+      [
+       55,
+       "    if (C == 1) {",
+       "Ca în sursa de 56 de puncte."
+      ],
+      [
+       56,
+       "        int cate = 0;",
+       ""
+      ],
+      [
+       57,
+       "        for (int x = 1; x <= N; x++) if (fii[x] == 1) cate++;",
+       ""
+      ],
+      [
+       58,
+       "        fout << cate;",
+       ""
+      ],
+      [
+       59,
+       "        return 0;",
+       ""
+      ],
+      [
+       60,
+       "    }",
+       ""
+      ],
+      [
+       61,
+       "    nr1[1] = (fii[1] == 1);",
+       ""
+      ],
+      [
+       62,
+       "    for (int i = 2; i <= N; i++) {",
+       "$p_i < i$, deci părintele e calculat înaintea fiului."
+      ],
+      [
+       63,
+       "        adanc[i] = adanc[p[i]] + 1;",
+       ""
+      ],
+      [
+       64,
+       "        nr1[i] = nr1[p[i]] + (fii[i] == 1);",
+       ""
+      ],
+      [
+       65,
+       "    }",
+       ""
+      ],
+      [
+       66,
+       "    dfs();",
+       ""
+      ],
+      [
+       67,
+       "    int Q;",
+       ""
+      ],
+      [
+       68,
+       "    fin >> Q;",
+       ""
+      ],
+      [
+       69,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       70,
+       "        int a, b;",
+       ""
+      ],
+      [
+       71,
+       "        fin >> a >> b;",
+       ""
+      ],
+      [
+       72,
+       "        bool ok = accesibil(a, b);",
+       ""
+      ],
+      [
+       73,
+       "        if (C == 2) { fout << (ok ? 1 : 0) << '\\n'; continue; }",
+       ""
+      ],
+      [
+       74,
+       "        if (!ok) { fout << 0 << '\\n'; continue; }",
+       ""
+      ],
+      [
+       75,
+       "        long long r = 1;",
+       ""
+      ],
+      [
+       76,
+       "        for (int x = p[p[a]]; x != p[b]; x = p[x])",
+       "De la bunicul lui $a$ în sus, până sub $p_b$."
+      ],
+      [
+       77,
+       "            r = r * (fii[x] - 1) % MOD;",
+       "La fiecare mutare intermediară alegem unul din ceilalți $\"fii\" - 1$ fii."
+      ],
+      [
+       78,
+       "        fout << r << '\\n';",
+       ""
+      ],
+      [
+       79,
+       "    }",
+       ""
+      ],
+      [
+       80,
+       "    return 0;",
+       ""
+      ],
+      [
+       81,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 81,
+   "trecute": 20,
+   "oprita": "timp depășit pe 3 teste"
+  },
+  "s82": {
+   "nume": "s82",
+   "fisier": "knight_82.cpp",
+   "puncte": 82,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"knight.in\");\nofstream fout(\"knight.out\");\n\nconst long long MOD = 1000000007;\nint N;\nint p[200005], fii[200005], adanc[200005];\nint nr1[200005];\nint tin[200005], tout[200005];\nlong long sus[200005];\nvector<int> copii[200005];\n\nvoid dfs() {\n    vector<pair<int, int>> st;\n    int timp = 0;\n    st.push_back({1, 0});\n    tin[1] = timp++;\n    while (!st.empty()) {\n        int x = st.back().first;\n        int &k = st.back().second;\n        if (k < (int)copii[x].size()) {\n            int y = copii[x][k++];\n            tin[y] = timp++;\n            st.push_back({y, 0});\n        } else {\n            tout[x] = timp++;\n            st.pop_back();\n        }\n    }\n}\n\nbool stramos(int x, int y) {\n    return tin[x] <= tin[y] && tout[y] <= tout[x];\n}\n\nbool accesibil(int a, int b) {\n    if (b == 1) return false;\n    if (adanc[b] >= adanc[a]) return false;\n    if (!stramos(p[b], a)) return false;\n    if (stramos(b, a)) return false;\n    int pp = p[p[a]];\n    return nr1[pp] - nr1[p[b]] == 0;\n}\n\nint main() {\n    int C;\n    fin >> C >> N;\n    for (int i = 2; i <= N; i++) {\n        fin >> p[i];\n        fii[p[i]]++;\n        copii[p[i]].push_back(i);\n    }\n    if (C == 1) {\n        int cate = 0;\n        for (int x = 1; x <= N; x++) if (fii[x] == 1) cate++;\n        fout << cate;\n        return 0;\n    }\n    nr1[1] = (fii[1] == 1);\n    for (int i = 2; i <= N; i++) {\n        adanc[i] = adanc[p[i]] + 1;\n        nr1[i] = nr1[p[i]] + (fii[i] == 1);\n        sus[i] = (p[i] == 1 ? 1 : sus[p[i]]) * (fii[i] - 1) % MOD;\n    }\n    dfs();\n    int Q;\n    fin >> Q;\n    for (int q = 0; q < Q; q++) {\n        int a, b;\n        fin >> a >> b;\n        bool ok = accesibil(a, b);\n        if (C == 2) { fout << (ok ? 1 : 0) << '\\n'; continue; }\n        if (!ok) { fout << 0 << '\\n'; continue; }\n        if (p[b] == 1) {\n            fout << (p[p[a]] == 1 ? 1 : sus[p[p[a]]]) << '\\n';\n            continue;\n        }\n        long long r = 1;\n        for (int x = p[p[a]]; x != p[b]; x = p[x])\n            r = r * (fii[x] - 1) % MOD;\n        fout << r << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Sursa de 76 de puncte, plus cazul $p_b = 1$ (subtaskul 6), rezolvat în $O(1)$ cu un produs pe drumul spre rădăcină, fără împărțiri.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"knight.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"knight.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       9,
+       "int N;",
+       ""
+      ],
+      [
+       10,
+       "int p[200005], fii[200005], adanc[200005];",
+       "Părintele, numărul de fii și adâncimea (rădăcina are adâncimea 0)."
+      ],
+      [
+       11,
+       "int nr1[200005];",
+       "Câte noduri cu exact un fiu sunt pe lanțul de la $x$ la rădăcină (inclusiv $x$)."
+      ],
+      [
+       12,
+       "int tin[200005], tout[200005];",
+       "Momentele de intrare și de ieșire din $x$ într-o parcurgere în adâncime."
+      ],
+      [
+       13,
+       "long long sus[200005];",
+       "Produsul valorilor $\"fii\" - 1$ pe lanțul de la $x$ în sus, fără rădăcină."
+      ],
+      [
+       14,
+       "vector<int> copii[200005];",
+       ""
+      ],
+      [
+       15,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Parcurgerea în adâncime (DFS), cu o stivă proprie: un lanț de $200 thin 000$ de noduri ar umple stiva programului dacă am scrie-o recursiv.",
+     "randuri": [
+      [
+       16,
+       "void dfs() {",
+       ""
+      ],
+      [
+       17,
+       "    vector<pair<int, int>> st;",
+       "(nod, câți fii ai lui am vizitat deja)."
+      ],
+      [
+       18,
+       "    int timp = 0;",
+       ""
+      ],
+      [
+       19,
+       "    st.push_back({1, 0});",
+       ""
+      ],
+      [
+       20,
+       "    tin[1] = timp++;",
+       ""
+      ],
+      [
+       21,
+       "    while (!st.empty()) {",
+       ""
+      ],
+      [
+       22,
+       "        int x = st.back().first;",
+       ""
+      ],
+      [
+       23,
+       "        int &k = st.back().second;",
+       ""
+      ],
+      [
+       24,
+       "        if (k < (int)copii[x].size()) {",
+       "Mai are fii nevizitați: intrăm în următorul."
+      ],
+      [
+       25,
+       "            int y = copii[x][k++];",
+       ""
+      ],
+      [
+       26,
+       "            tin[y] = timp++;",
+       ""
+      ],
+      [
+       27,
+       "            st.push_back({y, 0});",
+       ""
+      ],
+      [
+       28,
+       "        } else {",
+       "Toți fiii au fost vizitați: ieșim din $x$."
+      ],
+      [
+       29,
+       "            tout[x] = timp++;",
+       ""
+      ],
+      [
+       30,
+       "            st.pop_back();",
+       ""
+      ],
+      [
+       31,
+       "        }",
+       ""
+      ],
+      [
+       32,
+       "    }",
+       ""
+      ],
+      [
+       33,
+       "}",
+       ""
+      ],
+      [
+       34,
+       "",
+       ""
+      ],
+      [
+       35,
+       "bool stramos(int x, int y) {",
+       "Este $x$ strămoș al lui $y$ (sau chiar $y$)?"
+      ],
+      [
+       36,
+       "    return tin[x] <= tin[y] && tout[y] <= tout[x];",
+       "Am intrat în $y$ după $x$ și am ieșit din $y$ înainte de $x$."
+      ],
+      [
+       37,
+       "}",
+       ""
+      ],
+      [
+       38,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Condițiile din ghid: $b$ nu e rădăcina, e mai sus decât $a$, părintele lui $b$ e strămoș al lui $a$, $b$ nu e strămoș al lui $a$, iar pe lanțul de la bunicul lui $a$ până sub părintele lui $b$ niciun nod nu are un singur fiu.",
+     "randuri": [
+      [
+       39,
+       "bool accesibil(int a, int b) {",
+       ""
+      ],
+      [
+       40,
+       "    if (b == 1) return false;",
+       "Rădăcina nu are părinte, deci nu se poate ajunge în ea."
+      ],
+      [
+       41,
+       "    if (adanc[b] >= adanc[a]) return false;",
+       "Fiecare mutare urcă un nivel: $b$ trebuie să fie mai sus."
+      ],
+      [
+       42,
+       "    if (!stramos(p[b], a)) return false;",
+       "Toate mutările coboară în fii ai strămoșilor lui $a$."
+      ],
+      [
+       43,
+       "    if (stramos(b, a)) return false;",
+       "Mutarea nu poate coborî înapoi în nodul din care a urcat."
+      ],
+      [
+       44,
+       "    int pp = p[p[a]];",
+       "Bunicul lui $a$: există, pentru că $\"adânc\"(a) >= \"adânc\"(b) + 1 >= 2$."
+      ],
+      [
+       45,
+       "    return nr1[pp] - nr1[p[b]] == 0;",
+       "Câte noduri cu un singur fiu sunt pe lanțul de la bunicul lui $a$ până sub $p_b$."
+      ],
+      [
+       46,
+       "}",
+       ""
+      ],
+      [
+       47,
+       "",
+       ""
+      ],
+      [
+       48,
+       "int main() {",
+       ""
+      ],
+      [
+       49,
+       "    int C;",
+       ""
+      ],
+      [
+       50,
+       "    fin >> C >> N;",
+       ""
+      ],
+      [
+       51,
+       "    for (int i = 2; i <= N; i++) {",
+       ""
+      ],
+      [
+       52,
+       "        fin >> p[i];",
+       ""
+      ],
+      [
+       53,
+       "        fii[p[i]]++;",
+       ""
+      ],
+      [
+       54,
+       "        copii[p[i]].push_back(i);",
+       ""
+      ],
+      [
+       55,
+       "    }",
+       ""
+      ],
+      [
+       56,
+       "    if (C == 1) {",
+       "Ca în sursa de 56 de puncte."
+      ],
+      [
+       57,
+       "        int cate = 0;",
+       ""
+      ],
+      [
+       58,
+       "        for (int x = 1; x <= N; x++) if (fii[x] == 1) cate++;",
+       ""
+      ],
+      [
+       59,
+       "        fout << cate;",
+       ""
+      ],
+      [
+       60,
+       "        return 0;",
+       ""
+      ],
+      [
+       61,
+       "    }",
+       ""
+      ],
+      [
+       62,
+       "    nr1[1] = (fii[1] == 1);",
+       ""
+      ],
+      [
+       63,
+       "    for (int i = 2; i <= N; i++) {",
+       "$p_i < i$, deci părintele e calculat înaintea fiului."
+      ],
+      [
+       64,
+       "        adanc[i] = adanc[p[i]] + 1;",
+       ""
+      ],
+      [
+       65,
+       "        nr1[i] = nr1[p[i]] + (fii[i] == 1);",
+       ""
+      ],
+      [
+       66,
+       "        sus[i] = (p[i] == 1 ? 1 : sus[p[i]]) * (fii[i] - 1) % MOD;",
+       "Produsul părintelui (1 dacă părintele e rădăcina), înmulțit cu factorul lui $i$. Poate deveni 0, dar asta se întâmplă doar pe lanțurile pe care oricum nu se poate ajunge."
+      ],
+      [
+       67,
+       "    }",
+       ""
+      ],
+      [
+       68,
+       "    dfs();",
+       ""
+      ],
+      [
+       69,
+       "    int Q;",
+       ""
+      ],
+      [
+       70,
+       "    fin >> Q;",
+       ""
+      ],
+      [
+       71,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       72,
+       "        int a, b;",
+       ""
+      ],
+      [
+       73,
+       "        fin >> a >> b;",
+       ""
+      ],
+      [
+       74,
+       "        bool ok = accesibil(a, b);",
+       ""
+      ],
+      [
+       75,
+       "        if (C == 2) { fout << (ok ? 1 : 0) << '\\n'; continue; }",
+       ""
+      ],
+      [
+       76,
+       "        if (!ok) { fout << 0 << '\\n'; continue; }",
+       ""
+      ],
+      [
+       77,
+       "        if (p[b] == 1) {",
+       "Subtaskul 6: lanțul merge de la bunicul lui $a$ până la fiul rădăcinii…"
+      ],
+      [
+       78,
+       "            fout << (p[p[a]] == 1 ? 1 : sus[p[p[a]]]) << '\\n';",
+       "…deci e chiar `sus` al bunicului. Dacă bunicul e rădăcina, lanțul e gol și produsul e 1."
+      ],
+      [
+       79,
+       "            continue;",
+       ""
+      ],
+      [
+       80,
+       "        }",
+       ""
+      ],
+      [
+       81,
+       "        long long r = 1;",
+       ""
+      ],
+      [
+       82,
+       "        for (int x = p[p[a]]; x != p[b]; x = p[x])",
+       "De la bunicul lui $a$ în sus, până sub $p_b$."
+      ],
+      [
+       83,
+       "            r = r * (fii[x] - 1) % MOD;",
+       "La fiecare mutare intermediară alegem unul din ceilalți $\"fii\" - 1$ fii."
+      ],
+      [
+       84,
+       "        fout << r << '\\n';",
+       ""
+      ],
+      [
+       85,
+       "    }",
+       ""
+      ],
+      [
+       86,
+       "    return 0;",
+       ""
+      ],
+      [
+       87,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 87,
+   "trecute": 21,
+   "oprita": "timp depășit pe 2 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "knight_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"knight.in\");\nofstream fout(\"knight.out\");\n\nconst long long MOD = 1000000007;\nint N;\nint p[200005], fii[200005], adanc[200005];\nint nr1[200005];\nint tin[200005], tout[200005];\nlong long prod[200005];\nvector<int> copii[200005];\n\nvoid dfs() {\n    vector<pair<int, int>> st;\n    int timp = 0;\n    st.push_back({1, 0});\n    tin[1] = timp++;\n    while (!st.empty()) {\n        int x = st.back().first;\n        int &k = st.back().second;\n        if (k < (int)copii[x].size()) {\n            int y = copii[x][k++];\n            tin[y] = timp++;\n            st.push_back({y, 0});\n        } else {\n            tout[x] = timp++;\n            st.pop_back();\n        }\n    }\n}\n\nlong long putere(long long b, long long e) {\n    long long r = 1;\n    b %= MOD;\n    while (e > 0) {\n        if (e & 1) r = r * b % MOD;\n        b = b * b % MOD;\n        e >>= 1;\n    }\n    return r;\n}\n\nbool stramos(int x, int y) {\n    return tin[x] <= tin[y] && tout[y] <= tout[x];\n}\n\nbool accesibil(int a, int b) {\n    if (b == 1) return false;\n    if (adanc[b] >= adanc[a]) return false;\n    if (!stramos(p[b], a)) return false;\n    if (stramos(b, a)) return false;\n    int pp = p[p[a]];\n    return nr1[pp] - nr1[p[b]] == 0;\n}\n\nint main() {\n    int C;\n    fin >> C >> N;\n    for (int i = 2; i <= N; i++) {\n        fin >> p[i];\n        fii[p[i]]++;\n        copii[p[i]].push_back(i);\n    }\n    if (C == 1) {\n        int cate = 0;\n        for (int x = 1; x <= N; x++) if (fii[x] == 1) cate++;\n        fout << cate;\n        return 0;\n    }\n    nr1[1] = (fii[1] == 1);\n    prod[1] = (fii[1] >= 2) ? fii[1] - 1 : 1;\n    for (int i = 2; i <= N; i++) {\n        adanc[i] = adanc[p[i]] + 1;\n        nr1[i] = nr1[p[i]] + (fii[i] == 1);\n        prod[i] = prod[p[i]] * ((fii[i] >= 2) ? fii[i] - 1 : 1) % MOD;\n    }\n    dfs();\n    int Q;\n    fin >> Q;\n    for (int q = 0; q < Q; q++) {\n        int a, b;\n        fin >> a >> b;\n        bool ok = accesibil(a, b);\n        if (C == 2) { fout << (ok ? 1 : 0) << '\\n'; continue; }\n        if (!ok) { fout << 0 << '\\n'; continue; }\n        long long r = prod[p[p[a]]] * putere(prod[p[b]], MOD - 2) % MOD;\n        fout << r << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă: testele de strămoș ca în sursa de 76 de puncte, iar produsul pe lanț ca raport a două produse spre rădăcină, cu inversul modular.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"knight.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"knight.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       9,
+       "int N;",
+       ""
+      ],
+      [
+       10,
+       "int p[200005], fii[200005], adanc[200005];",
+       "Părintele, numărul de fii și adâncimea (rădăcina are adâncimea 0)."
+      ],
+      [
+       11,
+       "int nr1[200005];",
+       "Câte noduri cu exact un fiu sunt pe lanțul de la $x$ la rădăcină (inclusiv $x$)."
+      ],
+      [
+       12,
+       "int tin[200005], tout[200005];",
+       "Momentele de intrare și de ieșire din $x$ într-o parcurgere în adâncime."
+      ],
+      [
+       13,
+       "long long prod[200005];",
+       "Produsul valorilor $\"fii\" - 1$ pe lanțul de la $x$ la rădăcină, sărind nodurile cu un singur fiu."
+      ],
+      [
+       14,
+       "vector<int> copii[200005];",
+       ""
+      ],
+      [
+       15,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Parcurgerea în adâncime (DFS), cu o stivă proprie: un lanț de $200 thin 000$ de noduri ar umple stiva programului dacă am scrie-o recursiv.",
+     "randuri": [
+      [
+       16,
+       "void dfs() {",
+       ""
+      ],
+      [
+       17,
+       "    vector<pair<int, int>> st;",
+       "(nod, câți fii ai lui am vizitat deja)."
+      ],
+      [
+       18,
+       "    int timp = 0;",
+       ""
+      ],
+      [
+       19,
+       "    st.push_back({1, 0});",
+       ""
+      ],
+      [
+       20,
+       "    tin[1] = timp++;",
+       ""
+      ],
+      [
+       21,
+       "    while (!st.empty()) {",
+       ""
+      ],
+      [
+       22,
+       "        int x = st.back().first;",
+       ""
+      ],
+      [
+       23,
+       "        int &k = st.back().second;",
+       ""
+      ],
+      [
+       24,
+       "        if (k < (int)copii[x].size()) {",
+       "Mai are fii nevizitați: intrăm în următorul."
+      ],
+      [
+       25,
+       "            int y = copii[x][k++];",
+       ""
+      ],
+      [
+       26,
+       "            tin[y] = timp++;",
+       ""
+      ],
+      [
+       27,
+       "            st.push_back({y, 0});",
+       ""
+      ],
+      [
+       28,
+       "        } else {",
+       "Toți fiii au fost vizitați: ieșim din $x$."
+      ],
+      [
+       29,
+       "            tout[x] = timp++;",
+       ""
+      ],
+      [
+       30,
+       "            st.pop_back();",
+       ""
+      ],
+      [
+       31,
+       "        }",
+       ""
+      ],
+      [
+       32,
+       "    }",
+       ""
+      ],
+      [
+       33,
+       "}",
+       ""
+      ],
+      [
+       34,
+       "",
+       ""
+      ],
+      [
+       35,
+       "long long putere(long long b, long long e) {",
+       "$b^e mod (10^9 + 7)$, prin ridicare la putere rapidă."
+      ],
+      [
+       36,
+       "    long long r = 1;",
+       ""
+      ],
+      [
+       37,
+       "    b %= MOD;",
+       ""
+      ],
+      [
+       38,
+       "    while (e > 0) {",
+       ""
+      ],
+      [
+       39,
+       "        if (e & 1) r = r * b % MOD;",
+       ""
+      ],
+      [
+       40,
+       "        b = b * b % MOD;",
+       ""
+      ],
+      [
+       41,
+       "        e >>= 1;",
+       ""
+      ],
+      [
+       42,
+       "    }",
+       ""
+      ],
+      [
+       43,
+       "    return r;",
+       ""
+      ],
+      [
+       44,
+       "}",
+       ""
+      ],
+      [
+       45,
+       "",
+       ""
+      ],
+      [
+       46,
+       "bool stramos(int x, int y) {",
+       "Este $x$ strămoș al lui $y$ (sau chiar $y$)?"
+      ],
+      [
+       47,
+       "    return tin[x] <= tin[y] && tout[y] <= tout[x];",
+       "Am intrat în $y$ după $x$ și am ieșit din $y$ înainte de $x$."
+      ],
+      [
+       48,
+       "}",
+       ""
+      ],
+      [
+       49,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Condițiile din ghid: $b$ nu e rădăcina, e mai sus decât $a$, părintele lui $b$ e strămoș al lui $a$, $b$ nu e strămoș al lui $a$, iar pe lanțul de la bunicul lui $a$ până sub părintele lui $b$ niciun nod nu are un singur fiu.",
+     "randuri": [
+      [
+       50,
+       "bool accesibil(int a, int b) {",
+       ""
+      ],
+      [
+       51,
+       "    if (b == 1) return false;",
+       "Rădăcina nu are părinte, deci nu se poate ajunge în ea."
+      ],
+      [
+       52,
+       "    if (adanc[b] >= adanc[a]) return false;",
+       "Fiecare mutare urcă un nivel: $b$ trebuie să fie mai sus."
+      ],
+      [
+       53,
+       "    if (!stramos(p[b], a)) return false;",
+       "Toate mutările coboară în fii ai strămoșilor lui $a$."
+      ],
+      [
+       54,
+       "    if (stramos(b, a)) return false;",
+       "Mutarea nu poate coborî înapoi în nodul din care a urcat."
+      ],
+      [
+       55,
+       "    int pp = p[p[a]];",
+       "Bunicul lui $a$: există, pentru că $\"adânc\"(a) >= \"adânc\"(b) + 1 >= 2$."
+      ],
+      [
+       56,
+       "    return nr1[pp] - nr1[p[b]] == 0;",
+       "Câte noduri cu un singur fiu sunt pe lanțul de la bunicul lui $a$ până sub $p_b$."
+      ],
+      [
+       57,
+       "}",
+       ""
+      ],
+      [
+       58,
+       "",
+       ""
+      ],
+      [
+       59,
+       "int main() {",
+       ""
+      ],
+      [
+       60,
+       "    int C;",
+       ""
+      ],
+      [
+       61,
+       "    fin >> C >> N;",
+       ""
+      ],
+      [
+       62,
+       "    for (int i = 2; i <= N; i++) {",
+       ""
+      ],
+      [
+       63,
+       "        fin >> p[i];",
+       ""
+      ],
+      [
+       64,
+       "        fii[p[i]]++;",
+       ""
+      ],
+      [
+       65,
+       "        copii[p[i]].push_back(i);",
+       ""
+      ],
+      [
+       66,
+       "    }",
+       ""
+      ],
+      [
+       67,
+       "    if (C == 1) {",
+       "Ca în sursa de 56 de puncte."
+      ],
+      [
+       68,
+       "        int cate = 0;",
+       ""
+      ],
+      [
+       69,
+       "        for (int x = 1; x <= N; x++) if (fii[x] == 1) cate++;",
+       ""
+      ],
+      [
+       70,
+       "        fout << cate;",
+       ""
+      ],
+      [
+       71,
+       "        return 0;",
+       ""
+      ],
+      [
+       72,
+       "    }",
+       ""
+      ],
+      [
+       73,
+       "    nr1[1] = (fii[1] == 1);",
+       ""
+      ],
+      [
+       74,
+       "    prod[1] = (fii[1] >= 2) ? fii[1] - 1 : 1;",
+       "Un nod cu 0 sau 1 fii nu intră în produs (ar fi un factor 0 sau negativ)."
+      ],
+      [
+       75,
+       "    for (int i = 2; i <= N; i++) {",
+       "$p_i < i$, deci părintele e calculat înaintea fiului."
+      ],
+      [
+       76,
+       "        adanc[i] = adanc[p[i]] + 1;",
+       ""
+      ],
+      [
+       77,
+       "        nr1[i] = nr1[p[i]] + (fii[i] == 1);",
+       ""
+      ],
+      [
+       78,
+       "        prod[i] = prod[p[i]] * ((fii[i] >= 2) ? fii[i] - 1 : 1) % MOD;",
+       "Produsul părintelui, înmulțit cu factorul lui $i$ (dacă are cel puțin 2 fii)."
+      ],
+      [
+       79,
+       "    }",
+       ""
+      ],
+      [
+       80,
+       "    dfs();",
+       ""
+      ],
+      [
+       81,
+       "    int Q;",
+       ""
+      ],
+      [
+       82,
+       "    fin >> Q;",
+       ""
+      ],
+      [
+       83,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       84,
+       "        int a, b;",
+       ""
+      ],
+      [
+       85,
+       "        fin >> a >> b;",
+       ""
+      ],
+      [
+       86,
+       "        bool ok = accesibil(a, b);",
+       ""
+      ],
+      [
+       87,
+       "        if (C == 2) { fout << (ok ? 1 : 0) << '\\n'; continue; }",
+       ""
+      ],
+      [
+       88,
+       "        if (!ok) { fout << 0 << '\\n'; continue; }",
+       ""
+      ],
+      [
+       89,
+       "        long long r = prod[p[p[a]]] * putere(prod[p[b]], MOD - 2) % MOD;",
+       "Produsul de la bunicul lui $a$ la rădăcină, împărțit la cel de la $p_b$ la rădăcină: rămâne exact lanțul de la bunic până sub $p_b$."
+      ],
+      [
+       90,
+       "        fout << r << '\\n';",
+       ""
+      ],
+      [
+       91,
+       "    }",
+       ""
+      ],
+      [
+       92,
+       "    return 0;",
+       ""
+      ],
+      [
+       93,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 93,
+   "trecute": 23,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s56",
+  "s76",
+  "s82",
+  "s100"
+ ],
+ "teste": 23,
+ "teste_app": 19,
+ "enunt": "#align(center, image(\"/problems/2026_knight/knight.png\", width: 30%))\nSe dă un arbore cu #mi(\"N\") noduri numerotate de la #mi(\"1\") la #mi(\"N\"), înrădăcinat în nodul #mi(\"1\"). O \\*mutare de cal\\* dintr\\-un nod #mi(\"u\") către un nod #mi(\"v\") constă în parcurgerea unui traseu #mi(\"u \\\\to x \\\\to y \\\\to v\"), unde #mi(\"x\") este părintele lui #mi(\"u\"), #mi(\"y\") este părintele lui #mi(\"x\"), iar #mi(\"v\") este un fiu al lui #mi(\"y\") astfel încât #mi(\"v \\\\neq x\") (vezi imaginea din dreapta). Observăm cum mutarea se aseamănă unei mutări de cal pe tabla de șah.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nDate fiind #mi(\"N\") și părinții fiecărui nod #mi(\"p_2, \\\\ldots, p_N\") (nodul #mi(\"1\"), fiind rădăcina, nu are părinte), să se determine:\n\n+ Numărul de noduri cu exact un fiu.\n\nDate fiind, în plus, #mi(\"Q\") perechi de noduri, să se determine pentru fiecare pereche dată #mi(\"(a, b)\"):\n\n+ Dacă se poate ajunge din nodul #mi(\"a\") în nodul #mi(\"b\") făcând succesiv mutări de cal. În caz afirmativ, răspunsul va fi #mi(\"1\"), altfel #mi(\"0\").\n+ Numărul de trasee distincte ce pornesc din nodul #mi(\"a\") și ajung în nodul #mi(\"b\") făcând succesiv mutări de cal. Deoarece răspunsul poate fi destul de mare, se cere restul împărțirii acestuia la #mi(\"10^9 + 7\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nPrima linie va conține numărul cerinței #mi(\"C \\\\in \\\\{1, 2, 3\\\\}\"). A doua linie va conține numărul de noduri din arbore #mi(\"N\"). A treia linie va conține #mi(\"N - 1\") numere #mi(\"p_2, p_3, \\\\ldots, p_N\"), reprezentând părintele fiecărui nod din arbore (nodul #mi(\"1\"), fiind rădăcina, nu are părinte). Oricare două numere consecutive de pe această linie sunt separate prin câte un spațiu.\n\nDoar dacă #mi(\"C \\\\in \\\\{2, 3\\\\}\"), a patra linie va conține numărul de perechi #mi(\"Q\"), următoarele #mi(\"Q\") linii conținând numerele #mi(\"a\") și #mi(\"b\"), separate printr\\-un spațiu, corespunzătoare fiecărei perechi #mi(\"(a, b)\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nDacă #mi(\"C = 1\"), se va afișa pe o singură linie numărul de noduri cu exact un fiu. În schimb, dacă #mi(\"C \\\\in \\\\{2, 3\\\\}\"), se vor afișa #mi(\"Q\") linii, fiecare conținând răspunsul la cerința #mi(\"C\") corespunzător câte unei perechi #mi(\"(a, b)\") din cele #mi(\"Q\") date.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"C \\\\in \\\\{1, 2, 3\\\\}\")\n- #mi(\"1 \\\\leq N \\\\leq 200 \\\\ 000\")\n- #mi(\"1 \\\\leq p_i < i\") pentru #mi(\"2 \\\\leq i \\\\leq N\")\n- Dacă #mi(\"C \\\\in \\\\{2, 3\\\\}\"), atunci:\n  - #mi(\"1 \\\\leq Q \\\\leq 200 \\\\ 000\")\n  - #mi(\"1 \\\\leq a, b \\\\leq N\") și #mi(\"a \\\\neq b\"), pentru fiecare dintre cele #mi(\"Q\") perechi date.\n- Pentru #mi(\"C = 3\"), două trasee #mi(\"s_1 \\\\to s_2 \\\\to \\\\ldots \\\\to s_k\") și #mi(\"s'_1 \\\\to s'_2 \\\\to \\\\ldots \\\\to s'_\\\\ell\") se consideră diferite dacă #mi(\"k \\\\neq \\\\ell\") sau dacă există #mi(\"1 \\\\leq i \\\\leq k\") astfel încât #mi(\"s_i \\\\neq s'_i\").\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [56], [#mi(\"C = 1\")], [2], [9], [#mi(\"C = 2\") și #mi(\"N \\\\leq 100\")], [3], [6], [#mi(\"C = 2\")], [4], [5], [#mi(\"C = 3\") și #mi(\"N \\\\leq 100\")], [5], [8], [#mi(\"C = 3\") și pentru fiecare pereche dată numărul de trasee este nenul], [6], [6], [#mi(\"C = 3\") și pentru fiecare pereche dată #mi(\"p_b = 1\")], [7], [10], [#mi(\"C = 3\")])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"knight.in\", \"1\\n7\\n1 1 3 3 3 4\")\n\n#fisier(\"knight.out\", \"1\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nSingurul nod din arbore care are exact un fiu este nodul #mi(\"4\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n#fisier(\"knight.in\", \"2\\n7\\n1 1 3 3 3 4\\n3\\n7 2\\n7 4\\n6 2\")\n\n#fisier(\"knight.out\", \"1\\n0\\n1\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nCele trei exemple vizează același arbore cu #mi(\"N = 7\") noduri, schițat mai jos:\n\n#align(center, image(\"/problems/2026_knight/knight2.png\", width: 45%))\n\nSunt date #mi(\"Q = 3\") perechi de noduri #mi(\"(a, b)\"):\n+ #mi(\"a = 7\"), #mi(\"b = 2\"): Există două trasee ce pleacă din #mi(\"7\") și ajung în #mi(\"2\") prin mutări de cal:\n   - #mi(\"7 \\\\to 4 \\\\to 3 \\\\to 5 \\\\to 3 \\\\to 1 \\\\to 2\")\n   - #mi(\"7 \\\\to 4 \\\\to 3 \\\\to 6 \\\\to 3 \\\\to 1 \\\\to 2\")\n\n   Așadar, pentru #mi(\"C = 2\") răspunsul este #mi(\"1\"), iar pentru #mi(\"C = 3\") este #mi(\"2\").\n+ #mi(\"a = 7\"), #mi(\"b = 4\"): Nu există niciun traseu ce pleacă din nodul #mi(\"7\") și ajunge în nodul #mi(\"4\") prin mutări succesive de cal, de unde răspunsul pentru ambele cerințe este #mi(\"0\").\n+ #mi(\"a = 6\"), #mi(\"b = 2\"): Există un singur traseu ce pleacă din #mi(\"6\") și ajunge în #mi(\"2\") prin mutări de cal, anume: #mi(\"6 \\\\to 3 \\\\to 1 \\\\to 2\"). Prin urmare, răspunsul pentru ambele cerințe este #mi(\"1\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 3])\n\n\n#fisier(\"knight.in\", \"3\\n7\\n1 1 3 3 3 4\\n3\\n7 2\\n7 4\\n6 2\")\n\n#fisier(\"knight.out\", \"2\\n0\\n1\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nSingura diferență față de exemplul anterior este numărul cerinței de rezolvat (#mi(\"C = 3\") în loc de #mi(\"C = 2\")). Răspunsurile corespund numărului de trasee distincte: #mi(\"2\"), #mi(\"0\"), respectiv #mi(\"1\").\n",
+ "per_subtask": {
+  "1": 10,
+  "2": 2,
+  "3": 2,
+  "4": 2,
+  "5": 2,
+  "6": 2,
+  "7": 3
+ }
+}

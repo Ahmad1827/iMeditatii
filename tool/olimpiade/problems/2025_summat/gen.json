@@ -1,0 +1,1468 @@
+{
+ "titlu": "Summat",
+ "titlu_doc": "Summat · OJI 2025 · rezolvare pe puncte",
+ "antet": "Summat · OJI 2025 · clasa a IX-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2025",
+ "subtitlu": "Clasa a IX-a · problema 1 · rezolvată pe puncte, linie cu linie",
+ "fisier": "summat",
+ "timp": "0,4 s",
+ "memorie": "64 MB",
+ "autor": "Mihai Bunget",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 24,
+   "text": "#mi(\"1 \\\\le M, N \\\\le 20\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 14,
+   "text": "#mi(\"M = 1\"), #mi(\"1 \\\\le N \\\\le 100\\\\,000\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 19,
+   "text": "#mi(\"1 \\\\le M, N \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 11,
+   "text": "#mi(\"M = 1\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 15,
+   "text": "#mi(\"0 \\\\le l_2 - l_1 \\\\le 100\"), #mi(\"Q \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 6,
+   "puncte": 17,
+   "text": "fără alte restricții"
+  }
+ ],
+ "surse": {
+  "s24": {
+   "nume": "s24",
+   "fisier": "summat_24.cpp",
+   "puncte": 24,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"summat.in\");\nofstream fout(\"summat.out\");\n\nint A[25][25];\n\nint main() {\n    int M, N, Q;\n    fin >> M >> N >> Q;\n    int v = 1, ramase = 1, cate = 1;\n    for (int i = 1; i <= M; i++)\n        for (int j = 1; j <= N; j++) {\n            A[i][j] = v;\n            ramase--;\n            if (ramase == 0) {\n                v++;\n                cate *= 2;\n                ramase = cate;\n            }\n        }\n    for (int q = 0; q < Q; q++) {\n        int l1, c1, l2, c2;\n        fin >> l1 >> c1 >> l2 >> c2;\n        long long s = 0;\n        for (int i = l1; i <= l2; i++)\n            for (int j = c1; j <= c2; j++) s += A[i][j];\n        fout << s << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Construim matricea efectiv (e cel mult $20 times 20$) și adunăm fiecare submatrice element cu element.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"summat.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"summat.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int A[25][25];",
+       "Matricea, cu linii și coloane de la 1."
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int main() {",
+       ""
+      ],
+      [
+       10,
+       "    int M, N, Q;",
+       ""
+      ],
+      [
+       11,
+       "    fin >> M >> N >> Q;",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Generăm șirul $1, 2, 2, 3, 3, 3, 3, dots$: ținem valoarea curentă $v$ și câte apariții îi mai rămân. Când se termină, trecem la $v + 1$, care apare de două ori mai des.",
+     "randuri": [
+      [
+       12,
+       "    int v = 1, ramase = 1, cate = 1;",
+       "$v = 1$ apare o dată; `cate` = de câte ori apare valoarea curentă."
+      ],
+      [
+       13,
+       "    for (int i = 1; i <= M; i++)",
+       ""
+      ],
+      [
+       14,
+       "        for (int j = 1; j <= N; j++) {",
+       "Pe linii, de la stânga la dreapta, exact ca în enunț."
+      ],
+      [
+       15,
+       "            A[i][j] = v;",
+       ""
+      ],
+      [
+       16,
+       "            ramase--;",
+       ""
+      ],
+      [
+       17,
+       "            if (ramase == 0) {",
+       "S-a terminat secvența lui $v$."
+      ],
+      [
+       18,
+       "                v++;",
+       ""
+      ],
+      [
+       19,
+       "                cate *= 2;",
+       "Valoarea $v$ apare de $2^(v - 1)$ ori, dublu față de cea dinainte."
+      ],
+      [
+       20,
+       "                ramase = cate;",
+       ""
+      ],
+      [
+       21,
+       "            }",
+       ""
+      ],
+      [
+       22,
+       "        }",
+       ""
+      ],
+      [
+       23,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       24,
+       "        int l1, c1, l2, c2;",
+       ""
+      ],
+      [
+       25,
+       "        fin >> l1 >> c1 >> l2 >> c2;",
+       ""
+      ],
+      [
+       26,
+       "        long long s = 0;",
+       ""
+      ],
+      [
+       27,
+       "        for (int i = l1; i <= l2; i++)",
+       ""
+      ],
+      [
+       28,
+       "            for (int j = c1; j <= c2; j++) s += A[i][j];",
+       "Adunăm toată submatricea."
+      ],
+      [
+       29,
+       "        fout << s << '\\n';",
+       ""
+      ],
+      [
+       30,
+       "    }",
+       ""
+      ],
+      [
+       31,
+       "    return 0;",
+       ""
+      ],
+      [
+       32,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 32,
+   "trecute": 6,
+   "oprita": "eroare la rulare pe 18 teste"
+  },
+  "s38": {
+   "nume": "s38",
+   "fisier": "summat_38.cpp",
+   "puncte": 38,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"summat.in\");\nofstream fout(\"summat.out\");\n\nint A[25][25];\nlong long S[100005];\n\nint main() {\n    int M, N, Q;\n    fin >> M >> N >> Q;\n    if (M == 1) {\n        int v = 1, ramase = 1, cate = 1;\n        for (int j = 1; j <= N; j++) {\n            S[j] = S[j - 1] + v;\n            if (--ramase == 0) { v++; cate *= 2; ramase = cate; }\n        }\n        for (int q = 0; q < Q; q++) {\n            int l1, c1, l2, c2;\n            fin >> l1 >> c1 >> l2 >> c2;\n            fout << S[c2] - S[c1 - 1] << '\\n';\n        }\n        return 0;\n    }\n    int v = 1, ramase = 1, cate = 1;\n    for (int i = 1; i <= M; i++)\n        for (int j = 1; j <= N; j++) {\n            A[i][j] = v;\n            if (--ramase == 0) { v++; cate *= 2; ramase = cate; }\n        }\n    for (int q = 0; q < Q; q++) {\n        int l1, c1, l2, c2;\n        fin >> l1 >> c1 >> l2 >> c2;\n        long long s = 0;\n        for (int i = l1; i <= l2; i++)\n            for (int j = c1; j <= c2; j++) s += A[i][j];\n        fout << s << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Pe lângă forța brută: când matricea are o singură linie ($M = 1$), e un șir, iar suma pe un interval se ia din sume parțiale.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"summat.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"summat.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int A[25][25];",
+       ""
+      ],
+      [
+       8,
+       "long long S[100005];",
+       "`S[k]` = suma primilor $k$ termeni ai șirului."
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "int main() {",
+       ""
+      ],
+      [
+       11,
+       "    int M, N, Q;",
+       ""
+      ],
+      [
+       12,
+       "    fin >> M >> N >> Q;",
+       ""
+      ],
+      [
+       13,
+       "    if (M == 1) {",
+       ""
+      ],
+      [
+       14,
+       "        int v = 1, ramase = 1, cate = 1;",
+       "Același generator ca în sursa de 24 de puncte."
+      ],
+      [
+       15,
+       "        for (int j = 1; j <= N; j++) {",
+       ""
+      ],
+      [
+       16,
+       "            S[j] = S[j - 1] + v;",
+       "Suma parțială: cea dinainte plus termenul $j$."
+      ],
+      [
+       17,
+       "            if (--ramase == 0) { v++; cate *= 2; ramase = cate; }",
+       ""
+      ],
+      [
+       18,
+       "        }",
+       ""
+      ],
+      [
+       19,
+       "        for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       20,
+       "            int l1, c1, l2, c2;",
+       ""
+      ],
+      [
+       21,
+       "            fin >> l1 >> c1 >> l2 >> c2;",
+       ""
+      ],
+      [
+       22,
+       "            fout << S[c2] - S[c1 - 1] << '\\n';",
+       "Termenii $c_1..c_2$: suma până la $c_2$ minus suma până la $c_1 - 1$."
+      ],
+      [
+       23,
+       "        }",
+       ""
+      ],
+      [
+       24,
+       "        return 0;",
+       ""
+      ],
+      [
+       25,
+       "    }",
+       ""
+      ],
+      [
+       26,
+       "    int v = 1, ramase = 1, cate = 1;",
+       "Altfel, forța brută din sursa de 24 de puncte."
+      ],
+      [
+       27,
+       "    for (int i = 1; i <= M; i++)",
+       ""
+      ],
+      [
+       28,
+       "        for (int j = 1; j <= N; j++) {",
+       ""
+      ],
+      [
+       29,
+       "            A[i][j] = v;",
+       ""
+      ],
+      [
+       30,
+       "            if (--ramase == 0) { v++; cate *= 2; ramase = cate; }",
+       ""
+      ],
+      [
+       31,
+       "        }",
+       ""
+      ],
+      [
+       32,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       33,
+       "        int l1, c1, l2, c2;",
+       ""
+      ],
+      [
+       34,
+       "        fin >> l1 >> c1 >> l2 >> c2;",
+       ""
+      ],
+      [
+       35,
+       "        long long s = 0;",
+       ""
+      ],
+      [
+       36,
+       "        for (int i = l1; i <= l2; i++)",
+       ""
+      ],
+      [
+       37,
+       "            for (int j = c1; j <= c2; j++) s += A[i][j];",
+       ""
+      ],
+      [
+       38,
+       "        fout << s << '\\n';",
+       ""
+      ],
+      [
+       39,
+       "    }",
+       ""
+      ],
+      [
+       40,
+       "    return 0;",
+       ""
+      ],
+      [
+       41,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 41,
+   "trecute": 9,
+   "oprita": "eroare la rulare pe 15 teste"
+  },
+  "s57": {
+   "nume": "s57",
+   "fisier": "summat_57.cpp",
+   "puncte": 57,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"summat.in\");\nofstream fout(\"summat.out\");\n\nint main() {\n    long long M, N;\n    int Q;\n    fin >> M >> N >> Q;\n    if (M * N > 1000000) return 0;\n    vector<vector<long long>> S(M + 1, vector<long long>(N + 1, 0));\n    int v = 1;\n    long long ramase = 1, cate = 1;\n    for (int i = 1; i <= M; i++)\n        for (int j = 1; j <= N; j++) {\n            S[i][j] = v + S[i - 1][j] + S[i][j - 1] - S[i - 1][j - 1];\n            if (--ramase == 0) { v++; cate *= 2; ramase = cate; }\n        }\n    for (int q = 0; q < Q; q++) {\n        int l1, c1, l2, c2;\n        fin >> l1 >> c1 >> l2 >> c2;\n        fout << S[l2][c2] - S[l1 - 1][c2] - S[l2][c1 - 1] + S[l1 - 1][c1 - 1] << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Sume parțiale pe matrice: $S_(i,j)$ = suma dreptunghiului cu colțurile $(1, 1)$ și $(i, j)$. Orice submatrice se obține din patru astfel de sume. Merge pentru orice matrice care încape în memorie ($M dot N <= 10^6$), deci și pentru subtaskurile 1 și 2.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"summat.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"summat.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    long long M, N;",
+       ""
+      ],
+      [
+       10,
+       "    int Q;",
+       ""
+      ],
+      [
+       11,
+       "    fin >> M >> N >> Q;",
+       ""
+      ],
+      [
+       12,
+       "    if (M * N > 1000000) return 0;",
+       "Prea mare pentru această sursă."
+      ],
+      [
+       13,
+       "    vector<vector<long long>> S(M + 1, vector<long long>(N + 1, 0));",
+       "Linia 0 și coloana 0 rămân 0."
+      ],
+      [
+       14,
+       "    int v = 1;",
+       ""
+      ],
+      [
+       15,
+       "    long long ramase = 1, cate = 1;",
+       ""
+      ],
+      [
+       16,
+       "    for (int i = 1; i <= M; i++)",
+       ""
+      ],
+      [
+       17,
+       "        for (int j = 1; j <= N; j++) {",
+       ""
+      ],
+      [
+       18,
+       "            S[i][j] = v + S[i - 1][j] + S[i][j - 1] - S[i - 1][j - 1];",
+       "Elementul, plus dreptunghiul de deasupra, plus cel din stânga, minus colțul numărat de două ori."
+      ],
+      [
+       19,
+       "            if (--ramase == 0) { v++; cate *= 2; ramase = cate; }",
+       ""
+      ],
+      [
+       20,
+       "        }",
+       ""
+      ],
+      [
+       21,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       22,
+       "        int l1, c1, l2, c2;",
+       ""
+      ],
+      [
+       23,
+       "        fin >> l1 >> c1 >> l2 >> c2;",
+       ""
+      ],
+      [
+       24,
+       "        fout << S[l2][c2] - S[l1 - 1][c2] - S[l2][c1 - 1] + S[l1 - 1][c1 - 1] << '\\n';",
+       "Tot dreptunghiul până la $(l_2, c_2)$, minus partea de deasupra, minus partea din stânga, plus colțul scăzut de două ori."
+      ],
+      [
+       25,
+       "    }",
+       ""
+      ],
+      [
+       26,
+       "    return 0;",
+       ""
+      ],
+      [
+       27,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 27,
+   "trecute": 13,
+   "oprita": "răspuns greșit pe 11 teste"
+  },
+  "s68": {
+   "nume": "s68",
+   "fisier": "summat_68.cpp",
+   "puncte": 68,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"summat.in\");\nofstream fout(\"summat.out\");\n\nlong long Sum(long long k) {\n    long long s = 0, folositi = 0;\n    long long lung = 1;\n    for (long long v = 1; folositi < k; v++, lung *= 2) {\n        long long iau = (k - folositi < lung) ? k - folositi : lung;\n        s += iau * v;\n        folositi += iau;\n    }\n    return s;\n}\n\nint main() {\n    long long M, N;\n    int Q;\n    fin >> M >> N >> Q;\n    if (M == 1) {\n        for (int q = 0; q < Q; q++) {\n            long long l1, c1, l2, c2;\n            fin >> l1 >> c1 >> l2 >> c2;\n            fout << Sum(c2) - Sum(c1 - 1) << '\\n';\n        }\n        return 0;\n    }\n    if (M * N > 1000000) return 0;\n    vector<vector<long long>> S(M + 1, vector<long long>(N + 1, 0));\n    int v = 1;\n    long long ramase = 1, cate = 1;\n    for (int i = 1; i <= M; i++)\n        for (int j = 1; j <= N; j++) {\n            S[i][j] = v + S[i - 1][j] + S[i][j - 1] - S[i - 1][j - 1];\n            if (--ramase == 0) { v++; cate *= 2; ramase = cate; }\n        }\n    for (int q = 0; q < Q; q++) {\n        int l1, c1, l2, c2;\n        fin >> l1 >> c1 >> l2 >> c2;\n        fout << S[l2][c2] - S[l1 - 1][c2] - S[l2][c1 - 1] + S[l1 - 1][c1 - 1] << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Pentru $M = 1$ cu $N$ până la $10^8$ nu mai putem ține șirul. Dar suma primilor $k$ termeni are o formulă: valoarea $v$ ocupă pozițiile $2^(v-1), dots, 2^v - 1$, deci adunăm blocurile întregi și o bucată din ultimul.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"summat.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"summat.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "`Sum(k)` = $1 + 2 + 2 + 3 + dots$ (primii $k$ termeni). Blocul valorii $v$ are $2^(v-1)$ termeni, deci contribuie cu $v dot 2^(v-1)$.",
+     "randuri": [
+      [
+       8,
+       "long long Sum(long long k) {",
+       ""
+      ],
+      [
+       9,
+       "    long long s = 0, folositi = 0;",
+       "Suma și câți termeni am adunat deja."
+      ],
+      [
+       10,
+       "    long long lung = 1;",
+       "Lungimea blocului curent, $2^(v - 1)$."
+      ],
+      [
+       11,
+       "    for (long long v = 1; folositi < k; v++, lung *= 2) {",
+       ""
+      ],
+      [
+       12,
+       "        long long iau = (k - folositi < lung) ? k - folositi : lung;",
+       "Tot blocul, sau doar cât mai trebuie până la $k$."
+      ],
+      [
+       13,
+       "        s += iau * v;",
+       ""
+      ],
+      [
+       14,
+       "        folositi += iau;",
+       ""
+      ],
+      [
+       15,
+       "    }",
+       ""
+      ],
+      [
+       16,
+       "    return s;",
+       "Cel mult $approx 55$ de pași: $2^55 > 10^16 >= M N$."
+      ],
+      [
+       17,
+       "}",
+       ""
+      ],
+      [
+       18,
+       "",
+       ""
+      ],
+      [
+       19,
+       "int main() {",
+       ""
+      ],
+      [
+       20,
+       "    long long M, N;",
+       ""
+      ],
+      [
+       21,
+       "    int Q;",
+       ""
+      ],
+      [
+       22,
+       "    fin >> M >> N >> Q;",
+       ""
+      ],
+      [
+       23,
+       "    if (M == 1) {",
+       "Subtaskurile 2 și 4: o linie."
+      ],
+      [
+       24,
+       "        for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       25,
+       "            long long l1, c1, l2, c2;",
+       ""
+      ],
+      [
+       26,
+       "            fin >> l1 >> c1 >> l2 >> c2;",
+       ""
+      ],
+      [
+       27,
+       "            fout << Sum(c2) - Sum(c1 - 1) << '\\n';",
+       ""
+      ],
+      [
+       28,
+       "        }",
+       ""
+      ],
+      [
+       29,
+       "        return 0;",
+       ""
+      ],
+      [
+       30,
+       "    }",
+       ""
+      ],
+      [
+       31,
+       "    if (M * N > 1000000) return 0;",
+       ""
+      ],
+      [
+       32,
+       "    vector<vector<long long>> S(M + 1, vector<long long>(N + 1, 0));",
+       "Altfel, sumele parțiale pe matrice din sursa de 57 de puncte."
+      ],
+      [
+       33,
+       "    int v = 1;",
+       ""
+      ],
+      [
+       34,
+       "    long long ramase = 1, cate = 1;",
+       ""
+      ],
+      [
+       35,
+       "    for (int i = 1; i <= M; i++)",
+       ""
+      ],
+      [
+       36,
+       "        for (int j = 1; j <= N; j++) {",
+       ""
+      ],
+      [
+       37,
+       "            S[i][j] = v + S[i - 1][j] + S[i][j - 1] - S[i - 1][j - 1];",
+       ""
+      ],
+      [
+       38,
+       "            if (--ramase == 0) { v++; cate *= 2; ramase = cate; }",
+       ""
+      ],
+      [
+       39,
+       "        }",
+       ""
+      ],
+      [
+       40,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       41,
+       "        int l1, c1, l2, c2;",
+       ""
+      ],
+      [
+       42,
+       "        fin >> l1 >> c1 >> l2 >> c2;",
+       ""
+      ],
+      [
+       43,
+       "        fout << S[l2][c2] - S[l1 - 1][c2] - S[l2][c1 - 1] + S[l1 - 1][c1 - 1] << '\\n';",
+       ""
+      ],
+      [
+       44,
+       "    }",
+       ""
+      ],
+      [
+       45,
+       "    return 0;",
+       ""
+      ],
+      [
+       46,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 46,
+   "trecute": 16,
+   "oprita": "răspuns greșit pe 8 teste"
+  },
+  "s83": {
+   "nume": "s83",
+   "fisier": "summat_83.cpp",
+   "puncte": 83,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"summat.in\");\nofstream fout(\"summat.out\");\n\nlong long Sum(long long k) {\n    long long s = 0, folositi = 0;\n    long long lung = 1;\n    for (long long v = 1; folositi < k; v++, lung *= 2) {\n        long long iau = (k - folositi < lung) ? k - folositi : lung;\n        s += iau * v;\n        folositi += iau;\n    }\n    return s;\n}\n\nint main() {\n    long long M, N;\n    int Q;\n    fin >> M >> N >> Q;\n    if (M * N > 1000000) {\n        for (int q = 0; q < Q; q++) {\n            long long l1, c1, l2, c2;\n            fin >> l1 >> c1 >> l2 >> c2;\n            long long s = 0;\n            for (long long i = l1; i <= l2; i++)\n                s += Sum((i - 1) * N + c2) - Sum((i - 1) * N + c1 - 1);\n            fout << s << '\\n';\n        }\n        return 0;\n    }\n    vector<vector<long long>> S(M + 1, vector<long long>(N + 1, 0));\n    int v = 1;\n    long long ramase = 1, cate = 1;\n    for (int i = 1; i <= M; i++)\n        for (int j = 1; j <= N; j++) {\n            S[i][j] = v + S[i - 1][j] + S[i][j - 1] - S[i - 1][j - 1];\n            if (--ramase == 0) { v++; cate *= 2; ramase = cate; }\n        }\n    for (int q = 0; q < Q; q++) {\n        int l1, c1, l2, c2;\n        fin >> l1 >> c1 >> l2 >> c2;\n        fout << S[l2][c2] - S[l1 - 1][c2] - S[l2][c1 - 1] + S[l1 - 1][c1 - 1] << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cu `Sum(k)` din sursa de 68 de puncte, orice linie a matricei e o bucată din șir. Linia $i$ conține termenii $(i - 1) N + 1, dots, i N$, deci elementele ei din coloanele $c_1..c_2$ au suma $\"Sum\"((i-1)N + c_2) - \"Sum\"((i-1)N + c_1 - 1)$. Adunăm linie cu linie.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"summat.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"summat.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "long long Sum(long long k) {",
+       "Identică cu cea din sursa de 68 de puncte."
+      ],
+      [
+       9,
+       "    long long s = 0, folositi = 0;",
+       ""
+      ],
+      [
+       10,
+       "    long long lung = 1;",
+       ""
+      ],
+      [
+       11,
+       "    for (long long v = 1; folositi < k; v++, lung *= 2) {",
+       ""
+      ],
+      [
+       12,
+       "        long long iau = (k - folositi < lung) ? k - folositi : lung;",
+       ""
+      ],
+      [
+       13,
+       "        s += iau * v;",
+       ""
+      ],
+      [
+       14,
+       "        folositi += iau;",
+       ""
+      ],
+      [
+       15,
+       "    }",
+       ""
+      ],
+      [
+       16,
+       "    return s;",
+       ""
+      ],
+      [
+       17,
+       "}",
+       ""
+      ],
+      [
+       18,
+       "",
+       ""
+      ],
+      [
+       19,
+       "int main() {",
+       ""
+      ],
+      [
+       20,
+       "    long long M, N;",
+       ""
+      ],
+      [
+       21,
+       "    int Q;",
+       ""
+      ],
+      [
+       22,
+       "    fin >> M >> N >> Q;",
+       ""
+      ],
+      [
+       23,
+       "    if (M * N > 1000000) {",
+       "Matricea nu încape: lucrăm linie cu linie."
+      ],
+      [
+       24,
+       "        for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       25,
+       "            long long l1, c1, l2, c2;",
+       ""
+      ],
+      [
+       26,
+       "            fin >> l1 >> c1 >> l2 >> c2;",
+       ""
+      ],
+      [
+       27,
+       "            long long s = 0;",
+       ""
+      ],
+      [
+       28,
+       "            for (long long i = l1; i <= l2; i++)",
+       "Fiecare linie a submatricei: $l_2 - l_1 + 1$ pași, fiecare cu două apeluri `Sum` de câte $approx 55$ de pași."
+      ],
+      [
+       29,
+       "                s += Sum((i - 1) * N + c2) - Sum((i - 1) * N + c1 - 1);",
+       ""
+      ],
+      [
+       30,
+       "            fout << s << '\\n';",
+       ""
+      ],
+      [
+       31,
+       "        }",
+       ""
+      ],
+      [
+       32,
+       "        return 0;",
+       ""
+      ],
+      [
+       33,
+       "    }",
+       ""
+      ],
+      [
+       34,
+       "    vector<vector<long long>> S(M + 1, vector<long long>(N + 1, 0));",
+       "Matricea încape: sumele parțiale pe matrice din sursa de 57 de puncte."
+      ],
+      [
+       35,
+       "    int v = 1;",
+       ""
+      ],
+      [
+       36,
+       "    long long ramase = 1, cate = 1;",
+       ""
+      ],
+      [
+       37,
+       "    for (int i = 1; i <= M; i++)",
+       ""
+      ],
+      [
+       38,
+       "        for (int j = 1; j <= N; j++) {",
+       ""
+      ],
+      [
+       39,
+       "            S[i][j] = v + S[i - 1][j] + S[i][j - 1] - S[i - 1][j - 1];",
+       ""
+      ],
+      [
+       40,
+       "            if (--ramase == 0) { v++; cate *= 2; ramase = cate; }",
+       ""
+      ],
+      [
+       41,
+       "        }",
+       ""
+      ],
+      [
+       42,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       43,
+       "        int l1, c1, l2, c2;",
+       ""
+      ],
+      [
+       44,
+       "        fin >> l1 >> c1 >> l2 >> c2;",
+       ""
+      ],
+      [
+       45,
+       "        fout << S[l2][c2] - S[l1 - 1][c2] - S[l2][c1 - 1] + S[l1 - 1][c1 - 1] << '\\n';",
+       ""
+      ],
+      [
+       46,
+       "    }",
+       ""
+      ],
+      [
+       47,
+       "    return 0;",
+       ""
+      ],
+      [
+       48,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 48,
+   "trecute": 21,
+   "oprita": "timp depășit pe 3 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "summat_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cod": "#include <fstream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"summat.in\");\nofstream fout(\"summat.out\");\n\nlong long N;\n\nlong long Sum(long long k) {\n    long long s = 0, folositi = 0, lung = 1;\n    for (long long v = 1; folositi < k; v++, lung *= 2) {\n        long long iau = (k - folositi < lung) ? k - folositi : lung;\n        s += iau * v;\n        folositi += iau;\n    }\n    return s;\n}\n\nlong long valoare(long long p) {\n    long long v = 0;\n    while (p > 0) { p /= 2; v++; }\n    return v;\n}\n\nlong long linie(long long i, long long c1, long long c2) {\n    return Sum((i - 1) * N + c2) - Sum((i - 1) * N + c1 - 1);\n}\n\nint main() {\n    long long M;\n    int Q;\n    fin >> M >> N >> Q;\n    vector<long long> x;\n    for (long long start = 1; start <= M * N; start *= 2)\n        x.push_back((start - 1) / N + 1);\n    for (int q = 0; q < Q; q++) {\n        long long l1, c1, l2, c2;\n        fin >> l1 >> c1 >> l2 >> c2;\n        vector<long long> sp = {l1, l2};\n        for (long long r : x)\n            if (r >= l1 && r <= l2) sp.push_back(r);\n        sort(sp.begin(), sp.end());\n        sp.erase(unique(sp.begin(), sp.end()), sp.end());\n        long long s = 0;\n        for (size_t k = 0; k < sp.size(); k++) {\n            s += linie(sp[k], c1, c2);\n            if (k + 1 < sp.size() && sp[k + 1] > sp[k] + 1) {\n                long long cate = sp[k + 1] - sp[k] - 1;\n                long long v = valoare(sp[k] * N + 1);\n                s += cate * (c2 - c1 + 1) * v;\n            }\n        }\n        fout << s << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă. Valorile se schimbă rar: valoarea $v$ începe pe poziția $2^(v-1)$ a șirului, deci pe linia $x_v = (2^(v-1) - 1) / N + 1$. Sunt cel mult $approx 55$ de astfel de linii. Pe celelalte linii toate elementele sunt egale, deci o întreagă bandă de linii fără schimbări are suma (linii) $times$ (coloane) $times$ valoare.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"summat.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"summat.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "long long N;",
+       ""
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "long long Sum(long long k) {",
+       "Suma primilor $k$ termeni, ca în sursa de 68 de puncte."
+      ],
+      [
+       12,
+       "    long long s = 0, folositi = 0, lung = 1;",
+       ""
+      ],
+      [
+       13,
+       "    for (long long v = 1; folositi < k; v++, lung *= 2) {",
+       ""
+      ],
+      [
+       14,
+       "        long long iau = (k - folositi < lung) ? k - folositi : lung;",
+       ""
+      ],
+      [
+       15,
+       "        s += iau * v;",
+       ""
+      ],
+      [
+       16,
+       "        folositi += iau;",
+       ""
+      ],
+      [
+       17,
+       "    }",
+       ""
+      ],
+      [
+       18,
+       "    return s;",
+       ""
+      ],
+      [
+       19,
+       "}",
+       ""
+      ],
+      [
+       20,
+       "",
+       ""
+      ],
+      [
+       21,
+       "long long valoare(long long p) {",
+       "Termenul de pe poziția $p$: $v$ cu $2^(v-1) <= p < 2^v$, adică numărul de cifre binare ale lui $p$."
+      ],
+      [
+       22,
+       "    long long v = 0;",
+       ""
+      ],
+      [
+       23,
+       "    while (p > 0) { p /= 2; v++; }",
+       ""
+      ],
+      [
+       24,
+       "    return v;",
+       ""
+      ],
+      [
+       25,
+       "}",
+       ""
+      ],
+      [
+       26,
+       "",
+       ""
+      ],
+      [
+       27,
+       "long long linie(long long i, long long c1, long long c2) {",
+       "Suma elementelor de pe linia $i$, coloanele $c_1..c_2$."
+      ],
+      [
+       28,
+       "    return Sum((i - 1) * N + c2) - Sum((i - 1) * N + c1 - 1);",
+       ""
+      ],
+      [
+       29,
+       "}",
+       ""
+      ],
+      [
+       30,
+       "",
+       ""
+      ],
+      [
+       31,
+       "int main() {",
+       ""
+      ],
+      [
+       32,
+       "    long long M;",
+       ""
+      ],
+      [
+       33,
+       "    int Q;",
+       ""
+      ],
+      [
+       34,
+       "    fin >> M >> N >> Q;",
+       ""
+      ],
+      [
+       35,
+       "    vector<long long> x;",
+       "Liniile pe care începe o valoare nouă."
+      ],
+      [
+       36,
+       "    for (long long start = 1; start <= M * N; start *= 2)",
+       "Valoarea $v$ începe pe poziția $2^(v - 1)$: $1, 2, 4, 8, dots$"
+      ],
+      [
+       37,
+       "        x.push_back((start - 1) / N + 1);",
+       "Linia poziției `start`."
+      ],
+      [
+       38,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       39,
+       "        long long l1, c1, l2, c2;",
+       ""
+      ],
+      [
+       40,
+       "        fin >> l1 >> c1 >> l2 >> c2;",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Liniile „speciale” ale submatricei: $l_1$, $l_2$ și toate liniile $x_v$ dintre ele. Le calculăm cu `linie()`. Între două speciale consecutive $a < b$, liniile $a + 1, dots, b - 1$ nu conțin nicio schimbare, deci sunt pline cu aceeași valoare: cea cu care începe linia $a + 1$.",
+     "randuri": [
+      [
+       41,
+       "        vector<long long> sp = {l1, l2};",
+       ""
+      ],
+      [
+       42,
+       "        for (long long r : x)",
+       ""
+      ],
+      [
+       43,
+       "            if (r >= l1 && r <= l2) sp.push_back(r);",
+       ""
+      ],
+      [
+       44,
+       "        sort(sp.begin(), sp.end());",
+       ""
+      ],
+      [
+       45,
+       "        sp.erase(unique(sp.begin(), sp.end()), sp.end());",
+       "Fără dubluri (mai multe valori pot începe pe aceeași linie)."
+      ],
+      [
+       46,
+       "        long long s = 0;",
+       ""
+      ],
+      [
+       47,
+       "        for (size_t k = 0; k < sp.size(); k++) {",
+       ""
+      ],
+      [
+       48,
+       "            s += linie(sp[k], c1, c2);",
+       "Linia specială."
+      ],
+      [
+       49,
+       "            if (k + 1 < sp.size() && sp[k + 1] > sp[k] + 1) {",
+       "O bandă de linii între ea și următoarea specială."
+      ],
+      [
+       50,
+       "                long long cate = sp[k + 1] - sp[k] - 1;",
+       "Câte linii are banda."
+      ],
+      [
+       51,
+       "                long long v = valoare(sp[k] * N + 1);",
+       "Primul element al liniei $\"sp\"_k + 1$; toată banda are această valoare."
+      ],
+      [
+       52,
+       "                s += cate * (c2 - c1 + 1) * v;",
+       ""
+      ],
+      [
+       53,
+       "            }",
+       ""
+      ],
+      [
+       54,
+       "        }",
+       ""
+      ],
+      [
+       55,
+       "        fout << s << '\\n';",
+       ""
+      ],
+      [
+       56,
+       "    }",
+       ""
+      ],
+      [
+       57,
+       "    return 0;",
+       ""
+      ],
+      [
+       58,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 58,
+   "trecute": 24,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s24",
+  "s38",
+  "s57",
+  "s68",
+  "s83",
+  "s100"
+ ],
+ "teste": 24,
+ "teste_app": 21,
+ "enunt": "Se consideră şirul crescător #mi(\"1,2,2,3,3,3,3,4,4,4,4,4,4,4,4,...\"), în care fiecare număr natural nenul #mi(\"i\") apare de #mi(\"2^{i-1}\") ori.  Elementele unui matrice #mi(\"A\") cu #mi(\"M\") linii şi #mi(\"N\") coloane au valori astfel încât, parcurgând matricea de sus în jos, pe linii, și de la stânga la dreapta pe fiecare linie, se obțin primii #mi(\"M\\\\cdot N\") termeni ai șirului precizat.\n\nDe exemplu, dacă #mi(\"M=5\") şi #mi(\"N=8\"), matricea este:\n\n#mi(\"\")\nA\\=\n \\\\begin{pmatrix}\n    1 &  2 &  2 &  3 &  3 &  3 & 3 & 4\\\\\\\\ \n    4 &  4 &  4 &  4 &  4 &  4 & 4 & 5\\\\\\\\\n    5 &  5 &  5 &  5 &  5 &  5 & 5 & 5\\\\\\\\\n    5 &  5 &  5 &  5 &  5 &  5 & 5 & 6\\\\\\\\\n    6 &  6 &  6 &  6 &  6 &  6 & 6 & 6\n \\\\end{pmatrix}\n#mi(\"\")\n\nO submatrice a lui #mi(\"A\") este definită de patru valori, #mi(\"l_{1}, c_{1}, l_{2}, c_{2},\\\\ (l_{1}\\\\leq l_{2},\\\\ c_{1}\\\\leq c_{2})\") şi este formată din elementele #mi(\"A_{i,j}\") cu proprietatea că #mi(\"l_{1}\\\\leq i\\\\leq l_{2}\") şi #mi(\"c_{1}\\\\leq j\\\\leq c_{2}\").\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nDeterminaţi suma elementelor pentru fiecare dintre #mi(\"Q\") submatrice date ale lui #mi(\"A\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFişierul de intrare #raw(\"summat.in\") conţine pe prima linie numerele naturale nenule   #mi(\"M, N, Q\") cu semnificaţia din enunţ, iar pe următoarele Q linii câte patru numere naturale #mi(\"l_{1}\\\\ c_{1}\\\\ l_{2}\\\\ c_{2}\") care definesc câte o submatrice a lui #mi(\"A\"). Numerele aflate pe aceeaşi linie a fişierului sunt separate prin câte un spaţiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFişierul de ieşire #raw(\"summat.out\") conţine pe Q linii sumele determinate pentru cele Q submatrice, câte un singur număr pe linie, în ordinea în care submatricele sunt definite în fişierul de intrare.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\leq M,N \\\\leq 100 \\\\ 000 \\\\ 000\");\n- #mi(\"1 \\\\leq Q \\\\leq 100 \\\\ 000\");\n- #mi(\"1 \\\\leq l_{1} \\\\leq l_{2} \\\\leq M\");\n- #mi(\"1 \\\\leq c_{1} \\\\leq c_{2} \\\\leq N\").\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [24], [#mi(\"1 \\\\leq M,N \\\\leq 20\")], [2], [14], [#mi(\"M = 1,\\\\ 1 \\\\leq N \\\\leq 100 \\\\ 000\")], [3], [19], [#mi(\"1 \\\\leq M,N \\\\leq 1 \\\\ 000\")], [4], [11], [#mi(\"M=1\")], [5], [15], [#mi(\"0 \\\\leq l_{2}-l_{1} \\\\leq 100,\\\\ Q\\\\leq 1 \\\\ 000\")], [6], [17], [Fără alte restricţii])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplu])\n\n\n#fisier(\"summat.in\", \"5 8 3\\n1 1 2 4\\n2 3 5 7\\n1 4 3 8\")\n\n#fisier(\"summat.out\", \"24\\n100\\n62\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nMatricea generată este cea din enunţ. Submatricele corespunzătoare celor trei cerinţe sunt date mai jos.\n\n#mi(\"\")\n \\\\begin{pmatrix}\n    1 &  2 &  2 &  3 \\\\\\\\ \n    4 &  4 &  4 &  4 \n \\\\end{pmatrix}\n#mi(\"\")\n\n#mi(\"\")\n \\\\begin{pmatrix}\n    4 &  4 &  4 &  4 & 4 \\\\\\\\\n    5 &  5 &  5 &  5 & 5 \\\\\\\\\n    5 &  5 &  5 &  5 & 5 \\\\\\\\\n    6 &  6 &  6 &  6 & 6 \n \\\\end{pmatrix}\n#mi(\"\")\n\n#mi(\"\")\n \\\\begin{pmatrix}\n    3 &  3 &  3 & 3 & 4\\\\\\\\ \n    4 &  4 &  4 & 4 & 5\\\\\\\\\n    5 &  5 &  5 & 5 & 5\n \\\\end{pmatrix}\n#mi(\"\")\n",
+ "per_subtask": {
+  "1": 6,
+  "2": 3,
+  "3": 4,
+  "4": 3,
+  "5": 4,
+  "6": 4
+ }
+}

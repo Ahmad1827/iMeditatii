@@ -1,0 +1,380 @@
+{
+ "titlu": "Cufere",
+ "titlu_doc": "Cufere · OJI 2023 · rezolvare pe puncte",
+ "antet": "Cufere · OJI 2023 · clasa a IX-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2023",
+ "subtitlu": "Clasa a IX-a · problema 1 · rezolvată pe puncte, linie cu linie",
+ "fisier": "cufere",
+ "timp": "0,3 s",
+ "memorie": "2 MB",
+ "autor": "Liliana Șchiopu",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 40,
+   "text": "#mi(\"c = 1\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 60,
+   "text": "#mi(\"c = 2\")"
+  }
+ ],
+ "surse": {
+  "s40": {
+   "nume": "s40",
+   "fisier": "cufere_40.cpp",
+   "puncte": 40,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <cstdio>\n\nlong long tot[100];\n\nint main() {\n    FILE *in = fopen(\"cufere.in\", \"r\"), *out = fopen(\"cufere.out\", \"w\");\n    int c, n;\n    fscanf(in, \"%d %d\", &c, &n);\n    for (int k = 0; k < 27 * n; k++) {\n        int x;\n        fscanf(in, \"%d\", &x);\n        if (x == 0) continue;\n        tot[x % 100] += x / 100;\n    }\n    if (c == 1) {\n        for (int e = 10; e <= 99; e++)\n            if (tot[e] > 0) fprintf(out, \"%d %lld\\n\", e, tot[e]);\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Doar cerința 1. Cu doar 2 MB de memorie, nu păstrăm cuferele: citim compartimentele unul câte unul și adunăm într-un vector de frecvență câte obiecte are fiecare etichetă.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "",
+       ""
+      ],
+      [
+       3,
+       "long long tot[100];",
+       "`tot[e]` = câte obiecte au eticheta $e$ ($10 <= e <= 99$)."
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "int main() {",
+       ""
+      ],
+      [
+       6,
+       "    FILE *in = fopen(\"cufere.in\", \"r\"), *out = fopen(\"cufere.out\", \"w\");",
+       ""
+      ],
+      [
+       7,
+       "    int c, n;",
+       ""
+      ],
+      [
+       8,
+       "    fscanf(in, \"%d %d\", &c, &n);",
+       ""
+      ],
+      [
+       9,
+       "    for (int k = 0; k < 27 * n; k++) {",
+       "Toate compartimentele, în ordine."
+      ],
+      [
+       10,
+       "        int x;",
+       ""
+      ],
+      [
+       11,
+       "        fscanf(in, \"%d\", &x);",
+       ""
+      ],
+      [
+       12,
+       "        if (x == 0) continue;",
+       "Compartiment gol."
+      ],
+      [
+       13,
+       "        tot[x % 100] += x / 100;",
+       "Ultimele două cifre: eticheta obiectelor; restul: câte sunt."
+      ],
+      [
+       14,
+       "    }",
+       ""
+      ],
+      [
+       15,
+       "    if (c == 1) {",
+       ""
+      ],
+      [
+       16,
+       "        for (int e = 10; e <= 99; e++)",
+       ""
+      ],
+      [
+       17,
+       "            if (tot[e] > 0) fprintf(out, \"%d %lld\\n\", e, tot[e]);",
+       ""
+      ],
+      [
+       18,
+       "        return 0;",
+       ""
+      ],
+      [
+       19,
+       "    }",
+       ""
+      ],
+      [
+       20,
+       "    return 0;",
+       ""
+      ],
+      [
+       21,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 21,
+   "trecute": 6,
+   "oprita": "răspuns greșit pe 9 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "cufere_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <cstdio>\n\nlong long tot[100];\n\nbool prim(int x) {\n    for (int d = 2; d * d <= x; d++)\n        if (x % d == 0) return false;\n    return true;\n}\n\nint main() {\n    FILE *in = fopen(\"cufere.in\", \"r\"), *out = fopen(\"cufere.out\", \"w\");\n    int c, n;\n    fscanf(in, \"%d %d\", &c, &n);\n    for (int k = 0; k < 27 * n; k++) {\n        int x;\n        fscanf(in, \"%d\", &x);\n        if (x == 0) continue;\n        tot[x % 100] += x / 100;\n    }\n    if (c == 1) {\n        for (int e = 10; e <= 99; e++)\n            if (tot[e] > 0) fprintf(out, \"%d %lld\\n\", e, tot[e]);\n        return 0;\n    }\n    long long scrise = 0;\n    for (int e = 10; e <= 99; e++) {\n        int maxim = prim(e) ? 16 : 64;\n        long long rest = tot[e];\n        while (rest > 0) {\n            long long g = rest < maxim ? rest : maxim;\n            fprintf(out, \"%lld%c\", g * 100 + e, (++scrise % 9 == 0) ? '\\n' : ' ');\n            rest -= g;\n        }\n    }\n    while (scrise < 27LL * n)\n        fprintf(out, \"0%c\", (++scrise % 9 == 0) ? '\\n' : ' ');\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cu doar 2 MB de memorie, nu păstrăm cuferele: citim compartimentele unul câte unul și adunăm într-un vector de frecvență câte obiecte are fiecare etichetă.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "",
+       ""
+      ],
+      [
+       3,
+       "long long tot[100];",
+       "`tot[e]` = câte obiecte au eticheta $e$ ($10 <= e <= 99$)."
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "bool prim(int x) {",
+       "Obiectele cu eticheta primă sunt fragile."
+      ],
+      [
+       6,
+       "    for (int d = 2; d * d <= x; d++)",
+       ""
+      ],
+      [
+       7,
+       "        if (x % d == 0) return false;",
+       ""
+      ],
+      [
+       8,
+       "    return true;",
+       ""
+      ],
+      [
+       9,
+       "}",
+       ""
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "int main() {",
+       ""
+      ],
+      [
+       12,
+       "    FILE *in = fopen(\"cufere.in\", \"r\"), *out = fopen(\"cufere.out\", \"w\");",
+       ""
+      ],
+      [
+       13,
+       "    int c, n;",
+       ""
+      ],
+      [
+       14,
+       "    fscanf(in, \"%d %d\", &c, &n);",
+       ""
+      ],
+      [
+       15,
+       "    for (int k = 0; k < 27 * n; k++) {",
+       "Toate compartimentele, în ordine."
+      ],
+      [
+       16,
+       "        int x;",
+       ""
+      ],
+      [
+       17,
+       "        fscanf(in, \"%d\", &x);",
+       ""
+      ],
+      [
+       18,
+       "        if (x == 0) continue;",
+       "Compartiment gol."
+      ],
+      [
+       19,
+       "        tot[x % 100] += x / 100;",
+       "Ultimele două cifre: eticheta obiectelor; restul: câte sunt."
+      ],
+      [
+       20,
+       "    }",
+       ""
+      ],
+      [
+       21,
+       "    if (c == 1) {",
+       ""
+      ],
+      [
+       22,
+       "        for (int e = 10; e <= 99; e++)",
+       ""
+      ],
+      [
+       23,
+       "            if (tot[e] > 0) fprintf(out, \"%d %lld\\n\", e, tot[e]);",
+       ""
+      ],
+      [
+       24,
+       "        return 0;",
+       ""
+      ],
+      [
+       25,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 2: scriem compartimentele pe măsură ce le formăm. Pentru fiecare etichetă, în ordine crescătoare, grupuri pline (16 obiecte fragile sau 64 dure), iar ultimul grup cu restul. Apoi 0 până la sfârșitul celor $n$ cufere. După fiecare 9 numere, rând nou.",
+     "randuri": [
+      [
+       26,
+       "    long long scrise = 0;",
+       ""
+      ],
+      [
+       27,
+       "    for (int e = 10; e <= 99; e++) {",
+       ""
+      ],
+      [
+       28,
+       "        int maxim = prim(e) ? 16 : 64;",
+       ""
+      ],
+      [
+       29,
+       "        long long rest = tot[e];",
+       ""
+      ],
+      [
+       30,
+       "        while (rest > 0) {",
+       ""
+      ],
+      [
+       31,
+       "            long long g = rest < maxim ? rest : maxim;",
+       "Un grup: plin, sau ce a rămas."
+      ],
+      [
+       32,
+       "            fprintf(out, \"%lld%c\", g * 100 + e, (++scrise % 9 == 0) ? '\\n' : ' ');",
+       "Eticheta compartimentului: numărul obiectelor alipit cu eticheta lor."
+      ],
+      [
+       33,
+       "            rest -= g;",
+       ""
+      ],
+      [
+       34,
+       "        }",
+       ""
+      ],
+      [
+       35,
+       "    }",
+       ""
+      ],
+      [
+       36,
+       "    while (scrise < 27LL * n)",
+       ""
+      ],
+      [
+       37,
+       "        fprintf(out, \"0%c\", (++scrise % 9 == 0) ? '\\n' : ' ');",
+       "Compartimentele rămase sunt goale."
+      ],
+      [
+       38,
+       "    return 0;",
+       ""
+      ],
+      [
+       39,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 39,
+   "trecute": 15,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s40",
+  "s100"
+ ],
+ "teste": 15,
+ "teste_app": 9,
+ "enunt": "#align(center, image(\"/problems/2023_cufere/cufar.png\", width: 50%))\n\nAlex, eroina din \\*Minecraft\\*, este foarte curajoasă și harnică. De\\-a lungul timpului, ea a depozitat în #mi(\"n\") cufere tot felul de obiecte fragile (de exemplu ouă) sau dure (de exemplu pietre).\n\nUn cufăr este o cutie de lemn cu #mi(\"27\") de compartimente dispuse pe #mi(\"3\") rânduri, câte #mi(\"9\") pe fiecare rând. Într\\-un compartiment poate fi depozitat un grup de unul sau mai multe obiecte #strong[identice]: maximum #mi(\"16\") obiecte fragile sau maximum #mi(\"64\") de obiecte dure. Pot fi mai multe compartimente care să conțină același tip de obiecte, iar unele compartimente pot fi goale.\n\nAlex a etichetat atât compartimentele, cât și obiectele, cu numere construite după următoarea regulă:\n- un obiect are drept etichetă un număr natural cuprins între #mi(\"10\") și #mi(\"99\"), inclusiv, astfel: un număr prim, dacă este fragil, sau un număr compus, dacă este dur;\n- toate obiectele identice primesc aceeași etichetă;\n- un compartiment are drept etichetă un număr natural format din două valori alipite: numărul obiectelor din grupul depozitat în el, urmat de eticheta comună a acestora (de exemplu dacă eticheta compartimentului este #mi(\"1994\"), înseamnă că în el este depozitat un grup de #mi(\"19\") obiecte, fiecare având eticheta #mi(\"94\"));\n- compartimentele goale sunt etichetate cu #mi(\"0\").\n\nAlex vrea să #strong[rearanjeze] obiectele din cufere, astfel încât:\n- să fie valorificat spațiul, adică să fie ocupate cât mai puține cufere și, în cadrul unui cufăr, cât mai puține compartimente;\n- să fie ocupate compartimentele din cuferele disponibile la rând, începând cu primul cufăr, și, în cadrul unui cufăr, începând cu primul rând și, în cadrul unui rând, de la stânga la dreapta. Cu alte cuvinte, se umple mai întâi cufărul #mi(\"1\"), începând cu rândul #mi(\"1\"), și pe fiecare rând de la stânga la dreapta, apoi cufărul al doilea, în aceeași manieră, și așa mai departe;\n- obiectele sunt preluate în ordinea crescătoare a etichetelor și din totalul obiectelor identice se formează mai întâi grupuri cu număr maxim de obiecte, și doar ultimul grup poate fi, eventual, incomplet;\n- fiecare din aceste grupuri se depozitează, pe măsura formării, în câte un compartiment al cufărului curent, iar dacă acesta se umple, se trece la cufărul următor.\n\nDupă rearanjarea obiectelor, compartimentele sunt etichetate din nou, după aceeași regulă.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nDându\\-se cele #mi(\"n\") cufere, care conțin obiectele în ordinea inițială, Alex vă roagă să realizați un program care să determine:\n+ pentru fiecare etichetă distinctă de obiect întâlnit în cele #mi(\"n\") cufere, numărul total al obiectelor cu acea etichetă;\n+ noile etichete ale compartimentelor care compun cele #mi(\"n\") cufere, după rearanjarea obiectelor.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"cufere.in\") conține pe prima linie numărul #mi(\"c\") reprezentând cerința care trebuie să fie rezolvată (#mi(\"1\") sau #mi(\"2\")), pe a doua linie numărul natural nenul #mi(\"n\"), cu semnificația din enunț, iar pe fiecare din următoarele #mi(\"3n\") linii, câte #mi(\"9\") numere, reprezentând etichetele inițiale ale compartimentelor aflate pe câte un rând al unui cufăr, în ordinea în care ele se află în cufere, de la primul cufăr, până la ultimul, în cadrul fiecărui cufăr de la primul rând până la al treilea, iar în cadrul fiecărui rând de la stânga la dreapta. Numerele aflate pe aceeași linie a fișierului sunt separate prin câte un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul #raw(\"cufere.out\") va conține fie răspunsul pentru cerința #mi(\"1\") (dacă #mi(\"c = 1\")), fie răspunsul pentru cerința #mi(\"2\") (dacă #mi(\"c = 2\")). \n\\\\\nPentru cerința #mi(\"1\"), pentru fiecare etichetă distinctă, în ordine strict crescătoare, se va afișa o pereche formată din eticheta respectivă și numărul obiectelor cu această etichetă. Fiecare pereche de numere va fi afișată pe câte o linie.\n\\\\\nPentru cerința #mi(\"2\"), etichetele compartimentelor vor fi afișate corespunzător plasării lor în cufere, câte #mi(\"9\") pe fiecare linie a fișierului, de la primul cufăr până la ultimul, în cadrul fiecărui cufăr de la primul rând până la al treilea, iar în cadrul fiecărui rând de la stânga la dreapta.\n\\\\\nNumerele aflate pe aceeași linie a fișierului sunt separate prin câte un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n- #mi(\"c \\\\in \\\\{1,2\\\\}\");\n- #mi(\"1 \\\\leq n \\\\leq 10 \\\\ 000\");\n- Eticheta unui obiect este cuprinsă intre #mi(\"10\") și #mi(\"99\"), inclusiv.\n- În cazul cerinței #mi(\"2\"), se vor afișa etichetele pentru toate compartimentele, chiar dacă ele sunt goale sau provin din cufere complet goale.\n- Pentru #mi(\"40\") de puncte, #mi(\"c = 1\");\n- Pentru #mi(\"60\") de puncte, #mi(\"c = 2\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"cufere.in\", \"1\\n2\\n1488 1573 1437 4465 1099 1073 0 499 765\\n537 1173 4288 1273 2299 1555 1241 655 841\\n1141 237 5621 199 921 621 3465 1315 4155\\n1099 341 4765 6155 355 1099 6088 3988 255\\n4955 155 1329 1932 3099 114 3020 855 5555\\n1173 1388 673 2533 1488 1473 4033 2099 2065\")\n\n#fisier(\"cufere.out\", \"14 1\\n15 13\\n20 30\\n21 71\\n29 13\\n32 19\\n33 65\\n37 21\\n41 34\\n55 241\\n65 152\\n73 79\\n88 182\\n99 107\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nÎn acest exemplu se va rezolva cerința #mi(\"c = 1\") și există #mi(\"n = 2\") cufere. În cufere există:\n- #mi(\"1\") obiect cu eticheta #mi(\"14\");\n- #mi(\"13\") obiecte cu eticheta #mi(\"15\");\n- #mi(\"30\") de obiecte cu eticheta #mi(\"20\");\n- ...\n- #mi(\"107\") obiecte cu eticheta #mi(\"99\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n#fisier(\"cufere.in\", \"2\\n2\\n1488 1573 1437 4465 1099 1073 0 499 765\\n537 1173 4288 1273 2299 1555 1241 655 841\\n1141 237 5621 199 921 621 3465 1315 4155\\n1099 341 4765 6155 355 1099 6088 3988 255\\n4955 155 1329 1932 3099 114 3020 855 5555\\n1173 1388 673 2533 1488 1473 4033 2099 2065\")\n\n#fisier(\"cufere.out\", \"114 1315 3020 6421 721 1329 1932 6433 133\\n1637 537 1641 1641 241 6455 6455 6455 4955\\n6465 6465 2465 1673 1673 1673 1673 1573 6488\\n6488 5488 6499 4399 0 0 0 0 0\\n0 0 0 0 0 0 0 0 0\\n0 0 0 0 0 0 0 0 0\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nÎn acest exemplu se va rezolva cerința #mi(\"c = 2\") și există #mi(\"n = 2\") cufere. După rearanjare, s\\-au plasat obiectele în ordinea crescătoare a etichetelor. Pentru primele trei etichete se formează câte un singur grup, aceastea fiind plasate în primele trei compartimente ale primului cufăr. Apoi, cele #mi(\"71\") de obiecte cu eticheta #mi(\"21\") (dure), sunt împărțite într\\-un grup de #mi(\"64\") (în compartimentul al patrulea), și un grup de #mi(\"7\") (în compartimentul al cincilea). La fel se procedează și cu celelalte obiecte, astfel încât primul cufăr este ocupat complet, primul rând al celui de\\-al doilea cufăr este parțial ocupat la stânga, iar ultimele sale două rânduri sunt goale.\n",
+ "per_subtask": {
+  "1": 6,
+  "2": 9
+ }
+}

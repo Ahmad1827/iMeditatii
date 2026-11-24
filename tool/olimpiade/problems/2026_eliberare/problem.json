@@ -1,0 +1,19 @@
+{
+  "id": "3009", "an": 2026, "clasa": "XI-XII", "nr": 3, "titlu": "Eliberare", "fisier": "eliberare",
+  "timp": "1 s", "memorie": "256 MB", "autor": "Szabó Zoltan", "dificultate": "medie", "tl": 1.2,
+  "checker": "eliberare", "fara_iesire": "Orice ordine în care fiecare mașină are drum liber până la margine (programul tău e verificat mașină cu mașină).",
+  "indiciu": "Pentru fiecare mașină contează doar prima mașină din fața ei. Pornind de la o mașină, urmărește „cine o blochează” până dai de una liberă, eliberează-o și întoarce-te pe drum (o stivă). Ca să afli repede prima mașină din față după plecări, ține pe fiecare linie și coloană o listă dublu înlănțuită a mașinilor rămase.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 40, "text": "$N, M \\le 100$ și toate mașinile sunt parcate în aceeași direcție"},
+    {"nr": 2, "puncte": 30, "text": "$N, M \\le 300$ și mașinile sunt orientate în doar 2 dintre cele 4 direcții"},
+    {"nr": 3, "puncte": 12, "text": "$N, M \\le 100$"},
+    {"nr": 4, "puncte": 18, "text": "fără restricții suplimentare ($N, M \\le 1\\,100$)"}
+  ],
+  "surse": [
+    {"nume": "s40", "fisier": "eliberare_40.cpp", "puncte": 40, "subtaskuri": [1]},
+    {"nume": "s70", "fisier": "eliberare_70.cpp", "puncte": 70, "subtaskuri": [1, 2]},
+    {"nume": "s82", "fisier": "eliberare_82.cpp", "puncte": 82, "subtaskuri": [1, 2, 3]},
+    {"nume": "s100", "fisier": "eliberare_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4]}
+  ],
+  "oficiala": "s100"
+}

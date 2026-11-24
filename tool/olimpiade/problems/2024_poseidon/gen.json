@@ -1,0 +1,1282 @@
+{
+ "titlu": "Poseidon",
+ "titlu_doc": "Poseidon · OJI 2024 · rezolvare pe puncte",
+ "antet": "Poseidon · OJI 2024 · clasa a X-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2024",
+ "subtitlu": "Clasa a X-a · problema 3 · rezolvată pe puncte, linie cu linie",
+ "fisier": "poseidon",
+ "timp": "0,5 s",
+ "memorie": "128 MB",
+ "autor": "Ioana Gabor",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 5,
+   "text": "#mi(\"c = 1\") și există o singură insulă"
+  },
+  {
+   "nr": 2,
+   "puncte": 10,
+   "text": "#mi(\"c = 1\") și #mi(\"n = 1\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 26,
+   "text": "#mi(\"c = 1\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 13,
+   "text": "#mi(\"c = 2\") și #mi(\"n_c \\\\le 4\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 17,
+   "text": "#mi(\"c = 2\") și #mi(\"n_c \\\\le 8\")"
+  },
+  {
+   "nr": 6,
+   "puncte": 29,
+   "text": "#mi(\"c = 2\")"
+  }
+ ],
+ "surse": {
+  "s41": {
+   "nume": "s41",
+   "fisier": "poseidon_41.cpp",
+   "puncte": 41,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\nusing namespace std;\n\nconst long long MOD = 1000000007;\nint n, m;\nvector<int> A;\nvector<char> viz;\nvector<int> coada;\n\nint insula(int s) {\n    int comori = 0;\n    coada.clear();\n    coada.push_back(s);\n    viz[s] = 1;\n    for (size_t k = 0; k < coada.size(); k++) {\n        int x = coada[k], i = x / m, j = x % m;\n        if (A[x] > 0) comori++;\n        int vi[4] = {i - 1, i + 1, i, i}, vj[4] = {j, j, j - 1, j + 1};\n        for (int d = 0; d < 4; d++) {\n            if (vi[d] < 0 || vi[d] >= n || vj[d] < 0 || vj[d] >= m) continue;\n            int y = vi[d] * m + vj[d];\n            if (A[y] != -1 && !viz[y]) { viz[y] = 1; coada.push_back(y); }\n        }\n    }\n    return comori;\n}\n\nint main() {\n    FILE *in = fopen(\"poseidon.in\", \"r\"), *out = fopen(\"poseidon.out\", \"w\");\n    int c;\n    fscanf(in, \"%d %d %d\", &c, &n, &m);\n    A.resize(n * m);\n    viz.assign(n * m, 0);\n    for (int x = 0; x < n * m; x++) fscanf(in, \"%d\", &A[x]);\n    if (c == 1) {\n        int xp, yp;\n        fscanf(in, \"%d %d\", &xp, &yp);\n        fprintf(out, \"%d\", insula((xp - 1) * m + (yp - 1)));\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1: un fill din zona lui Poseidon, numărând comorile.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       6,
+       "int n, m;",
+       ""
+      ],
+      [
+       7,
+       "vector<int> A;",
+       "Harta, ca un singur vector: zona $(i, j)$ are indicele $i dot m + j$ (de la 0)."
+      ],
+      [
+       8,
+       "vector<char> viz;",
+       ""
+      ],
+      [
+       9,
+       "vector<int> coada;",
+       ""
+      ],
+      [
+       10,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Fill dintr-o zonă de pământ: vizitează toată insula și întoarce câte comori are (zone cu număr nenul).",
+     "randuri": [
+      [
+       11,
+       "int insula(int s) {",
+       ""
+      ],
+      [
+       12,
+       "    int comori = 0;",
+       ""
+      ],
+      [
+       13,
+       "    coada.clear();",
+       ""
+      ],
+      [
+       14,
+       "    coada.push_back(s);",
+       ""
+      ],
+      [
+       15,
+       "    viz[s] = 1;",
+       ""
+      ],
+      [
+       16,
+       "    for (size_t k = 0; k < coada.size(); k++) {",
+       ""
+      ],
+      [
+       17,
+       "        int x = coada[k], i = x / m, j = x % m;",
+       ""
+      ],
+      [
+       18,
+       "        if (A[x] > 0) comori++;",
+       ""
+      ],
+      [
+       19,
+       "        int vi[4] = {i - 1, i + 1, i, i}, vj[4] = {j, j, j - 1, j + 1};",
+       ""
+      ],
+      [
+       20,
+       "        for (int d = 0; d < 4; d++) {",
+       ""
+      ],
+      [
+       21,
+       "            if (vi[d] < 0 || vi[d] >= n || vj[d] < 0 || vj[d] >= m) continue;",
+       ""
+      ],
+      [
+       22,
+       "            int y = vi[d] * m + vj[d];",
+       ""
+      ],
+      [
+       23,
+       "            if (A[y] != -1 && !viz[y]) { viz[y] = 1; coada.push_back(y); }",
+       "Pământ nevizitat: aceeași insulă."
+      ],
+      [
+       24,
+       "        }",
+       ""
+      ],
+      [
+       25,
+       "    }",
+       ""
+      ],
+      [
+       26,
+       "    return comori;",
+       ""
+      ],
+      [
+       27,
+       "}",
+       ""
+      ],
+      [
+       28,
+       "",
+       ""
+      ],
+      [
+       29,
+       "int main() {",
+       ""
+      ],
+      [
+       30,
+       "    FILE *in = fopen(\"poseidon.in\", \"r\"), *out = fopen(\"poseidon.out\", \"w\");",
+       ""
+      ],
+      [
+       31,
+       "    int c;",
+       ""
+      ],
+      [
+       32,
+       "    fscanf(in, \"%d %d %d\", &c, &n, &m);",
+       ""
+      ],
+      [
+       33,
+       "    A.resize(n * m);",
+       ""
+      ],
+      [
+       34,
+       "    viz.assign(n * m, 0);",
+       ""
+      ],
+      [
+       35,
+       "    for (int x = 0; x < n * m; x++) fscanf(in, \"%d\", &A[x]);",
+       ""
+      ],
+      [
+       36,
+       "    if (c == 1) {",
+       ""
+      ],
+      [
+       37,
+       "        int xp, yp;",
+       ""
+      ],
+      [
+       38,
+       "        fscanf(in, \"%d %d\", &xp, &yp);",
+       ""
+      ],
+      [
+       39,
+       "        fprintf(out, \"%d\", insula((xp - 1) * m + (yp - 1)));",
+       "Indicii din fișier încep de la 1."
+      ],
+      [
+       40,
+       "    }",
+       ""
+      ],
+      [
+       41,
+       "    return 0;",
+       ""
+      ],
+      [
+       42,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 42,
+   "trecute": 10,
+   "oprita": "răspuns greșit pe 12 teste"
+  },
+  "s54": {
+   "nume": "s54",
+   "fisier": "poseidon_54.cpp",
+   "puncte": 54,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\nusing namespace std;\n\nconst long long MOD = 1000000007;\nint n, m;\nvector<int> A;\nvector<char> viz;\nvector<int> coada;\n\nint insula(int s) {\n    int comori = 0;\n    coada.clear();\n    coada.push_back(s);\n    viz[s] = 1;\n    for (size_t k = 0; k < coada.size(); k++) {\n        int x = coada[k], i = x / m, j = x % m;\n        if (A[x] > 0) comori++;\n        int vi[4] = {i - 1, i + 1, i, i}, vj[4] = {j, j, j - 1, j + 1};\n        for (int d = 0; d < 4; d++) {\n            if (vi[d] < 0 || vi[d] >= n || vj[d] < 0 || vj[d] >= m) continue;\n            int y = vi[d] * m + vj[d];\n            if (A[y] != -1 && !viz[y]) { viz[y] = 1; coada.push_back(y); }\n        }\n    }\n    return comori;\n}\n\nlong long D(int k) {\n    long long v[5] = {1, 0, 1, 2, 9};\n    return k <= 4 ? v[k] : 0;\n}\n\nint main() {\n    FILE *in = fopen(\"poseidon.in\", \"r\"), *out = fopen(\"poseidon.out\", \"w\");\n    int c;\n    fscanf(in, \"%d %d %d\", &c, &n, &m);\n    A.resize(n * m);\n    viz.assign(n * m, 0);\n    for (int x = 0; x < n * m; x++) fscanf(in, \"%d\", &A[x]);\n    if (c == 1) {\n        int xp, yp;\n        fscanf(in, \"%d %d\", &xp, &yp);\n        fprintf(out, \"%d\", insula((xp - 1) * m + (yp - 1)));\n        return 0;\n    }\n    long long rez = 1;\n    for (int x = 0; x < n * m; x++)\n        if (A[x] != -1 && !viz[x])\n            rez = rez * D(insula(x)) % MOD;\n    fprintf(out, \"%lld\", rez);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1, plus cerința 2 când pe fiecare insulă sunt cel mult 4 comori: valorile $D$ calculate de mână.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       6,
+       "int n, m;",
+       ""
+      ],
+      [
+       7,
+       "vector<int> A;",
+       "Harta, ca un singur vector: zona $(i, j)$ are indicele $i dot m + j$ (de la 0)."
+      ],
+      [
+       8,
+       "vector<char> viz;",
+       ""
+      ],
+      [
+       9,
+       "vector<int> coada;",
+       ""
+      ],
+      [
+       10,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Fill dintr-o zonă de pământ: vizitează toată insula și întoarce câte comori are (zone cu număr nenul).",
+     "randuri": [
+      [
+       11,
+       "int insula(int s) {",
+       ""
+      ],
+      [
+       12,
+       "    int comori = 0;",
+       ""
+      ],
+      [
+       13,
+       "    coada.clear();",
+       ""
+      ],
+      [
+       14,
+       "    coada.push_back(s);",
+       ""
+      ],
+      [
+       15,
+       "    viz[s] = 1;",
+       ""
+      ],
+      [
+       16,
+       "    for (size_t k = 0; k < coada.size(); k++) {",
+       ""
+      ],
+      [
+       17,
+       "        int x = coada[k], i = x / m, j = x % m;",
+       ""
+      ],
+      [
+       18,
+       "        if (A[x] > 0) comori++;",
+       ""
+      ],
+      [
+       19,
+       "        int vi[4] = {i - 1, i + 1, i, i}, vj[4] = {j, j, j - 1, j + 1};",
+       ""
+      ],
+      [
+       20,
+       "        for (int d = 0; d < 4; d++) {",
+       ""
+      ],
+      [
+       21,
+       "            if (vi[d] < 0 || vi[d] >= n || vj[d] < 0 || vj[d] >= m) continue;",
+       ""
+      ],
+      [
+       22,
+       "            int y = vi[d] * m + vj[d];",
+       ""
+      ],
+      [
+       23,
+       "            if (A[y] != -1 && !viz[y]) { viz[y] = 1; coada.push_back(y); }",
+       "Pământ nevizitat: aceeași insulă."
+      ],
+      [
+       24,
+       "        }",
+       ""
+      ],
+      [
+       25,
+       "    }",
+       ""
+      ],
+      [
+       26,
+       "    return comori;",
+       ""
+      ],
+      [
+       27,
+       "}",
+       ""
+      ],
+      [
+       28,
+       "",
+       ""
+      ],
+      [
+       29,
+       "long long D(int k) {",
+       "Calculate pe hârtie: $D(0) = 1$ (nimic de mutat), $D(1) = 0$, $D(2) = 1$, $D(3) = 2$, $D(4) = 9$."
+      ],
+      [
+       30,
+       "    long long v[5] = {1, 0, 1, 2, 9};",
+       ""
+      ],
+      [
+       31,
+       "    return k <= 4 ? v[k] : 0;",
+       "Pentru mai mult de 4 comori, această sursă nu știe."
+      ],
+      [
+       32,
+       "}",
+       ""
+      ],
+      [
+       33,
+       "",
+       ""
+      ],
+      [
+       34,
+       "int main() {",
+       ""
+      ],
+      [
+       35,
+       "    FILE *in = fopen(\"poseidon.in\", \"r\"), *out = fopen(\"poseidon.out\", \"w\");",
+       ""
+      ],
+      [
+       36,
+       "    int c;",
+       ""
+      ],
+      [
+       37,
+       "    fscanf(in, \"%d %d %d\", &c, &n, &m);",
+       ""
+      ],
+      [
+       38,
+       "    A.resize(n * m);",
+       ""
+      ],
+      [
+       39,
+       "    viz.assign(n * m, 0);",
+       ""
+      ],
+      [
+       40,
+       "    for (int x = 0; x < n * m; x++) fscanf(in, \"%d\", &A[x]);",
+       ""
+      ],
+      [
+       41,
+       "    if (c == 1) {",
+       "Cerința 1: un singur fill, din zona lui Poseidon."
+      ],
+      [
+       42,
+       "        int xp, yp;",
+       ""
+      ],
+      [
+       43,
+       "        fscanf(in, \"%d %d\", &xp, &yp);",
+       ""
+      ],
+      [
+       44,
+       "        fprintf(out, \"%d\", insula((xp - 1) * m + (yp - 1)));",
+       ""
+      ],
+      [
+       45,
+       "        return 0;",
+       ""
+      ],
+      [
+       46,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 2: pe fiecare insulă, comorile se permută între ele fără ca vreuna să rămână pe loc. Numărul de moduri pentru $k$ comori e $D(k)$, iar insulele sunt independente: înmulțim.",
+     "randuri": [
+      [
+       47,
+       "    long long rez = 1;",
+       ""
+      ],
+      [
+       48,
+       "    for (int x = 0; x < n * m; x++)",
+       ""
+      ],
+      [
+       49,
+       "        if (A[x] != -1 && !viz[x])",
+       ""
+      ],
+      [
+       50,
+       "            rez = rez * D(insula(x)) % MOD;",
+       ""
+      ],
+      [
+       51,
+       "    fprintf(out, \"%lld\", rez);",
+       ""
+      ],
+      [
+       52,
+       "    return 0;",
+       ""
+      ],
+      [
+       53,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 53,
+   "trecute": 15,
+   "oprita": "răspuns greșit pe 7 teste"
+  },
+  "s71": {
+   "nume": "s71",
+   "fisier": "poseidon_71.cpp",
+   "puncte": 71,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\nusing namespace std;\n\nconst long long MOD = 1000000007;\nint n, m;\nvector<int> A;\nvector<char> viz;\nvector<int> coada;\n\nint insula(int s) {\n    int comori = 0;\n    coada.clear();\n    coada.push_back(s);\n    viz[s] = 1;\n    for (size_t k = 0; k < coada.size(); k++) {\n        int x = coada[k], i = x / m, j = x % m;\n        if (A[x] > 0) comori++;\n        int vi[4] = {i - 1, i + 1, i, i}, vj[4] = {j, j, j - 1, j + 1};\n        for (int d = 0; d < 4; d++) {\n            if (vi[d] < 0 || vi[d] >= n || vj[d] < 0 || vj[d] >= m) continue;\n            int y = vi[d] * m + vj[d];\n            if (A[y] != -1 && !viz[y]) { viz[y] = 1; coada.push_back(y); }\n        }\n    }\n    return comori;\n}\n\nint perm[10], k_;\nbool folosit[10];\nlong long cate;\n\nvoid bt(int p) {\n    if (p == k_) { cate++; return; }\n    for (int v = 0; v < k_; v++)\n        if (!folosit[v] && v != p) {\n            folosit[v] = true;\n            bt(p + 1);\n            folosit[v] = false;\n        }\n}\n\nlong long D(int k) {\n    if (k > 8) return 0;\n    k_ = k; cate = 0;\n    bt(0);\n    return cate;\n}\n\nint main() {\n    FILE *in = fopen(\"poseidon.in\", \"r\"), *out = fopen(\"poseidon.out\", \"w\");\n    int c;\n    fscanf(in, \"%d %d %d\", &c, &n, &m);\n    A.resize(n * m);\n    viz.assign(n * m, 0);\n    for (int x = 0; x < n * m; x++) fscanf(in, \"%d\", &A[x]);\n    if (c == 1) {\n        int xp, yp;\n        fscanf(in, \"%d %d\", &xp, &yp);\n        fprintf(out, \"%d\", insula((xp - 1) * m + (yp - 1)));\n        return 0;\n    }\n    long long rez = 1;\n    for (int x = 0; x < n * m; x++)\n        if (A[x] != -1 && !viz[x])\n            rez = rez * D(insula(x)) % MOD;\n    fprintf(out, \"%lld\", rez);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 2 pentru cel mult 8 comori pe insulă: numărăm permutările fără puncte fixe prin backtracking.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       6,
+       "int n, m;",
+       ""
+      ],
+      [
+       7,
+       "vector<int> A;",
+       "Harta, ca un singur vector: zona $(i, j)$ are indicele $i dot m + j$ (de la 0)."
+      ],
+      [
+       8,
+       "vector<char> viz;",
+       ""
+      ],
+      [
+       9,
+       "vector<int> coada;",
+       ""
+      ],
+      [
+       10,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Fill dintr-o zonă de pământ: vizitează toată insula și întoarce câte comori are (zone cu număr nenul).",
+     "randuri": [
+      [
+       11,
+       "int insula(int s) {",
+       ""
+      ],
+      [
+       12,
+       "    int comori = 0;",
+       ""
+      ],
+      [
+       13,
+       "    coada.clear();",
+       ""
+      ],
+      [
+       14,
+       "    coada.push_back(s);",
+       ""
+      ],
+      [
+       15,
+       "    viz[s] = 1;",
+       ""
+      ],
+      [
+       16,
+       "    for (size_t k = 0; k < coada.size(); k++) {",
+       ""
+      ],
+      [
+       17,
+       "        int x = coada[k], i = x / m, j = x % m;",
+       ""
+      ],
+      [
+       18,
+       "        if (A[x] > 0) comori++;",
+       ""
+      ],
+      [
+       19,
+       "        int vi[4] = {i - 1, i + 1, i, i}, vj[4] = {j, j, j - 1, j + 1};",
+       ""
+      ],
+      [
+       20,
+       "        for (int d = 0; d < 4; d++) {",
+       ""
+      ],
+      [
+       21,
+       "            if (vi[d] < 0 || vi[d] >= n || vj[d] < 0 || vj[d] >= m) continue;",
+       ""
+      ],
+      [
+       22,
+       "            int y = vi[d] * m + vj[d];",
+       ""
+      ],
+      [
+       23,
+       "            if (A[y] != -1 && !viz[y]) { viz[y] = 1; coada.push_back(y); }",
+       "Pământ nevizitat: aceeași insulă."
+      ],
+      [
+       24,
+       "        }",
+       ""
+      ],
+      [
+       25,
+       "    }",
+       ""
+      ],
+      [
+       26,
+       "    return comori;",
+       ""
+      ],
+      [
+       27,
+       "}",
+       ""
+      ],
+      [
+       28,
+       "",
+       ""
+      ],
+      [
+       29,
+       "int perm[10], k_;",
+       ""
+      ],
+      [
+       30,
+       "bool folosit[10];",
+       ""
+      ],
+      [
+       31,
+       "long long cate;",
+       ""
+      ],
+      [
+       32,
+       "",
+       ""
+      ],
+      [
+       33,
+       "void bt(int p) {",
+       "Backtracking: alegem ce comoară ajunge pe poziția $p$, alta decât comoara $p$."
+      ],
+      [
+       34,
+       "    if (p == k_) { cate++; return; }",
+       ""
+      ],
+      [
+       35,
+       "    for (int v = 0; v < k_; v++)",
+       ""
+      ],
+      [
+       36,
+       "        if (!folosit[v] && v != p) {",
+       "Nefolosită și nu pe locul ei."
+      ],
+      [
+       37,
+       "            folosit[v] = true;",
+       ""
+      ],
+      [
+       38,
+       "            bt(p + 1);",
+       ""
+      ],
+      [
+       39,
+       "            folosit[v] = false;",
+       ""
+      ],
+      [
+       40,
+       "        }",
+       ""
+      ],
+      [
+       41,
+       "}",
+       ""
+      ],
+      [
+       42,
+       "",
+       ""
+      ],
+      [
+       43,
+       "long long D(int k) {",
+       "Numărăm efectiv permutările fără puncte fixe, pentru $k <= 8$ ($8! approx 4 dot 10^4$)."
+      ],
+      [
+       44,
+       "    if (k > 8) return 0;",
+       ""
+      ],
+      [
+       45,
+       "    k_ = k; cate = 0;",
+       ""
+      ],
+      [
+       46,
+       "    bt(0);",
+       ""
+      ],
+      [
+       47,
+       "    return cate;",
+       ""
+      ],
+      [
+       48,
+       "}",
+       ""
+      ],
+      [
+       49,
+       "",
+       ""
+      ],
+      [
+       50,
+       "int main() {",
+       ""
+      ],
+      [
+       51,
+       "    FILE *in = fopen(\"poseidon.in\", \"r\"), *out = fopen(\"poseidon.out\", \"w\");",
+       ""
+      ],
+      [
+       52,
+       "    int c;",
+       ""
+      ],
+      [
+       53,
+       "    fscanf(in, \"%d %d %d\", &c, &n, &m);",
+       ""
+      ],
+      [
+       54,
+       "    A.resize(n * m);",
+       ""
+      ],
+      [
+       55,
+       "    viz.assign(n * m, 0);",
+       ""
+      ],
+      [
+       56,
+       "    for (int x = 0; x < n * m; x++) fscanf(in, \"%d\", &A[x]);",
+       ""
+      ],
+      [
+       57,
+       "    if (c == 1) {",
+       "Cerința 1: un singur fill, din zona lui Poseidon."
+      ],
+      [
+       58,
+       "        int xp, yp;",
+       ""
+      ],
+      [
+       59,
+       "        fscanf(in, \"%d %d\", &xp, &yp);",
+       ""
+      ],
+      [
+       60,
+       "        fprintf(out, \"%d\", insula((xp - 1) * m + (yp - 1)));",
+       ""
+      ],
+      [
+       61,
+       "        return 0;",
+       ""
+      ],
+      [
+       62,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 2: pe fiecare insulă, comorile se permută între ele fără ca vreuna să rămână pe loc. Numărul de moduri pentru $k$ comori e $D(k)$, iar insulele sunt independente: înmulțim.",
+     "randuri": [
+      [
+       63,
+       "    long long rez = 1;",
+       ""
+      ],
+      [
+       64,
+       "    for (int x = 0; x < n * m; x++)",
+       ""
+      ],
+      [
+       65,
+       "        if (A[x] != -1 && !viz[x])",
+       ""
+      ],
+      [
+       66,
+       "            rez = rez * D(insula(x)) % MOD;",
+       ""
+      ],
+      [
+       67,
+       "    fprintf(out, \"%lld\", rez);",
+       ""
+      ],
+      [
+       68,
+       "    return 0;",
+       ""
+      ],
+      [
+       69,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 69,
+   "trecute": 18,
+   "oprita": "răspuns greșit pe 4 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "poseidon_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\nusing namespace std;\n\nconst long long MOD = 1000000007;\nint n, m;\nvector<int> A;\nvector<char> viz;\nvector<int> coada;\n\nint insula(int s) {\n    int comori = 0;\n    coada.clear();\n    coada.push_back(s);\n    viz[s] = 1;\n    for (size_t k = 0; k < coada.size(); k++) {\n        int x = coada[k], i = x / m, j = x % m;\n        if (A[x] > 0) comori++;\n        int vi[4] = {i - 1, i + 1, i, i}, vj[4] = {j, j, j - 1, j + 1};\n        for (int d = 0; d < 4; d++) {\n            if (vi[d] < 0 || vi[d] >= n || vj[d] < 0 || vj[d] >= m) continue;\n            int y = vi[d] * m + vj[d];\n            if (A[y] != -1 && !viz[y]) { viz[y] = 1; coada.push_back(y); }\n        }\n    }\n    return comori;\n}\n\nvector<long long> Dv;\n\nlong long D(int k) { return Dv[k]; }\n\nint main() {\n    FILE *in = fopen(\"poseidon.in\", \"r\"), *out = fopen(\"poseidon.out\", \"w\");\n    int c;\n    fscanf(in, \"%d %d %d\", &c, &n, &m);\n    A.resize(n * m);\n    viz.assign(n * m, 0);\n    for (int x = 0; x < n * m; x++) fscanf(in, \"%d\", &A[x]);\n    if (c == 1) {\n        int xp, yp;\n        fscanf(in, \"%d %d\", &xp, &yp);\n        fprintf(out, \"%d\", insula((xp - 1) * m + (yp - 1)));\n        return 0;\n    }\n    Dv.assign(n * m + 2, 0);\n    Dv[0] = 1;\n    for (int k = 2; k <= n * m; k++) Dv[k] = (long long)(k - 1) * ((Dv[k - 1] + Dv[k - 2]) % MOD) % MOD;\n    long long rez = 1;\n    for (int x = 0; x < n * m; x++)\n        if (A[x] != -1 && !viz[x])\n            rez = rez * D(insula(x)) % MOD;\n    fprintf(out, \"%lld\", rez);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă: $D(k)$ din recurența $D(k) = (k - 1)(D(k - 1) + D(k - 2))$, calculat pentru toți $k$ până la $n m$.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       6,
+       "int n, m;",
+       ""
+      ],
+      [
+       7,
+       "vector<int> A;",
+       "Harta, ca un singur vector: zona $(i, j)$ are indicele $i dot m + j$ (de la 0)."
+      ],
+      [
+       8,
+       "vector<char> viz;",
+       ""
+      ],
+      [
+       9,
+       "vector<int> coada;",
+       ""
+      ],
+      [
+       10,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Fill dintr-o zonă de pământ: vizitează toată insula și întoarce câte comori are (zone cu număr nenul).",
+     "randuri": [
+      [
+       11,
+       "int insula(int s) {",
+       ""
+      ],
+      [
+       12,
+       "    int comori = 0;",
+       ""
+      ],
+      [
+       13,
+       "    coada.clear();",
+       ""
+      ],
+      [
+       14,
+       "    coada.push_back(s);",
+       ""
+      ],
+      [
+       15,
+       "    viz[s] = 1;",
+       ""
+      ],
+      [
+       16,
+       "    for (size_t k = 0; k < coada.size(); k++) {",
+       ""
+      ],
+      [
+       17,
+       "        int x = coada[k], i = x / m, j = x % m;",
+       ""
+      ],
+      [
+       18,
+       "        if (A[x] > 0) comori++;",
+       ""
+      ],
+      [
+       19,
+       "        int vi[4] = {i - 1, i + 1, i, i}, vj[4] = {j, j, j - 1, j + 1};",
+       ""
+      ],
+      [
+       20,
+       "        for (int d = 0; d < 4; d++) {",
+       ""
+      ],
+      [
+       21,
+       "            if (vi[d] < 0 || vi[d] >= n || vj[d] < 0 || vj[d] >= m) continue;",
+       ""
+      ],
+      [
+       22,
+       "            int y = vi[d] * m + vj[d];",
+       ""
+      ],
+      [
+       23,
+       "            if (A[y] != -1 && !viz[y]) { viz[y] = 1; coada.push_back(y); }",
+       "Pământ nevizitat: aceeași insulă."
+      ],
+      [
+       24,
+       "        }",
+       ""
+      ],
+      [
+       25,
+       "    }",
+       ""
+      ],
+      [
+       26,
+       "    return comori;",
+       ""
+      ],
+      [
+       27,
+       "}",
+       ""
+      ],
+      [
+       28,
+       "",
+       ""
+      ],
+      [
+       29,
+       "vector<long long> Dv;",
+       "$D(k) mod (10^9 + 7)$, calculat o dată pentru toate $k$."
+      ],
+      [
+       30,
+       "",
+       ""
+      ],
+      [
+       31,
+       "long long D(int k) { return Dv[k]; }",
+       ""
+      ],
+      [
+       32,
+       "",
+       ""
+      ],
+      [
+       33,
+       "int main() {",
+       ""
+      ],
+      [
+       34,
+       "    FILE *in = fopen(\"poseidon.in\", \"r\"), *out = fopen(\"poseidon.out\", \"w\");",
+       ""
+      ],
+      [
+       35,
+       "    int c;",
+       ""
+      ],
+      [
+       36,
+       "    fscanf(in, \"%d %d %d\", &c, &n, &m);",
+       ""
+      ],
+      [
+       37,
+       "    A.resize(n * m);",
+       ""
+      ],
+      [
+       38,
+       "    viz.assign(n * m, 0);",
+       ""
+      ],
+      [
+       39,
+       "    for (int x = 0; x < n * m; x++) fscanf(in, \"%d\", &A[x]);",
+       ""
+      ],
+      [
+       40,
+       "    if (c == 1) {",
+       "Cerința 1: un singur fill, din zona lui Poseidon."
+      ],
+      [
+       41,
+       "        int xp, yp;",
+       ""
+      ],
+      [
+       42,
+       "        fscanf(in, \"%d %d\", &xp, &yp);",
+       ""
+      ],
+      [
+       43,
+       "        fprintf(out, \"%d\", insula((xp - 1) * m + (yp - 1)));",
+       ""
+      ],
+      [
+       44,
+       "        return 0;",
+       ""
+      ],
+      [
+       45,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cerința 2: pe fiecare insulă, comorile se permută între ele fără ca vreuna să rămână pe loc. Numărul de moduri pentru $k$ comori e $D(k)$, iar insulele sunt independente: înmulțim.\nRecurența (demonstrația e în ghid). $D(0) = 1$, $D(1) = 0$.",
+     "randuri": [
+      [
+       46,
+       "    Dv.assign(n * m + 2, 0);",
+       ""
+      ],
+      [
+       47,
+       "    Dv[0] = 1;",
+       ""
+      ],
+      [
+       48,
+       "    for (int k = 2; k <= n * m; k++) Dv[k] = (long long)(k - 1) * ((Dv[k - 1] + Dv[k - 2]) % MOD) % MOD;",
+       ""
+      ],
+      [
+       49,
+       "    long long rez = 1;",
+       ""
+      ],
+      [
+       50,
+       "    for (int x = 0; x < n * m; x++)",
+       ""
+      ],
+      [
+       51,
+       "        if (A[x] != -1 && !viz[x])",
+       ""
+      ],
+      [
+       52,
+       "            rez = rez * D(insula(x)) % MOD;",
+       ""
+      ],
+      [
+       53,
+       "    fprintf(out, \"%lld\", rez);",
+       ""
+      ],
+      [
+       54,
+       "    return 0;",
+       ""
+      ],
+      [
+       55,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 55,
+   "trecute": 22,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s41",
+  "s54",
+  "s71",
+  "s100"
+ ],
+ "teste": 22,
+ "teste_app": 10,
+ "enunt": "În Tărâmul Magic al Insulelor, se desfășoară o vânătoare anuală de comori, unde echipele explorează insule fermecate, delimitate de apa ce le înconjoară. La ordinul regelui A., sunt ascunse comori pe fiecare insulă. Harta tărâmului este reprezentată sub forma unei matrice de dimensiune #mi(\"n \\\\times m\"), ale cărei elemente codifică zone pătratice, cu latura de 1 metru. Acestea pot fi: \n- zonă care conține apă, marcată cu #mi(\"-1\");\n- zonă care conține doar pământ, marcată cu #mi(\"0\"); sau\n- zonă care conține pământ și o singură comoară, marcată cu un număr natural nenul.\n\nDouă zone se consideră vecine dacă au o latură comună. Două zone aparţin aceleiaşi insule dacă ele sunt vecine sau dacă se poate ajunge de la o zonă la cealaltă pe un drum care parcurge o succesiune de zone,  oricare două zone parcurse consecutiv fiind vecine. În acest an, căpitanul Poseidon dorește să facă o farsă regelui A., permutând comorile, astfel încât fiecare comoară să fie mutată într\\-o zona în care inițial a fost o altă comoară. Totuși, pentru a nu atrage atenția prea mult, comorile vor rămâne în cadrul insulei pe care se aflau inițial. \n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nPentru început, căpitanul Poseidon își propune să rezolve următoarele cerințe:\n+ Câte comori se găsesc pe insula pe care se află căpitanul Poseidon?\n+ Câte soluții există pentru plasarea tuturor comorilor, astfel încât fiecare comoară să fie mutată în cadrul aceleiași insule, într\\-o zonă în care inițial a fost o altă comoară? Pentru că numărul de soluții poate fi foarte mare, răspunsul va fi afișat modulo #mi(\"1 \\\\ 000 \\\\ 000 \\\\ 007\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"poseidon.in\") conține pe prima linie numărul natural #mi(\"c\"), reprezentând cerința care trebuie rezolvată (#mi(\"1\") sau #mi(\"2\")).\n\nPe a doua linie, se află două numere naturale #mi(\"n\") și #mi(\"m\") reprezentând, în această ordine, numărul de linii, respectiv numărul de coloane ale hărții Tărâmului Magic al Insulelor. Pe fiecare din următoarele #mi(\"n\") linii se află câte #mi(\"m\") numere întregi, reprezentând codificarea zonelor matricei.\nPentru cazul în care #mi(\"c=1\"), pe ultima linie a fișierului se mai află două numere naturale #mi(\"x_P\") si #mi(\"y_P\"), reprezentând linia și coloana zonei în care se află Poseidon.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"poseidon.out\") va conține pe prima linie un număr natural: dacă #mi(\"c=1\"), numărul total de comori precizat la cerința 1, iar dacă #mi(\"c=2\"), numărul de soluții de plasare precizate la cerința 2, în forma indicată.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\le c \\\\leq 2\");\n- #mi(\"1 \\\\le n, m \\\\leq 1 \\\\ 000\");\n- Elementele matricei au valori întregi din intervalul \\[#mi(\"-1, n \\\\cdot m\")\\]. Matricea este indexată începând cu #mi(\"1\").\n- Oricare două zone distincte care conțin câte o comoară vor fi descrise prin numere distincte.\n- Insulele sunt formate din zone compacte de pământ. Se garantează că nu conțin apă în interior.\n- #mi(\"1 \\\\le x_P \\\\le n\"), #mi(\"1 \\\\le y_P \\\\le m\"), zona dată de #mi(\"x_P\") și #mi(\"y_P\") conține pământ.\n- Notăm cu #mi(\"n_c\") numarul maxim de comori de pe o singură insulă.\n\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [5], [#mi(\"c=1\") și există o singură insulă], [2], [10], [#mi(\"c=1\") și #mi(\"n = 1\")], [3], [26], [#mi(\"c=1\"), fără alte restricții], [4], [13], [#mi(\"c=2\") și #mi(\"n_c \\\\leq 4\")], [5], [17], [#mi(\"c=2\") și #mi(\"n_c \\\\leq 8\")], [6], [29], [#mi(\"c=2\"), fără alte restricții])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"poseidon.in\", \"1\\n8 6\\n-1 -1 -1 -1 -1 -1\\n-1 0 0 -1 -1 -1\\n-1 9 1 0 -1 -1\\n-1 3 4 0 -1 -1\\n-1 0 0 -1 0 -1\\n-1 -1 -1 5 10 -1\\n-1 -1 0 6 7 -1\\n-1 -1 -1 -1 -1 -1\\n2 2\")\n\n#fisier(\"poseidon.out\", \"4\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nExistă două insule, cea care conține comorile #mi(\"1,3,4,9\") și cea care conține comorile #mi(\"5,6,7,10\"). Poseidon se află pe insula care conține comorile #mi(\"1,3,4,9\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n\n#fisier(\"poseidon.in\", \"2\\n8 6\\n-1 -1 -1 -1 -1 -1\\n-1 0 0 -1 -1 -1\\n-1 9 1 0 -1 -1\\n-1 3 4 0 -1 -1\\n-1 0 0 -1 0 -1\\n-1 -1 -1 5 0 -1\\n-1 -1 0 6 8 -1\\n-1 -1 -1 -1 -1 -1\")\n\n#fisier(\"poseidon.out\", \"18\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nSunt #mi(\"18\") moduri de a rearanja comorile. Unul dintre acestea este:\n#fisier(\"\", \"-1 -1 -1 -1 -1 -1\\n-1  0  0 -1 -1 -1\\n-1  3  9  0 -1 -1\\n-1  4  1  0 -1 -1\\n-1  0  0 -1  0 -1\\n-1 -1 -1  6  0 -1\\n-1 -1  0  8  5 -1\\n-1 -1 -1 -1 -1 -1\")\n\n",
+ "per_subtask": {
+  "1": 2,
+  "2": 3,
+  "3": 5,
+  "4": 4,
+  "5": 3,
+  "6": 5
+ }
+}

@@ -1,0 +1,1756 @@
+{
+ "titlu": "Natație",
+ "titlu_doc": "Natație · OJI 2025 · rezolvare pe puncte",
+ "antet": "Natație · OJI 2025 · clasa a IX-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2025",
+ "subtitlu": "Clasa a IX-a · problema 3 · rezolvată pe puncte, linie cu linie",
+ "fisier": "natatie",
+ "timp": "0,2 s",
+ "memorie": "128 MB",
+ "autor": "Alex-Matei Ignat",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 17,
+   "text": "vitezele tuturor rațelor sunt egale"
+  },
+  {
+   "nr": 2,
+   "puncte": 16,
+   "text": "nivelul de rezistență al tuturor rațelor este același"
+  },
+  {
+   "nr": 3,
+   "puncte": 15,
+   "text": "#mi(\"N - M = 1\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 18,
+   "text": "#mi(\"M \\\\le N \\\\le 100\") și rezistența rației #mi(\"i\") este #mi(\"i\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 11,
+   "text": "#mi(\"d_j \\\\le 3\\\\,000\") și rezultatul este un număr natural"
+  },
+  {
+   "nr": 6,
+   "puncte": 13,
+   "text": "rezultatul este un număr natural"
+  },
+  {
+   "nr": 7,
+   "puncte": 10,
+   "text": "fără restricții suplimentare"
+  }
+ ],
+ "surse": {
+  "s17": {
+   "nume": "s17",
+   "fisier": "natatie_17.cpp",
+   "puncte": 17,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\n#include <iomanip>\nusing namespace std;\n\nifstream fin(\"natatie.in\");\nofstream fout(\"natatie.out\");\n\nlong long v[3005], r[3005], d[3005];\n\nint main() {\n    int N, M;\n    fin >> N >> M;\n    for (int i = 0; i < N; i++) fin >> v[i];\n    for (int i = 0; i < N; i++) fin >> r[i];\n    for (int j = 0; j < M; j++) fin >> d[j];\n    fout << fixed << setprecision(6) << 2.0 * d[M - 1] / v[0];\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Toate vitezele sunt egale: oricum am alege rațele, cea de pe ultimul culoar (cea mai îndepărtată baliză) se întoarce ultima.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <iomanip>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"natatie.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"natatie.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "long long v[3005], r[3005], d[3005];",
+       ""
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "int main() {",
+       ""
+      ],
+      [
+       11,
+       "    int N, M;",
+       ""
+      ],
+      [
+       12,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       13,
+       "    for (int i = 0; i < N; i++) fin >> v[i];",
+       ""
+      ],
+      [
+       14,
+       "    for (int i = 0; i < N; i++) fin >> r[i];",
+       ""
+      ],
+      [
+       15,
+       "    for (int j = 0; j < M; j++) fin >> d[j];",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Alegem oricare $M$ rațe și le așezăm crescător după rezistență, deci regula de rezistență e respectată mereu. Timpul cursei este cel al rației de pe culoarul $M$: dus-întors, $2 d_M$ metri cu viteza $v$.",
+     "randuri": [
+      [
+       16,
+       "    fout << fixed << setprecision(6) << 2.0 * d[M - 1] / v[0];",
+       "`2.0` face împărțirea cu virgulă; `setprecision(6)` scrie 6 zecimale (se cer 3)."
+      ],
+      [
+       17,
+       "    return 0;",
+       ""
+      ],
+      [
+       18,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 18,
+   "trecute": 6,
+   "oprita": "răspuns greșit pe 23 teste"
+  },
+  "s33": {
+   "nume": "s33",
+   "fisier": "natatie_33.cpp",
+   "puncte": 33,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\n#include <iomanip>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"natatie.in\");\nofstream fout(\"natatie.out\");\n\nint N, M;\nlong long d[3005];\nstruct Rata { long long v, r; } a[3005];\n\nbool dupaViteza(const Rata &x, const Rata &y) { return x.v < y.v; }\nbool inainte(const Rata &x, const Rata &y) {\n    if (x.r != y.r) return x.r < y.r;\n    return x.v < y.v;\n}\n\ndouble cursa(Rata *b) {\n    double t = 0;\n    for (int j = 0; j < M; j++) t = max(t, 2.0 * d[j] / b[j].v);\n    return t;\n}\n\nint main() {\n    fin >> N >> M;\n    for (int i = 0; i < N; i++) fin >> a[i].v;\n    for (int i = 0; i < N; i++) fin >> a[i].r;\n    for (int j = 0; j < M; j++) fin >> d[j];\n    fout << fixed << setprecision(6);\n    bool vEgale = true, rEgale = true;\n    for (int i = 1; i < N; i++) {\n        if (a[i].v != a[0].v) vEgale = false;\n        if (a[i].r != a[0].r) rEgale = false;\n    }\n    if (vEgale) { fout << 2.0 * d[M - 1] / a[0].v; return 0; }\n    if (rEgale) {\n        sort(a, a + N, dupaViteza);\n        fout << cursa(a + N - M);\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Sursa de 17 puncte, plus cazul în care toate rezistențele sunt egale: atunci contează doar vitezele.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <iomanip>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"natatie.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"natatie.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int N, M;",
+       ""
+      ],
+      [
+       10,
+       "long long d[3005];",
+       ""
+      ],
+      [
+       11,
+       "struct Rata { long long v, r; } a[3005];",
+       ""
+      ],
+      [
+       12,
+       "",
+       ""
+      ],
+      [
+       13,
+       "bool dupaViteza(const Rata &x, const Rata &y) { return x.v < y.v; }",
+       "Crescător după viteză."
+      ],
+      [
+       14,
+       "bool inainte(const Rata &x, const Rata &y) {",
+       "Crescător după rezistență, la egalitate după viteză."
+      ],
+      [
+       15,
+       "    if (x.r != y.r) return x.r < y.r;",
+       ""
+      ],
+      [
+       16,
+       "    return x.v < y.v;",
+       ""
+      ],
+      [
+       17,
+       "}",
+       ""
+      ],
+      [
+       18,
+       "",
+       ""
+      ],
+      [
+       19,
+       "double cursa(Rata *b) {",
+       "Timpul cursei cu rațele $b_0, dots, b_(M-1)$ pe culoarele $1..M$, în această ordine."
+      ],
+      [
+       20,
+       "    double t = 0;",
+       ""
+      ],
+      [
+       21,
+       "    for (int j = 0; j < M; j++) t = max(t, 2.0 * d[j] / b[j].v);",
+       "Cursa se termină când revine ultima rață."
+      ],
+      [
+       22,
+       "    return t;",
+       ""
+      ],
+      [
+       23,
+       "}",
+       ""
+      ],
+      [
+       24,
+       "",
+       ""
+      ],
+      [
+       25,
+       "int main() {",
+       ""
+      ],
+      [
+       26,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       27,
+       "    for (int i = 0; i < N; i++) fin >> a[i].v;",
+       ""
+      ],
+      [
+       28,
+       "    for (int i = 0; i < N; i++) fin >> a[i].r;",
+       ""
+      ],
+      [
+       29,
+       "    for (int j = 0; j < M; j++) fin >> d[j];",
+       ""
+      ],
+      [
+       30,
+       "    fout << fixed << setprecision(6);",
+       ""
+      ],
+      [
+       31,
+       "    bool vEgale = true, rEgale = true;",
+       ""
+      ],
+      [
+       32,
+       "    for (int i = 1; i < N; i++) {",
+       ""
+      ],
+      [
+       33,
+       "        if (a[i].v != a[0].v) vEgale = false;",
+       ""
+      ],
+      [
+       34,
+       "        if (a[i].r != a[0].r) rEgale = false;",
+       ""
+      ],
+      [
+       35,
+       "    }",
+       ""
+      ],
+      [
+       36,
+       "    if (vEgale) { fout << 2.0 * d[M - 1] / a[0].v; return 0; }",
+       "Subtaskul 1, ca în sursa de 17 puncte."
+      ],
+      [
+       37,
+       "    if (rEgale) {",
+       "Subtaskul 2: rezistența nu mai contează. Luăm cele mai rapide $M$ rațe, iar pe cea mai rapidă o punem pe culoarul cel mai lung."
+      ],
+      [
+       38,
+       "        sort(a, a + N, dupaViteza);",
+       ""
+      ],
+      [
+       39,
+       "        fout << cursa(a + N - M);",
+       "Ultimele $M$ după sortare: cele mai rapide, crescător, pe culoarele $1..M$."
+      ],
+      [
+       40,
+       "        return 0;",
+       ""
+      ],
+      [
+       41,
+       "    }",
+       ""
+      ],
+      [
+       42,
+       "    return 0;",
+       ""
+      ],
+      [
+       43,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 43,
+   "trecute": 8,
+   "oprita": "răspuns greșit pe 21 teste"
+  },
+  "s48": {
+   "nume": "s48",
+   "fisier": "natatie_48.cpp",
+   "puncte": 48,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\n#include <iomanip>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"natatie.in\");\nofstream fout(\"natatie.out\");\n\nint N, M;\nlong long d[3005];\nstruct Rata { long long v, r; } a[3005];\n\nbool dupaViteza(const Rata &x, const Rata &y) { return x.v < y.v; }\nbool inainte(const Rata &x, const Rata &y) {\n    if (x.r != y.r) return x.r < y.r;\n    return x.v < y.v;\n}\n\ndouble cursa(Rata *b) {\n    double t = 0;\n    for (int j = 0; j < M; j++) t = max(t, 2.0 * d[j] / b[j].v);\n    return t;\n}\n\nint main() {\n    fin >> N >> M;\n    for (int i = 0; i < N; i++) fin >> a[i].v;\n    for (int i = 0; i < N; i++) fin >> a[i].r;\n    for (int j = 0; j < M; j++) fin >> d[j];\n    fout << fixed << setprecision(6);\n    bool vEgale = true, rEgale = true;\n    for (int i = 1; i < N; i++) {\n        if (a[i].v != a[0].v) vEgale = false;\n        if (a[i].r != a[0].r) rEgale = false;\n    }\n    if (vEgale) { fout << 2.0 * d[M - 1] / a[0].v; return 0; }\n    if (rEgale) {\n        sort(a, a + N, dupaViteza);\n        fout << cursa(a + N - M);\n        return 0;\n    }\n    sort(a, a + N, inainte);\n    if (N - M == 1) {\n        double best = 1e18;\n        Rata b[3005];\n        for (int k = 0; k < N; k++) {\n            int m = 0;\n            for (int i = 0; i < N; i++) if (i != k) b[m++] = a[i];\n            best = min(best, cursa(b));\n        }\n        fout << best;\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Plus cazul $N - M = 1$: o singură rață nu participă. Dacă știm care rațe participă, cea mai bună așezare e crescător după rezistență și, la egalitate, crescător după viteză (rațele rapide pe culoarele lungi).",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <iomanip>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"natatie.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"natatie.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int N, M;",
+       ""
+      ],
+      [
+       10,
+       "long long d[3005];",
+       ""
+      ],
+      [
+       11,
+       "struct Rata { long long v, r; } a[3005];",
+       ""
+      ],
+      [
+       12,
+       "",
+       ""
+      ],
+      [
+       13,
+       "bool dupaViteza(const Rata &x, const Rata &y) { return x.v < y.v; }",
+       "Crescător după viteză."
+      ],
+      [
+       14,
+       "bool inainte(const Rata &x, const Rata &y) {",
+       "Crescător după rezistență, la egalitate după viteză."
+      ],
+      [
+       15,
+       "    if (x.r != y.r) return x.r < y.r;",
+       ""
+      ],
+      [
+       16,
+       "    return x.v < y.v;",
+       ""
+      ],
+      [
+       17,
+       "}",
+       ""
+      ],
+      [
+       18,
+       "",
+       ""
+      ],
+      [
+       19,
+       "double cursa(Rata *b) {",
+       "Timpul cursei cu rațele $b_0, dots, b_(M-1)$ pe culoarele $1..M$, în această ordine."
+      ],
+      [
+       20,
+       "    double t = 0;",
+       ""
+      ],
+      [
+       21,
+       "    for (int j = 0; j < M; j++) t = max(t, 2.0 * d[j] / b[j].v);",
+       "Cursa se termină când revine ultima rață."
+      ],
+      [
+       22,
+       "    return t;",
+       ""
+      ],
+      [
+       23,
+       "}",
+       ""
+      ],
+      [
+       24,
+       "",
+       ""
+      ],
+      [
+       25,
+       "int main() {",
+       ""
+      ],
+      [
+       26,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       27,
+       "    for (int i = 0; i < N; i++) fin >> a[i].v;",
+       ""
+      ],
+      [
+       28,
+       "    for (int i = 0; i < N; i++) fin >> a[i].r;",
+       ""
+      ],
+      [
+       29,
+       "    for (int j = 0; j < M; j++) fin >> d[j];",
+       ""
+      ],
+      [
+       30,
+       "    fout << fixed << setprecision(6);",
+       ""
+      ],
+      [
+       31,
+       "    bool vEgale = true, rEgale = true;",
+       ""
+      ],
+      [
+       32,
+       "    for (int i = 1; i < N; i++) {",
+       ""
+      ],
+      [
+       33,
+       "        if (a[i].v != a[0].v) vEgale = false;",
+       ""
+      ],
+      [
+       34,
+       "        if (a[i].r != a[0].r) rEgale = false;",
+       ""
+      ],
+      [
+       35,
+       "    }",
+       ""
+      ],
+      [
+       36,
+       "    if (vEgale) { fout << 2.0 * d[M - 1] / a[0].v; return 0; }",
+       "Subtaskul 1, ca în sursa de 17 puncte."
+      ],
+      [
+       37,
+       "    if (rEgale) {",
+       "Subtaskul 2: rezistența nu mai contează. Luăm cele mai rapide $M$ rațe, iar pe cea mai rapidă o punem pe culoarul cel mai lung."
+      ],
+      [
+       38,
+       "        sort(a, a + N, dupaViteza);",
+       ""
+      ],
+      [
+       39,
+       "        fout << cursa(a + N - M);",
+       "Ultimele $M$ după sortare: cele mai rapide, crescător, pe culoarele $1..M$."
+      ],
+      [
+       40,
+       "        return 0;",
+       ""
+      ],
+      [
+       41,
+       "    }",
+       ""
+      ],
+      [
+       42,
+       "    sort(a, a + N, inainte);",
+       ""
+      ],
+      [
+       43,
+       "    if (N - M == 1) {",
+       "Subtaskul 3: o singură rață stă pe margine. O încercăm pe fiecare."
+      ],
+      [
+       44,
+       "        double best = 1e18;",
+       ""
+      ],
+      [
+       45,
+       "        Rata b[3005];",
+       ""
+      ],
+      [
+       46,
+       "        for (int k = 0; k < N; k++) {",
+       "Rața $k$ nu participă."
+      ],
+      [
+       47,
+       "            int m = 0;",
+       ""
+      ],
+      [
+       48,
+       "            for (int i = 0; i < N; i++) if (i != k) b[m++] = a[i];",
+       "Celelalte, în ordinea rezistenței: singura ordine permisă (cu vitezele crescătoare la egalitate)."
+      ],
+      [
+       49,
+       "            best = min(best, cursa(b));",
+       ""
+      ],
+      [
+       50,
+       "        }",
+       ""
+      ],
+      [
+       51,
+       "        fout << best;",
+       ""
+      ],
+      [
+       52,
+       "        return 0;",
+       ""
+      ],
+      [
+       53,
+       "    }",
+       ""
+      ],
+      [
+       54,
+       "    return 0;",
+       ""
+      ],
+      [
+       55,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 55,
+   "trecute": 13,
+   "oprita": "răspuns greșit pe 16 teste"
+  },
+  "s66": {
+   "nume": "s66",
+   "fisier": "natatie_66.cpp",
+   "puncte": 66,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <fstream>\n#include <iomanip>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"natatie.in\");\nofstream fout(\"natatie.out\");\n\nint N, M;\nlong long d[3005];\nstruct Rata { long long v, r; } a[3005];\n\nbool dupaViteza(const Rata &x, const Rata &y) { return x.v < y.v; }\nbool inainte(const Rata &x, const Rata &y) {\n    if (x.r != y.r) return x.r < y.r;\n    return x.v < y.v;\n}\n\ndouble cursa(Rata *b) {\n    double t = 0;\n    for (int j = 0; j < M; j++) t = max(t, 2.0 * d[j] / b[j].v);\n    return t;\n}\n\nbool poate(double T) {\n    int j = 0;\n    for (int i = 0; i < N && j < M; i++)\n        if (2.0 * d[j] <= T * a[i].v) j++;\n    return j == M;\n}\n\nint main() {\n    fin >> N >> M;\n    for (int i = 0; i < N; i++) fin >> a[i].v;\n    for (int i = 0; i < N; i++) fin >> a[i].r;\n    for (int j = 0; j < M; j++) fin >> d[j];\n    fout << fixed << setprecision(6);\n    bool vEgale = true, rEgale = true;\n    for (int i = 1; i < N; i++) {\n        if (a[i].v != a[0].v) vEgale = false;\n        if (a[i].r != a[0].r) rEgale = false;\n    }\n    if (vEgale) { fout << 2.0 * d[M - 1] / a[0].v; return 0; }\n    if (rEgale) {\n        sort(a, a + N, dupaViteza);\n        fout << cursa(a + N - M);\n        return 0;\n    }\n    sort(a, a + N, inainte);\n    if (N - M == 1) {\n        double best = 1e18;\n        Rata b[3005];\n        for (int k = 0; k < N; k++) {\n            int m = 0;\n            for (int i = 0; i < N; i++) if (i != k) b[m++] = a[i];\n            best = min(best, cursa(b));\n        }\n        fout << best;\n        return 0;\n    }\n    if (N <= 100) {\n        double best = 1e18;\n        for (int i = 0; i < N; i++)\n            for (int j = 0; j < M; j++) {\n                double T = 2.0 * d[j] / a[i].v;\n                if (T < best && poate(T)) best = T;\n            }\n        fout << best;\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Plus subtaskul 4 ($N <= 100$): încercăm fiecare timp posibil și verificăm dacă se poate, cu funcția `poate` (explicată la sursa de 100 de puncte).",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <iomanip>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"natatie.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"natatie.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int N, M;",
+       ""
+      ],
+      [
+       10,
+       "long long d[3005];",
+       ""
+      ],
+      [
+       11,
+       "struct Rata { long long v, r; } a[3005];",
+       ""
+      ],
+      [
+       12,
+       "",
+       ""
+      ],
+      [
+       13,
+       "bool dupaViteza(const Rata &x, const Rata &y) { return x.v < y.v; }",
+       "Crescător după viteză."
+      ],
+      [
+       14,
+       "bool inainte(const Rata &x, const Rata &y) {",
+       "Crescător după rezistență, la egalitate după viteză."
+      ],
+      [
+       15,
+       "    if (x.r != y.r) return x.r < y.r;",
+       ""
+      ],
+      [
+       16,
+       "    return x.v < y.v;",
+       ""
+      ],
+      [
+       17,
+       "}",
+       ""
+      ],
+      [
+       18,
+       "",
+       ""
+      ],
+      [
+       19,
+       "double cursa(Rata *b) {",
+       "Timpul cursei cu rațele $b_0, dots, b_(M-1)$ pe culoarele $1..M$, în această ordine."
+      ],
+      [
+       20,
+       "    double t = 0;",
+       ""
+      ],
+      [
+       21,
+       "    for (int j = 0; j < M; j++) t = max(t, 2.0 * d[j] / b[j].v);",
+       "Cursa se termină când revine ultima rață."
+      ],
+      [
+       22,
+       "    return t;",
+       ""
+      ],
+      [
+       23,
+       "}",
+       ""
+      ],
+      [
+       24,
+       "",
+       ""
+      ],
+      [
+       25,
+       "bool poate(double T) {",
+       "Se poate în cel mult $T$? Verificarea lacomă, explicată în sursa de 100 de puncte."
+      ],
+      [
+       26,
+       "    int j = 0;",
+       ""
+      ],
+      [
+       27,
+       "    for (int i = 0; i < N && j < M; i++)",
+       ""
+      ],
+      [
+       28,
+       "        if (2.0 * d[j] <= T * a[i].v) j++;",
+       ""
+      ],
+      [
+       29,
+       "    return j == M;",
+       ""
+      ],
+      [
+       30,
+       "}",
+       ""
+      ],
+      [
+       31,
+       "",
+       ""
+      ],
+      [
+       32,
+       "int main() {",
+       ""
+      ],
+      [
+       33,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       34,
+       "    for (int i = 0; i < N; i++) fin >> a[i].v;",
+       ""
+      ],
+      [
+       35,
+       "    for (int i = 0; i < N; i++) fin >> a[i].r;",
+       ""
+      ],
+      [
+       36,
+       "    for (int j = 0; j < M; j++) fin >> d[j];",
+       ""
+      ],
+      [
+       37,
+       "    fout << fixed << setprecision(6);",
+       ""
+      ],
+      [
+       38,
+       "    bool vEgale = true, rEgale = true;",
+       ""
+      ],
+      [
+       39,
+       "    for (int i = 1; i < N; i++) {",
+       ""
+      ],
+      [
+       40,
+       "        if (a[i].v != a[0].v) vEgale = false;",
+       ""
+      ],
+      [
+       41,
+       "        if (a[i].r != a[0].r) rEgale = false;",
+       ""
+      ],
+      [
+       42,
+       "    }",
+       ""
+      ],
+      [
+       43,
+       "    if (vEgale) { fout << 2.0 * d[M - 1] / a[0].v; return 0; }",
+       "Subtaskul 1, ca în sursa de 17 puncte."
+      ],
+      [
+       44,
+       "    if (rEgale) {",
+       "Subtaskul 2: rezistența nu mai contează. Luăm cele mai rapide $M$ rațe, iar pe cea mai rapidă o punem pe culoarul cel mai lung."
+      ],
+      [
+       45,
+       "        sort(a, a + N, dupaViteza);",
+       ""
+      ],
+      [
+       46,
+       "        fout << cursa(a + N - M);",
+       "Ultimele $M$ după sortare: cele mai rapide, crescător, pe culoarele $1..M$."
+      ],
+      [
+       47,
+       "        return 0;",
+       ""
+      ],
+      [
+       48,
+       "    }",
+       ""
+      ],
+      [
+       49,
+       "    sort(a, a + N, inainte);",
+       ""
+      ],
+      [
+       50,
+       "    if (N - M == 1) {",
+       "Subtaskul 3: o singură rață stă pe margine. O încercăm pe fiecare."
+      ],
+      [
+       51,
+       "        double best = 1e18;",
+       ""
+      ],
+      [
+       52,
+       "        Rata b[3005];",
+       ""
+      ],
+      [
+       53,
+       "        for (int k = 0; k < N; k++) {",
+       "Rața $k$ nu participă."
+      ],
+      [
+       54,
+       "            int m = 0;",
+       ""
+      ],
+      [
+       55,
+       "            for (int i = 0; i < N; i++) if (i != k) b[m++] = a[i];",
+       "Celelalte, în ordinea rezistenței: singura ordine permisă (cu vitezele crescătoare la egalitate)."
+      ],
+      [
+       56,
+       "            best = min(best, cursa(b));",
+       ""
+      ],
+      [
+       57,
+       "        }",
+       ""
+      ],
+      [
+       58,
+       "        fout << best;",
+       ""
+      ],
+      [
+       59,
+       "        return 0;",
+       ""
+      ],
+      [
+       60,
+       "    }",
+       ""
+      ],
+      [
+       61,
+       "    if (N <= 100) {",
+       "Subtaskul 4: răspunsul e unul din timpii $2 d_j / v_i$. Îi încercăm pe toți."
+      ],
+      [
+       62,
+       "        double best = 1e18;",
+       ""
+      ],
+      [
+       63,
+       "        for (int i = 0; i < N; i++)",
+       ""
+      ],
+      [
+       64,
+       "            for (int j = 0; j < M; j++) {",
+       ""
+      ],
+      [
+       65,
+       "                double T = 2.0 * d[j] / a[i].v;",
+       "Un timp candidat."
+      ],
+      [
+       66,
+       "                if (T < best && poate(T)) best = T;",
+       "Îl verificăm doar dacă ar fi mai bun."
+      ],
+      [
+       67,
+       "            }",
+       ""
+      ],
+      [
+       68,
+       "        fout << best;",
+       ""
+      ],
+      [
+       69,
+       "        return 0;",
+       ""
+      ],
+      [
+       70,
+       "    }",
+       ""
+      ],
+      [
+       71,
+       "    return 0;",
+       ""
+      ],
+      [
+       72,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 72,
+   "trecute": 18,
+   "oprita": "răspuns greșit pe 11 teste"
+  },
+  "s90": {
+   "nume": "s90",
+   "fisier": "natatie_90.cpp",
+   "puncte": 90,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cod": "#include <fstream>\n#include <iomanip>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"natatie.in\");\nofstream fout(\"natatie.out\");\n\nint N, M;\nlong long d[3005];\nstruct Rata { long long v, r; } a[3005];\n\nbool dupaViteza(const Rata &x, const Rata &y) { return x.v < y.v; }\nbool inainte(const Rata &x, const Rata &y) {\n    if (x.r != y.r) return x.r < y.r;\n    return x.v < y.v;\n}\n\ndouble cursa(Rata *b) {\n    double t = 0;\n    for (int j = 0; j < M; j++) t = max(t, 2.0 * d[j] / b[j].v);\n    return t;\n}\n\nbool poate(double T) {\n    int j = 0;\n    for (int i = 0; i < N && j < M; i++)\n        if (2.0 * d[j] <= T * a[i].v) j++;\n    return j == M;\n}\n\nint main() {\n    fin >> N >> M;\n    for (int i = 0; i < N; i++) fin >> a[i].v;\n    for (int i = 0; i < N; i++) fin >> a[i].r;\n    for (int j = 0; j < M; j++) fin >> d[j];\n    fout << fixed << setprecision(6);\n    bool vEgale = true, rEgale = true;\n    for (int i = 1; i < N; i++) {\n        if (a[i].v != a[0].v) vEgale = false;\n        if (a[i].r != a[0].r) rEgale = false;\n    }\n    if (vEgale) { fout << 2.0 * d[M - 1] / a[0].v; return 0; }\n    if (rEgale) {\n        sort(a, a + N, dupaViteza);\n        fout << cursa(a + N - M);\n        return 0;\n    }\n    sort(a, a + N, inainte);\n    if (N - M == 1) {\n        double best = 1e18;\n        Rata b[3005];\n        for (int k = 0; k < N; k++) {\n            int m = 0;\n            for (int i = 0; i < N; i++) if (i != k) b[m++] = a[i];\n            best = min(best, cursa(b));\n        }\n        fout << best;\n        return 0;\n    }\n    if (N <= 100) {\n        double best = 1e18;\n        for (int i = 0; i < N; i++)\n            for (int j = 0; j < M; j++) {\n                double T = 2.0 * d[j] / a[i].v;\n                if (T < best && poate(T)) best = T;\n            }\n        fout << best;\n        return 0;\n    }\n    long long st = 1, dr = 2000000000;\n    while (st < dr) {\n        long long mij = (st + dr) / 2;\n        if (poate(mij)) dr = mij;\n        else st = mij + 1;\n    }\n    fout << st;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Plus subtaskurile 5 și 6 (rezultat natural): căutare binară pe numere întregi.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <iomanip>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"natatie.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"natatie.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int N, M;",
+       ""
+      ],
+      [
+       10,
+       "long long d[3005];",
+       ""
+      ],
+      [
+       11,
+       "struct Rata { long long v, r; } a[3005];",
+       ""
+      ],
+      [
+       12,
+       "",
+       ""
+      ],
+      [
+       13,
+       "bool dupaViteza(const Rata &x, const Rata &y) { return x.v < y.v; }",
+       "Crescător după viteză."
+      ],
+      [
+       14,
+       "bool inainte(const Rata &x, const Rata &y) {",
+       "Crescător după rezistență, la egalitate după viteză."
+      ],
+      [
+       15,
+       "    if (x.r != y.r) return x.r < y.r;",
+       ""
+      ],
+      [
+       16,
+       "    return x.v < y.v;",
+       ""
+      ],
+      [
+       17,
+       "}",
+       ""
+      ],
+      [
+       18,
+       "",
+       ""
+      ],
+      [
+       19,
+       "double cursa(Rata *b) {",
+       "Timpul cursei cu rațele $b_0, dots, b_(M-1)$ pe culoarele $1..M$, în această ordine."
+      ],
+      [
+       20,
+       "    double t = 0;",
+       ""
+      ],
+      [
+       21,
+       "    for (int j = 0; j < M; j++) t = max(t, 2.0 * d[j] / b[j].v);",
+       "Cursa se termină când revine ultima rață."
+      ],
+      [
+       22,
+       "    return t;",
+       ""
+      ],
+      [
+       23,
+       "}",
+       ""
+      ],
+      [
+       24,
+       "",
+       ""
+      ],
+      [
+       25,
+       "bool poate(double T) {",
+       "Se poate în cel mult $T$? Verificarea lacomă, explicată în sursa de 100 de puncte."
+      ],
+      [
+       26,
+       "    int j = 0;",
+       ""
+      ],
+      [
+       27,
+       "    for (int i = 0; i < N && j < M; i++)",
+       ""
+      ],
+      [
+       28,
+       "        if (2.0 * d[j] <= T * a[i].v) j++;",
+       ""
+      ],
+      [
+       29,
+       "    return j == M;",
+       ""
+      ],
+      [
+       30,
+       "}",
+       ""
+      ],
+      [
+       31,
+       "",
+       ""
+      ],
+      [
+       32,
+       "int main() {",
+       ""
+      ],
+      [
+       33,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       34,
+       "    for (int i = 0; i < N; i++) fin >> a[i].v;",
+       ""
+      ],
+      [
+       35,
+       "    for (int i = 0; i < N; i++) fin >> a[i].r;",
+       ""
+      ],
+      [
+       36,
+       "    for (int j = 0; j < M; j++) fin >> d[j];",
+       ""
+      ],
+      [
+       37,
+       "    fout << fixed << setprecision(6);",
+       ""
+      ],
+      [
+       38,
+       "    bool vEgale = true, rEgale = true;",
+       ""
+      ],
+      [
+       39,
+       "    for (int i = 1; i < N; i++) {",
+       ""
+      ],
+      [
+       40,
+       "        if (a[i].v != a[0].v) vEgale = false;",
+       ""
+      ],
+      [
+       41,
+       "        if (a[i].r != a[0].r) rEgale = false;",
+       ""
+      ],
+      [
+       42,
+       "    }",
+       ""
+      ],
+      [
+       43,
+       "    if (vEgale) { fout << 2.0 * d[M - 1] / a[0].v; return 0; }",
+       "Subtaskul 1, ca în sursa de 17 puncte."
+      ],
+      [
+       44,
+       "    if (rEgale) {",
+       "Subtaskul 2: rezistența nu mai contează. Luăm cele mai rapide $M$ rațe, iar pe cea mai rapidă o punem pe culoarul cel mai lung."
+      ],
+      [
+       45,
+       "        sort(a, a + N, dupaViteza);",
+       ""
+      ],
+      [
+       46,
+       "        fout << cursa(a + N - M);",
+       "Ultimele $M$ după sortare: cele mai rapide, crescător, pe culoarele $1..M$."
+      ],
+      [
+       47,
+       "        return 0;",
+       ""
+      ],
+      [
+       48,
+       "    }",
+       ""
+      ],
+      [
+       49,
+       "    sort(a, a + N, inainte);",
+       ""
+      ],
+      [
+       50,
+       "    if (N - M == 1) {",
+       "Subtaskul 3: o singură rață stă pe margine. O încercăm pe fiecare."
+      ],
+      [
+       51,
+       "        double best = 1e18;",
+       ""
+      ],
+      [
+       52,
+       "        Rata b[3005];",
+       ""
+      ],
+      [
+       53,
+       "        for (int k = 0; k < N; k++) {",
+       "Rața $k$ nu participă."
+      ],
+      [
+       54,
+       "            int m = 0;",
+       ""
+      ],
+      [
+       55,
+       "            for (int i = 0; i < N; i++) if (i != k) b[m++] = a[i];",
+       "Celelalte, în ordinea rezistenței: singura ordine permisă (cu vitezele crescătoare la egalitate)."
+      ],
+      [
+       56,
+       "            best = min(best, cursa(b));",
+       ""
+      ],
+      [
+       57,
+       "        }",
+       ""
+      ],
+      [
+       58,
+       "        fout << best;",
+       ""
+      ],
+      [
+       59,
+       "        return 0;",
+       ""
+      ],
+      [
+       60,
+       "    }",
+       ""
+      ],
+      [
+       61,
+       "    if (N <= 100) {",
+       "Subtaskul 4: răspunsul e unul din timpii $2 d_j / v_i$. Îi încercăm pe toți."
+      ],
+      [
+       62,
+       "        double best = 1e18;",
+       ""
+      ],
+      [
+       63,
+       "        for (int i = 0; i < N; i++)",
+       ""
+      ],
+      [
+       64,
+       "            for (int j = 0; j < M; j++) {",
+       ""
+      ],
+      [
+       65,
+       "                double T = 2.0 * d[j] / a[i].v;",
+       "Un timp candidat."
+      ],
+      [
+       66,
+       "                if (T < best && poate(T)) best = T;",
+       "Îl verificăm doar dacă ar fi mai bun."
+      ],
+      [
+       67,
+       "            }",
+       ""
+      ],
+      [
+       68,
+       "        fout << best;",
+       ""
+      ],
+      [
+       69,
+       "        return 0;",
+       ""
+      ],
+      [
+       70,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Subtaskurile 5 și 6: răspunsul e natural, deci căutăm binar pe numere întregi. Dacă se poate în $T$, se poate în orice timp mai mare.",
+     "randuri": [
+      [
+       71,
+       "    long long st = 1, dr = 2000000000;",
+       "Răspunsul e între 1 și $2 dot 10^9$."
+      ],
+      [
+       72,
+       "    while (st < dr) {",
+       ""
+      ],
+      [
+       73,
+       "        long long mij = (st + dr) / 2;",
+       ""
+      ],
+      [
+       74,
+       "        if (poate(mij)) dr = mij;",
+       "Merge în `mij`: răspunsul e cel mult `mij`."
+      ],
+      [
+       75,
+       "        else st = mij + 1;",
+       "Nu merge: răspunsul e mai mare."
+      ],
+      [
+       76,
+       "    }",
+       ""
+      ],
+      [
+       77,
+       "    fout << st;",
+       ""
+      ],
+      [
+       78,
+       "    return 0;",
+       ""
+      ],
+      [
+       79,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 79,
+   "trecute": 25,
+   "oprita": "răspuns greșit pe 4 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "natatie_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "cod": "#include <fstream>\n#include <iomanip>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"natatie.in\");\nofstream fout(\"natatie.out\");\n\nint N, M;\nlong long d[3005];\nstruct Rata { long long v, r; } a[3005];\n\nbool inainte(const Rata &x, const Rata &y) {\n    if (x.r != y.r) return x.r < y.r;\n    return x.v < y.v;\n}\n\nbool poate(double T) {\n    int j = 0;\n    for (int i = 0; i < N && j < M; i++)\n        if (2.0 * d[j] <= T * a[i].v)\n            j++;\n    return j == M;\n}\n\nint main() {\n    fin >> N >> M;\n    for (int i = 0; i < N; i++) fin >> a[i].v;\n    for (int i = 0; i < N; i++) fin >> a[i].r;\n    for (int j = 0; j < M; j++) fin >> d[j];\n    sort(a, a + N, inainte);\n    double st = 0, dr = 2e9;\n    for (int pas = 0; pas < 100; pas++) {\n        double mij = (st + dr) / 2;\n        if (poate(mij)) dr = mij;\n        else st = mij;\n    }\n    fout << fixed << setprecision(6) << dr;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă: căutare binară pe timp, cu o verificare lacomă (greedy) „se poate în cel mult $T$?”.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <iomanip>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"natatie.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"natatie.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int N, M;",
+       ""
+      ],
+      [
+       10,
+       "long long d[3005];",
+       ""
+      ],
+      [
+       11,
+       "struct Rata { long long v, r; } a[3005];",
+       ""
+      ],
+      [
+       12,
+       "",
+       ""
+      ],
+      [
+       13,
+       "bool inainte(const Rata &x, const Rata &y) {",
+       "Ordinea rațelor: crescător după rezistență, la egalitate crescător după viteză."
+      ],
+      [
+       14,
+       "    if (x.r != y.r) return x.r < y.r;",
+       ""
+      ],
+      [
+       15,
+       "    return x.v < y.v;",
+       ""
+      ],
+      [
+       16,
+       "}",
+       ""
+      ],
+      [
+       17,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Se poate termina cursa în cel mult $T$ secunde? Luăm rațele în ordinea de mai sus și o punem pe fiecare pe primul culoar liber, dacă se întoarce la timp de acolo. Dacă nu se întoarce la timp, o sărim (o rață mai rapidă, care vine după ea, ar putea lua culoarul).",
+     "randuri": [
+      [
+       18,
+       "bool poate(double T) {",
+       ""
+      ],
+      [
+       19,
+       "    int j = 0;",
+       "Primul culoar liber."
+      ],
+      [
+       20,
+       "    for (int i = 0; i < N && j < M; i++)",
+       ""
+      ],
+      [
+       21,
+       "        if (2.0 * d[j] <= T * a[i].v)",
+       "Timpul $2 d_j / v_i <= T$, scris fără împărțire."
+      ],
+      [
+       22,
+       "            j++;",
+       "Rața $i$ ocupă culoarul $j$."
+      ],
+      [
+       23,
+       "    return j == M;",
+       "Am umplut toate culoarele?"
+      ],
+      [
+       24,
+       "}",
+       ""
+      ],
+      [
+       25,
+       "",
+       ""
+      ],
+      [
+       26,
+       "int main() {",
+       ""
+      ],
+      [
+       27,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       28,
+       "    for (int i = 0; i < N; i++) fin >> a[i].v;",
+       ""
+      ],
+      [
+       29,
+       "    for (int i = 0; i < N; i++) fin >> a[i].r;",
+       ""
+      ],
+      [
+       30,
+       "    for (int j = 0; j < M; j++) fin >> d[j];",
+       ""
+      ],
+      [
+       31,
+       "    sort(a, a + N, inainte);",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Dacă se poate în $T$, se poate și în orice timp mai mare. Deci căutăm binar cel mai mic $T$ bun, pe numere reale. Timpul e între 0 și $2 dot 10^9$ (distanța maximă, viteza minimă 1). 100 de înjumătățiri micșorează intervalul de $2^100$ ori, mult sub $10^(-3)$.",
+     "randuri": [
+      [
+       32,
+       "    double st = 0, dr = 2e9;",
+       "Invariant: în `dr` se poate, în `st` nu (sau nu știm)."
+      ],
+      [
+       33,
+       "    for (int pas = 0; pas < 100; pas++) {",
+       ""
+      ],
+      [
+       34,
+       "        double mij = (st + dr) / 2;",
+       ""
+      ],
+      [
+       35,
+       "        if (poate(mij)) dr = mij;",
+       "Merge: căutăm un timp mai mic."
+      ],
+      [
+       36,
+       "        else st = mij;",
+       "Nu merge: trebuie mai mult."
+      ],
+      [
+       37,
+       "    }",
+       ""
+      ],
+      [
+       38,
+       "    fout << fixed << setprecision(6) << dr;",
+       ""
+      ],
+      [
+       39,
+       "    return 0;",
+       ""
+      ],
+      [
+       40,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 40,
+   "trecute": 29,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s17",
+  "s33",
+  "s48",
+  "s66",
+  "s90",
+  "s100"
+ ],
+ "teste": 29,
+ "teste_app": 29,
+ "enunt": "\nPrințul Mugurel trebuie să organizeze un nou spectacol pentru locuitorii din Imperiul Rațelor de Cauciuc. De data aceasta s\\-a gândit la ceva inedit: o cursă de \\_natație\\_ pe Râul Macilor. Mugurel a adunat cele mai bune #mi(\"N\") raţe din imperiu, numerotate de la #mi(\"1\") la #mi(\"N\"), fiecare rață fiind caracterizată prin viteză şi nivel de rezistenţă. \n\nPe Râul Macilor s\\-au amenajat #mi(\"M\") culoare de înot, numerotate de la #mi(\"1\") la #mi(\"M\"); pe fiecare culoar este câte o baliză, situată la o anumită distanță (în metri) față de linia de start, iar această distanță este strict mai mare decât distanța balizei de pe culoarul anterior. Mugurel alege #mi(\"M\")  rațe dintre cele #mi(\"N\"), care sunt așezate adecvat la linia de start, fiecare pe câte un culoar de înot. Apoi, toate aceste rațe alese pornesc simultan, fiecare rață înoată pe culoarul ei, până la baliza corespunzătoare, și se întoarce înapoi la linia de start, pe același culoar. Durata cursei se măsoară de la pornirea simultană a rațelor, până la momentul când toate rațele ajung înapoi la linia de start.\n\nDeoarece Mugurel ține la sănătatea locuitorilor săi, nu dezavantajează raţele mai puţin rezistente. Așadar, rața care înoată până la baliza de pe culoarul ei trebuie să aibă nivelul de rezistență #strong[mai mare sau egal] cu al celei de pe culoarul alăturat, numerotat cu o valoare mai mică.\n\nMugurel dorește să ofere un show de neuitat tuturor spectatorilor, așa că vrea să obțină un nou record imperial, alegând rațele corespunzător, astfel încât cursa să se încheie cât mai repede.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nDeterminați durata minimă pe care o poate avea cursa.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\n\nFișierul de intrare #raw(\"natatie.in\") conține:\n- pe prima linie două numere naturale, #mi(\"N\")  și #mi(\"M\") , cu semnificația din enunț;\n- pe a doua linie  #mi(\"N\")  numere naturale, reprezentând vitezele rațelor (măsurate în metri pe secundă), în ordinea numerotării acestora;\n- pe a treia linie #mi(\"N\")  numere naturale, reprezentând nivelurile de rezistență ale rațelor, în ordinea numerotării acestora.\n- pe a patra linie #mi(\"M\")  numere naturale, în ordine strict crescătoare, reprezentând distanțele balizelor față de linia de start, în ordinea numerotării culoarelor de înot corespunzătoare.\n\nNumerele aflate pe aceeași linie a fișierului sunt separate prin câte un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nPe prima linie a fișierului de ieșire #raw(\"natatie.out\") se va afișa un singur număr, reprezentând durata minimă a cursei (măsurată în secunde). Răspunsul este considerat corect dacă valoarea absolută (în modul) a diferenței dintre durata reală a cursei și cea afișată este #mi(\"\\\\le 10^{-3}\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\le M \\\\le N \\\\le 3 \\\\cdot 10^{3}\")\n- #mi(\"1 \\\\le  v_i, r_i \\\\le 10^{9}, 1 \\\\le i \\\\le N\")\n- #mi(\"1 \\\\le  d_j \\\\le 10^{9}, 1 \\\\le j \\\\le M\")\n- #mi(\"d_j < d_{j+1}, 1 \\\\le j < M\")\n- Timpul în care o rață cu viteza #mi(\"v\") parcurge distanța #mi(\"d\") este #mi(\"d / v\"). \n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [17], [Vitezele tuturor rațelor sunt egale], [2], [16], [Nivelul de rezistență al tuturor rațelor este acelaşi.], [3], [15], [#mi(\"N - M = 1\")], [4], [18], [#mi(\"1 \\\\le M \\\\le N \\\\le 100\") și nivelul de rezistenţă al raţei #mi(\"i\") are valoarea #mi(\"i, 1 \\\\le i \\\\le N\")], [5], [11], [#mi(\"1 \\\\le  d_j \\\\le 3 \\\\cdot 10^{3}\"), #mi(\"1 \\\\le j \\\\le M\") și rezultatul este un număr natural.], [6], [13], [Rezultatul este un număr natural.], [7], [10], [Fără restricții suplimentare.])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"natatie.in\", \"3 2\\n4 5 3\\n5 2 2\\n3 7\")\n\n#fisier(\"natatie.out\", \"2.8\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPerechile de rațe care pot participa în cursă sunt: #mi(\"(2, 1)\"), #mi(\"(2, 3)\"), #mi(\"(3, 2)\"), #mi(\"(3, 1)\"). Timpii obținuți pentru fiecare cursă sunt: \n- #mi(\"(2, 1)\"): #mi(\"\\\\max((3+3)/5, (7+7)/4) = 3.5\");\n- #mi(\"(2, 3)\"): #mi(\"\\\\max((3+3)/5, (7+7)/3) = 4.666\");\n- #mi(\"(3, 2)\"): #mi(\"\\\\max((3+3)/3, (7+7)/5) = 2.8\");\n- #mi(\"(3, 1)\"): #mi(\"\\\\max((3+3)/3 + (7+7)/4) = 3.5\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n\n#fisier(\"natatie.in\", \"4 4\\n4 2 8 10\\n1 8 8 15\\n6 8 9 10\")\n\n#fisier(\"natatie.out\", \"8\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nCursele posibile sunt formate din rațele: #mi(\"(1, 2, 3, 4)\"), #mi(\"(1, 3, 2, 4)\"). Timpii obținuți pentru fiecare cursă sunt:\n- #mi(\"(1, 2, 3, 4)\"): #mi(\"\\\\max((6+6)/4, (8+8)/2, (9+9)/8,  (10+10)/10)) = 8\");\n- #mi(\"(1, 3, 2, 4)\"): #mi(\"\\\\max((6+6)/4, (8+8)/8, (9+9)/2,  (10+10)/10)) = 9\").\n\n",
+ "per_subtask": {
+  "1": 4,
+  "2": 4,
+  "3": 4,
+  "4": 4,
+  "5": 3,
+  "6": 4,
+  "7": 6
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "3018", "an": 2025, "clasa": "XI-XII", "nr": 3, "titlu": "Experimente", "fisier": "experimente",
+  "timp": "0,8 s", "memorie": "256 MB", "autor": "Andrei Grigorean", "dificultate": "medie", "tl": 1.2,
+  "indiciu": "Un experiment pe arcul (S, F) înseamnă că șoarecii din afara arcului (un singur „gol” pe cerc, care pe dreapta 0…N−1 sunt cel mult două bucăți) nu mai contează. Ține șoarecii rămași ca o mulțime de intervale disjuncte într-un set și taie golul din ea; fiecare interval e șters cel mult o dată, deci totul e O(M log M).",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 18, "text": "$S_i \\le F_i$ pentru toate experimentele"},
+    {"nr": 2, "puncte": 20, "text": "$N, M \\le 1\\,000$"},
+    {"nr": 3, "puncte": 22, "text": "$N \\le 100\\,000$, $M \\le 1\\,000$"},
+    {"nr": 4, "puncte": 20, "text": "$N, M \\le 100\\,000$"},
+    {"nr": 5, "puncte": 20, "text": "fără restricții suplimentare"}
+  ],
+  "surse": [
+    {"nume": "s18", "fisier": "experimente_18.cpp", "puncte": 18, "subtaskuri": [1]},
+    {"nume": "s60", "fisier": "experimente_60.cpp", "puncte": 60, "subtaskuri": [1, 2, 3]},
+    {"nume": "s80", "fisier": "experimente_80.cpp", "puncte": 80, "subtaskuri": [1, 2, 3, 4]},
+    {"nume": "s100", "fisier": "experimente_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5]}
+  ],
+  "oficiala": "s100"
+}

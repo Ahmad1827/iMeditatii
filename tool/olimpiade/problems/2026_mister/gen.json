@@ -1,0 +1,1003 @@
+{
+ "titlu": "Mister",
+ "titlu_doc": "Mister · OJI 2026 · rezolvare pe puncte",
+ "antet": "Mister · OJI 2026 · clasa a X-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2026",
+ "subtitlu": "Clasa a X-a · problema 3 · rezolvată pe puncte, linie cu linie",
+ "fisier": "mister",
+ "timp": "0,3 s",
+ "memorie": "64 MB",
+ "autor": "Tamio-Vesa Nakajima",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 15,
+   "text": "#mi(\"N = 4\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 50,
+   "text": "#mi(\"B_i = 1\") pentru orice #mi(\"i\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 10,
+   "text": "#mi(\"K = 2\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 12,
+   "text": "#mi(\"K = N\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 4,
+   "text": "#mi(\"N \\\\le 2\\\\,000\")"
+  },
+  {
+   "nr": 6,
+   "puncte": 4,
+   "text": "#mi(\"K \\\\le 100\")"
+  },
+  {
+   "nr": 7,
+   "puncte": 5,
+   "text": "fără alte restricții"
+  }
+ ],
+ "surse": {
+  "s15": {
+   "nume": "s15",
+   "fisier": "mister_15.cpp",
+   "puncte": 15,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"mister.in\");\nofstream fout(\"mister.out\");\n\nint N, K;\nint A[10], B[10], T[10], R[10];\n\nvoid ruleaza() {\n    int x = 0, y = -1;\n    for (int i = 1; i <= N; i++) {\n        while (x <= y && A[i] > T[y]) y--;\n        if (x <= y && i - K >= 1 && T[x] == A[i - K]) x++;\n        y++;\n        T[y] = A[i];\n        R[i] = y - x + 1;\n    }\n}\n\nint main() {\n    fin >> N >> K;\n    for (int i = 1; i <= N; i++) fin >> B[i];\n    for (int cod = 0; cod < 256; cod++) {\n        int c = cod;\n        for (int i = 1; i <= 4; i++) { A[i] = c % 4 + 1; c /= 4; }\n        ruleaza();\n        bool bun = true;\n        for (int i = 1; i <= N; i++) if (R[i] != B[i]) bun = false;\n        if (bun) {\n            for (int i = 1; i <= N; i++) fout << A[i] << ' ';\n            return 0;\n        }\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "$N = 4$: încercăm toate cele $4^4 = 256$ de șiruri cu valori între 1 și 4, rulăm algoritmul pe fiecare și îl afișăm pe primul care produce exact șirul $B$ dat.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"mister.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"mister.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int N, K;",
+       ""
+      ],
+      [
+       8,
+       "int A[10], B[10], T[10], R[10];",
+       "`R` = ce produce algoritmul pe șirul `A` încercat."
+      ],
+      [
+       9,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Algoritmul din enunț, copiat linie cu linie. Indicii șirurilor încep de la 1, ca în enunț; `T` începe de la 0.",
+     "randuri": [
+      [
+       10,
+       "void ruleaza() {",
+       ""
+      ],
+      [
+       11,
+       "    int x = 0, y = -1;",
+       "Rândurile 1–2: $T_x, dots, T_y$ e conținutul curent; la început e gol."
+      ],
+      [
+       12,
+       "    for (int i = 1; i <= N; i++) {",
+       "Rândul 3."
+      ],
+      [
+       13,
+       "        while (x <= y && A[i] > T[y]) y--;",
+       "Rândurile 4–6: scoatem din spate valorile mai mici decât $A_i$."
+      ],
+      [
+       14,
+       "        if (x <= y && i - K >= 1 && T[x] == A[i - K]) x++;",
+       "Rândurile 7–9: scoatem din față valoarea care tocmai a ieșit din fereastră."
+      ],
+      [
+       15,
+       "        y++;",
+       "Rândurile 10–11: adăugăm $A_i$ în spate."
+      ],
+      [
+       16,
+       "        T[y] = A[i];",
+       ""
+      ],
+      [
+       17,
+       "        R[i] = y - x + 1;",
+       "Rândul 12: câte valori sunt acum."
+      ],
+      [
+       18,
+       "    }",
+       ""
+      ],
+      [
+       19,
+       "}",
+       ""
+      ],
+      [
+       20,
+       "",
+       ""
+      ],
+      [
+       21,
+       "int main() {",
+       ""
+      ],
+      [
+       22,
+       "    fin >> N >> K;",
+       ""
+      ],
+      [
+       23,
+       "    for (int i = 1; i <= N; i++) fin >> B[i];",
+       ""
+      ],
+      [
+       24,
+       "    for (int cod = 0; cod < 256; cod++) {",
+       "Fiecare număr de la 0 la 255 scris în baza 4 e un șir de 4 cifre…"
+      ],
+      [
+       25,
+       "        int c = cod;",
+       ""
+      ],
+      [
+       26,
+       "        for (int i = 1; i <= 4; i++) { A[i] = c % 4 + 1; c /= 4; }",
+       "…iar cifrele plus 1 sunt valorile $A_1, dots, A_4$."
+      ],
+      [
+       27,
+       "        ruleaza();",
+       ""
+      ],
+      [
+       28,
+       "        bool bun = true;",
+       ""
+      ],
+      [
+       29,
+       "        for (int i = 1; i <= N; i++) if (R[i] != B[i]) bun = false;",
+       "Produce exact $B$?"
+      ],
+      [
+       30,
+       "        if (bun) {",
+       ""
+      ],
+      [
+       31,
+       "            for (int i = 1; i <= N; i++) fout << A[i] << ' ';",
+       ""
+      ],
+      [
+       32,
+       "            return 0;",
+       ""
+      ],
+      [
+       33,
+       "        }",
+       ""
+      ],
+      [
+       34,
+       "    }",
+       ""
+      ],
+      [
+       35,
+       "    return 0;",
+       ""
+      ],
+      [
+       36,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 36,
+   "trecute": 6,
+   "oprita": "răspuns greșit pe 21 teste"
+  },
+  "s65": {
+   "nume": "s65",
+   "fisier": "mister_65.cpp",
+   "puncte": 65,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"mister.in\");\nofstream fout(\"mister.out\");\n\nint N, K;\nint A[200005], B[200005], T[200005], R[200005];\n\nvoid ruleaza() {\n    int x = 0, y = -1;\n    for (int i = 1; i <= N; i++) {\n        while (x <= y && A[i] > T[y]) y--;\n        if (x <= y && i - K >= 1 && T[x] == A[i - K]) x++;\n        y++;\n        T[y] = A[i];\n        R[i] = y - x + 1;\n    }\n}\n\nint main() {\n    fin >> N >> K;\n    for (int i = 1; i <= N; i++) fin >> B[i];\n    bool toti1 = true;\n    for (int i = 1; i <= N; i++) if (B[i] != 1) toti1 = false;\n    if (toti1) {\n        for (int i = 1; i <= N; i++) fout << i << ' ';\n        return 0;\n    }\n    for (int cod = 0; cod < 256; cod++) {\n        int c = cod;\n        for (int i = 1; i <= 4; i++) { A[i] = c % 4 + 1; c /= 4; }\n        ruleaza();\n        bool bun = true;\n        for (int i = 1; i <= N; i++) if (R[i] != B[i]) bun = false;\n        if (bun) {\n            for (int i = 1; i <= N; i++) fout << A[i] << ' ';\n            return 0;\n        }\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Sursa de 15 puncte, plus cazul $B_i = 1$ (50 de puncte dintr-o linie).",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"mister.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"mister.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int N, K;",
+       ""
+      ],
+      [
+       8,
+       "int A[200005], B[200005], T[200005], R[200005];",
+       "Acum $N$ poate fi mare."
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "void ruleaza() {",
+       "Algoritmul din enunț, ca în sursa de 15 puncte."
+      ],
+      [
+       11,
+       "    int x = 0, y = -1;",
+       ""
+      ],
+      [
+       12,
+       "    for (int i = 1; i <= N; i++) {",
+       ""
+      ],
+      [
+       13,
+       "        while (x <= y && A[i] > T[y]) y--;",
+       ""
+      ],
+      [
+       14,
+       "        if (x <= y && i - K >= 1 && T[x] == A[i - K]) x++;",
+       ""
+      ],
+      [
+       15,
+       "        y++;",
+       ""
+      ],
+      [
+       16,
+       "        T[y] = A[i];",
+       ""
+      ],
+      [
+       17,
+       "        R[i] = y - x + 1;",
+       ""
+      ],
+      [
+       18,
+       "    }",
+       ""
+      ],
+      [
+       19,
+       "}",
+       ""
+      ],
+      [
+       20,
+       "",
+       ""
+      ],
+      [
+       21,
+       "int main() {",
+       ""
+      ],
+      [
+       22,
+       "    fin >> N >> K;",
+       ""
+      ],
+      [
+       23,
+       "    for (int i = 1; i <= N; i++) fin >> B[i];",
+       ""
+      ],
+      [
+       24,
+       "    bool toti1 = true;",
+       "Subtaskul 2: toate valorile din $B$ sunt 1?"
+      ],
+      [
+       25,
+       "    for (int i = 1; i <= N; i++) if (B[i] != 1) toti1 = false;",
+       ""
+      ],
+      [
+       26,
+       "    if (toti1) {",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Un șir strict crescător: fiecare $A_i$ e mai mare decât tot ce e în coadă, deci rândurile 4–6 o golesc complet, iar după adăugare rămâne un singur element. $B_i = 1$ la fiecare pas.",
+     "randuri": [
+      [
+       27,
+       "        for (int i = 1; i <= N; i++) fout << i << ' ';",
+       "$A = (1, 2, dots, N)$, toate între 1 și $N$."
+      ],
+      [
+       28,
+       "        return 0;",
+       ""
+      ],
+      [
+       29,
+       "    }",
+       ""
+      ],
+      [
+       30,
+       "    for (int cod = 0; cod < 256; cod++) {",
+       "Altfel, căutarea din sursa de 15 puncte (doar pentru $N = 4$)."
+      ],
+      [
+       31,
+       "        int c = cod;",
+       ""
+      ],
+      [
+       32,
+       "        for (int i = 1; i <= 4; i++) { A[i] = c % 4 + 1; c /= 4; }",
+       ""
+      ],
+      [
+       33,
+       "        ruleaza();",
+       ""
+      ],
+      [
+       34,
+       "        bool bun = true;",
+       ""
+      ],
+      [
+       35,
+       "        for (int i = 1; i <= N; i++) if (R[i] != B[i]) bun = false;",
+       ""
+      ],
+      [
+       36,
+       "        if (bun) {",
+       ""
+      ],
+      [
+       37,
+       "            for (int i = 1; i <= N; i++) fout << A[i] << ' ';",
+       ""
+      ],
+      [
+       38,
+       "            return 0;",
+       ""
+      ],
+      [
+       39,
+       "        }",
+       ""
+      ],
+      [
+       40,
+       "    }",
+       ""
+      ],
+      [
+       41,
+       "    return 0;",
+       ""
+      ],
+      [
+       42,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 42,
+   "trecute": 16,
+   "oprita": "răspuns greșit pe 11 teste"
+  },
+  "s77": {
+   "nume": "s77",
+   "fisier": "mister_77.cpp",
+   "puncte": 77,
+   "subtaskuri": [
+    1,
+    2,
+    4
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"mister.in\");\nofstream fout(\"mister.out\");\n\nint N, K;\nint A[200005], B[200005], T[200005], R[200005];\nint D[200005];\n\nvoid ruleaza() {\n    int x = 0, y = -1;\n    for (int i = 1; i <= N; i++) {\n        while (x <= y && A[i] > T[y]) y--;\n        if (x <= y && i - K >= 1 && T[x] == A[i - K]) x++;\n        y++;\n        T[y] = A[i];\n        R[i] = y - x + 1;\n    }\n}\n\nint main() {\n    fin >> N >> K;\n    for (int i = 1; i <= N; i++) fin >> B[i];\n    bool toti1 = true;\n    for (int i = 1; i <= N; i++) if (B[i] != 1) toti1 = false;\n    if (toti1) {\n        for (int i = 1; i <= N; i++) fout << i << ' ';\n        return 0;\n    }\n    if (N == 4) {\n        for (int cod = 0; cod < 256; cod++) {\n            int c = cod;\n            for (int i = 1; i <= 4; i++) { A[i] = c % 4 + 1; c /= 4; }\n            ruleaza();\n            bool bun = true;\n            for (int i = 1; i <= N; i++) if (R[i] != B[i]) bun = false;\n            if (bun) {\n                for (int i = 1; i <= N; i++) fout << A[i] << ' ';\n                return 0;\n            }\n        }\n    }\n    int spate = -1;\n    int mic = 1, mare = N;\n    for (int i = 1; i <= N; i++) {\n        while (spate + 1 > B[i] - 1) {\n            A[D[spate]] = mic++;\n            spate--;\n        }\n        D[++spate] = i;\n    }\n    for (int j = 0; j <= spate; j++)\n        A[D[j]] = mare--;\n    for (int i = 1; i <= N; i++) fout << A[i] << ' ';\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Sursa de 65 de puncte, plus cazul $K = N$. Atunci rândul 7 al algoritmului nu se execută niciodată ($i - K >= 1$ ar cere $i > N$), deci coada e doar o stivă: nimic nu iese prin față.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"mister.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"mister.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int N, K;",
+       ""
+      ],
+      [
+       8,
+       "int A[200005], B[200005], T[200005], R[200005];",
+       ""
+      ],
+      [
+       9,
+       "int D[200005];",
+       "Stiva, cu poziții: $D_0, dots, D_\"spate\"$."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "void ruleaza() {",
+       "Algoritmul din enunț, ca în sursa de 15 puncte."
+      ],
+      [
+       12,
+       "    int x = 0, y = -1;",
+       ""
+      ],
+      [
+       13,
+       "    for (int i = 1; i <= N; i++) {",
+       ""
+      ],
+      [
+       14,
+       "        while (x <= y && A[i] > T[y]) y--;",
+       ""
+      ],
+      [
+       15,
+       "        if (x <= y && i - K >= 1 && T[x] == A[i - K]) x++;",
+       ""
+      ],
+      [
+       16,
+       "        y++;",
+       ""
+      ],
+      [
+       17,
+       "        T[y] = A[i];",
+       ""
+      ],
+      [
+       18,
+       "        R[i] = y - x + 1;",
+       ""
+      ],
+      [
+       19,
+       "    }",
+       ""
+      ],
+      [
+       20,
+       "}",
+       ""
+      ],
+      [
+       21,
+       "",
+       ""
+      ],
+      [
+       22,
+       "int main() {",
+       ""
+      ],
+      [
+       23,
+       "    fin >> N >> K;",
+       ""
+      ],
+      [
+       24,
+       "    for (int i = 1; i <= N; i++) fin >> B[i];",
+       ""
+      ],
+      [
+       25,
+       "    bool toti1 = true;",
+       "Subtaskul 2: toate valorile din $B$ sunt 1?"
+      ],
+      [
+       26,
+       "    for (int i = 1; i <= N; i++) if (B[i] != 1) toti1 = false;",
+       ""
+      ],
+      [
+       27,
+       "    if (toti1) {",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Un șir strict crescător: fiecare $A_i$ e mai mare decât tot ce e în coadă, deci rândurile 4–6 o golesc complet, iar după adăugare rămâne un singur element. $B_i = 1$ la fiecare pas.",
+     "randuri": [
+      [
+       28,
+       "        for (int i = 1; i <= N; i++) fout << i << ' ';",
+       "$A = (1, 2, dots, N)$, toate între 1 și $N$."
+      ],
+      [
+       29,
+       "        return 0;",
+       ""
+      ],
+      [
+       30,
+       "    }",
+       ""
+      ],
+      [
+       31,
+       "    if (N == 4) {",
+       "Căutarea din sursa de 15 puncte."
+      ],
+      [
+       32,
+       "        for (int cod = 0; cod < 256; cod++) {",
+       ""
+      ],
+      [
+       33,
+       "            int c = cod;",
+       ""
+      ],
+      [
+       34,
+       "            for (int i = 1; i <= 4; i++) { A[i] = c % 4 + 1; c /= 4; }",
+       ""
+      ],
+      [
+       35,
+       "            ruleaza();",
+       ""
+      ],
+      [
+       36,
+       "            bool bun = true;",
+       ""
+      ],
+      [
+       37,
+       "            for (int i = 1; i <= N; i++) if (R[i] != B[i]) bun = false;",
+       ""
+      ],
+      [
+       38,
+       "            if (bun) {",
+       ""
+      ],
+      [
+       39,
+       "                for (int i = 1; i <= N; i++) fout << A[i] << ' ';",
+       ""
+      ],
+      [
+       40,
+       "                return 0;",
+       ""
+      ],
+      [
+       41,
+       "            }",
+       ""
+      ],
+      [
+       42,
+       "        }",
+       ""
+      ],
+      [
+       43,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cazul $K = N$. Simulăm stiva pe poziții și o facem să aibă exact $B_i$ elemente după fiecare pas. Valorile le dăm când elementele ies: cele scoase de un element nou primesc valori mici, în ordinea scoaterii; cele rămase la sfârșit primesc valori mari.",
+     "randuri": [
+      [
+       44,
+       "    int spate = -1;",
+       "Stiva e goală."
+      ],
+      [
+       45,
+       "    int mic = 1, mare = N;",
+       "Următoarea valoare mică și următoarea valoare mare de dat."
+      ],
+      [
+       46,
+       "    for (int i = 1; i <= N; i++) {",
+       ""
+      ],
+      [
+       47,
+       "        while (spate + 1 > B[i] - 1) {",
+       "Prea multe: după ce îl adăugăm pe $i$ trebuie să fie exact $B_i$."
+      ],
+      [
+       48,
+       "            A[D[spate]] = mic++;",
+       "E scos de $A_i$, deci trebuie să fie mai mic decât $A_i$: primește o valoare mică."
+      ],
+      [
+       49,
+       "            spate--;",
+       ""
+      ],
+      [
+       50,
+       "        }",
+       ""
+      ],
+      [
+       51,
+       "        D[++spate] = i;",
+       "$i$ intră în stivă."
+      ],
+      [
+       52,
+       "    }",
+       ""
+      ],
+      [
+       53,
+       "    for (int j = 0; j <= spate; j++)",
+       "Cele rămase, de la bază spre vârf…"
+      ],
+      [
+       54,
+       "        A[D[j]] = mare--;",
+       "…primesc valori mari, descrescătoare: niciunul nu îl scoate pe cel de sub el."
+      ],
+      [
+       55,
+       "    for (int i = 1; i <= N; i++) fout << A[i] << ' ';",
+       ""
+      ],
+      [
+       56,
+       "    return 0;",
+       ""
+      ],
+      [
+       57,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 57,
+   "trecute": 19,
+   "oprita": "răspuns greșit pe 8 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "mister_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"mister.in\");\nofstream fout(\"mister.out\");\n\nint N, K;\nint B[200005], A[200005];\nint D[200005];\n\nint main() {\n    fin >> N >> K;\n    for (int i = 1; i <= N; i++) fin >> B[i];\n    int fata = 0, spate = -1;\n    int mic = 1, mare = N;\n    for (int i = 1; i <= N; i++) {\n        if (fata <= spate && D[fata] == i - K) {\n            A[D[fata]] = mare--;\n            fata++;\n        }\n        while (spate - fata + 1 > B[i] - 1) {\n            A[D[spate]] = mic++;\n            spate--;\n        }\n        D[++spate] = i;\n    }\n    for (int j = fata; j <= spate; j++)\n        A[D[j]] = mare--;\n    for (int i = 1; i <= N; i++) fout << A[i] << ' ';\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă: construim $A$ simulând chiar coada algoritmului, dar pe poziții. Valorile le dăm abia când știm ce trebuie să se întâmple cu fiecare poziție.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"mister.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"mister.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int N, K;",
+       ""
+      ],
+      [
+       8,
+       "int B[200005], A[200005];",
+       ""
+      ],
+      [
+       9,
+       "int D[200005];",
+       "Coada, cu poziții: $D_\"fata\", dots, D_\"spate\"$."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "int main() {",
+       ""
+      ],
+      [
+       12,
+       "    fin >> N >> K;",
+       ""
+      ],
+      [
+       13,
+       "    for (int i = 1; i <= N; i++) fin >> B[i];",
+       ""
+      ],
+      [
+       14,
+       "    int fata = 0, spate = -1;",
+       "Coada goală, ca $x = 0$, $y = -1$ din algoritm."
+      ],
+      [
+       15,
+       "    int mic = 1, mare = N;",
+       "Următoarea valoare mică și următoarea valoare mare de dat."
+      ],
+      [
+       16,
+       "    for (int i = 1; i <= N; i++) {",
+       ""
+      ],
+      [
+       17,
+       "        if (fata <= spate && D[fata] == i - K) {",
+       "Poziția din față e $i - K$: a ieșit din fereastră."
+      ],
+      [
+       18,
+       "            A[D[fata]] = mare--;",
+       "Îi dăm o valoare mare, ca să nu fi fost scoasă din spate de nimeni înainte."
+      ],
+      [
+       19,
+       "            fata++;",
+       ""
+      ],
+      [
+       20,
+       "        }",
+       ""
+      ],
+      [
+       21,
+       "        while (spate - fata + 1 > B[i] - 1) {",
+       "Prea multe elemente: după adăugarea lui $i$ trebuie să fie exact $B_i$."
+      ],
+      [
+       22,
+       "            A[D[spate]] = mic++;",
+       "Cel din spate e scos de $A_i$, deci trebuie să fie mai mic decât $A_i$: îi dăm o valoare mică."
+      ],
+      [
+       23,
+       "            spate--;",
+       ""
+      ],
+      [
+       24,
+       "        }",
+       ""
+      ],
+      [
+       25,
+       "        D[++spate] = i;",
+       "Poziția $i$ intră în spate."
+      ],
+      [
+       26,
+       "    }",
+       ""
+      ],
+      [
+       27,
+       "    for (int j = fata; j <= spate; j++)",
+       "Cele rămase la sfârșit, din față spre spate…"
+      ],
+      [
+       28,
+       "        A[D[j]] = mare--;",
+       "…primesc valori mari, descrescătoare."
+      ],
+      [
+       29,
+       "    for (int i = 1; i <= N; i++) fout << A[i] << ' ';",
+       ""
+      ],
+      [
+       30,
+       "    return 0;",
+       ""
+      ],
+      [
+       31,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 31,
+   "trecute": 27,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s15",
+  "s65",
+  "s77",
+  "s100"
+ ],
+ "teste": 27,
+ "teste_app": 25,
+ "enunt": "Se dă următorul algoritm misterios, care are ca date de intrare numerele naturale #mi(\"N\") și #mi(\"K\"), precum și un șir de #mi(\"N\") numere naturale #mi(\"A\") (#mi(\"A_1, A_2, \\\\ldots, A_N\")), iar ca date de ieșire termenii șirului #mi(\"B\") (#mi(\"B_1, B_2, \\\\ldots, B_N\")). De asemenea, algoritmul utilizează și un șir auxiliar #mi(\"T\") (#mi(\"T_0, T_1, \\\\ldots, T_{N-1}\")).\n\n#fisier(\"\", \"1: x \\u2190 0\\n2: y \\u2190 -1\\n3: pentru i \\u2190 1, N execut\\u0103\\n4:     c\\u00e2t timp x \\u2264 y \\u0219i A_i > T_y execut\\u0103\\n5:         y \\u2190 y - 1\\n6:     sf\\u00e2r\\u0219it c\\u00e2t timp\\n7:     dac\\u0103 x \\u2264 y \\u0219i i - K \\u2265 1 \\u0219i T_x = A_{i-K} atunci\\n8:         x \\u2190 x + 1\\n9:     sf\\u00e2r\\u0219it dac\\u0103\\n10:    y \\u2190 y + 1\\n11:    T_y \\u2190 A_i\\n12:    B_i \\u2190 y - x + 1\\n13: sf\\u00e2r\\u0219it pentru\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nDându\\-se #mi(\"N\"), #mi(\"K\") și cei #mi(\"N\") termeni ai unui șir #mi(\"B\"), să se determine termenii unui șir #mi(\"A\"), cu #mi(\"1 \\\\le A_i \\\\le N\"), pentru orice #mi(\"i\") de la #mi(\"1\") la #mi(\"N\"), care ar trebui citiți ca date de intrare în cadrul algoritmului misterios, astfel încât în urma executării acestuia să se obțină ca date de ieșire termenii șirului #mi(\"B\") dat. Dacă există mai multe soluții, oricare dintre acestea este considerată validă.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"mister.in\") conține pe prima linie numerele naturale #mi(\"N\") și #mi(\"K\"), cu semnificația din enunț, iar pe a doua linie #mi(\"N\") numere naturale, reprezentând termenii șirului #mi(\"B\"). Numerele aflate pe aceeași linie a fișierului sunt separate prin câte un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"mister.out\") va conține #mi(\"N\") numere naturale pe o singură linie, separate prin câte un spațiu, reprezentând, în ordine, termenii șirului #mi(\"A\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\le K \\\\le N \\\\le 200 \\\\ 000\");\n- #mi(\"1 \\\\le B_i \\\\le N\"), pentru oricare #mi(\"i = 1, \\\\ldots, N\"), și se garantează că există cel puțin o soluție validă.\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [15], [#mi(\"N = 4\")], [2], [50], [#mi(\"B_i = 1\"), pentru #mi(\"1 \\\\le i \\\\le N\")], [3], [10], [#mi(\"K = 2\")], [4], [12], [#mi(\"K = N\")], [5], [4], [#mi(\"N \\\\le 2 \\\\ 000\")], [6], [4], [#mi(\"K \\\\le 100\")], [7], [5], [fără alte restricții])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"mister.in\", \"5 3\\n1 1 1 1 1\")\n\n#fisier(\"mister.out\", \"1 2 3 4 5\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPentru primul exemplu un posibil șir #mi(\"A\"), pentru care algoritmul va genera șirul #mi(\"B = (1, 1, 1, 1, 1)\"), este #mi(\"A = (1, 2, 3, 4, 5)\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n#fisier(\"mister.in\", \"5 3\\n1 2 2 2 1\")\n\n#fisier(\"mister.out\", \"5 2 4 3 5\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPentru al doilea exemplu ni se cere să găsim un șir #mi(\"A\") valid care ar produce #mi(\"B = (1, 2, 2, 2, 1)\"). Șirul #mi(\"A = (5, 2, 4, 3, 5)\") din exemplul de ieșire este doar #strong[una dintre soluțiile posibile]. O altă soluție validă pentru același șir #mi(\"B\") ar fi putut fi, de exemplu, #mi(\"A = (4, 1, 3, 2, 5)\"). Orice soluție care respectă condițiile #mi(\"1 \\\\le A_i \\\\le N\") și generează șirul #mi(\"B\") în urma rulării algoritmului misterios va fi acceptată.\n",
+ "per_subtask": {
+  "1": 4,
+  "2": 12,
+  "3": 3,
+  "4": 3,
+  "5": 2,
+  "6": 1,
+  "7": 2
+ }
+}

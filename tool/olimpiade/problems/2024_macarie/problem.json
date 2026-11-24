@@ -1,0 +1,20 @@
+{
+  "id": "3019", "an": 2024, "clasa": "IX", "nr": 1, "titlu": "Macarie", "fisier": "macarie",
+  "timp": "0,4 s", "memorie": "64 MB", "autor": "Daniela Lica", "dificultate": "medie", "tl": 0.6,
+  "indiciu": "Nu construi șirul D. Pentru fiecare d de la 1 la 1 000 000 află câte elemente din A sunt multipli ai lui d (adunând frecvențele multiplilor, ca la ciur: aproximativ V · ln V pași). Cu sume parțiale știi ultima poziție a fiecărui d în D, iar răspunsul pentru o poziție se găsește prin căutare binară.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 23, "text": "toate valorile din fișier sunt $\\le 1\\,000$"},
+    {"nr": 2, "puncte": 18, "text": "toate valorile $A_i$ sunt numere prime"},
+    {"nr": 3, "puncte": 23, "text": "$N \\le 10\\,000$, $Poz_i \\le 2\\,000\\,000$"},
+    {"nr": 4, "puncte": 15, "text": "$Poz_i \\le 2\\,000\\,000$"},
+    {"nr": 5, "puncte": 21, "text": "fără restricții suplimentare"}
+  ],
+  "surse": [
+    {"nume": "s23", "fisier": "macarie_23.cpp", "puncte": 23, "subtaskuri": [1]},
+    {"nume": "s41", "fisier": "macarie_41.cpp", "puncte": 41, "subtaskuri": [1, 2]},
+    {"nume": "s64", "fisier": "macarie_64.cpp", "puncte": 64, "subtaskuri": [1, 2, 3]},
+    {"nume": "s79", "fisier": "macarie_79.cpp", "puncte": 79, "subtaskuri": [1, 2, 3, 4]},
+    {"nume": "s100", "fisier": "macarie_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5]}
+  ],
+  "oficiala": "s100"
+}

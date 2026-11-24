@@ -1,0 +1,847 @@
+{
+ "titlu": "Birocrație",
+ "titlu_doc": "Birocrație · OJI 2024 · rezolvare pe puncte",
+ "antet": "Birocrație · OJI 2024 · clasele XI–XII",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2024",
+ "subtitlu": "Clasele XI–XII · problema 1 · rezolvată pe puncte, linie cu linie",
+ "fisier": "birocratie",
+ "timp": "0,5 s",
+ "memorie": "64 MB",
+ "autor": "Zoltan Szabó",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 12,
+   "text": "toate elementele pozitive, #mi(\"N \\\\le 300\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 12,
+   "text": "toate elementele egale și negative, #mi(\"N \\\\le 300\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 15,
+   "text": "elementele egale pe fiecare paralelă la diagonala secundară, #mi(\"N \\\\le 300\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 13,
+   "text": "chenarul negativ, restul pozitiv, #mi(\"N \\\\le 300\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 13,
+   "text": "valori egale în modul, chenarul pozitiv, restul negativ, #mi(\"N \\\\le 300\")"
+  },
+  {
+   "nr": 6,
+   "puncte": 16,
+   "text": "#mi(\"N \\\\le 300\")"
+  },
+  {
+   "nr": 7,
+   "puncte": 19,
+   "text": "fără restricții suplimentare (#mi(\"N \\\\le 1\\\\,000\"))"
+  }
+ ],
+ "surse": {
+  "s12": {
+   "nume": "s12",
+   "fisier": "birocratie_12.cpp",
+   "puncte": 12,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"birocratie.in\");\nofstream fout(\"birocratie.out\");\n\nint main() {\n    int N;\n    fin >> N;\n    long long s = 0;\n    for (int i = 0; i < N * N; i++) {\n        long long x;\n        fin >> x;\n        s += x;\n    }\n    fout << s;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Toate valorile pozitive: vrem să trecem prin toate birourile. Se poate: pe fiecare diagonală secundară mergem oblic de la un capăt la celălalt, apoi trecem pe următoarea (șerpuind). Răspunsul e suma tuturor elementelor.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"birocratie.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"birocratie.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int main() {",
+       ""
+      ],
+      [
+       8,
+       "    int N;",
+       ""
+      ],
+      [
+       9,
+       "    fin >> N;",
+       ""
+      ],
+      [
+       10,
+       "    long long s = 0;",
+       ""
+      ],
+      [
+       11,
+       "    for (int i = 0; i < N * N; i++) {",
+       ""
+      ],
+      [
+       12,
+       "        long long x;",
+       ""
+      ],
+      [
+       13,
+       "        fin >> x;",
+       ""
+      ],
+      [
+       14,
+       "        s += x;",
+       ""
+      ],
+      [
+       15,
+       "    }",
+       ""
+      ],
+      [
+       16,
+       "    fout << s;",
+       ""
+      ],
+      [
+       17,
+       "    return 0;",
+       ""
+      ],
+      [
+       18,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 18,
+   "trecute": 3,
+   "oprita": "răspuns greșit pe 21 teste"
+  },
+  "s39": {
+   "nume": "s39",
+   "fisier": "birocratie_39.cpp",
+   "puncte": 39,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"birocratie.in\");\nofstream fout(\"birocratie.out\");\n\nint main() {\n    int N;\n    fin >> N;\n    vector<vector<long long>> B(N + 1, vector<long long>(N + 1));\n    bool pozitive = true, egale = true, peDiag = true;\n    for (int i = 1; i <= N; i++)\n        for (int j = 1; j <= N; j++) {\n            fin >> B[i][j];\n            if (B[i][j] <= 0) pozitive = false;\n            if (B[i][j] != B[1][1]) egale = false;\n        }\n    for (int i = 1; i <= N; i++)\n        for (int j = 2; j <= N; j++)\n            if (i + 1 <= N && B[i + 1][j - 1] != B[i][j]) peDiag = false;\n    if (pozitive) {\n        long long s = 0;\n        for (int i = 1; i <= N; i++) for (int j = 1; j <= N; j++) s += B[i][j];\n        fout << s;\n        return 0;\n    }\n    if (egale) {\n        fout << (2LL * N - 1) * B[1][1];\n        return 0;\n    }\n    if (peDiag) {\n        long long s = 0;\n        for (int d = 2; d <= 2 * N; d++) {\n            int i = d - 1 < N ? d - 1 : N, j = d - i;\n            long long v = B[i][j];\n            int lung = (d <= N + 1) ? d - 1 : 2 * N + 1 - d;\n            s += (v > 0) ? v * lung : v;\n        }\n        fout << s;\n        return 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Formulele din subtaskurile 1–3. Toate se sprijină pe faptul că diagonalele secundare (cele cu $i + j$ constant) se vizitează în ordine, iar pe fiecare putem lua oricât dintr-o bucată continuă, dar cel puțin un birou.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"birocratie.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"birocratie.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    int N;",
+       ""
+      ],
+      [
+       10,
+       "    fin >> N;",
+       ""
+      ],
+      [
+       11,
+       "    vector<vector<long long>> B(N + 1, vector<long long>(N + 1));",
+       ""
+      ],
+      [
+       12,
+       "    bool pozitive = true, egale = true, peDiag = true;",
+       ""
+      ],
+      [
+       13,
+       "    for (int i = 1; i <= N; i++)",
+       ""
+      ],
+      [
+       14,
+       "        for (int j = 1; j <= N; j++) {",
+       ""
+      ],
+      [
+       15,
+       "            fin >> B[i][j];",
+       ""
+      ],
+      [
+       16,
+       "            if (B[i][j] <= 0) pozitive = false;",
+       ""
+      ],
+      [
+       17,
+       "            if (B[i][j] != B[1][1]) egale = false;",
+       ""
+      ],
+      [
+       18,
+       "        }",
+       ""
+      ],
+      [
+       19,
+       "    for (int i = 1; i <= N; i++)",
+       ""
+      ],
+      [
+       20,
+       "        for (int j = 2; j <= N; j++)",
+       ""
+      ],
+      [
+       21,
+       "            if (i + 1 <= N && B[i + 1][j - 1] != B[i][j]) peDiag = false;",
+       "Vecinul de pe aceeași diagonală secundară."
+      ],
+      [
+       22,
+       "    if (pozitive) {",
+       "Subtaskul 1: tot."
+      ],
+      [
+       23,
+       "        long long s = 0;",
+       ""
+      ],
+      [
+       24,
+       "        for (int i = 1; i <= N; i++) for (int j = 1; j <= N; j++) s += B[i][j];",
+       ""
+      ],
+      [
+       25,
+       "        fout << s;",
+       ""
+      ],
+      [
+       26,
+       "        return 0;",
+       ""
+      ],
+      [
+       27,
+       "    }",
+       ""
+      ],
+      [
+       28,
+       "    if (egale) {",
+       "Subtaskul 2: totul negativ și egal. Cât mai puține birouri: un birou pe fiecare din cele $2N - 1$ diagonale."
+      ],
+      [
+       29,
+       "        fout << (2LL * N - 1) * B[1][1];",
+       ""
+      ],
+      [
+       30,
+       "        return 0;",
+       ""
+      ],
+      [
+       31,
+       "    }",
+       ""
+      ],
+      [
+       32,
+       "    if (peDiag) {",
+       "Subtaskul 3: o diagonală pozitivă se ia toată, una negativă (sau 0) cu un singur birou."
+      ],
+      [
+       33,
+       "        long long s = 0;",
+       ""
+      ],
+      [
+       34,
+       "        for (int d = 2; d <= 2 * N; d++) {",
+       ""
+      ],
+      [
+       35,
+       "            int i = d - 1 < N ? d - 1 : N, j = d - i;",
+       "Un birou de pe diagonala $i + j = d$."
+      ],
+      [
+       36,
+       "            long long v = B[i][j];",
+       ""
+      ],
+      [
+       37,
+       "            int lung = (d <= N + 1) ? d - 1 : 2 * N + 1 - d;",
+       "Câte birouri are diagonala."
+      ],
+      [
+       38,
+       "            s += (v > 0) ? v * lung : v;",
+       ""
+      ],
+      [
+       39,
+       "        }",
+       ""
+      ],
+      [
+       40,
+       "        fout << s;",
+       ""
+      ],
+      [
+       41,
+       "        return 0;",
+       ""
+      ],
+      [
+       42,
+       "    }",
+       ""
+      ],
+      [
+       43,
+       "    return 0;",
+       ""
+      ],
+      [
+       44,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 44,
+   "trecute": 9,
+   "oprita": "răspuns greșit pe 15 teste"
+  },
+  "s81": {
+   "nume": "s81",
+   "fisier": "birocratie_81.cpp",
+   "puncte": 81,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nconst long long NEG = -(1LL << 60);\n\nint main() {\n    FILE *in = fopen(\"birocratie.in\", \"r\"), *out = fopen(\"birocratie.out\", \"w\");\n    int N;\n    fscanf(in, \"%d\", &N);\n    vector<vector<long long>> B(N + 2, vector<long long>(N + 2)), ies(N + 2, vector<long long>(N + 2, NEG));\n    for (int i = 1; i <= N; i++)\n        for (int j = 1; j <= N; j++) fscanf(in, \"%lld\", &B[i][j]);\n    for (int d = 2; d <= 2 * N; d++) {\n        int i1 = max(1, d - N), i2 = min(N, d - 1);\n        vector<long long> intra(i2 + 1, NEG), sus(i2 + 2, NEG), jos(i2 + 2, NEG);\n        for (int i = i1; i <= i2; i++) {\n            int j = d - i;\n            long long v = (d == 2) ? 0 : max(ies[i - 1][j], ies[i][j - 1]);\n            if (v > NEG) intra[i] = v + B[i][j];\n        }\n        for (int i = i1; i <= i2; i++) sus[i] = NEG;\n        for (int e = i1; e <= i2; e++) {\n            if (intra[e] == NEG) continue;\n            sus[e] = max(sus[e], intra[e]);\n            long long s = intra[e];\n            for (int k = e - 1; k >= i1; k--) { s += B[k][d - k]; sus[k] = max(sus[k], s); }\n            s = intra[e];\n            for (int k = e + 1; k <= i2; k++) { s += B[k][d - k]; sus[k] = max(sus[k], s); }\n        }\n        for (int i = i1; i <= i2; i++) jos[i] = sus[i];\n        for (int i = i1; i <= i2; i++) ies[i][d - i] = max(sus[i], jos[i]);\n    }\n    fprintf(out, \"%lld\", ies[N][N]);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Aceeași programare dinamică pe diagonale, dar fiecare bucată de diagonală e adunată direct: $O(N^3)$.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "const long long NEG = -(1LL << 60);",
+       "„Imposibil”."
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    FILE *in = fopen(\"birocratie.in\", \"r\"), *out = fopen(\"birocratie.out\", \"w\");",
+       ""
+      ],
+      [
+       10,
+       "    int N;",
+       ""
+      ],
+      [
+       11,
+       "    fscanf(in, \"%d\", &N);",
+       ""
+      ],
+      [
+       12,
+       "    vector<vector<long long>> B(N + 2, vector<long long>(N + 2)), ies(N + 2, vector<long long>(N + 2, NEG));",
+       ""
+      ],
+      [
+       13,
+       "    for (int i = 1; i <= N; i++)",
+       ""
+      ],
+      [
+       14,
+       "        for (int j = 1; j <= N; j++) fscanf(in, \"%lld\", &B[i][j]);",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "`ies[i][j]` = cel mai mare câștig cu care Boris poate *pleca* din biroul $(i, j)$ spre diagonala următoare, după ce a terminat bucata lui de pe diagonala $i + j$ chiar în $(i, j)$.",
+     "randuri": [
+      [
+       15,
+       "    for (int d = 2; d <= 2 * N; d++) {",
+       ""
+      ],
+      [
+       16,
+       "        int i1 = max(1, d - N), i2 = min(N, d - 1);",
+       "Liniile birourilor de pe diagonala $d$; coloana e $d - i$."
+      ],
+      [
+       17,
+       "        vector<long long> intra(i2 + 1, NEG), sus(i2 + 2, NEG), jos(i2 + 2, NEG);",
+       ""
+      ],
+      [
+       18,
+       "        for (int i = i1; i <= i2; i++) {",
+       "Cu cât câștig intră pe diagonală în $(i, j)$, venind de sus sau din stânga."
+      ],
+      [
+       19,
+       "            int j = d - i;",
+       ""
+      ],
+      [
+       20,
+       "            long long v = (d == 2) ? 0 : max(ies[i - 1][j], ies[i][j - 1]);",
+       "Din $(i - 1, j)$ în jos sau din $(i, j - 1)$ la dreapta; la start, 0."
+      ],
+      [
+       21,
+       "            if (v > NEG) intra[i] = v + B[i][j];",
+       ""
+      ],
+      [
+       22,
+       "        }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Pentru fiecare birou de intrare $e$, mergem pe diagonală în ambele sensuri, adunând birourile, și actualizăm câștigul cu care se poate ieși din fiecare birou atins. O diagonală de lungime $L$ costă $O(L^2)$, deci $O(N^3)$ în total.",
+     "randuri": [
+      [
+       23,
+       "        for (int i = i1; i <= i2; i++) sus[i] = NEG;",
+       ""
+      ],
+      [
+       24,
+       "        for (int e = i1; e <= i2; e++) {",
+       ""
+      ],
+      [
+       25,
+       "            if (intra[e] == NEG) continue;",
+       ""
+      ],
+      [
+       26,
+       "            sus[e] = max(sus[e], intra[e]);",
+       "Ieșim chiar din biroul în care am intrat."
+      ],
+      [
+       27,
+       "            long long s = intra[e];",
+       ""
+      ],
+      [
+       28,
+       "            for (int k = e - 1; k >= i1; k--) { s += B[k][d - k]; sus[k] = max(sus[k], s); }",
+       "Urcăm pe diagonală."
+      ],
+      [
+       29,
+       "            s = intra[e];",
+       ""
+      ],
+      [
+       30,
+       "            for (int k = e + 1; k <= i2; k++) { s += B[k][d - k]; sus[k] = max(sus[k], s); }",
+       "Coborâm pe diagonală."
+      ],
+      [
+       31,
+       "        }",
+       ""
+      ],
+      [
+       32,
+       "        for (int i = i1; i <= i2; i++) jos[i] = sus[i];",
+       ""
+      ],
+      [
+       33,
+       "        for (int i = i1; i <= i2; i++) ies[i][d - i] = max(sus[i], jos[i]);",
+       "Cel mai bun dintre cele două sensuri."
+      ],
+      [
+       34,
+       "    }",
+       ""
+      ],
+      [
+       35,
+       "    fprintf(out, \"%lld\", ies[N][N]);",
+       "Traseul se termină în $(N, N)$."
+      ],
+      [
+       36,
+       "    return 0;",
+       ""
+      ],
+      [
+       37,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 37,
+   "trecute": 21,
+   "oprita": "timp depășit pe 3 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "birocratie_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nconst long long NEG = -(1LL << 60);\n\nint main() {\n    FILE *in = fopen(\"birocratie.in\", \"r\"), *out = fopen(\"birocratie.out\", \"w\");\n    int N;\n    fscanf(in, \"%d\", &N);\n    vector<vector<long long>> B(N + 2, vector<long long>(N + 2)), ies(N + 2, vector<long long>(N + 2, NEG));\n    for (int i = 1; i <= N; i++)\n        for (int j = 1; j <= N; j++) fscanf(in, \"%lld\", &B[i][j]);\n    for (int d = 2; d <= 2 * N; d++) {\n        int i1 = max(1, d - N), i2 = min(N, d - 1);\n        vector<long long> intra(i2 + 1, NEG), sus(i2 + 2, NEG), jos(i2 + 2, NEG);\n        for (int i = i1; i <= i2; i++) {\n            int j = d - i;\n            long long v = (d == 2) ? 0 : max(ies[i - 1][j], ies[i][j - 1]);\n            if (v > NEG) intra[i] = v + B[i][j];\n        }\n        for (int i = i2; i >= i1; i--) {\n            sus[i] = intra[i];\n            if (i + 1 <= i2 && sus[i + 1] > NEG) sus[i] = max(sus[i], sus[i + 1] + B[i][d - i]);\n        }\n        for (int i = i1; i <= i2; i++) {\n            jos[i] = intra[i];\n            if (i - 1 >= i1 && jos[i - 1] > NEG) jos[i] = max(jos[i], jos[i - 1] + B[i][d - i]);\n        }\n        for (int i = i1; i <= i2; i++) ies[i][d - i] = max(sus[i], jos[i]);\n    }\n    fprintf(out, \"%lld\", ies[N][N]);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă: programare dinamică pe diagonalele secundare $d = i + j$, în $O(N^2)$.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "const long long NEG = -(1LL << 60);",
+       "„Imposibil”."
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    FILE *in = fopen(\"birocratie.in\", \"r\"), *out = fopen(\"birocratie.out\", \"w\");",
+       ""
+      ],
+      [
+       10,
+       "    int N;",
+       ""
+      ],
+      [
+       11,
+       "    fscanf(in, \"%d\", &N);",
+       ""
+      ],
+      [
+       12,
+       "    vector<vector<long long>> B(N + 2, vector<long long>(N + 2)), ies(N + 2, vector<long long>(N + 2, NEG));",
+       ""
+      ],
+      [
+       13,
+       "    for (int i = 1; i <= N; i++)",
+       ""
+      ],
+      [
+       14,
+       "        for (int j = 1; j <= N; j++) fscanf(in, \"%lld\", &B[i][j]);",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "`ies[i][j]` = cel mai mare câștig cu care Boris poate *pleca* din biroul $(i, j)$ spre diagonala următoare, după ce a terminat bucata lui de pe diagonala $i + j$ chiar în $(i, j)$.",
+     "randuri": [
+      [
+       15,
+       "    for (int d = 2; d <= 2 * N; d++) {",
+       ""
+      ],
+      [
+       16,
+       "        int i1 = max(1, d - N), i2 = min(N, d - 1);",
+       "Liniile birourilor de pe diagonala $d$; coloana e $d - i$."
+      ],
+      [
+       17,
+       "        vector<long long> intra(i2 + 1, NEG), sus(i2 + 2, NEG), jos(i2 + 2, NEG);",
+       ""
+      ],
+      [
+       18,
+       "        for (int i = i1; i <= i2; i++) {",
+       "Cu cât câștig intră pe diagonală în $(i, j)$, venind de sus sau din stânga."
+      ],
+      [
+       19,
+       "            int j = d - i;",
+       ""
+      ],
+      [
+       20,
+       "            long long v = (d == 2) ? 0 : max(ies[i - 1][j], ies[i][j - 1]);",
+       "Din $(i - 1, j)$ în jos sau din $(i, j - 1)$ la dreapta; la start, 0."
+      ],
+      [
+       21,
+       "            if (v > NEG) intra[i] = v + B[i][j];",
+       ""
+      ],
+      [
+       22,
+       "        }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Pe diagonală Boris merge într-un singur sens. Spre $(i - 1, j + 1)$ (în sus pe diagonală): `sus[i]` = cel mai bun câștig terminând în $(i, j)$ după ce a urcat. Fie a intrat chiar aici, fie a venit din $(i + 1, j - 1)$ și adaugă $B_(i,j)$. La fel în jos.",
+     "randuri": [
+      [
+       23,
+       "        for (int i = i2; i >= i1; i--) {",
+       ""
+      ],
+      [
+       24,
+       "            sus[i] = intra[i];",
+       ""
+      ],
+      [
+       25,
+       "            if (i + 1 <= i2 && sus[i + 1] > NEG) sus[i] = max(sus[i], sus[i + 1] + B[i][d - i]);",
+       ""
+      ],
+      [
+       26,
+       "        }",
+       ""
+      ],
+      [
+       27,
+       "        for (int i = i1; i <= i2; i++) {",
+       ""
+      ],
+      [
+       28,
+       "            jos[i] = intra[i];",
+       ""
+      ],
+      [
+       29,
+       "            if (i - 1 >= i1 && jos[i - 1] > NEG) jos[i] = max(jos[i], jos[i - 1] + B[i][d - i]);",
+       ""
+      ],
+      [
+       30,
+       "        }",
+       ""
+      ],
+      [
+       31,
+       "        for (int i = i1; i <= i2; i++) ies[i][d - i] = max(sus[i], jos[i]);",
+       "Cel mai bun dintre cele două sensuri."
+      ],
+      [
+       32,
+       "    }",
+       ""
+      ],
+      [
+       33,
+       "    fprintf(out, \"%lld\", ies[N][N]);",
+       "Traseul se termină în $(N, N)$."
+      ],
+      [
+       34,
+       "    return 0;",
+       ""
+      ],
+      [
+       35,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 35,
+   "trecute": 24,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s12",
+  "s39",
+  "s81",
+  "s100"
+ ],
+ "teste": 24,
+ "teste_app": 14,
+ "enunt": "Boris este un afacerist de succes, având contracte care aduc pe de o parte venituri (dobânzi, comisioane etc.) dar și obligații la taxe (impozite, rate etc.).\n\nBoris s\\-a hotărât să viziteze o clădire de birouri. Clădirea are un singur nivel în care birourile sunt lipite unele de altele formând un caroiaj pătratic de dimensiune #mi(\"N \\\\times N\"). Planul birourilor se poate reprezenta ca o matrice pătratică, unde birourile sunt elemente din matrice cu liniile și coloanele numerotate de la #mi(\"1\") la #mi(\"N\"). Mai exact, la linia #mi(\"i\"), coloana #mi(\"j\") se găsește biroul #mi(\"(i, j)\").\n\nBoris va intra în clădire prin biroul #mi(\"(1, 1)\") și va trece printr\\-o serie de birouri. Traseul se va termina în biroul #mi(\"(N, N)\"). La trecerea dintr\\-un birou în altul se permite:\n- pe același rând doar de la stânga la dreapta: #mi(\"(i, j) \\\\rightarrow (i, j + 1)\");\n- pe aceeași coloană doar de sus în jos: #mi(\"(i, j) \\\\rightarrow (i + 1, j)\");\n- în sens diagonal în următoarele două direcții:\n - #mi(\"(i, j) \\\\rightarrow (i + 1, j \\u2212 1)\"), dar și\n - #mi(\"(i, j) \\\\rightarrow (i \\u2212 1, j + 1)\").\n\nTotuși, #strong[Boris nu se va mai întoarce niciodată într\\-un birou din care a ieșit.]\n\nDe câte ori Boris vizitează un birou #mi(\"(i, j)\") el încheie un contract în valoare de #mi(\"B(i, j)\") lei. Dacă #mi(\"B(i, j) \\\\gt 0\"), atunci el primește #mi(\"B(i, j)\") lei, iar dacă #mi(\"B(i, j) < 0\"), el plătește #mi(\"\\u2212B(i, j)\") lei. Scopul lui Boris este acela de a ieși din clădire cu un câștig total maxim. Câștigul se definește ca fiind totalul de bani primiți minus totalul de bani plătiți pe traseu.\n\n#strong[Atenție!] Câștigul poate să fie și negativ dacă Boris plătește mai mult decât primește.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nCunoscând planul birourilor și valorile #mi(\"B(i, j)\") pentru #mi(\"1 \\\\leq i, j \\\\leq N\") care îl așteaptă pe Boris în fiecare birou, ajutați\\-l să calculeze câștigul maxim pe care îl poate avea la ieșirea din clădire.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"birocratie.in\") conține pe prima linie numărul #mi(\"N\"), iar pe următoarele #mi(\"N\") linii câte #mi(\"N\") numere întregi separate prin spații, reprezentând valorile #mi(\"B(i, j)\") pentru #mi(\"1 \\\\leq i, j \\\\leq N\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"birocratie.out\") va conține o singură linie pe care se află un singur număr întreg reprezentând câștigul maxim posibil.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"5 \\\\leq N \\\\leq 1 \\\\ 000\");\n- #mi(\"-1 \\\\ 000 \\\\leq B(i, j) \\\\leq 1 \\\\ 000\") pentru #mi(\"1 \\\\leq i, j \\\\leq N\").\n\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [12], [#mi(\"B\") are toate elementele pozitive, #mi(\"N \\\\leq 300\").], [2], [12], [#mi(\"B\") are toate elementele egale și negative, #mi(\"N \\\\leq 300\").], [3], [15], [Pe fiecare diagonală paralelă cu diagonala secundară elementele din #mi(\"B\") sunt egale, #mi(\"N \\\\leq 300\").], [4], [13], [Elementele de pe chenarul lui #mi(\"B\") sunt negative, iar celelalte elemente sunt pozitive, #mi(\"N \\\\leq 300\").], [5], [13], [Toate elementele din #mi(\"B\") sunt egale în valoare absolută (modul), elementele de pe chenar sunt pozitive, iar celelalte elemente sunt negative, #mi(\"N \\\\leq 300\").], [6], [16], [#mi(\"N \\\\leq 300\")], [7], [19], [Fără restricții suplimentare.])\n\nMai sus prin \\*chenarul\\* lui #mi(\"B\") ne referim la elementele care se află pe prima\\/ultima linie și prima\\/ultima coloană.\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplu])\n\n\n#fisier(\"birocratie.in\", \"5\\n1 2 5 8 2\\n1 3 -10 2 1\\n0 9 1 -7 3\\n-2 3 4 -1 2\\n3 -4 2 3 1\")\n\n#fisier(\"birocratie.out\", \"42\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nCâștigul maxim este 42, obținut adunând elementele evidențiate în traseul ilustrat mai jos.\n\n#align(center, image(\"/problems/2024_birocratie/birocratie_ex.png\", width: 45%))\n\n",
+ "per_subtask": {
+  "1": 3,
+  "2": 3,
+  "3": 3,
+  "4": 3,
+  "5": 3,
+  "6": 5,
+  "7": 4
+ }
+}

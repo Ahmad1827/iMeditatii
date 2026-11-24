@@ -131,11 +131,11 @@ void pictureTests() {
           final p = e['imagine_originala'];
           if (p == null) continue;
           n++;
-          // one page of a BAC paper, or the figures of an AcadNet statement
+          // one page of a BAC paper, or the figures of an AcadNet or OJI statement
           for (final f in p is List ? p : [p]) {
             expect(File('$f').existsSync(), isTrue, reason: '${e['title']}: $f');
           }
-          expect('${e['sursa']}', anyOf(startsWith('BAC'), startsWith('AcadNet')), reason: '${e['title']}');
+          expect('${e['sursa']}', anyOf(startsWith('BAC'), startsWith('AcadNet'), startsWith('OJI')), reason: '${e['title']}');
         }
       }
     }

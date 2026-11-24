@@ -1,0 +1,16 @@
+{
+  "id": "3036", "an": 2023, "clasa": "XI-XII", "nr": 3, "titlu": "Veri", "fisier": "veri",
+  "timp": "1,6 s", "memorie": "256 MB", "autor": "Vlad-Adrian Ulmeanu", "dificultate": "grea", "tl": 3.0,
+  "checker": "veri",
+  "indiciu": "Pentru fiecare nod i luat drept nodul de ciclare: drumul minim S → i, cel mai scurt ciclu prin i (un BFS din i și o muchie înapoi în i) și drumurile minime i → A, i → B (BFS pe graful cu muchiile întoarse). Răspunsul e minimul lui d(S, i) + ciclu(i) + max(d(i, A), d(i, B)).",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 30, "text": "graful e un singur ciclu $1 \\to 2 \\to \\dots \\to n \\to 1$, $n \\le 500$"},
+    {"nr": 2, "puncte": 50, "text": "$n \\le 500$"},
+    {"nr": 3, "puncte": 20, "text": "$n \\le 5\\,000$ și $m \\le 4n$"}
+  ],
+  "surse": [
+    {"nume": "s30", "fisier": "veri_30.cpp", "puncte": 30, "subtaskuri": [1]},
+    {"nume": "s100", "fisier": "veri_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3]}
+  ],
+  "oficiala": "s100"
+}

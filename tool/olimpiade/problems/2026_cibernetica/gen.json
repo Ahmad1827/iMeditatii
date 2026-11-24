@@ -1,0 +1,1131 @@
+{
+ "titlu": "Cibernetica",
+ "titlu_doc": "Cibernetica · OJI 2026 · rezolvare pe puncte",
+ "antet": "Cibernetica · OJI 2026 · clasa a IX-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2026",
+ "subtitlu": "Clasa a IX-a · problema 2 · rezolvată pe puncte, linie cu linie",
+ "fisier": "cibernetica",
+ "timp": "0,15 s",
+ "memorie": "128 MB",
+ "autor": "Alex-Matei Ignat",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 18,
+   "text": "#mi(\"K = 1\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 17,
+   "text": "#mi(\"C = 1\"), #mi(\"1 \\\\le N, K \\\\le 100\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 12,
+   "text": "#mi(\"C = 1\"), #mi(\"1 \\\\le N, K \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 7,
+   "text": "#mi(\"C = 1\"), #mi(\"1 \\\\le a_i \\\\le 2\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 9,
+   "text": "#mi(\"C = 1\"), fără alte restricții"
+  },
+  {
+   "nr": 6,
+   "puncte": 14,
+   "text": "#mi(\"C = 2\"), #mi(\"1 \\\\le N, K \\\\le 100\")"
+  },
+  {
+   "nr": 7,
+   "puncte": 10,
+   "text": "#mi(\"C = 2\"), #mi(\"1 \\\\le N, K \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 8,
+   "puncte": 8,
+   "text": "#mi(\"C = 2\"), #mi(\"1 \\\\le a_i \\\\le 2\")"
+  },
+  {
+   "nr": 9,
+   "puncte": 5,
+   "text": "#mi(\"C = 2\"), fără alte restricții"
+  }
+ ],
+ "surse": {
+  "s18": {
+   "nume": "s18",
+   "fisier": "cibernetica_18.cpp",
+   "puncte": 18,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"cibernetica.in\");\nofstream fout(\"cibernetica.out\");\n\nint main() {\n    int C;\n    long long N, K;\n    fin >> C >> N >> K;\n    if (K == 1) {\n        fout << N * (N + 1) / 2;\n    } else {\n        fout << 0;\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Pentru $K = 1$ nu trebuie să citim nici măcar șirul: răspunsul depinde doar de $N$.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"cibernetica.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"cibernetica.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int main() {",
+       ""
+      ],
+      [
+       8,
+       "    int C;",
+       ""
+      ],
+      [
+       9,
+       "    long long N, K;",
+       "`long long` pentru $N$: altfel $N dot (N + 1)$ (până la $10^12$) ar depăși `int`."
+      ],
+      [
+       10,
+       "    fin >> C >> N >> K;",
+       "Primele două linii. Valorile $a_i$ nu ne mai trebuie."
+      ],
+      [
+       11,
+       "    if (K == 1) {",
+       "Doar acest caz îl rezolvăm aici."
+      ],
+      [
+       12,
+       "        fout << N * (N + 1) / 2;",
+       "Toate ferestrele: $N$ cu lungimea 1, $N - 1$ cu lungimea 2, …, una cu lungimea $N$."
+      ],
+      [
+       13,
+       "    } else {",
+       ""
+      ],
+      [
+       14,
+       "        fout << 0;",
+       "Pentru restul nu știm; scriem ceva ca să existe fișierul (punctele vin doar din $K = 1$)."
+      ],
+      [
+       15,
+       "    }",
+       ""
+      ],
+      [
+       16,
+       "    return 0;",
+       ""
+      ],
+      [
+       17,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 17,
+   "trecute": 10,
+   "oprita": "răspuns greșit pe 18 teste"
+  },
+  "s49": {
+   "nume": "s49",
+   "fisier": "cibernetica_49.cpp",
+   "puncte": 49,
+   "subtaskuri": [
+    1,
+    2,
+    6
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"cibernetica.in\");\nofstream fout(\"cibernetica.out\");\n\nconst int VMAX = 1000000;\nint a[1000005];\nint f[VMAX + 1];\n\nint main() {\n    int C;\n    long long N, K;\n    fin >> C >> N >> K;\n    for (int i = 1; i <= N; i++) fin >> a[i];\n    if (K == 1) {\n        fout << N * (N + 1) / 2;\n        return 0;\n    }\n    long long ans = 0;\n    for (int i = 1; i <= N; i++)\n        for (int j = i; j <= N; j++) {\n            int maxFrecv = 0, distincte = 0;\n            for (int p = i; p <= j; p++) {\n                f[a[p]]++;\n                if (f[a[p]] == 1) distincte++;\n                if (f[a[p]] > maxFrecv) maxFrecv = f[a[p]];\n            }\n            for (int p = i; p <= j; p++) f[a[p]] = 0;\n            if (C == 1 && maxFrecv >= K) ans++;\n            if (C == 2 && distincte >= K) ans++;\n        }\n    fout << ans;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Forța brută: luăm fiecare fereastră $(i, j)$ și numărăm din nou, de la zero, ce conține. Pentru $N <= 100$ sunt cel mult $5050$ de ferestre, fiecare de cel mult $100$ de elemente.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"cibernetica.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"cibernetica.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const int VMAX = 1000000;",
+       "Cea mai mare valoare posibilă a unei adrese."
+      ],
+      [
+       8,
+       "int a[1000005];",
+       "Șirul de adrese, de la poziția 1."
+      ],
+      [
+       9,
+       "int f[VMAX + 1];",
+       "`f[v]` = de câte ori apare adresa $v$ în fereastra curentă. Global, deci pornește plin de zerouri."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "int main() {",
+       ""
+      ],
+      [
+       12,
+       "    int C;",
+       ""
+      ],
+      [
+       13,
+       "    long long N, K;",
+       ""
+      ],
+      [
+       14,
+       "    fin >> C >> N >> K;",
+       ""
+      ],
+      [
+       15,
+       "    for (int i = 1; i <= N; i++) fin >> a[i];",
+       "Citim tot șirul."
+      ],
+      [
+       16,
+       "    if (K == 1) {",
+       "Cazul $K = 1$, ca în sursa de 18 puncte: orice fereastră e și suspectă, și legitimă."
+      ],
+      [
+       17,
+       "        fout << N * (N + 1) / 2;",
+       ""
+      ],
+      [
+       18,
+       "        return 0;",
+       ""
+      ],
+      [
+       19,
+       "    }",
+       ""
+      ],
+      [
+       20,
+       "    long long ans = 0;",
+       "Câte ferestre bune am găsit (până la $approx 5 dot 10^11$, deci `long long`)."
+      ],
+      [
+       21,
+       "    for (int i = 1; i <= N; i++)",
+       "Capătul din stânga."
+      ],
+      [
+       22,
+       "        for (int j = i; j <= N; j++) {",
+       "Capătul din dreapta: fereastra $(i, j)$."
+      ],
+      [
+       23,
+       "            int maxFrecv = 0, distincte = 0;",
+       "Ce ne trebuie: cea mai mare frecvență ($C = 1$) și numărul de valori diferite ($C = 2$)."
+      ],
+      [
+       24,
+       "            for (int p = i; p <= j; p++) {",
+       "Trecem prin fereastră, element cu element."
+      ],
+      [
+       25,
+       "                f[a[p]]++;",
+       "Încă o apariție a lui $a_p$."
+      ],
+      [
+       26,
+       "                if (f[a[p]] == 1) distincte++;",
+       "Prima apariție în fereastră: o valoare nouă."
+      ],
+      [
+       27,
+       "                if (f[a[p]] > maxFrecv) maxFrecv = f[a[p]];",
+       "Ținem minte frecvența cea mai mare."
+      ],
+      [
+       28,
+       "            }",
+       ""
+      ],
+      [
+       29,
+       "            for (int p = i; p <= j; p++) f[a[p]] = 0;",
+       "Golim frecvențele, dar doar pentru valorile din fereastră. Dacă am goli tot vectorul (un milion de poziții) la fiecare fereastră, ar fi mult prea lent."
+      ],
+      [
+       30,
+       "            if (C == 1 && maxFrecv >= K) ans++;",
+       "Suspectă: o adresă apare de cel puțin $K$ ori."
+      ],
+      [
+       31,
+       "            if (C == 2 && distincte >= K) ans++;",
+       "Legitimă: cel puțin $K$ adrese diferite."
+      ],
+      [
+       32,
+       "        }",
+       ""
+      ],
+      [
+       33,
+       "    fout << ans;",
+       ""
+      ],
+      [
+       34,
+       "    return 0;",
+       ""
+      ],
+      [
+       35,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 35,
+   "trecute": 14,
+   "oprita": "timp depășit pe 14 teste"
+  },
+  "s71": {
+   "nume": "s71",
+   "fisier": "cibernetica_71.cpp",
+   "puncte": 71,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    6,
+    7
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"cibernetica.in\");\nofstream fout(\"cibernetica.out\");\n\nconst int VMAX = 1000000;\nint a[1000005];\nint f[VMAX + 1];\n\nint main() {\n    int C;\n    long long N, K;\n    fin >> C >> N >> K;\n    for (int i = 1; i <= N; i++) fin >> a[i];\n    if (K == 1) {\n        fout << N * (N + 1) / 2;\n        return 0;\n    }\n    long long ans = 0;\n    for (int i = 1; i <= N; i++) {\n        int X = 0;\n        for (int j = i; j <= N; j++) {\n            f[a[j]]++;\n            if (C == 1 && f[a[j]] == K) X++;\n            if (C == 2 && f[a[j]] == 1) X++;\n            if (C == 1 && X > 0) ans++;\n            if (C == 2 && X >= K) ans++;\n        }\n        for (int j = i; j <= N; j++) f[a[j]] = 0;\n    }\n    fout << ans;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Diferența față de forța brută: nu mai numărăm fiecare fereastră de la zero. Pentru un $i$ fixat, fereastra $(i, j + 1)$ e fereastra $(i, j)$ plus elementul $a_(j + 1)$. Deci doar adăugăm un element și actualizăm ce știm.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"cibernetica.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"cibernetica.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const int VMAX = 1000000;",
+       ""
+      ],
+      [
+       8,
+       "int a[1000005];",
+       ""
+      ],
+      [
+       9,
+       "int f[VMAX + 1];",
+       "Frecvențele din fereastra curentă $(i, j)$."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "int main() {",
+       ""
+      ],
+      [
+       12,
+       "    int C;",
+       ""
+      ],
+      [
+       13,
+       "    long long N, K;",
+       ""
+      ],
+      [
+       14,
+       "    fin >> C >> N >> K;",
+       ""
+      ],
+      [
+       15,
+       "    for (int i = 1; i <= N; i++) fin >> a[i];",
+       ""
+      ],
+      [
+       16,
+       "    if (K == 1) {",
+       "Ca înainte."
+      ],
+      [
+       17,
+       "        fout << N * (N + 1) / 2;",
+       ""
+      ],
+      [
+       18,
+       "        return 0;",
+       ""
+      ],
+      [
+       19,
+       "    }",
+       ""
+      ],
+      [
+       20,
+       "    long long ans = 0;",
+       ""
+      ],
+      [
+       21,
+       "    for (int i = 1; i <= N; i++) {",
+       "Capătul stâng fixat."
+      ],
+      [
+       22,
+       "        int X = 0;",
+       "$C = 1$: câte valori au frecvența $>= K$. $C = 2$: câte valori diferite sunt. Fereastra e bună când $X > 0$, respectiv $X >= K$."
+      ],
+      [
+       23,
+       "        for (int j = i; j <= N; j++) {",
+       "Lărgim fereastra spre dreapta, câte un element."
+      ],
+      [
+       24,
+       "            f[a[j]]++;",
+       "Singurul element nou e $a_j$."
+      ],
+      [
+       25,
+       "            if (C == 1 && f[a[j]] == K) X++;",
+       "Frecvența lui $a_j$ tocmai a ajuns la $K$, deci încă o valoare „suspectă”. Folosim `==`, nu `>=`, ca să o numărăm o singură dată."
+      ],
+      [
+       26,
+       "            if (C == 2 && f[a[j]] == 1) X++;",
+       "$a_j$ apare prima oară, deci încă o valoare distinctă."
+      ],
+      [
+       27,
+       "            if (C == 1 && X > 0) ans++;",
+       "Fereastra $(i, j)$ e suspectă."
+      ],
+      [
+       28,
+       "            if (C == 2 && X >= K) ans++;",
+       "Fereastra $(i, j)$ e legitimă."
+      ],
+      [
+       29,
+       "        }",
+       ""
+      ],
+      [
+       30,
+       "        for (int j = i; j <= N; j++) f[a[j]] = 0;",
+       "Golim frecvențele înainte de următorul $i$ (doar pozițiile folosite)."
+      ],
+      [
+       31,
+       "    }",
+       ""
+      ],
+      [
+       32,
+       "    fout << ans;",
+       ""
+      ],
+      [
+       33,
+       "    return 0;",
+       ""
+      ],
+      [
+       34,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 34,
+   "trecute": 19,
+   "oprita": "timp depășit pe 9 teste"
+  },
+  "s86": {
+   "nume": "s86",
+   "fisier": "cibernetica_86.cpp",
+   "puncte": 86,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"cibernetica.in\");\nofstream fout(\"cibernetica.out\");\n\nconst int VMAX = 1000000;\nint a[1000005];\nint f[VMAX + 1];\nint s[1000005];\nlong long C, N, K;\n\nbool buna(int i, int j) {\n    long long doi = s[j] - s[i - 1];\n    long long unu = (j - i + 1) - doi;\n    if (C == 1) return doi >= K || unu >= K;\n    return (doi > 0) + (unu > 0) >= K;\n}\n\nint main() {\n    fin >> C >> N >> K;\n    bool doarUnuDoi = true;\n    for (int i = 1; i <= N; i++) {\n        fin >> a[i];\n        if (a[i] > 2) doarUnuDoi = false;\n        s[i] = s[i - 1] + (a[i] == 2);\n    }\n    if (K == 1) {\n        fout << N * (N + 1) / 2;\n        return 0;\n    }\n    long long ans = 0;\n    if (doarUnuDoi) {\n        for (int i = 1; i <= N; i++) {\n            int st = i, dr = N, j0 = N + 1;\n            while (st <= dr) {\n                int mij = (st + dr) / 2;\n                if (buna(i, mij)) {\n                    j0 = mij;\n                    dr = mij - 1;\n                } else {\n                    st = mij + 1;\n                }\n            }\n            ans += N - j0 + 1;\n        }\n        fout << ans;\n        return 0;\n    }\n    for (int i = 1; i <= N; i++) {\n        int X = 0;\n        for (int j = i; j <= N; j++) {\n            f[a[j]]++;\n            if (C == 1 && f[a[j]] == K) X++;\n            if (C == 2 && f[a[j]] == 1) X++;\n            if (C == 1 && X > 0) ans++;\n            if (C == 2 && X >= K) ans++;\n        }\n        for (int j = i; j <= N; j++) f[a[j]] = 0;\n    }\n    fout << ans;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Sursa de 71 de puncte, plus un caz separat pentru șirurile cu valori doar $1$ și $2$ (subtaskurile 4 și 8), unde $N$ poate fi $10^6$. Acolo căutăm binar, pentru fiecare $i$, primul $j$ bun.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"cibernetica.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"cibernetica.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const int VMAX = 1000000;",
+       ""
+      ],
+      [
+       8,
+       "int a[1000005];",
+       ""
+      ],
+      [
+       9,
+       "int f[VMAX + 1];",
+       ""
+      ],
+      [
+       10,
+       "int s[1000005];",
+       "`s[p]` = câți de $2$ sunt printre $a_1, dots, a_p$ (sume parțiale)."
+      ],
+      [
+       11,
+       "long long C, N, K;",
+       ""
+      ],
+      [
+       12,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Pentru șirurile de $1$ și $2$: o funcție care spune dacă fereastra $(i, j)$ e bună, în $O(1)$, cu sumele parțiale.",
+     "randuri": [
+      [
+       13,
+       "bool buna(int i, int j) {",
+       ""
+      ],
+      [
+       14,
+       "    long long doi = s[j] - s[i - 1];",
+       "Câți de $2$ sunt în fereastră."
+      ],
+      [
+       15,
+       "    long long unu = (j - i + 1) - doi;",
+       "Restul elementelor sunt $1$."
+      ],
+      [
+       16,
+       "    if (C == 1) return doi >= K || unu >= K;",
+       "Suspectă: una din cele două valori apare de cel puțin $K$ ori."
+      ],
+      [
+       17,
+       "    return (doi > 0) + (unu > 0) >= K;",
+       "Legitimă: numărul de valori distincte (0, 1 sau 2) e cel puțin $K$. `(doi > 0)` valorează 1 dacă e adevărat, 0 altfel."
+      ],
+      [
+       18,
+       "}",
+       ""
+      ],
+      [
+       19,
+       "",
+       ""
+      ],
+      [
+       20,
+       "int main() {",
+       ""
+      ],
+      [
+       21,
+       "    fin >> C >> N >> K;",
+       ""
+      ],
+      [
+       22,
+       "    bool doarUnuDoi = true;",
+       "Aflăm dacă suntem în subtaskul 4 sau 8."
+      ],
+      [
+       23,
+       "    for (int i = 1; i <= N; i++) {",
+       ""
+      ],
+      [
+       24,
+       "        fin >> a[i];",
+       ""
+      ],
+      [
+       25,
+       "        if (a[i] > 2) doarUnuDoi = false;",
+       "O valoare mai mare decât 2, deci nu e cazul special."
+      ],
+      [
+       26,
+       "        s[i] = s[i - 1] + (a[i] == 2);",
+       "Suma parțială: cea dinainte, plus 1 dacă $a_i = 2$."
+      ],
+      [
+       27,
+       "    }",
+       ""
+      ],
+      [
+       28,
+       "    if (K == 1) {",
+       ""
+      ],
+      [
+       29,
+       "        fout << N * (N + 1) / 2;",
+       ""
+      ],
+      [
+       30,
+       "        return 0;",
+       ""
+      ],
+      [
+       31,
+       "    }",
+       ""
+      ],
+      [
+       32,
+       "    long long ans = 0;",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Observația care permite căutarea binară: dacă $(i, j)$ e bună, atunci și $(i, j + 1)$ e bună, pentru că o fereastră mai lungă are frecvențele cel puțin la fel de mari și cel puțin la fel de multe valori. Deci, pentru $i$ fixat, ferestrele bune sunt exact $(i, j_0), (i, j_0 + 1), dots, (i, N)$: $N - j_0 + 1$ ferestre.",
+     "randuri": [
+      [
+       33,
+       "    if (doarUnuDoi) {",
+       ""
+      ],
+      [
+       34,
+       "        for (int i = 1; i <= N; i++) {",
+       "Pentru fiecare capăt stâng…"
+      ],
+      [
+       35,
+       "            int st = i, dr = N, j0 = N + 1;",
+       "…căutăm $j_0$ în $[i, N]$. $j_0 = N + 1$ înseamnă „nicio fereastră bună”."
+      ],
+      [
+       36,
+       "            while (st <= dr) {",
+       "Căutarea binară clasică."
+      ],
+      [
+       37,
+       "                int mij = (st + dr) / 2;",
+       ""
+      ],
+      [
+       38,
+       "                if (buna(i, mij)) {",
+       "$(i, \"mij\")$ e bună: răspunsul e $\"mij\"$ sau mai la stânga."
+      ],
+      [
+       39,
+       "                    j0 = mij;",
+       ""
+      ],
+      [
+       40,
+       "                    dr = mij - 1;",
+       ""
+      ],
+      [
+       41,
+       "                } else {",
+       ""
+      ],
+      [
+       42,
+       "                    st = mij + 1;",
+       "Nu e bună: trebuie mai la dreapta."
+      ],
+      [
+       43,
+       "                }",
+       ""
+      ],
+      [
+       44,
+       "            }",
+       ""
+      ],
+      [
+       45,
+       "            ans += N - j0 + 1;",
+       "Ferestrele $(i, j_0), dots, (i, N)$. Dacă $j_0 = N + 1$, adunăm 0."
+      ],
+      [
+       46,
+       "        }",
+       ""
+      ],
+      [
+       47,
+       "        fout << ans;",
+       ""
+      ],
+      [
+       48,
+       "        return 0;",
+       ""
+      ],
+      [
+       49,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Altfel, exact sursa de 71 de puncte.",
+     "randuri": [
+      [
+       50,
+       "    for (int i = 1; i <= N; i++) {",
+       ""
+      ],
+      [
+       51,
+       "        int X = 0;",
+       ""
+      ],
+      [
+       52,
+       "        for (int j = i; j <= N; j++) {",
+       ""
+      ],
+      [
+       53,
+       "            f[a[j]]++;",
+       ""
+      ],
+      [
+       54,
+       "            if (C == 1 && f[a[j]] == K) X++;",
+       ""
+      ],
+      [
+       55,
+       "            if (C == 2 && f[a[j]] == 1) X++;",
+       ""
+      ],
+      [
+       56,
+       "            if (C == 1 && X > 0) ans++;",
+       ""
+      ],
+      [
+       57,
+       "            if (C == 2 && X >= K) ans++;",
+       ""
+      ],
+      [
+       58,
+       "        }",
+       ""
+      ],
+      [
+       59,
+       "        for (int j = i; j <= N; j++) f[a[j]] = 0;",
+       ""
+      ],
+      [
+       60,
+       "    }",
+       ""
+      ],
+      [
+       61,
+       "    fout << ans;",
+       ""
+      ],
+      [
+       62,
+       "    return 0;",
+       ""
+      ],
+      [
+       63,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 63,
+   "trecute": 23,
+   "oprita": "timp depășit pe 5 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "cibernetica_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"cibernetica.in\");\nofstream fout(\"cibernetica.out\");\n\nconst int VMAX = 1000000;\nint a[1000005];\nint f[VMAX + 1];\n\nint main() {\n    int C;\n    long long N, K;\n    fin >> C >> N >> K;\n    for (int i = 1; i <= N; i++) fin >> a[i];\n    long long ans = 0;\n    long long X = 0;\n    int j = 0;\n    for (int i = 1; i <= N; i++) {\n        while (j < N && !(C == 1 ? X > 0 : X >= K)) {\n            j++;\n            f[a[j]]++;\n            if (C == 1 && f[a[j]] == K) X++;\n            if (C == 2 && f[a[j]] == 1) X++;\n        }\n        if (C == 1 ? X > 0 : X >= K)\n            ans += N - j + 1;\n        if (C == 1 && f[a[i]] == K) X--;\n        if (C == 2 && f[a[i]] == 1) X--;\n        f[a[i]]--;\n    }\n    fout << ans;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Two pointers. Pentru fiecare $i$, fie $j(i)$ cel mai mic capăt drept cu $(i, j(i))$ bună. Când trecem de la $i$ la $i + 1$, scoatem un element din stânga; fereastra $(i + 1, j)$ e inclusă în $(i, j)$, deci dacă $(i + 1, j)$ e bună, era bună și $(i, j)$. Rezultă $j(i + 1) >= j(i)$: capătul drept nu se întoarce niciodată. Ambii indici fac cel mult $N$ pași, deci totul e $O(N)$.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"cibernetica.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"cibernetica.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const int VMAX = 1000000;",
+       ""
+      ],
+      [
+       8,
+       "int a[1000005];",
+       ""
+      ],
+      [
+       9,
+       "int f[VMAX + 1];",
+       "Frecvențele în fereastra curentă $[i, j]$."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "int main() {",
+       ""
+      ],
+      [
+       12,
+       "    int C;",
+       ""
+      ],
+      [
+       13,
+       "    long long N, K;",
+       ""
+      ],
+      [
+       14,
+       "    fin >> C >> N >> K;",
+       ""
+      ],
+      [
+       15,
+       "    for (int i = 1; i <= N; i++) fin >> a[i];",
+       ""
+      ],
+      [
+       16,
+       "    long long ans = 0;",
+       ""
+      ],
+      [
+       17,
+       "    long long X = 0;",
+       "Ca în sursa de 71: $C = 1$, câte valori au frecvența $>= K$; $C = 2$, câte valori distincte."
+      ],
+      [
+       18,
+       "    int j = 0;",
+       "Fereastra curentă e $[i, j]$; la început e goală ($j = i - 1 = 0$)."
+      ]
+     ]
+    },
+    {
+     "text": "Pentru fiecare $i$, întâi lărgim fereastra la dreapta până devine bună (sau până la capătul șirului). Apoi numărăm ferestrele care încep la $i$ și scoatem $a_i$ înainte de pasul următor.",
+     "randuri": [
+      [
+       19,
+       "    for (int i = 1; i <= N; i++) {",
+       ""
+      ],
+      [
+       20,
+       "        while (j < N && !(C == 1 ? X > 0 : X >= K)) {",
+       "Cât timp fereastra nu e bună și mai avem elemente."
+      ],
+      [
+       21,
+       "            j++;",
+       "Mutăm capătul drept…"
+      ],
+      [
+       22,
+       "            f[a[j]]++;",
+       "…și adăugăm $a_j$."
+      ],
+      [
+       23,
+       "            if (C == 1 && f[a[j]] == K) X++;",
+       "Exact ca la sursa de 71 de puncte."
+      ],
+      [
+       24,
+       "            if (C == 2 && f[a[j]] == 1) X++;",
+       ""
+      ],
+      [
+       25,
+       "        }",
+       ""
+      ],
+      [
+       26,
+       "        if (C == 1 ? X > 0 : X >= K)",
+       "Am găsit $j(i)$…"
+      ],
+      [
+       27,
+       "            ans += N - j + 1;",
+       "…deci sunt bune ferestrele $(i, j), (i, j + 1), dots, (i, N)$."
+      ],
+      [
+       28,
+       "        if (C == 1 && f[a[i]] == K) X--;",
+       "Scoatem $a_i$. Dacă frecvența lui era exact $K$, scade sub $K$ și valoarea nu mai e „suspectă”."
+      ],
+      [
+       29,
+       "        if (C == 2 && f[a[i]] == 1) X--;",
+       "Dacă era singura apariție, valoarea dispare din fereastră."
+      ],
+      [
+       30,
+       "        f[a[i]]--;",
+       "Actualizăm frecvența. $a_i$ e sigur în fereastră, pentru că $j >= i$ (vezi observația de mai sus)."
+      ],
+      [
+       31,
+       "    }",
+       ""
+      ],
+      [
+       32,
+       "    fout << ans;",
+       ""
+      ],
+      [
+       33,
+       "    return 0;",
+       ""
+      ],
+      [
+       34,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 34,
+   "trecute": 28,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s18",
+  "s49",
+  "s71",
+  "s86",
+  "s100"
+ ],
+ "teste": 28,
+ "teste_app": 26,
+ "enunt": "În Imperiul Rațelor de Cauciuc, toate datele importante au fost migrate pe un server central. Mugurel, proaspăt numit Șef al Securității Cibernetice, are ca sarcină monitorizarea rețelei împotriva atacurilor informatice.\n\nTraficul de pe server este înregistrat sub forma unui șir #mi(\"a\") de #mi(\"N\") adrese IP de la care au fost efectuate cereri. Fiecare adresă IP din șir este reprezentată simplificat printr\\-un singur număr natural #mi(\"a_i\") (#mi(\"1 \\\\le i \\\\le N\")), și două adrese IP diferite sunt reprezentate prin numere diferite.\n\nPentru a detecta anomalii, Mugurel analizează mai multe ferestre de trafic. O #strong[fereastră de trafic] este definită de o pereche de indici #mi(\"(i, j)\"), #mi(\"1 \\\\le i \\\\le j \\\\le N\") și este reprezentată de secvența de IP\\-uri #mi(\"[a_i, a_{i+1}, \\\\ldots, a_j]\").\n\nPentru a evalua starea rețelei, Mugurel folosește un parametru de siguranță #mi(\"K\") și clasifică ferestrele de trafic astfel:\n\n- o fereastră este considerată #strong[suspectă] dacă cel puțin o aceeași adresă IP apare în ea de cel puțin #mi(\"K\") ori;\n- o fereastră este considerată #strong[legitimă] dacă în interiorul ei apar cel puțin #mi(\"K\") adrese IP distincte.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nAjutați\\-l pe Mugurel să determine, în funcție de o valoare #mi(\"C\"), numărul de ferestre #strong[suspecte] (dacă #mi(\"C = 1\")) sau numărul de ferestre #strong[legitime] (dacă #mi(\"C = 2\")) care există în șirul de cereri.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"cibernetica.in\") conține:\n\n- pe prima linie un număr natural #mi(\"C\"), reprezentând tipul ferestrelor de numărat (#mi(\"1\") sau #mi(\"2\"));\n- pe a doua linie două numere naturale #mi(\"N\") și #mi(\"K\"), reprezentând numărul adreselor IP, și parametrul de siguranță;\n- pe a treia linie #mi(\"N\") numere naturale, reprezentând, în ordinea cererilor, valorile #mi(\"a_i\") cu semnificația din enunț.\n\nNumerele aflate pe aceeași linie a fișierului sunt separate prin câte un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nPe prima linie a fișierului de ieșire #raw(\"cibernetica.out\") se va afișa un singur număr natural, reprezentând numărul de ferestre determinat, în funcție de valoarea lui #mi(\"C\"), conform cerinței.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"C \\\\in \\\\{1, 2\\\\}\");\n- #mi(\"1 \\\\le N, K \\\\le 10^6\");\n- #mi(\"1 \\\\le a_i \\\\le 10^6\"), #mi(\"1 \\\\le i \\\\le N\");\n- Două ferestre de trafic #mi(\"(i_1, j_1)\") și #mi(\"(i_2, j_2)\") sunt diferite dacă #mi(\"i_1 \\\\ne i_2\") și\\/sau #mi(\"j_1 \\\\ne j_2\");\n- O fereastră de trafic #mi(\"(i, j)\") poate fi simultan suspectă și legitimă. Pentru un #mi(\"C\") dat, se vor număra ferestrele din categoria solicitată, chiar dacă ele aparțin și celeilalte categorii.\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [18], [#mi(\"K = 1\")], [2], [17], [#mi(\"C = 1\"), #mi(\"1 \\\\le N, K \\\\le 100\")], [3], [12], [#mi(\"C = 1\"), #mi(\"1 \\\\le N, K \\\\le 1 \\\\ 000\")], [4], [7], [#mi(\"C = 1\"), #mi(\"1 \\\\le a_i \\\\le 2\"), #mi(\"1 \\\\le i \\\\le N\")], [5], [9], [#mi(\"C = 1\"), fără alte restricții], [6], [14], [#mi(\"C = 2\"), #mi(\"1 \\\\le N, K \\\\le 100\")], [7], [10], [#mi(\"C = 2\"), #mi(\"1 \\\\le N, K \\\\le 1 \\\\ 000\")], [8], [8], [#mi(\"C = 2\"), #mi(\"1 \\\\le a_i \\\\le 2\"), #mi(\"1 \\\\le i \\\\le N\")], [9], [5], [#mi(\"C = 2\"), fără alte restricții])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"cibernetica.in\", \"1\\n5 2\\n1 1 2 3 2\")\n\n#fisier(\"cibernetica.out\", \"6\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nElementele care apar de cel puțin #mi(\"2\") ori sunt #mi(\"1\") și #mi(\"2\"). Deci, ferestrele ce conțin cele două elemente egale cu #mi(\"1\") sau cu #mi(\"2\") sunt suspecte. Cele #mi(\"6\") ferestre suspecte sunt:\n\n- #mi(\"(1, 2)\") cu adresele IP #mi(\"[1, 1]\");\n- #mi(\"(1, 3)\") cu adresele IP #mi(\"[1, 1, 2]\");\n- #mi(\"(1, 4)\") cu adresele IP #mi(\"[1, 1, 2, 3]\");\n- #mi(\"(1, 5)\") cu adresele IP #mi(\"[1, 1, 2, 3, 2]\");\n- #mi(\"(2, 5)\") cu adresele IP #mi(\"[1, 2, 3, 2]\");\n- #mi(\"(3, 5)\") cu adresele IP #mi(\"[2, 3, 2]\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n#fisier(\"cibernetica.in\", \"2\\n5 2\\n1 1 2 3 2\")\n\n#fisier(\"cibernetica.out\", \"9\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nFerestrele legitime sunt: #mi(\"(1, 3)\"), #mi(\"(1, 4)\"), #mi(\"(1, 5)\"), #mi(\"(2, 3)\"), #mi(\"(2, 4)\"), #mi(\"(2, 5)\"), #mi(\"(3, 4)\"), #mi(\"(3, 5)\"), #mi(\"(4, 5)\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 3])\n\n\n#fisier(\"cibernetica.in\", \"1\\n4 3\\n2 2 1 2\")\n\n#fisier(\"cibernetica.out\", \"1\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nSingura fereastră suspectă este formată din întregul șir: #mi(\"(1, 4) \\\\rightarrow [2, 2, 1, 2]\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 4])\n\n\n#fisier(\"cibernetica.in\", \"2\\n4 3\\n2 2 1 2\")\n\n#fisier(\"cibernetica.out\", \"0\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nNu există #mi(\"3\") elemente cu valori distincte în șir, deci nu există ferestre legitime.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 5])\n\n\n#fisier(\"cibernetica.in\", \"2\\n5 1\\n1 2 3 4 5\")\n\n#fisier(\"cibernetica.out\", \"15\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nToate ferestrele care pot fi luate în considerare sunt legitime, pentru că oricare dintre ele conține cel puțin câte o adresă IP distinctă.\n",
+ "per_subtask": {
+  "1": 5,
+  "2": 4,
+  "3": 3,
+  "4": 2,
+  "5": 3,
+  "6": 4,
+  "7": 3,
+  "8": 2,
+  "9": 2
+ }
+}

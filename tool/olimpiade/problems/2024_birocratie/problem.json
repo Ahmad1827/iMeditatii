@@ -1,0 +1,21 @@
+{
+  "id": "3025", "an": 2024, "clasa": "XI-XII", "nr": 1, "titlu": "Birocrație", "fisier": "birocratie",
+  "timp": "0,5 s", "memorie": "64 MB", "autor": "Zoltan Szabó", "dificultate": "medie", "tl": 1.0,
+  "indiciu": "Mutările dreapta/jos trec pe următoarea diagonală secundară (i + j crește cu 1), cele oblice rămân pe aceeași diagonală. Fără întoarceri, pe fiecare diagonală Boris parcurge o bucată continuă într-un singur sens. Programare dinamică pe diagonale: pentru fiecare celulă, cel mai bun câștig cu care se poate ieși din ea, calculat cu două parcurgeri ale diagonalei (în sus și în jos).",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 12, "text": "toate elementele pozitive, $N \\le 300$"},
+    {"nr": 2, "puncte": 12, "text": "toate elementele egale și negative, $N \\le 300$"},
+    {"nr": 3, "puncte": 15, "text": "elementele egale pe fiecare paralelă la diagonala secundară, $N \\le 300$"},
+    {"nr": 4, "puncte": 13, "text": "chenarul negativ, restul pozitiv, $N \\le 300$"},
+    {"nr": 5, "puncte": 13, "text": "valori egale în modul, chenarul pozitiv, restul negativ, $N \\le 300$"},
+    {"nr": 6, "puncte": 16, "text": "$N \\le 300$"},
+    {"nr": 7, "puncte": 19, "text": "fără restricții suplimentare ($N \\le 1\\,000$)"}
+  ],
+  "surse": [
+    {"nume": "s12", "fisier": "birocratie_12.cpp", "puncte": 12, "subtaskuri": [1]},
+    {"nume": "s39", "fisier": "birocratie_39.cpp", "puncte": 39, "subtaskuri": [1, 2, 3]},
+    {"nume": "s81", "fisier": "birocratie_81.cpp", "puncte": 81, "subtaskuri": [1, 2, 3, 4, 5, 6]},
+    {"nume": "s100", "fisier": "birocratie_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6, 7]}
+  ],
+  "oficiala": "s100"
+}

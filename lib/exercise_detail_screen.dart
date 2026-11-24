@@ -31,6 +31,7 @@ import 'home_ambient.dart' show HomeSky, HomeScene;
 import 'ui_components.dart';
 import 'grade_label.dart';
 import 'problem_author.dart';
+import 'output_checkers.dart';
 import 'acs/acs_data.dart' show AcsProblem;
 import 'acs/acs_kit.dart' show AcsInk;
 import 'acs/explain.dart';
@@ -102,6 +103,9 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
 
   final String defaultCppBoilerplate =
       "#include <iostream>\nusing namespace std;\n\nint main() {\n    // Scrie codul aici\n    \n    return 0;\n}";
+
+  /// The checker of a problem with more than one right answer (output_checkers.dart).
+  String? get _checker => exerciseData?['verificare']?.toString();
 
   /// A problem with files, like at the olympiad: its name, so the program
   /// reads `name.in` and writes `name.out` (the keyboard and screen don't count).
@@ -607,7 +611,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         final result = await Judge0.run(code: _program(code), stdin: inputData.toString(), file: _file);
         final got = normOutput(result.stdout);
         final normExpected = normOutput(expectedOutput.toString());
-        final ok = got == normExpected && !result.timedOut;
+        final ok = outputMatches(_checker, inputData.toString(), normExpected, got) && !result.timedOut;
         if (!ok) allPassed = false;
         final note = ok ? '' : _fileNote(result);
 
@@ -2791,7 +2795,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         final got = normOutput(r.stdout);
         final err = r.error.replaceAll('\r', '').trim();
         final exp = normOutput(tests[i]['output']!);
-        final ok = got == exp && !r.timedOut;
+        final ok = outputMatches(_checker, tests[i]['input'] ?? '', exp, got) && !r.timedOut;
         final note = ok ? '' : [r.timeNote, _fileNote(r)].where((n) => n.isNotEmpty).join('\n');
         if (!ok) all = false;
 

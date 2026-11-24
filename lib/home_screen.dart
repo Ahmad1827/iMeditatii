@@ -745,7 +745,7 @@ class _HomeScreenState extends State<HomeScreen> {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         _hChip('Toate clasele', _hGrade == 'toate', () => setState(() => _hGrade = 'toate')),
-        for (final g in const ['9', '10', '11', '12', 'AcadNet'])
+        for (final g in const ['9', '10', '11', '12', 'AcadNet', 'Olimpiade'])
           _hChip(gradeShort(g), _hGrade == g, () => setState(() => _hGrade = g)),
         const SizedBox(width: 6),
         _hChip('Toate materiile', _hSubject == 'toate', () => setState(() => _hSubject = 'toate')),

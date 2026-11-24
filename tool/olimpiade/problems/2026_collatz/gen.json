@@ -1,0 +1,907 @@
+{
+ "titlu": "Collatz",
+ "titlu_doc": "Collatz · OJI 2026 · rezolvare pe puncte",
+ "antet": "Collatz · OJI 2026 · clasa a IX-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2026",
+ "subtitlu": "Clasa a IX-a · problema 3 · rezolvată pe puncte, linie cu linie",
+ "fisier": "collatz",
+ "timp": "0,2 s",
+ "memorie": "256 MB",
+ "autor": "Andrei Lețu",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 63,
+   "text": "#mi(\"D_i \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 16,
+   "text": "#mi(\"D_i \\\\le 10^6\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 12,
+   "text": "#mi(\"D_i \\\\le 10^7\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 9,
+   "text": "fără alte restricții (#mi(\"D_i \\\\le 10^{16}\"))"
+  }
+ ],
+ "surse": {
+  "s63": {
+   "nume": "s63",
+   "fisier": "collatz_63.cpp",
+   "puncte": 63,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"collatz.in\");\nofstream fout(\"collatz.out\");\n\nlong long ops(long long x) {\n    long long pasi = 0;\n    while (x != 1) {\n        if (x % 2 == 0)\n            x = x / 2;\n        else\n            x = 2 * x + 2;\n        pasi++;\n    }\n    return pasi;\n}\n\nint main() {\n    int T;\n    fin >> T;\n    for (int t = 0; t < T; t++) {\n        long long S, D;\n        fin >> S >> D;\n        long long total = 0;\n        for (long long x = S; x <= D; x++)\n            total += ops(x);\n        fout << total << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Simulăm, pentru fiecare număr din fiecare vector, drumul lui până la $1$.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"collatz.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"collatz.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Câte operații îi trebuie lui $x$ ca să ajungă $1$. Nu avem de ales nimic: un număr par se poate doar înjumătăți, iar unul impar se poate doar transforma în $2x + 2$.",
+     "randuri": [
+      [
+       7,
+       "long long ops(long long x) {",
+       ""
+      ],
+      [
+       8,
+       "    long long pasi = 0;",
+       "Câte operații am făcut până acum."
+      ],
+      [
+       9,
+       "    while (x != 1) {",
+       "Ne oprim la $1$. Dacă am continua, $1 -> 4 -> 2 -> 1$ ar fi un ciclu fără rost."
+      ],
+      [
+       10,
+       "        if (x % 2 == 0)",
+       "Număr par…"
+      ],
+      [
+       11,
+       "            x = x / 2;",
+       "…se înjumătățește."
+      ],
+      [
+       12,
+       "        else",
+       ""
+      ],
+      [
+       13,
+       "            x = 2 * x + 2;",
+       "Număr impar (mai mare decât 1): devine $2x + 2$, care e par."
+      ],
+      [
+       14,
+       "        pasi++;",
+       "Încă o operație."
+      ],
+      [
+       15,
+       "    }",
+       ""
+      ],
+      [
+       16,
+       "    return pasi;",
+       ""
+      ],
+      [
+       17,
+       "}",
+       ""
+      ],
+      [
+       18,
+       "",
+       ""
+      ],
+      [
+       19,
+       "int main() {",
+       ""
+      ],
+      [
+       20,
+       "    int T;",
+       ""
+      ],
+      [
+       21,
+       "    fin >> T;",
+       "Câți vectori sunt."
+      ],
+      [
+       22,
+       "    for (int t = 0; t < T; t++) {",
+       "Fiecare vector, separat."
+      ],
+      [
+       23,
+       "        long long S, D;",
+       ""
+      ],
+      [
+       24,
+       "        fin >> S >> D;",
+       "Vectorul conține numerele $S, S + 1, dots, D$."
+      ],
+      [
+       25,
+       "        long long total = 0;",
+       "Operațiile pentru tot vectorul: elementele se transformă independent, deci adunăm."
+      ],
+      [
+       26,
+       "        for (long long x = S; x <= D; x++)",
+       "Fiecare element al vectorului."
+      ],
+      [
+       27,
+       "            total += ops(x);",
+       ""
+      ],
+      [
+       28,
+       "        fout << total << '\\n';",
+       "Un răspuns pe linie."
+      ],
+      [
+       29,
+       "    }",
+       ""
+      ],
+      [
+       30,
+       "    return 0;",
+       ""
+      ],
+      [
+       31,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 31,
+   "trecute": 12,
+   "oprita": "timp depășit pe 8 teste"
+  },
+  "s79": {
+   "nume": "s79",
+   "fisier": "collatz_79.cpp",
+   "puncte": 79,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"collatz.in\");\nofstream fout(\"collatz.out\");\n\nconst int LIM = 1000000;\nlong long S[1005], D[1005];\nlong long P[LIM + 1];\n\nlong long ops(long long x) {\n    long long pasi = 0;\n    while (x != 1) {\n        if (x % 2 == 0) x = x / 2;\n        else x = 2 * x + 2;\n        pasi++;\n    }\n    return pasi;\n}\n\nint main() {\n    int T;\n    fin >> T;\n    long long maxD = 1;\n    for (int t = 0; t < T; t++) {\n        fin >> S[t] >> D[t];\n        if (D[t] > maxD) maxD = D[t];\n    }\n    if (maxD > LIM) maxD = LIM;\n    for (long long x = 1; x <= maxD; x++)\n        P[x] = P[x - 1] + ops(x);\n    for (int t = 0; t < T; t++)\n        fout << P[D[t]] - P[S[t] - 1] << '\\n';\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Mulți vectori, dar numerele lor sunt cel mult $10^6$. Calculăm o singură dată numărul de operații pentru fiecare număr până la cel mai mare $D$, apoi răspundem la fiecare vector cu sume parțiale.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"collatz.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"collatz.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const int LIM = 1000000;",
+       "Cel mai mare $D$ la subtaskul 2."
+      ],
+      [
+       8,
+       "long long S[1005], D[1005];",
+       "Vectorii, citiți toți la început ca să aflăm cel mai mare $D$."
+      ],
+      [
+       9,
+       "long long P[LIM + 1];",
+       "`P[x]` = $\"ops\"(1) + \"ops\"(2) + dots + \"ops\"(x)$."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "long long ops(long long x) {",
+       "Aceeași simulare ca în sursa de 63 de puncte."
+      ],
+      [
+       12,
+       "    long long pasi = 0;",
+       ""
+      ],
+      [
+       13,
+       "    while (x != 1) {",
+       ""
+      ],
+      [
+       14,
+       "        if (x % 2 == 0) x = x / 2;",
+       ""
+      ],
+      [
+       15,
+       "        else x = 2 * x + 2;",
+       ""
+      ],
+      [
+       16,
+       "        pasi++;",
+       ""
+      ],
+      [
+       17,
+       "    }",
+       ""
+      ],
+      [
+       18,
+       "    return pasi;",
+       ""
+      ],
+      [
+       19,
+       "}",
+       ""
+      ],
+      [
+       20,
+       "",
+       ""
+      ],
+      [
+       21,
+       "int main() {",
+       ""
+      ],
+      [
+       22,
+       "    int T;",
+       ""
+      ],
+      [
+       23,
+       "    fin >> T;",
+       ""
+      ],
+      [
+       24,
+       "    long long maxD = 1;",
+       "Cel mai mare capăt drept."
+      ],
+      [
+       25,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       26,
+       "        fin >> S[t] >> D[t];",
+       ""
+      ],
+      [
+       27,
+       "        if (D[t] > maxD) maxD = D[t];",
+       ""
+      ],
+      [
+       28,
+       "    }",
+       ""
+      ],
+      [
+       29,
+       "    if (maxD > LIM) maxD = LIM;",
+       "Mai mult nu încape în vector (testele mai mari nu sunt pentru această sursă)."
+      ],
+      [
+       30,
+       "    for (long long x = 1; x <= maxD; x++)",
+       "Sume parțiale: suma până la $x$ = suma până la $x - 1$ plus $\"ops\"(x)$."
+      ],
+      [
+       31,
+       "        P[x] = P[x - 1] + ops(x);",
+       ""
+      ],
+      [
+       32,
+       "    for (int t = 0; t < T; t++)",
+       "Suma pe $[S, D]$ = suma până la $D$ minus suma până la $S - 1$."
+      ],
+      [
+       33,
+       "        fout << P[D[t]] - P[S[t] - 1] << '\\n';",
+       "`P[0]` = 0 (vector global), deci merge și pentru $S = 1$."
+      ],
+      [
+       34,
+       "    return 0;",
+       ""
+      ],
+      [
+       35,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 35,
+   "trecute": 15,
+   "oprita": "eroare la rulare pe 5 teste"
+  },
+  "s91": {
+   "nume": "s91",
+   "fisier": "collatz_91.cpp",
+   "puncte": 91,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"collatz.in\");\nofstream fout(\"collatz.out\");\n\nconst int LIM = 10000000;\nlong long S[1005], D[1005];\nunsigned char op[LIM + 2];\nlong long P[LIM + 1];\n\nint main() {\n    int T;\n    fin >> T;\n    long long maxD = 1;\n    for (int t = 0; t < T; t++) {\n        fin >> S[t] >> D[t];\n        if (D[t] > maxD) maxD = D[t];\n    }\n    if (maxD > LIM) maxD = LIM;\n    op[1] = 0;\n    op[2] = 1;\n    for (long long p = 4; p <= maxD + 1; p += 2) {\n        op[p] = 1 + op[p / 2];\n        op[p - 1] = 2 + op[p];\n    }\n    for (long long x = 1; x <= maxD; x++)\n        P[x] = P[x - 1] + op[x];\n    for (int t = 0; t < T; t++) {\n        if (D[t] > LIM) { fout << 0 << '\\n'; continue; }\n        fout << P[D[t]] - P[S[t] - 1] << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Aceeași idee cu sumele parțiale, dar calculăm $\"ops\"(x)$ în $O(1)$ din valori deja calculate. Așa, $10^7$ numere se calculează rapid.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"collatz.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"collatz.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const int LIM = 10000000;",
+       "Cel mai mare $D$ la subtaskul 3."
+      ],
+      [
+       8,
+       "long long S[1005], D[1005];",
+       ""
+      ],
+      [
+       9,
+       "unsigned char op[LIM + 2];",
+       "`op[x]` = $\"ops\"(x)$. Valorile sunt mici (sub 100), așa că un octet ajunge și economisim memorie."
+      ],
+      [
+       10,
+       "long long P[LIM + 1];",
+       "Sumele parțiale, ca înainte ($8 dot 10^7$ octeți, sub limita de 256 MB)."
+      ],
+      [
+       11,
+       "",
+       ""
+      ],
+      [
+       12,
+       "int main() {",
+       ""
+      ],
+      [
+       13,
+       "    int T;",
+       ""
+      ],
+      [
+       14,
+       "    fin >> T;",
+       ""
+      ],
+      [
+       15,
+       "    long long maxD = 1;",
+       ""
+      ],
+      [
+       16,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       17,
+       "        fin >> S[t] >> D[t];",
+       ""
+      ],
+      [
+       18,
+       "        if (D[t] > maxD) maxD = D[t];",
+       ""
+      ],
+      [
+       19,
+       "    }",
+       ""
+      ],
+      [
+       20,
+       "    if (maxD > LIM) maxD = LIM;",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Recurențele: pentru $x$ par, $\"ops\"(x) = 1 + \"ops\"(x / 2)$. Pentru $x$ impar mai mare decât 1, $x -> 2x + 2 -> x + 1$, deci $\"ops\"(x) = 2 + \"ops\"(x + 1)$. Problema e că $x + 1 > x$: nu îl putem calcula pe $x$ înaintea lui $x + 1$. Rezolvarea: calculăm perechile în ordinea $(4, 3), (6, 5), (8, 7), dots$, adică întâi numărul par, apoi impar-ul dinaintea lui.",
+     "randuri": [
+      [
+       21,
+       "    op[1] = 0;",
+       "$1$ e deja gata."
+      ],
+      [
+       22,
+       "    op[2] = 1;",
+       "$2 -> 1$."
+      ],
+      [
+       23,
+       "    for (long long p = 4; p <= maxD + 1; p += 2) {",
+       "$p$ = numărul par al perechii. Mergem până la $\"maxD\" + 1$, ca să avem și perechea lui $\"maxD\"$ dacă e impar."
+      ],
+      [
+       24,
+       "        op[p] = 1 + op[p / 2];",
+       "$p / 2 < p$, deci e deja calculat (la o pereche anterioară)."
+      ],
+      [
+       25,
+       "        op[p - 1] = 2 + op[p];",
+       "Impar-ul $p - 1$: devine $p$ în două operații."
+      ],
+      [
+       26,
+       "    }",
+       ""
+      ],
+      [
+       27,
+       "    for (long long x = 1; x <= maxD; x++)",
+       ""
+      ],
+      [
+       28,
+       "        P[x] = P[x - 1] + op[x];",
+       "Sumele parțiale, ca în sursa de 79 de puncte."
+      ],
+      [
+       29,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       30,
+       "        if (D[t] > LIM) { fout << 0 << '\\n'; continue; }",
+       "Prea mare pentru vectori: această sursă nu știe răspunsul."
+      ],
+      [
+       31,
+       "        fout << P[D[t]] - P[S[t] - 1] << '\\n';",
+       ""
+      ],
+      [
+       32,
+       "    }",
+       ""
+      ],
+      [
+       33,
+       "    return 0;",
+       ""
+      ],
+      [
+       34,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 34,
+   "trecute": 18,
+   "oprita": "răspuns greșit pe 2 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "collatz_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"collatz.in\");\nofstream fout(\"collatz.out\");\n\nlong long ops(long long x) {\n    long long pasi = 0;\n    while (x != 1) {\n        if (x % 2 == 0) x = x / 2;\n        else x = 2 * x + 2;\n        pasi++;\n    }\n    return pasi;\n}\n\nlong long total(long long st, long long dr, long long m) {\n    long long rez = 0;\n    while (st <= dr) {\n        if (st == 1) st = 2;\n        if (st > dr) break;\n        if (st % 2 == 0) {\n            rez += m * ops(st);\n            st++;\n        }\n        if (st > dr) break;\n        if (dr % 2 == 1) {\n            rez += m * ops(dr);\n            dr--;\n        }\n        if (st > dr) break;\n        long long lung = dr - st + 1;\n        rez += m * (lung / 2) * 2;\n        rez += m * lung;\n        st = (st + 1) / 2;\n        dr = dr / 2;\n        m = 2 * m;\n    }\n    return rez;\n}\n\nint main() {\n    int T;\n    fin >> T;\n    for (int t = 0; t < T; t++) {\n        long long S, D;\n        fin >> S >> D;\n        fout << total(S, D, 1) << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Fără vectori: lucrăm cu tot intervalul $[S, D]$ deodată. După câteva operații, un interval de numere consecutive devine tot un interval de numere consecutive (de două ori mai „gros”), de jumătate din lungime.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"collatz.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"collatz.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "long long ops(long long x) {",
+       "Simularea pentru un singur număr, ca în sursa de 63 de puncte: $O(log x)$ pași."
+      ],
+      [
+       8,
+       "    long long pasi = 0;",
+       ""
+      ],
+      [
+       9,
+       "    while (x != 1) {",
+       ""
+      ],
+      [
+       10,
+       "        if (x % 2 == 0) x = x / 2;",
+       ""
+      ],
+      [
+       11,
+       "        else x = 2 * x + 2;",
+       ""
+      ],
+      [
+       12,
+       "        pasi++;",
+       ""
+      ],
+      [
+       13,
+       "    }",
+       ""
+      ],
+      [
+       14,
+       "    return pasi;",
+       ""
+      ],
+      [
+       15,
+       "}",
+       ""
+      ],
+      [
+       16,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "`total(st, dr, m)` = numărul de operații pentru un vector care conține fiecare număr din $[s t, d r]$ de câte $m$ ori.",
+     "randuri": [
+      [
+       17,
+       "long long total(long long st, long long dr, long long m) {",
+       ""
+      ],
+      [
+       18,
+       "    long long rez = 0;",
+       ""
+      ],
+      [
+       19,
+       "    while (st <= dr) {",
+       "Cât timp intervalul nu e gol."
+      ],
+      [
+       20,
+       "        if (st == 1) st = 2;",
+       "Elementele egale cu $1$ nu mai au nevoie de nimic."
+      ],
+      [
+       21,
+       "        if (st > dr) break;",
+       ""
+      ],
+      [
+       22,
+       "        if (st % 2 == 0) {",
+       "Vrem ca intervalul să înceapă cu un impar…"
+      ],
+      [
+       23,
+       "            rez += m * ops(st);",
+       "…deci rezolvăm separat primul număr (cele $m$ copii ale lui)…"
+      ],
+      [
+       24,
+       "            st++;",
+       "…și îl scoatem din interval."
+      ],
+      [
+       25,
+       "        }",
+       ""
+      ],
+      [
+       26,
+       "        if (st > dr) break;",
+       ""
+      ],
+      [
+       27,
+       "        if (dr % 2 == 1) {",
+       "Și vrem să se termine cu un par."
+      ],
+      [
+       28,
+       "            rez += m * ops(dr);",
+       ""
+      ],
+      [
+       29,
+       "            dr--;",
+       ""
+      ],
+      [
+       30,
+       "        }",
+       ""
+      ],
+      [
+       31,
+       "        if (st > dr) break;",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Acum $s t$ e impar, $d r$ e par, deci intervalul se împarte în perechi $(s t, s t + 1), (s t + 2, s t + 3), dots$ Fiecare impar $x$ devine $x + 1$, perechea lui, în 2 operații. Apoi toate numerele sunt pare și se înjumătățesc o dată.",
+     "randuri": [
+      [
+       32,
+       "        long long lung = dr - st + 1;",
+       "Câte numere distincte sunt (un număr par)."
+      ],
+      [
+       33,
+       "        rez += m * (lung / 2) * 2;",
+       "Impare: $\"lung\" / 2$ numere, câte 2 operații, fiecare de $m$ ori."
+      ],
+      [
+       34,
+       "        rez += m * lung;",
+       "Apoi fiecare din cele $\"lung\"$ numere (acum pare) se înjumătățește o dată."
+      ],
+      [
+       35,
+       "        st = (st + 1) / 2;",
+       "Primul număr devine $(s t + 1) / 2$…"
+      ],
+      [
+       36,
+       "        dr = dr / 2;",
+       "…ultimul devine $d r / 2$, iar fiecare număr apare acum de $2m$ ori."
+      ],
+      [
+       37,
+       "        m = 2 * m;",
+       ""
+      ],
+      [
+       38,
+       "    }",
+       ""
+      ],
+      [
+       39,
+       "    return rez;",
+       ""
+      ],
+      [
+       40,
+       "}",
+       ""
+      ],
+      [
+       41,
+       "",
+       ""
+      ],
+      [
+       42,
+       "int main() {",
+       ""
+      ],
+      [
+       43,
+       "    int T;",
+       ""
+      ],
+      [
+       44,
+       "    fin >> T;",
+       ""
+      ],
+      [
+       45,
+       "    for (int t = 0; t < T; t++) {",
+       ""
+      ],
+      [
+       46,
+       "        long long S, D;",
+       ""
+      ],
+      [
+       47,
+       "        fin >> S >> D;",
+       ""
+      ],
+      [
+       48,
+       "        fout << total(S, D, 1) << '\\n';",
+       "La început, fiecare număr apare o dată."
+      ],
+      [
+       49,
+       "    }",
+       ""
+      ],
+      [
+       50,
+       "    return 0;",
+       ""
+      ],
+      [
+       51,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 51,
+   "trecute": 20,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s63",
+  "s79",
+  "s91",
+  "s100"
+ ],
+ "teste": 20,
+ "teste_app": 20,
+ "enunt": "Collatz are #mi(\"T\") vectori, fiecare vector #mi(\"i\") (#mi(\"1 \\\\le i \\\\le T\")) fiind format inițial din numerele naturale consecutive de la #mi(\"S_i\") la #mi(\"D_i\"). După părerea lui, un vector îngrijit are toate elementele egale cu #mi(\"1\"). Deoarece lui Collatz îi plac vectorii îngrijiți, el își dorește ca toate elementele vectorilor să devină #mi(\"1\"), așa că transformă pe rând vectorii, aplicând pentru fiecare un număr minim de operații. O operație constă din alegerea unui element al vectorului și apoi:\n\n- dacă elementul este #strong[par], atunci valoarea lui se #strong[înjumătățește];\n- dacă elementul este #strong[impar], având inițial valoarea #mi(\"x\"), atunci valoarea lui devine #mi(\"2 \\\\cdot x + 2\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nPentru fiecare dintre cei #mi(\"T\") vectori, determinați numărul minim de operații prin care poate deveni îngrijit.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"collatz.in\") conține pe prima linie numărul #mi(\"T\"), cu semnificația din enunț, iar pe fiecare din următoarele #mi(\"T\") linii se află câte două numere #mi(\"S_i\") și #mi(\"D_i\"), separate prin câte un spațiu, cu semnificația din enunț pentru fiecare vector #mi(\"i\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"collatz.out\") conține #mi(\"T\") numere, fiecare pe câte o linie, reprezentând numărul minim cerut pentru fiecare dintre cei #mi(\"T\") vectori în ordine.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\le T \\\\le 1 \\\\ 000\"), număr natural;\n- #mi(\"1 \\\\le S_i \\\\le D_i \\\\le 10^{16}\") și #mi(\"S_i, D_i\") sunt numere naturale, pentru orice #mi(\"1 \\\\le i \\\\le T\").\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [63], [#mi(\"D_i \\\\le 1 \\\\ 000\")], [2], [16], [#mi(\"D_i \\\\le 10^6\")], [3], [12], [#mi(\"D_i \\\\le 10^7\")], [4], [9], [fără alte restricții])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplu])\n\n\n#fisier(\"collatz.in\", \"3\\n2 2\\n4 5\\n1 4\")\n\n#fisier(\"collatz.out\", \"1\\n9\\n7\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPrimul vector: Vectorul inițial este #mi(\"[2]\"). Este nevoie de o singură operație pentru a\\-l transforma pe #mi(\"[2]\") în #mi(\"[1]\").\n\nAl doilea vector: Vectorul inițial este #mi(\"[4, 5]\"). O succesiune posibilă de #mi(\"9\") operații pentru a transforma vectorul în #mi(\"[1, 1]\") este următoarea:\n\n- #mi(\"[4, 5] \\\\rightarrow [4, 12]\")\n- #mi(\"[4, 12] \\\\rightarrow [4, 6]\")\n- #mi(\"[4, 6] \\\\rightarrow [4, 3]\")\n- #mi(\"[4, 3] \\\\rightarrow [4, 8]\")\n- #mi(\"[4, 8] \\\\rightarrow [4, 4]\")\n- #mi(\"[4, 4] \\\\rightarrow [4, 2]\")\n- #mi(\"[4, 2] \\\\rightarrow [4, 1]\")\n- #mi(\"[4, 1] \\\\rightarrow [2, 1]\")\n- #mi(\"[2, 1] \\\\rightarrow [1, 1]\")\n\nAl treilea vector: vectorul inițial este #mi(\"[1, 2, 3, 4]\"). O succesiune posibilă de #mi(\"7\") operații pentru a transforma vectorul în #mi(\"[1, 1, 1, 1]\") este:\n\n- #mi(\"[1, 2, 3, 4] \\\\rightarrow [1, 2, 3, 2]\")\n- #mi(\"[1, 2, 3, 2] \\\\rightarrow [1, 2, 3, 1]\")\n- #mi(\"[1, 2, 3, 1] \\\\rightarrow [1, 2, 8, 1]\")\n- #mi(\"[1, 2, 8, 1] \\\\rightarrow [1, 1, 8, 1]\")\n- #mi(\"[1, 1, 8, 1] \\\\rightarrow [1, 1, 4, 1]\")\n- #mi(\"[1, 1, 4, 1] \\\\rightarrow [1, 1, 2, 1]\")\n- #mi(\"[1, 1, 2, 1] \\\\rightarrow [1, 1, 1, 1]\").\n",
+ "per_subtask": {
+  "1": 12,
+  "2": 3,
+  "3": 3,
+  "4": 2
+ }
+}

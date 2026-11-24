@@ -1,0 +1,18 @@
+{
+  "id": "3032", "an": 2023, "clasa": "X", "nr": 2, "titlu": "Bingo", "fisier": "bingo",
+  "timp": "0,6 s", "memorie": "32 MB", "autor": "Sebastian Popa", "dificultate": "grea", "tl": 1.2,
+  "indiciu": "Alegi câte o literă b, i, n, g, o. Costul: aducerea lor una lângă alta, în jurul celei din mijloc (suma distanțelor față de pozițiile țintă), plus numărul de inversiuni ale ordinii lor față de „bingo”. Pentru fiecare dintre cele 120 de ordini și fiecare apariție a literei din mijloc, ia cele mai apropiate litere potrivite spre stânga și spre dreapta.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 17, "text": "$|S_i| = 5$"},
+    {"nr": 2, "puncte": 21, "text": "fiecare literă din bingo apare exact o dată"},
+    {"nr": 3, "puncte": 11, "text": "$T \\le 10$, fiecare literă din bingo apare de cel mult 10 ori"},
+    {"nr": 4, "puncte": 51, "text": "fără restricții suplimentare"}
+  ],
+  "surse": [
+    {"nume": "s17", "fisier": "bingo_17.cpp", "puncte": 17, "subtaskuri": [1]},
+    {"nume": "s38", "fisier": "bingo_38.cpp", "puncte": 38, "subtaskuri": [1, 2]},
+    {"nume": "s49", "fisier": "bingo_49.cpp", "puncte": 49, "subtaskuri": [1, 2, 3]},
+    {"nume": "s100", "fisier": "bingo_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4]}
+  ],
+  "oficiala": "s100"
+}

@@ -1,0 +1,860 @@
+{
+ "titlu": "Fibosnek",
+ "titlu_doc": "Fibosnek · OJI 2023 · rezolvare pe puncte",
+ "antet": "Fibosnek · OJI 2023 · clasa a IX-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2023",
+ "subtitlu": "Clasa a IX-a · problema 3 · rezolvată pe puncte, linie cu linie",
+ "fisier": "fibosnek",
+ "timp": "0,8 s",
+ "memorie": "6 MB",
+ "autor": "Eugen Nodea",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 21,
+   "text": "#mi(\"c = 1\") și #mi(\"n, m \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 20,
+   "text": "#mi(\"c = 2\") și #mi(\"n, m \\\\le 100\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 44,
+   "text": "#mi(\"c = 2\") și #mi(\"n, m \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 15,
+   "text": "#mi(\"c = 2\"), fără restricții suplimentare"
+  }
+ ],
+ "surse": {
+  "s21": {
+   "nume": "s21",
+   "fisier": "fibosnek_21.cpp",
+   "puncte": 21,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\nusing namespace std;\n\nlong long fib[50];\n\nsigned char cod(long long x) {\n    int st = 2, dr = 47;\n    while (st < dr) {\n        int m = (st + dr) / 2;\n        if (fib[m] >= x) dr = m; else st = m + 1;\n    }\n    if (fib[st] == x) return st;\n    int k = (x - fib[st - 1] <= fib[st] - x) ? st - 1 : st;\n    return -k;\n}\n\nint main() {\n    FILE *in = fopen(\"fibosnek.in\", \"r\"), *out = fopen(\"fibosnek.out\", \"w\");\n    fib[1] = fib[2] = 1;\n    for (int k = 3; k < 50; k++) fib[k] = fib[k - 1] + fib[k - 2];\n    int c, n, m;\n    fscanf(in, \"%d %d %d\", &c, &n, &m);\n    vector<signed char> a((size_t)n * m);\n    long long fibo = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++) {\n            long long x;\n            fscanf(in, \"%lld\", &x);\n            a[(size_t)j * n + i] = cod(x);\n            if (a[(size_t)j * n + i] > 0) fibo++;\n        }\n    if (c == 1) { fprintf(out, \"%lld\", fibo); return 0; }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1 (cu aceeași reprezentare ca soluția completă, ca să încapă în memorie). Matricea are până la $2\",\"25 dot 10^6$ elemente, iar 6 MB nu ajung pentru ele ca `int`. Ținem pentru fiecare element doar un `char`: indicele $k$ al numărului Fibonacci $\"fib\"[k]$, pozitiv dacă elementul e chiar Fibonacci, negativ (cu indicele celui mai apropiat) dacă nu.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "long long fib[50];",
+       "$\"fib\"[1] = \"fib\"[2] = 1$, …, $\"fib\"[47] > 2^31$."
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "signed char cod(long long x) {",
+       "Indicele lui $x$ (pozitiv) sau al celui mai apropiat Fibonacci (negativ)."
+      ],
+      [
+       8,
+       "    int st = 2, dr = 47;",
+       "Căutare binară: primul $k$ cu $\"fib\"[k] >= x$ (de la 2, ca 1 să fie un singur indice)."
+      ],
+      [
+       9,
+       "    while (st < dr) {",
+       ""
+      ],
+      [
+       10,
+       "        int m = (st + dr) / 2;",
+       ""
+      ],
+      [
+       11,
+       "        if (fib[m] >= x) dr = m; else st = m + 1;",
+       ""
+      ],
+      [
+       12,
+       "    }",
+       ""
+      ],
+      [
+       13,
+       "    if (fib[st] == x) return st;",
+       ""
+      ],
+      [
+       14,
+       "    int k = (x - fib[st - 1] <= fib[st] - x) ? st - 1 : st;",
+       "Mai aproape de cel de jos sau de cel de sus; la egalitate, cel mic."
+      ],
+      [
+       15,
+       "    return -k;",
+       ""
+      ],
+      [
+       16,
+       "}",
+       ""
+      ],
+      [
+       17,
+       "",
+       ""
+      ],
+      [
+       18,
+       "int main() {",
+       ""
+      ],
+      [
+       19,
+       "    FILE *in = fopen(\"fibosnek.in\", \"r\"), *out = fopen(\"fibosnek.out\", \"w\");",
+       ""
+      ],
+      [
+       20,
+       "    fib[1] = fib[2] = 1;",
+       ""
+      ],
+      [
+       21,
+       "    for (int k = 3; k < 50; k++) fib[k] = fib[k - 1] + fib[k - 2];",
+       ""
+      ],
+      [
+       22,
+       "    int c, n, m;",
+       ""
+      ],
+      [
+       23,
+       "    fscanf(in, \"%d %d %d\", &c, &n, &m);",
+       ""
+      ],
+      [
+       24,
+       "    vector<signed char> a((size_t)n * m);",
+       "Liniarizat în ordinea snek: elementul $(i, j)$ pe poziția $j dot n + i$."
+      ],
+      [
+       25,
+       "    long long fibo = 0;",
+       ""
+      ],
+      [
+       26,
+       "    for (int i = 0; i < n; i++)",
+       ""
+      ],
+      [
+       27,
+       "        for (int j = 0; j < m; j++) {",
+       ""
+      ],
+      [
+       28,
+       "            long long x;",
+       ""
+      ],
+      [
+       29,
+       "            fscanf(in, \"%lld\", &x);",
+       ""
+      ],
+      [
+       30,
+       "            a[(size_t)j * n + i] = cod(x);",
+       ""
+      ],
+      [
+       31,
+       "            if (a[(size_t)j * n + i] > 0) fibo++;",
+       ""
+      ],
+      [
+       32,
+       "        }",
+       ""
+      ],
+      [
+       33,
+       "    if (c == 1) { fprintf(out, \"%lld\", fibo); return 0; }",
+       ""
+      ],
+      [
+       34,
+       "    return 0;",
+       ""
+      ],
+      [
+       35,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 35,
+   "trecute": 5,
+   "oprita": "răspuns greșit pe 17 teste"
+  },
+  "s41": {
+   "nume": "s41",
+   "fisier": "fibosnek_41.cpp",
+   "puncte": 41,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\nusing namespace std;\n\nlong long fib[50];\n\nsigned char cod(long long x) {\n    int st = 2, dr = 47;\n    while (st < dr) {\n        int m = (st + dr) / 2;\n        if (fib[m] >= x) dr = m; else st = m + 1;\n    }\n    if (fib[st] == x) return st;\n    int k = (x - fib[st - 1] <= fib[st] - x) ? st - 1 : st;\n    return -k;\n}\n\nint main() {\n    FILE *in = fopen(\"fibosnek.in\", \"r\"), *out = fopen(\"fibosnek.out\", \"w\");\n    fib[1] = fib[2] = 1;\n    for (int k = 3; k < 50; k++) fib[k] = fib[k - 1] + fib[k - 2];\n    int c, n, m;\n    fscanf(in, \"%d %d %d\", &c, &n, &m);\n    vector<signed char> a((size_t)n * m);\n    long long fibo = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++) {\n            long long x;\n            fscanf(in, \"%lld\", &x);\n            a[(size_t)j * n + i] = cod(x);\n            if (a[(size_t)j * n + i] > 0) fibo++;\n        }\n    if (c == 1) { fprintf(out, \"%lld\", fibo); return 0; }\n    size_t L = (size_t)n * m;\n    long long bestL = -1, bestS = 0, bestStart = 0;\n    bool areN = false;\n    for (size_t p = 0; p <= L; p++) {\n        bool startN = p < L && a[p] < 0 && (p == 0 || a[p - 1] > 0);\n        if (!startN && !(p == L && !areN)) continue;\n        size_t q = p;\n        while (q < L && a[q] < 0) q++;\n        if (p < L) areN = true;\n        long long l = 0, s = 0, start = 0;\n        for (size_t t = 0; t <= L; t++) {\n            bool f = t < L && (a[t] > 0 || (t >= p && t < q));\n            if (f) { if (l == 0) start = t; l++; s += fib[a[t] > 0 ? a[t] : -a[t]]; }\n            else {\n                if (l > bestL || (l == bestL && start < bestStart)) { bestL = l; bestS = s; bestStart = start; }\n                l = 0; s = 0;\n            }\n        }\n        if (p == L) break;\n    }\n    fprintf(out, \"%lld\", bestS);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 2 prin încercări. Matricea are până la $2\",\"25 dot 10^6$ elemente, iar 6 MB nu ajung pentru ele ca `int`. Ținem pentru fiecare element doar un `char`: indicele $k$ al numărului Fibonacci $\"fib\"[k]$, pozitiv dacă elementul e chiar Fibonacci, negativ (cu indicele celui mai apropiat) dacă nu.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "long long fib[50];",
+       "$\"fib\"[1] = \"fib\"[2] = 1$, …, $\"fib\"[47] > 2^31$."
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "signed char cod(long long x) {",
+       "Indicele lui $x$ (pozitiv) sau al celui mai apropiat Fibonacci (negativ)."
+      ],
+      [
+       8,
+       "    int st = 2, dr = 47;",
+       "Căutare binară: primul $k$ cu $\"fib\"[k] >= x$ (de la 2, ca 1 să fie un singur indice)."
+      ],
+      [
+       9,
+       "    while (st < dr) {",
+       ""
+      ],
+      [
+       10,
+       "        int m = (st + dr) / 2;",
+       ""
+      ],
+      [
+       11,
+       "        if (fib[m] >= x) dr = m; else st = m + 1;",
+       ""
+      ],
+      [
+       12,
+       "    }",
+       ""
+      ],
+      [
+       13,
+       "    if (fib[st] == x) return st;",
+       ""
+      ],
+      [
+       14,
+       "    int k = (x - fib[st - 1] <= fib[st] - x) ? st - 1 : st;",
+       "Mai aproape de cel de jos sau de cel de sus; la egalitate, cel mic."
+      ],
+      [
+       15,
+       "    return -k;",
+       ""
+      ],
+      [
+       16,
+       "}",
+       ""
+      ],
+      [
+       17,
+       "",
+       ""
+      ],
+      [
+       18,
+       "int main() {",
+       ""
+      ],
+      [
+       19,
+       "    FILE *in = fopen(\"fibosnek.in\", \"r\"), *out = fopen(\"fibosnek.out\", \"w\");",
+       ""
+      ],
+      [
+       20,
+       "    fib[1] = fib[2] = 1;",
+       ""
+      ],
+      [
+       21,
+       "    for (int k = 3; k < 50; k++) fib[k] = fib[k - 1] + fib[k - 2];",
+       ""
+      ],
+      [
+       22,
+       "    int c, n, m;",
+       ""
+      ],
+      [
+       23,
+       "    fscanf(in, \"%d %d %d\", &c, &n, &m);",
+       ""
+      ],
+      [
+       24,
+       "    vector<signed char> a((size_t)n * m);",
+       "Liniarizat în ordinea snek: elementul $(i, j)$ pe poziția $j dot n + i$."
+      ],
+      [
+       25,
+       "    long long fibo = 0;",
+       ""
+      ],
+      [
+       26,
+       "    for (int i = 0; i < n; i++)",
+       ""
+      ],
+      [
+       27,
+       "        for (int j = 0; j < m; j++) {",
+       ""
+      ],
+      [
+       28,
+       "            long long x;",
+       ""
+      ],
+      [
+       29,
+       "            fscanf(in, \"%lld\", &x);",
+       ""
+      ],
+      [
+       30,
+       "            a[(size_t)j * n + i] = cod(x);",
+       ""
+      ],
+      [
+       31,
+       "            if (a[(size_t)j * n + i] > 0) fibo++;",
+       ""
+      ],
+      [
+       32,
+       "        }",
+       ""
+      ],
+      [
+       33,
+       "    if (c == 1) { fprintf(out, \"%lld\", fibo); return 0; }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "O primă idee, fără observația despre vecini: încercăm, pe rând, să transformăm fiecare secvență N întreagă și căutăm cea mai lungă secvență F din șirul rezultat, parcurgându-l tot. $O(L)$ pentru fiecare secvență N: $O(L^2)$ în cel mai rău caz.",
+     "randuri": [
+      [
+       34,
+       "    size_t L = (size_t)n * m;",
+       ""
+      ],
+      [
+       35,
+       "    long long bestL = -1, bestS = 0, bestStart = 0;",
+       ""
+      ],
+      [
+       36,
+       "    bool areN = false;",
+       ""
+      ],
+      [
+       37,
+       "    for (size_t p = 0; p <= L; p++) {",
+       ""
+      ],
+      [
+       38,
+       "        bool startN = p < L && a[p] < 0 && (p == 0 || a[p - 1] > 0);",
+       "Aici începe o secvență N."
+      ],
+      [
+       39,
+       "        if (!startN && !(p == L && !areN)) continue;",
+       ""
+      ],
+      [
+       40,
+       "        size_t q = p;",
+       ""
+      ],
+      [
+       41,
+       "        while (q < L && a[q] < 0) q++;",
+       "Secvența N e $[p, q)$; o considerăm transformată."
+      ],
+      [
+       42,
+       "        if (p < L) areN = true;",
+       ""
+      ],
+      [
+       43,
+       "        long long l = 0, s = 0, start = 0;",
+       ""
+      ],
+      [
+       44,
+       "        for (size_t t = 0; t <= L; t++) {",
+       "Cea mai lungă secvență F, cu $[p, q)$ socotită F."
+      ],
+      [
+       45,
+       "            bool f = t < L && (a[t] > 0 || (t >= p && t < q));",
+       ""
+      ],
+      [
+       46,
+       "            if (f) { if (l == 0) start = t; l++; s += fib[a[t] > 0 ? a[t] : -a[t]]; }",
+       ""
+      ],
+      [
+       47,
+       "            else {",
+       ""
+      ],
+      [
+       48,
+       "                if (l > bestL || (l == bestL && start < bestStart)) { bestL = l; bestS = s; bestStart = start; }",
+       ""
+      ],
+      [
+       49,
+       "                l = 0; s = 0;",
+       ""
+      ],
+      [
+       50,
+       "            }",
+       ""
+      ],
+      [
+       51,
+       "        }",
+       ""
+      ],
+      [
+       52,
+       "        if (p == L) break;",
+       ""
+      ],
+      [
+       53,
+       "    }",
+       ""
+      ],
+      [
+       54,
+       "    fprintf(out, \"%lld\", bestS);",
+       ""
+      ],
+      [
+       55,
+       "    return 0;",
+       ""
+      ],
+      [
+       56,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 56,
+   "trecute": 15,
+   "oprita": "timp depășit pe 7 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "fibosnek_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <cstdio>\n#include <vector>\nusing namespace std;\n\nlong long fib[50];\n\nsigned char cod(long long x) {\n    int st = 2, dr = 47;\n    while (st < dr) {\n        int m = (st + dr) / 2;\n        if (fib[m] >= x) dr = m; else st = m + 1;\n    }\n    if (fib[st] == x) return st;\n    int k = (x - fib[st - 1] <= fib[st] - x) ? st - 1 : st;\n    return -k;\n}\n\nint main() {\n    FILE *in = fopen(\"fibosnek.in\", \"r\"), *out = fopen(\"fibosnek.out\", \"w\");\n    fib[1] = fib[2] = 1;\n    for (int k = 3; k < 50; k++) fib[k] = fib[k - 1] + fib[k - 2];\n    int c, n, m;\n    fscanf(in, \"%d %d %d\", &c, &n, &m);\n    vector<signed char> a((size_t)n * m);\n    long long fibo = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++) {\n            long long x;\n            fscanf(in, \"%lld\", &x);\n            a[(size_t)j * n + i] = cod(x);\n            if (a[(size_t)j * n + i] > 0) fibo++;\n        }\n    if (c == 1) { fprintf(out, \"%lld\", fibo); return 0; }\n    vector<long long> lung, suma;\n    vector<char> tip;\n    size_t L = (size_t)n * m;\n    for (size_t p = 0; p < L; ) {\n        bool f = a[p] > 0;\n        long long l = 0, s = 0;\n        while (p < L && (a[p] > 0) == f) { l++; s += fib[a[p] > 0 ? a[p] : -a[p]]; p++; }\n        lung.push_back(l); suma.push_back(s); tip.push_back(f);\n    }\n    long long bestL = -1, bestS = 0;\n    bool areN = false;\n    for (size_t k = 0; k < tip.size(); k++) {\n        if (tip[k]) continue;\n        areN = true;\n        long long l = lung[k], s = suma[k];\n        if (k > 0) { l += lung[k - 1]; s += suma[k - 1]; }\n        if (k + 1 < tip.size()) { l += lung[k + 1]; s += suma[k + 1]; }\n        if (l > bestL) { bestL = l; bestS = s; }\n    }\n    if (!areN) bestS = suma[0];\n    fprintf(out, \"%lld\", bestS);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă. Matricea are până la $2\",\"25 dot 10^6$ elemente, iar 6 MB nu ajung pentru ele ca `int`. Ținem pentru fiecare element doar un `char`: indicele $k$ al numărului Fibonacci $\"fib\"[k]$, pozitiv dacă elementul e chiar Fibonacci, negativ (cu indicele celui mai apropiat) dacă nu.",
+     "randuri": [
+      [
+       1,
+       "#include <cstdio>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "long long fib[50];",
+       "$\"fib\"[1] = \"fib\"[2] = 1$, …, $\"fib\"[47] > 2^31$."
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "signed char cod(long long x) {",
+       "Indicele lui $x$ (pozitiv) sau al celui mai apropiat Fibonacci (negativ)."
+      ],
+      [
+       8,
+       "    int st = 2, dr = 47;",
+       "Căutare binară: primul $k$ cu $\"fib\"[k] >= x$ (de la 2, ca 1 să fie un singur indice)."
+      ],
+      [
+       9,
+       "    while (st < dr) {",
+       ""
+      ],
+      [
+       10,
+       "        int m = (st + dr) / 2;",
+       ""
+      ],
+      [
+       11,
+       "        if (fib[m] >= x) dr = m; else st = m + 1;",
+       ""
+      ],
+      [
+       12,
+       "    }",
+       ""
+      ],
+      [
+       13,
+       "    if (fib[st] == x) return st;",
+       ""
+      ],
+      [
+       14,
+       "    int k = (x - fib[st - 1] <= fib[st] - x) ? st - 1 : st;",
+       "Mai aproape de cel de jos sau de cel de sus; la egalitate, cel mic."
+      ],
+      [
+       15,
+       "    return -k;",
+       ""
+      ],
+      [
+       16,
+       "}",
+       ""
+      ],
+      [
+       17,
+       "",
+       ""
+      ],
+      [
+       18,
+       "int main() {",
+       ""
+      ],
+      [
+       19,
+       "    FILE *in = fopen(\"fibosnek.in\", \"r\"), *out = fopen(\"fibosnek.out\", \"w\");",
+       ""
+      ],
+      [
+       20,
+       "    fib[1] = fib[2] = 1;",
+       ""
+      ],
+      [
+       21,
+       "    for (int k = 3; k < 50; k++) fib[k] = fib[k - 1] + fib[k - 2];",
+       ""
+      ],
+      [
+       22,
+       "    int c, n, m;",
+       ""
+      ],
+      [
+       23,
+       "    fscanf(in, \"%d %d %d\", &c, &n, &m);",
+       ""
+      ],
+      [
+       24,
+       "    vector<signed char> a((size_t)n * m);",
+       "Liniarizat în ordinea snek: elementul $(i, j)$ pe poziția $j dot n + i$."
+      ],
+      [
+       25,
+       "    long long fibo = 0;",
+       ""
+      ],
+      [
+       26,
+       "    for (int i = 0; i < n; i++)",
+       ""
+      ],
+      [
+       27,
+       "        for (int j = 0; j < m; j++) {",
+       ""
+      ],
+      [
+       28,
+       "            long long x;",
+       ""
+      ],
+      [
+       29,
+       "            fscanf(in, \"%lld\", &x);",
+       ""
+      ],
+      [
+       30,
+       "            a[(size_t)j * n + i] = cod(x);",
+       ""
+      ],
+      [
+       31,
+       "            if (a[(size_t)j * n + i] > 0) fibo++;",
+       ""
+      ],
+      [
+       32,
+       "        }",
+       ""
+      ],
+      [
+       33,
+       "    if (c == 1) { fprintf(out, \"%lld\", fibo); return 0; }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Împărțim șirul în secvențe maximale: Fibonacci (F) și ne-Fibonacci (N). Pentru fiecare ținem lungimea și suma; pentru N, suma valorilor transformate.",
+     "randuri": [
+      [
+       34,
+       "    vector<long long> lung, suma;",
+       ""
+      ],
+      [
+       35,
+       "    vector<char> tip;",
+       "1 = F, 0 = N."
+      ],
+      [
+       36,
+       "    size_t L = (size_t)n * m;",
+       ""
+      ],
+      [
+       37,
+       "    for (size_t p = 0; p < L; ) {",
+       ""
+      ],
+      [
+       38,
+       "        bool f = a[p] > 0;",
+       ""
+      ],
+      [
+       39,
+       "        long long l = 0, s = 0;",
+       ""
+      ],
+      [
+       40,
+       "        while (p < L && (a[p] > 0) == f) { l++; s += fib[a[p] > 0 ? a[p] : -a[p]]; p++; }",
+       ""
+      ],
+      [
+       41,
+       "        lung.push_back(l); suma.push_back(s); tip.push_back(f);",
+       ""
+      ],
+      [
+       42,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Cea mai lungă secvență: o secvență N transformată, împreună cu secvențele F vecine (dacă există). Dacă nu există nicio secvență N, tot șirul e F. Comparăm cu `>` strict, așa că la egalitate rămâne prima.",
+     "randuri": [
+      [
+       43,
+       "    long long bestL = -1, bestS = 0;",
+       ""
+      ],
+      [
+       44,
+       "    bool areN = false;",
+       ""
+      ],
+      [
+       45,
+       "    for (size_t k = 0; k < tip.size(); k++) {",
+       ""
+      ],
+      [
+       46,
+       "        if (tip[k]) continue;",
+       ""
+      ],
+      [
+       47,
+       "        areN = true;",
+       ""
+      ],
+      [
+       48,
+       "        long long l = lung[k], s = suma[k];",
+       ""
+      ],
+      [
+       49,
+       "        if (k > 0) { l += lung[k - 1]; s += suma[k - 1]; }",
+       "Secvența F dinainte."
+      ],
+      [
+       50,
+       "        if (k + 1 < tip.size()) { l += lung[k + 1]; s += suma[k + 1]; }",
+       "Și cea de după."
+      ],
+      [
+       51,
+       "        if (l > bestL) { bestL = l; bestS = s; }",
+       ""
+      ],
+      [
+       52,
+       "    }",
+       ""
+      ],
+      [
+       53,
+       "    if (!areN) bestS = suma[0];",
+       "Totul e Fibonacci: o singură secvență."
+      ],
+      [
+       54,
+       "    fprintf(out, \"%lld\", bestS);",
+       ""
+      ],
+      [
+       55,
+       "    return 0;",
+       ""
+      ],
+      [
+       56,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 56,
+   "trecute": 22,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s21",
+  "s41",
+  "s100"
+ ],
+ "teste": 22,
+ "teste_app": 11,
+ "enunt": "#align(center, image(\"/problems/2023_fibosnek/fibosnek.png\", width: 50%))\n\nSe consideră o matrice cu #mi(\"n\") linii și #mi(\"m\") coloane ce conține numere naturale nenule.\n\nSe definește o parcurgere \\*#strong[snek]\\* a matricei un șir de valori obținut astfel: se parcurg elementele matricei coloană cu coloană, de la prima până la ultima, și, în cadrul fiecărei coloane, de sus în jos de la elementul aflat pe prima linie, până la cel aflat pe ultima linie, ca în exemplu.\n\nȘirul numerelor Fibonacci este definit mai jos unde #mi(\"\\\\text{fib}[k]\") reprezintă al #mi(\"k\")\\-lea număr Fibonacci:\n- #mi(\"fib[1] = 1, fib[2] = 1\");\n- #mi(\"fib[k] = fib[k - 1] + fib[k - 2]\"), pentru orice #mi(\"k \\\\gt 2\");\n\nSe numește secvență \\*#strong[fibosnek]\\* un termen sau o succesiune de termeni aflați pe poziții consecutive în parcurgerea \\*snek\\*, cu proprietatea că fiecare dintre ei este număr Fibonacci. Similar, se numește secvență \\*#strong[non\\-fibosnek]\\* un termen sau o succesiune de termeni aflați pe poziții consecutive în parcurgerea \\*snek\\*, cu proprietatea că niciunul dintre ei nu este număr Fibonacci. Lungimea secvenței este egală cu numărul termenilor săi. Suma secvenței este egală cu suma termenilor săi.\n\nO secvență \\*non\\-fibosnek\\* poate fi transformată în una \\*fibosnek\\* prin înlocuirea fiecărui număr din secvență cu un număr Fibonacci aflat cel mai aproape de el în șirul numerelor Fibonacci. Dacă există două numere Fibonacci la fel de apropiate de numărul dat se va alege mereu cel mai mic. De exemplu, secvența (#mi(\"4\")) se transformă în secvența (#mi(\"3\")), iar secvența (#mi(\"9, 11\")) în secvența (#mi(\"8, 13\")).\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerințe])\n\n\nFiind date elementele matricei cu #mi(\"n\") linii și #mi(\"m\") coloane să se determine:\n+ numărul de numere Fibonacci din matricea dată inițial;\n+ suma celei mai lungi secvențe \\*fibosnek\\* ce poate fi obținută, știind că se poate transforma #strong[cel mult o secvență] \\*non\\-fibosnek\\* în una \\*fibosnek\\* folosind procedeul explicat mai sus. Dacă se pot obține mai multe astfel de secvențe de lungime maximă, se va alege prima întâlnită în parcurgerea \\*snek\\* a matricei.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\nFișierul de intrare #raw(\"fibosnek.in\") conține pe prima linie numerele naturale #mi(\"c\"), #mi(\"n\") și #mi(\"m\"), unde #mi(\"c\") reprezintă cerința care trebuie rezolvată (#mi(\"1\") sau #mi(\"2\")), iar #mi(\"n\") și #mi(\"m\") au semnificația din enunț, pe următoarele #mi(\"n\") linii conține elementele matricei, parcurse în ordine, linie cu linie și în cadrul fiecărei linii, de la stânga la dreapta. Valorile aflate pe aceeași linie a fișierului sunt separate prin câte un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\nFișierul de ieșire #raw(\"fibosnek.out\") conține fie doar numărul determinat pentru cerința #mi(\"1\") (dacă #mi(\"c = 1\")), fie doar suma determinată pentru cerința #mi(\"2\") (dacă #mi(\"c = 2\")).\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n- #mi(\"c \\\\in \\\\{1, 2\\\\}\");\n- #mi(\"1 \\\\leq n, m \\\\leq 1 \\\\ 500\");\n- Elementele matricei au valori în intervalul #mi(\"[1, 2^{31}-1]\");\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [21], [#mi(\"c = 1\") și #mi(\"n, m \\\\leq 1 \\\\ 000\")], [2], [20], [#mi(\"c = 2\") și #mi(\"n, m \\\\leq 100\")], [3], [44], [#mi(\"c = 2\") și #mi(\"n, m \\\\leq 1 \\\\ 000\")], [4], [15], [#mi(\"c = 2\"), fără restricții suplimentare])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"fibosnek.in\", \"1 3 4\\n1 5 3 11\\n2 8 1 13\\n4 2 9 8\")\n\n#fisier(\"fibosnek.out\", \"9\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\n#mi(\"c = 1, n = 3, m = 4\"), iar matricea corespunde celei din Fig. 1. Există #mi(\"9\") numere Fibonacci în matrice: #mi(\"1, 5, 3, 2, 8, 1, 13, 2, 8\").\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n#fisier(\"fibosnek.in\", \"2 3 4\\n1 5 3 11\\n2 8 1 13\\n4 2 9 8\")\n\n#fisier(\"fibosnek.out\", \"61\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\n#mi(\"c = 2, n = 3, m = 4\"), iar matricea corespunde celei din Fig. 1. Dacă se transformă secvența \\*non\\-fibosnek\\* (#mi(\"9, 11\")) în secvența \\*fibosnek\\* (#mi(\"8, 13\")), atunci cea mai lungă secvență \\*fibosnek\\* este (#mi(\"5, 8, 2, 3, 1, 8, 13, 13, 8\")), de lungime #mi(\"9\") și sumă #mi(\"61\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 3])\n\n\n#fisier(\"fibosnek.in\", \"2 4 4\\n2 4 7 1\\n3 3 6 7\\n5 5 8 4\\n11 8 13 6\")\n\n#fisier(\"fibosnek.out\", \"42\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nSe transformă secvența \\*non\\-fibosnek\\* (#mi(\"11, 4\")) în secvența \\*fibosnek\\* (#mi(\"13, 3\")) și se obține secvența \\*fibosnek\\* (#mi(\"2, 3, 5, 13, 3, 3, 5, 8\")) de lungime #mi(\"8\") și sumă #mi(\"42\"). Deși mai există o secvență \\*fibosnek\\* de lungime #mi(\"8\") ce se poate obține prin transformarea secvenței \\*non\\-fibosnek\\* (#mi(\"7, 6\")), aceasta nu a fost aleasă deoarece nu este prima secvență ce poate fi obținută.\n",
+ "per_subtask": {
+  "1": 5,
+  "2": 7,
+  "3": 5,
+  "4": 5
+ }
+}

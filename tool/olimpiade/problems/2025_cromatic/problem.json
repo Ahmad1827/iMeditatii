@@ -1,0 +1,23 @@
+{
+  "id": "3017", "an": 2025, "clasa": "XI-XII", "nr": 2, "titlu": "Cromatic", "fisier": "cromatic",
+  "timp": "1 s", "memorie": "256 MB", "autor": "Szabó Zoltan", "dificultate": "medie", "tl": 2.0,
+  "indiciu": "Un șir e cromatic exact când fiecare element nou e fie mai mic decât toate de dinainte, fie mai mare decât toate. Deci, după primul element, se intercalează elementele mai mari (crescător) cu cele mai mici (descrescător): 2^(n−1) șiruri dacă valorile sunt distincte. Pozițiile în ordine lexicografică se calculează cu sume de combinări.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 9, "text": "$c = 1$, $n \\le 20$"},
+    {"nr": 2, "puncte": 7, "text": "$c = 1$, $21 \\le n \\le 300\\,000$"},
+    {"nr": 3, "puncte": 10, "text": "$c = 2$, $p \\le n$"},
+    {"nr": 4, "puncte": 10, "text": "$c = 2$, $NSC - p \\le n$"},
+    {"nr": 5, "puncte": 10, "text": "$c = 2$, $n \\le 20$"},
+    {"nr": 6, "puncte": 12, "text": "$c = 2$, $21 \\le n \\le 300\\,000$"},
+    {"nr": 7, "puncte": 10, "text": "$c = 3$, $q \\le n$"},
+    {"nr": 8, "puncte": 10, "text": "$c = 3$, $NSC - q \\le n$"},
+    {"nr": 9, "puncte": 10, "text": "$c = 3$, $n \\le 20$"},
+    {"nr": 10, "puncte": 12, "text": "$c = 3$, $21 \\le n \\le 300\\,000$"}
+  ],
+  "surse": [
+    {"nume": "s16", "fisier": "cromatic_16.cpp", "puncte": 16, "subtaskuri": [1, 2]},
+    {"nume": "s36", "fisier": "cromatic_36.cpp", "puncte": 36, "subtaskuri": [1, 2, 5, 9]},
+    {"nume": "s100", "fisier": "cromatic_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+  ],
+  "oficiala": "s100"
+}

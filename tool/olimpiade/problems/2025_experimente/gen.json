@@ -1,0 +1,931 @@
+{
+ "titlu": "Experimente",
+ "titlu_doc": "Experimente · OJI 2025 · rezolvare pe puncte",
+ "antet": "Experimente · OJI 2025 · clasele XI–XII",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2025",
+ "subtitlu": "Clasele XI–XII · problema 3 · rezolvată pe puncte, linie cu linie",
+ "fisier": "experimente",
+ "timp": "0,8 s",
+ "memorie": "256 MB",
+ "autor": "Andrei Grigorean",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 18,
+   "text": "#mi(\"S_i \\\\le F_i\") pentru toate experimentele"
+  },
+  {
+   "nr": 2,
+   "puncte": 20,
+   "text": "#mi(\"N, M \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 22,
+   "text": "#mi(\"N \\\\le 100\\\\,000\"), #mi(\"M \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 20,
+   "text": "#mi(\"N, M \\\\le 100\\\\,000\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 20,
+   "text": "fără restricții suplimentare"
+  }
+ ],
+ "surse": {
+  "s18": {
+   "nume": "s18",
+   "fisier": "experimente_18.cpp",
+   "puncte": 18,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"experimente.in\");\nofstream fout(\"experimente.out\");\n\nint main() {\n    long long N, M;\n    fin >> N >> M;\n    long long st = 0, dr = N - 1;\n    long long R = 0;\n    for (int i = 0; i < M; i++) {\n        long long A, B;\n        fin >> A >> B;\n        long long S = (i == 0) ? A : (R + A) % N;\n        long long F = (i == 0) ? B : (R + B) % N;\n        if (S > st) st = S;\n        if (F < dr) dr = F;\n        R = (dr >= st) ? dr - st + 1 : 0;\n        fout << R << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Fără arcuri care trec peste capăt ($S_i <= F_i$), cercul se comportă ca o dreaptă, iar intersecția unor intervale e tot un interval: de la cel mai mare început la cel mai mic sfârșit.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"experimente.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"experimente.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int main() {",
+       ""
+      ],
+      [
+       8,
+       "    long long N, M;",
+       ""
+      ],
+      [
+       9,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       10,
+       "    long long st = 0, dr = N - 1;",
+       "Intersecția de până acum: la început, toți șoarecii."
+      ],
+      [
+       11,
+       "    long long R = 0;",
+       "Răspunsul anterior, folosit la decodificare."
+      ],
+      [
+       12,
+       "    for (int i = 0; i < M; i++) {",
+       ""
+      ],
+      [
+       13,
+       "        long long A, B;",
+       ""
+      ],
+      [
+       14,
+       "        fin >> A >> B;",
+       ""
+      ],
+      [
+       15,
+       "        long long S = (i == 0) ? A : (R + A) % N;",
+       "Decodificarea din enunț."
+      ],
+      [
+       16,
+       "        long long F = (i == 0) ? B : (R + B) % N;",
+       ""
+      ],
+      [
+       17,
+       "        if (S > st) st = S;",
+       "Intervalul se strânge din stânga…"
+      ],
+      [
+       18,
+       "        if (F < dr) dr = F;",
+       "…și din dreapta."
+      ],
+      [
+       19,
+       "        R = (dr >= st) ? dr - st + 1 : 0;",
+       "Gol dacă s-a strâns peste măsură."
+      ],
+      [
+       20,
+       "        fout << R << '\\n';",
+       ""
+      ],
+      [
+       21,
+       "    }",
+       ""
+      ],
+      [
+       22,
+       "    return 0;",
+       ""
+      ],
+      [
+       23,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 23,
+   "trecute": 5,
+   "oprita": "răspuns greșit pe 17 teste"
+  },
+  "s60": {
+   "nume": "s60",
+   "fisier": "experimente_60.cpp",
+   "puncte": 60,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"experimente.in\");\nofstream fout(\"experimente.out\");\n\nint main() {\n    long long N, M;\n    fin >> N >> M;\n    if (N > 100000) {\n        long long st = 0, dr = N - 1, R = 0;\n        for (int i = 0; i < M; i++) {\n            long long A, B;\n            fin >> A >> B;\n            long long S = (i == 0) ? A : (R + A) % N, F = (i == 0) ? B : (R + B) % N;\n            st = max(st, S); dr = min(dr, F);\n            R = (dr >= st) ? dr - st + 1 : 0;\n            fout << R << '\\n';\n        }\n        return 0;\n    }\n    vector<char> bun(N, 1);\n    long long R = 0;\n    for (int i = 0; i < M; i++) {\n        long long A, B;\n        fin >> A >> B;\n        long long S = (i == 0) ? A : (R + A) % N;\n        long long F = (i == 0) ? B : (R + B) % N;\n        R = 0;\n        for (long long x = 0; x < N; x++) {\n            bool inArc = (S <= F) ? (S <= x && x <= F) : (x >= S || x <= F);\n            if (!inArc) bun[x] = 0;\n            R += bun[x];\n        }\n        fout << R << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Forța brută: un vector cu un element pentru fiecare șoarece, care spune dacă a participat la toate experimentele de până acum. La fiecare experiment parcurgem toți șoarecii.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"experimente.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"experimente.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "int main() {",
+       ""
+      ],
+      [
+       10,
+       "    long long N, M;",
+       ""
+      ],
+      [
+       11,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       12,
+       "    if (N > 100000) {",
+       "Prea mulți șoareci pentru vector: folosim metoda de la 18 puncte (corectă dacă niciun arc nu trece peste capăt)."
+      ],
+      [
+       13,
+       "        long long st = 0, dr = N - 1, R = 0;",
+       ""
+      ],
+      [
+       14,
+       "        for (int i = 0; i < M; i++) {",
+       ""
+      ],
+      [
+       15,
+       "            long long A, B;",
+       ""
+      ],
+      [
+       16,
+       "            fin >> A >> B;",
+       ""
+      ],
+      [
+       17,
+       "            long long S = (i == 0) ? A : (R + A) % N, F = (i == 0) ? B : (R + B) % N;",
+       ""
+      ],
+      [
+       18,
+       "            st = max(st, S); dr = min(dr, F);",
+       ""
+      ],
+      [
+       19,
+       "            R = (dr >= st) ? dr - st + 1 : 0;",
+       ""
+      ],
+      [
+       20,
+       "            fout << R << '\\n';",
+       ""
+      ],
+      [
+       21,
+       "        }",
+       ""
+      ],
+      [
+       22,
+       "        return 0;",
+       ""
+      ],
+      [
+       23,
+       "    }",
+       ""
+      ],
+      [
+       24,
+       "    vector<char> bun(N, 1);",
+       "`bun[x]` = șoarecele $x$ a participat la tot."
+      ],
+      [
+       25,
+       "    long long R = 0;",
+       ""
+      ],
+      [
+       26,
+       "    for (int i = 0; i < M; i++) {",
+       ""
+      ],
+      [
+       27,
+       "        long long A, B;",
+       ""
+      ],
+      [
+       28,
+       "        fin >> A >> B;",
+       ""
+      ],
+      [
+       29,
+       "        long long S = (i == 0) ? A : (R + A) % N;",
+       ""
+      ],
+      [
+       30,
+       "        long long F = (i == 0) ? B : (R + B) % N;",
+       ""
+      ],
+      [
+       31,
+       "        R = 0;",
+       ""
+      ],
+      [
+       32,
+       "        for (long long x = 0; x < N; x++) {",
+       ""
+      ],
+      [
+       33,
+       "            bool inArc = (S <= F) ? (S <= x && x <= F) : (x >= S || x <= F);",
+       "Arcul normal, sau cel care trece peste $N - 1 -> 0$."
+      ],
+      [
+       34,
+       "            if (!inArc) bun[x] = 0;",
+       "N-a participat la acest experiment."
+      ],
+      [
+       35,
+       "            R += bun[x];",
+       ""
+      ],
+      [
+       36,
+       "        }",
+       ""
+      ],
+      [
+       37,
+       "        fout << R << '\\n';",
+       ""
+      ],
+      [
+       38,
+       "    }",
+       ""
+      ],
+      [
+       39,
+       "    return 0;",
+       ""
+      ],
+      [
+       40,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 40,
+   "trecute": 13,
+   "oprita": "timp depășit pe 4 teste, răspuns greșit pe 5 teste"
+  },
+  "s80": {
+   "nume": "s80",
+   "fisier": "experimente_80.cpp",
+   "puncte": 80,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <fstream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"experimente.in\");\nofstream fout(\"experimente.out\");\n\nlong long N;\nvector<int> urm;\nlong long R = 0;\n\nint gaseste(int x) {\n    int r = x;\n    while (urm[r] != r) r = urm[r];\n    while (urm[x] != r) { int y = urm[x]; urm[x] = r; x = y; }\n    return r;\n}\n\nvoid sterge(long long a, long long b) {\n    if (a > b) return;\n    for (int x = gaseste(a); x <= b; x = gaseste(x)) {\n        urm[x] = x + 1;\n        R--;\n    }\n}\n\nint main() {\n    long long M;\n    fin >> N >> M;\n    if (N > 100000) {\n        long long st = 0, dr = N - 1, R = 0;\n        for (int i = 0; i < M; i++) {\n            long long A, B;\n            fin >> A >> B;\n            long long S = (i == 0) ? A : (R + A) % N, F = (i == 0) ? B : (R + B) % N;\n            st = max(st, S); dr = min(dr, F);\n            R = (dr >= st) ? dr - st + 1 : 0;\n            fout << R << '\\n';\n        }\n        return 0;\n    }\n    urm.resize(N + 1);\n    for (int x = 0; x <= N; x++) urm[x] = x;\n    R = N;\n    for (int i = 0; i < M; i++) {\n        long long A, B;\n        fin >> A >> B;\n        long long S = (i == 0) ? A : (R + A) % N;\n        long long F = (i == 0) ? B : (R + B) % N;\n        if (S <= F) { sterge(0, S - 1); sterge(F + 1, N - 1); }\n        else sterge(F + 1, S - 1);\n        fout << R << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Tot pe șoareci, dar fără să-i parcurgem pe toți: când un șoarece iese, nu mai revine niciodată. Ținem pentru fiecare poziție „următorul șoarece rămas” (`urm`) și ștergem doar șoarecii din golul fiecărui experiment. Fiecare șoarece e șters cel mult o dată.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"experimente.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"experimente.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "long long N;",
+       ""
+      ],
+      [
+       10,
+       "vector<int> urm;",
+       "`urm[x]` = un șoarece rămas $>= x$, sau unul mai aproape de el; `urm[N]` = $N$ (santinelă)."
+      ],
+      [
+       11,
+       "long long R = 0;",
+       "Câți șoareci au rămas."
+      ],
+      [
+       12,
+       "",
+       ""
+      ],
+      [
+       13,
+       "int gaseste(int x) {",
+       "Primul șoarece rămas $>= x$, scurtând drumurile pe parcurs (ca la union-find)."
+      ],
+      [
+       14,
+       "    int r = x;",
+       ""
+      ],
+      [
+       15,
+       "    while (urm[r] != r) r = urm[r];",
+       ""
+      ],
+      [
+       16,
+       "    while (urm[x] != r) { int y = urm[x]; urm[x] = r; x = y; }",
+       ""
+      ],
+      [
+       17,
+       "    return r;",
+       ""
+      ],
+      [
+       18,
+       "}",
+       ""
+      ],
+      [
+       19,
+       "",
+       ""
+      ],
+      [
+       20,
+       "void sterge(long long a, long long b) {",
+       "Scoate șoarecii rămași din $[a, b]$."
+      ],
+      [
+       21,
+       "    if (a > b) return;",
+       ""
+      ],
+      [
+       22,
+       "    for (int x = gaseste(a); x <= b; x = gaseste(x)) {",
+       ""
+      ],
+      [
+       23,
+       "        urm[x] = x + 1;",
+       "Șoarecele $x$ dispare: de acum, căutarea trece la $x + 1$."
+      ],
+      [
+       24,
+       "        R--;",
+       ""
+      ],
+      [
+       25,
+       "    }",
+       ""
+      ],
+      [
+       26,
+       "}",
+       ""
+      ],
+      [
+       27,
+       "",
+       ""
+      ],
+      [
+       28,
+       "int main() {",
+       ""
+      ],
+      [
+       29,
+       "    long long M;",
+       ""
+      ],
+      [
+       30,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       31,
+       "    if (N > 100000) {",
+       "Prea mulți șoareci pentru vector: folosim metoda de la 18 puncte (corectă dacă niciun arc nu trece peste capăt)."
+      ],
+      [
+       32,
+       "        long long st = 0, dr = N - 1, R = 0;",
+       ""
+      ],
+      [
+       33,
+       "        for (int i = 0; i < M; i++) {",
+       ""
+      ],
+      [
+       34,
+       "            long long A, B;",
+       ""
+      ],
+      [
+       35,
+       "            fin >> A >> B;",
+       ""
+      ],
+      [
+       36,
+       "            long long S = (i == 0) ? A : (R + A) % N, F = (i == 0) ? B : (R + B) % N;",
+       ""
+      ],
+      [
+       37,
+       "            st = max(st, S); dr = min(dr, F);",
+       ""
+      ],
+      [
+       38,
+       "            R = (dr >= st) ? dr - st + 1 : 0;",
+       ""
+      ],
+      [
+       39,
+       "            fout << R << '\\n';",
+       ""
+      ],
+      [
+       40,
+       "        }",
+       ""
+      ],
+      [
+       41,
+       "        return 0;",
+       ""
+      ],
+      [
+       42,
+       "    }",
+       ""
+      ],
+      [
+       43,
+       "    urm.resize(N + 1);",
+       ""
+      ],
+      [
+       44,
+       "    for (int x = 0; x <= N; x++) urm[x] = x;",
+       "La început, toți sunt rămași."
+      ],
+      [
+       45,
+       "    R = N;",
+       ""
+      ],
+      [
+       46,
+       "    for (int i = 0; i < M; i++) {",
+       ""
+      ],
+      [
+       47,
+       "        long long A, B;",
+       ""
+      ],
+      [
+       48,
+       "        fin >> A >> B;",
+       ""
+      ],
+      [
+       49,
+       "        long long S = (i == 0) ? A : (R + A) % N;",
+       ""
+      ],
+      [
+       50,
+       "        long long F = (i == 0) ? B : (R + B) % N;",
+       ""
+      ],
+      [
+       51,
+       "        if (S <= F) { sterge(0, S - 1); sterge(F + 1, N - 1); }",
+       "Golul sunt cele două capete ale dreptei."
+      ],
+      [
+       52,
+       "        else sterge(F + 1, S - 1);",
+       "Arcul trece peste capăt: golul e la mijloc."
+      ],
+      [
+       53,
+       "        fout << R << '\\n';",
+       ""
+      ],
+      [
+       54,
+       "    }",
+       ""
+      ],
+      [
+       55,
+       "    return 0;",
+       ""
+      ],
+      [
+       56,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 56,
+   "trecute": 17,
+   "oprita": "răspuns greșit pe 5 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "experimente_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "cod": "#include <fstream>\n#include <set>\nusing namespace std;\n\nifstream fin(\"experimente.in\");\nofstream fout(\"experimente.out\");\n\nset<pair<long long, long long>> iv;\nlong long R;\n\nvoid taie(long long a, long long b) {\n    if (a > b) return;\n    auto it = iv.lower_bound({a, -1});\n    if (it != iv.begin() && prev(it)->second >= a) --it;\n    while (it != iv.end() && it->first <= b) {\n        long long l = it->first, r = it->second;\n        it = iv.erase(it);\n        R -= r - l + 1;\n        if (l < a) { iv.insert({l, a - 1}); R += a - l; }\n        if (r > b) { iv.insert({b + 1, r}); R += r - b; }\n    }\n}\n\nint main() {\n    long long N, M;\n    fin >> N >> M;\n    iv.insert({0, N - 1});\n    R = N;\n    for (int i = 0; i < M; i++) {\n        long long A, B;\n        fin >> A >> B;\n        long long S = (i == 0) ? A : (R + A) % N;\n        long long F = (i == 0) ? B : (R + B) % N;\n        if (S <= F) { taie(0, S - 1); taie(F + 1, N - 1); }\n        else taie(F + 1, S - 1);\n        fout << R << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă: șoarecii rămași sunt o mulțime de intervale disjuncte pe $0..N-1$, ținute într-un `set`. Golul unui experiment taie din această mulțime. Intervalele dinăuntrul golului dispar de tot, iar cel mult două (cele de la marginile golului) rămân cu o bucată.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <set>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"experimente.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"experimente.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "set<pair<long long, long long>> iv;",
+       "Intervale $[l, r]$, sortate după $l$."
+      ],
+      [
+       9,
+       "long long R;",
+       "Suma lungimilor: câți șoareci au rămas."
+      ],
+      [
+       10,
+       "",
+       ""
+      ],
+      [
+       11,
+       "void taie(long long a, long long b) {",
+       "Scoate $[a, b]$ din mulțime."
+      ],
+      [
+       12,
+       "    if (a > b) return;",
+       ""
+      ],
+      [
+       13,
+       "    auto it = iv.lower_bound({a, -1});",
+       "Primul interval care începe la $a$ sau după."
+      ],
+      [
+       14,
+       "    if (it != iv.begin() && prev(it)->second >= a) --it;",
+       "Și cel dinaintea lui, dacă ajunge până în gol."
+      ],
+      [
+       15,
+       "    while (it != iv.end() && it->first <= b) {",
+       "Toate intervalele care se suprapun cu golul."
+      ],
+      [
+       16,
+       "        long long l = it->first, r = it->second;",
+       ""
+      ],
+      [
+       17,
+       "        it = iv.erase(it);",
+       "Îl scoatem întreg…"
+      ],
+      [
+       18,
+       "        R -= r - l + 1;",
+       ""
+      ],
+      [
+       19,
+       "        if (l < a) { iv.insert({l, a - 1}); R += a - l; }",
+       "…și punem înapoi partea din stânga golului…"
+      ],
+      [
+       20,
+       "        if (r > b) { iv.insert({b + 1, r}); R += r - b; }",
+       "…și pe cea din dreapta."
+      ],
+      [
+       21,
+       "    }",
+       ""
+      ],
+      [
+       22,
+       "}",
+       ""
+      ],
+      [
+       23,
+       "",
+       ""
+      ],
+      [
+       24,
+       "int main() {",
+       ""
+      ],
+      [
+       25,
+       "    long long N, M;",
+       ""
+      ],
+      [
+       26,
+       "    fin >> N >> M;",
+       ""
+      ],
+      [
+       27,
+       "    iv.insert({0, N - 1});",
+       "La început: toți șoarecii."
+      ],
+      [
+       28,
+       "    R = N;",
+       ""
+      ],
+      [
+       29,
+       "    for (int i = 0; i < M; i++) {",
+       ""
+      ],
+      [
+       30,
+       "        long long A, B;",
+       ""
+      ],
+      [
+       31,
+       "        fin >> A >> B;",
+       ""
+      ],
+      [
+       32,
+       "        long long S = (i == 0) ? A : (R + A) % N;",
+       ""
+      ],
+      [
+       33,
+       "        long long F = (i == 0) ? B : (R + B) % N;",
+       ""
+      ],
+      [
+       34,
+       "        if (S <= F) { taie(0, S - 1); taie(F + 1, N - 1); }",
+       ""
+      ],
+      [
+       35,
+       "        else taie(F + 1, S - 1);",
+       ""
+      ],
+      [
+       36,
+       "        fout << R << '\\n';",
+       ""
+      ],
+      [
+       37,
+       "    }",
+       ""
+      ],
+      [
+       38,
+       "    return 0;",
+       ""
+      ],
+      [
+       39,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 39,
+   "trecute": 22,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s18",
+  "s60",
+  "s80",
+  "s100"
+ ],
+ "teste": 22,
+ "teste_app": 13,
+ "enunt": "Dexter și\\-a deschis un laborator nou în care vrea să efectueze o serie de experimente pe șoareci pentru a descoperi leacul pentru cancer. În laborator există #mi(\"N\") șoareci, care se află așezați într\\-un cerc și sunt numerotați în ordine de la #mi(\"0\") la #mi(\"N-1\"). \n\nDexter efectuează, pe rând, #mi(\"M\") experimente. Pentru fiecare experiment șoarecii care participă la al #mi(\"i\")\\-lea experiment formează întotdeauna un interval continuu, exprimat sub forma unei perechi de numere #mi(\"(S_i, F_i)\"), având semnificația:\n- dacă #mi(\"S_i \\\\leq F_i\"), atunci șoarecii #mi(\"S_i, S_{i}+1, \\\\ldots, F_i\") participă la experimentul #mi(\"i\");\n- dacă #mi(\"S_i > F_i\"), atunci șoarecii #mi(\"S_i, S_{i}+1, \\\\ldots, N-2, N-1, 0, \\\\ldots, F_i\") participă la experimentul #mi(\"i\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nLa fiecare pas, Dexter vrea să știe câți din cei #mi(\"N\") șoareci au participat la toate experimentele efectuate până atunci. Altfel spus, după fiecare al #mi(\"i\")\\-lea experiment efectuat, să se determine numărul de șoareci care au participat la  toate experimentele #mi(\"1, 2, \\\\ldots, i\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"experimente.in\") conține pe prima linie două numere #mi(\"N\") și #mi(\"M\"). Fiecare din următoarele #mi(\"M\") linii conține două numere #mi(\"A_i\") și #mi(\"B_i\"), având următoarea semnificație:\n- dacă #mi(\"i = 1\"), atunci #mi(\"S_i = A_i\") și #mi(\"F_i = B_i\");\n- dacă #mi(\"i > 1\") și notând cu #mi(\"R_{i-1}\") răspunsul pentru cel de al #mi(\"(i-1)\")\\-lea experiment, atunci #mi(\"S_i = (R_{i-1} + A_i) \\\\bmod N\") și #mi(\"F_i = (R_{i-1} + B_i) \\\\bmod N\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nFișierul de ieșire #raw(\"experimente.out\") trebuie să conțină #mi(\"M\") linii. Pe cea de a #mi(\"i\")\\-a linie se va afișa un singur număr reprezentând numărul de șoareci care au participat la toate experimentele #mi(\"1, 2, \\\\ldots, i\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\leq N \\\\leq 1 \\\\ 000 \\\\ 000 \\\\ 000\")\n- #mi(\"1 \\\\leq M \\\\leq 100 \\\\ 000\")\n- #mi(\"0 \\\\leq A_i, B_i < N\")\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [18], [#mi(\"S_i \\\\leq F_i\") pentru #mi(\"1 \\\\leq i \\\\leq M\")], [2], [20], [#mi(\"1 \\\\leq N, M \\\\leq 1 \\\\ 000\")], [3], [22], [#mi(\"1 \\\\leq N \\\\leq 100 \\\\ 000, 1 \\\\leq M \\\\leq 1 \\\\ 000\")], [4], [20], [#mi(\"1 \\\\leq N, M \\\\leq 100 \\\\ 000\")], [5], [20], [Fără restricții suplimentare])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"experimente.in\", \"5 3\\n1 4\\n3 0\\n2 0\")\n\n#fisier(\"experimente.out\", \"4\\n3\\n2\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPentru primul experiment #mi(\"S_1 = 1\") și #mi(\"F_1 = 4\"); participă șoarecii #mi(\"1\"), #mi(\"2\"), #mi(\"3\") și #mi(\"4\"), deci #mi(\"R_1 = 4\").\n\nPentru al doilea experiment, #mi(\"S_2 = (3 + 4) \\\\bmod 5 = 2\"), iar #mi(\"F_2 = (0 + 4) \\\\bmod 5 = 4\"). La primele două experimente participă șoarecii #mi(\"2\"), #mi(\"3\") și #mi(\"4\"), deci #mi(\"R_2 = 3\")\n\nPentru al treilea experiment, #mi(\"S_3 = (2 + 3) \\\\bmod 5 = 0\"), iar #mi(\"F_3 = (0 + 3) \\\\bmod 5 = 3\"). La primele trei experimente participă șoarecii #mi(\"2\") și #mi(\"3\"), deci #mi(\"R_3 = 2\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n\n#fisier(\"experimente.in\", \"6 2\\n4 1\\n2 5\")\n\n#fisier(\"experimente.out\", \"4\\n2\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPentru primul experiment #mi(\"S_1 = 4\") și #mi(\"F_1 = 1\"); participă șoarecii #mi(\"0\"), #mi(\"1\"), #mi(\"4\") și #mi(\"5\"), deci #mi(\"R_1 = 4\").\n\nPentru al doilea experiment, #mi(\"S_2 = (2 + 4) \\\\bmod 6 = 0\"), iar #mi(\"F_2 = (5 + 4) \\\\bmod 6 = 3\"). La primele două experimente participă șoarecii #mi(\"0\") și #mi(\"1\"), deci #mi(\"R_2 = 2\").\n\n",
+ "per_subtask": {
+  "1": 4,
+  "2": 5,
+  "3": 4,
+  "4": 4,
+  "5": 5
+ }
+}

@@ -1,0 +1,1842 @@
+{
+ "titlu": "Înghețata",
+ "titlu_doc": "Înghețata · OJI 2026 · rezolvare pe puncte",
+ "antet": "Înghețata · OJI 2026 · clasa a X-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2026",
+ "subtitlu": "Clasa a X-a · problema 2 · rezolvată pe puncte, linie cu linie",
+ "fisier": "inghetata",
+ "timp": "0,5 s",
+ "memorie": "64 MB",
+ "autor": "Matei Benchea",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 60,
+   "text": "#mi(\"C = 1\") și #mi(\"1 \\\\le N \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 4,
+   "text": "#mi(\"C = 2\"), #mi(\"N \\\\le 500\"), #mi(\"Q \\\\le 500\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 4,
+   "text": "#mi(\"C = 2\"), #mi(\"N \\\\le 2\\\\,000\"), #mi(\"Q \\\\le 2\\\\,000\"), #mi(\"st = dr\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 3,
+   "text": "#mi(\"C = 2\"), #mi(\"A_1 = A_2 = \\\\cdots = A_N\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 9,
+   "text": "#mi(\"C = 2\"), toate #mi(\"A_i\") sunt puteri ale lui #mi(\"2\")"
+  },
+  {
+   "nr": 6,
+   "puncte": 3,
+   "text": "#mi(\"C = 2\"), #mi(\"1 \\\\le st \\\\le dr \\\\le \\\\min(2, |G_i|)\")"
+  },
+  {
+   "nr": 7,
+   "puncte": 4,
+   "text": "#mi(\"C = 2\"), #mi(\"\\\\max(1, |G_i| - 1) \\\\le st \\\\le dr \\\\le |G_i|\")"
+  },
+  {
+   "nr": 8,
+   "puncte": 13,
+   "text": "#mi(\"C = 2\"), fără alte restricții"
+  }
+ ],
+ "surse": {
+  "s60": {
+   "nume": "s60",
+   "fisier": "inghetata_60.cpp",
+   "puncte": 60,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"inghetata.in\");\nofstream fout(\"inghetata.out\");\n\nint N;\nlong long A[200005];\n\nint main() {\n    int C;\n    fin >> C >> N;\n    for (int i = 1; i <= N; i++) fin >> A[i];\n    if (C != 1) return 0;\n    int best = 0, bestLung = 0;\n    for (int i = 1; i <= N; i++) {\n        int st = i, dr = i;\n        while (st > 1 && A[i] % A[st - 1] == 0) st--;\n        while (dr < N && A[i] % A[dr + 1] == 0) dr++;\n        if (dr - st + 1 > bestLung) {\n            bestLung = dr - st + 1;\n            best = i;\n        }\n    }\n    fout << best;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1 cu forța brută: pentru fiecare elev întindem grupul la stânga și la dreapta cât timp vecinii îi divid coeficientul.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"inghetata.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"inghetata.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int N;",
+       ""
+      ],
+      [
+       8,
+       "long long A[200005];",
+       ""
+      ],
+      [
+       9,
+       "",
+       ""
+      ],
+      [
+       10,
+       "int main() {",
+       ""
+      ],
+      [
+       11,
+       "    int C;",
+       ""
+      ],
+      [
+       12,
+       "    fin >> C >> N;",
+       ""
+      ],
+      [
+       13,
+       "    for (int i = 1; i <= N; i++) fin >> A[i];",
+       ""
+      ],
+      [
+       14,
+       "    if (C != 1) return 0;",
+       "Această sursă rezolvă doar cerința 1."
+      ],
+      [
+       15,
+       "    int best = 0, bestLung = 0;",
+       "Elevul cu grupul cel mai mare și mărimea grupului."
+      ],
+      [
+       16,
+       "    for (int i = 1; i <= N; i++) {",
+       ""
+      ],
+      [
+       17,
+       "        int st = i, dr = i;",
+       "Grupul $[s t, d r]$ începe cu elevul însuși."
+      ],
+      [
+       18,
+       "        while (st > 1 && A[i] % A[st - 1] == 0) st--;",
+       "Vecinul din stânga are coeficientul divizor al lui $A_i$: intră în grup."
+      ],
+      [
+       19,
+       "        while (dr < N && A[i] % A[dr + 1] == 0) dr++;",
+       "La fel spre dreapta."
+      ],
+      [
+       20,
+       "        if (dr - st + 1 > bestLung) {",
+       "Un grup strict mai mare (enunțul garantează că maximul e unic)."
+      ],
+      [
+       21,
+       "            bestLung = dr - st + 1;",
+       ""
+      ],
+      [
+       22,
+       "            best = i;",
+       ""
+      ],
+      [
+       23,
+       "        }",
+       ""
+      ],
+      [
+       24,
+       "    }",
+       ""
+      ],
+      [
+       25,
+       "    fout << best;",
+       ""
+      ],
+      [
+       26,
+       "    return 0;",
+       ""
+      ],
+      [
+       27,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 27,
+   "trecute": 10,
+   "oprita": "răspuns greșit pe 15 teste"
+  },
+  "s68": {
+   "nume": "s68",
+   "fisier": "inghetata_68.cpp",
+   "puncte": 68,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"inghetata.in\");\nofstream fout(\"inghetata.out\");\n\nconst int MOD = 1000000007;\nint N;\nlong long A[200005];\nint G[200005];\nint comb[2001][2001];\n\nint main() {\n    int C;\n    fin >> C >> N;\n    for (int i = 1; i <= N; i++) fin >> A[i];\n    int best = 0;\n    for (int i = 1; i <= N; i++) {\n        int st = i, dr = i;\n        while (st > 1 && A[i] % A[st - 1] == 0) st--;\n        while (dr < N && A[i] % A[dr + 1] == 0) dr++;\n        G[i] = dr - st + 1;\n        if (best == 0 || G[i] > G[best]) best = i;\n    }\n    if (C == 1) { fout << best; return 0; }\n    for (int n = 0; n <= N && n <= 2000; n++) {\n        comb[n][0] = 1;\n        for (int k = 1; k <= n; k++)\n            comb[n][k] = (comb[n - 1][k - 1] + comb[n - 1][k]) % MOD;\n    }\n    int Q;\n    fin >> Q;\n    for (int q = 0; q < Q; q++) {\n        int i, st, dr;\n        fin >> i >> st >> dr;\n        long long s = 0;\n        for (int k = st; k <= dr; k++)\n            s = (s + comb[G[i] - 1][k - 1]) % MOD;\n        fout << s << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Grupurile tot cu forța brută, iar $v_i(k)$ din triunghiul lui Pascal. Merge pentru $N <= 2000$.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"inghetata.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"inghetata.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const int MOD = 1000000007;",
+       ""
+      ],
+      [
+       8,
+       "int N;",
+       ""
+      ],
+      [
+       9,
+       "long long A[200005];",
+       ""
+      ],
+      [
+       10,
+       "int G[200005];",
+       "`G[i]` = $|G_i|$, mărimea grupului elevului $i$."
+      ],
+      [
+       11,
+       "int comb[2001][2001];",
+       "`comb[n][k]` = $C_n^k mod (10^9 + 7)$."
+      ],
+      [
+       12,
+       "",
+       ""
+      ],
+      [
+       13,
+       "int main() {",
+       ""
+      ],
+      [
+       14,
+       "    int C;",
+       ""
+      ],
+      [
+       15,
+       "    fin >> C >> N;",
+       ""
+      ],
+      [
+       16,
+       "    for (int i = 1; i <= N; i++) fin >> A[i];",
+       ""
+      ],
+      [
+       17,
+       "    int best = 0;",
+       ""
+      ],
+      [
+       18,
+       "    for (int i = 1; i <= N; i++) {",
+       "Exact ca în sursa de 60 de puncte."
+      ],
+      [
+       19,
+       "        int st = i, dr = i;",
+       ""
+      ],
+      [
+       20,
+       "        while (st > 1 && A[i] % A[st - 1] == 0) st--;",
+       ""
+      ],
+      [
+       21,
+       "        while (dr < N && A[i] % A[dr + 1] == 0) dr++;",
+       ""
+      ],
+      [
+       22,
+       "        G[i] = dr - st + 1;",
+       ""
+      ],
+      [
+       23,
+       "        if (best == 0 || G[i] > G[best]) best = i;",
+       ""
+      ],
+      [
+       24,
+       "    }",
+       ""
+      ],
+      [
+       25,
+       "    if (C == 1) { fout << best; return 0; }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Triunghiul lui Pascal: $C_n^0 = C_n^n = 1$ și $C_n^k = C_(n-1)^(k-1) + C_(n-1)^k$. Îl calculăm până la $N$ (cel mult 2000), modulo $10^9 + 7$.",
+     "randuri": [
+      [
+       26,
+       "    for (int n = 0; n <= N && n <= 2000; n++) {",
+       ""
+      ],
+      [
+       27,
+       "        comb[n][0] = 1;",
+       ""
+      ],
+      [
+       28,
+       "        for (int k = 1; k <= n; k++)",
+       ""
+      ],
+      [
+       29,
+       "            comb[n][k] = (comb[n - 1][k - 1] + comb[n - 1][k]) % MOD;",
+       "Suma a două valori sub $10^9 + 7$ încape în `int` (sub $2^31$)."
+      ],
+      [
+       30,
+       "    }",
+       ""
+      ],
+      [
+       31,
+       "    int Q;",
+       ""
+      ],
+      [
+       32,
+       "    fin >> Q;",
+       ""
+      ],
+      [
+       33,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       34,
+       "        int i, st, dr;",
+       ""
+      ],
+      [
+       35,
+       "        fin >> i >> st >> dr;",
+       ""
+      ],
+      [
+       36,
+       "        long long s = 0;",
+       ""
+      ],
+      [
+       37,
+       "        for (int k = st; k <= dr; k++)",
+       "Cel mult 61 de termeni."
+      ],
+      [
+       38,
+       "            s = (s + comb[G[i] - 1][k - 1]) % MOD;",
+       "$v_i(k) = C_(|G_i| - 1)^(k - 1)$."
+      ],
+      [
+       39,
+       "        fout << s << '\\n';",
+       ""
+      ],
+      [
+       40,
+       "    }",
+       ""
+      ],
+      [
+       41,
+       "    return 0;",
+       ""
+      ],
+      [
+       42,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 42,
+   "trecute": 15,
+   "oprita": "timp depășit pe 1 test, eroare la rulare pe 9 teste"
+  },
+  "s75": {
+   "nume": "s75",
+   "fisier": "inghetata_75.cpp",
+   "puncte": 75,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    6,
+    7
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"inghetata.in\");\nofstream fout(\"inghetata.out\");\n\nconst long long MOD = 1000000007;\nconst long long CAP = 1000000001;\nint N;\nlong long A[200005];\nint G[200005], L[200005], R[200005];\nint comb[2001][2001];\n\nlong long cmmdc(long long a, long long b) {\n    while (b) { long long r = a % b; a = b; b = r; }\n    return a;\n}\n\nlong long cmmmc(long long a, long long b) {\n    if (a >= CAP || b >= CAP) return CAP;\n    long long v = a / cmmdc(a, b) * b;\n    return v > CAP ? CAP : v;\n}\n\nvoid stanga(int *capat, int start, int pas) {\n    vector<pair<long long, int>> st;\n    for (int i = start; i >= 1 && i <= N; i += pas) {\n        st.push_back({A[i], i});\n        for (auto &e : st) e.first = cmmmc(e.first, A[i]);\n        vector<pair<long long, int>> nou;\n        for (auto &e : st)\n            if (nou.empty() || nou.back().first != e.first) nou.push_back(e);\n        st = nou;\n        capat[i] = i;\n        for (int k = (int)st.size() - 1; k >= 0; k--) {\n            if (A[i] % st[k].first != 0) break;\n            capat[i] = st[k].second;\n        }\n    }\n}\n\nlong long vSimplu(long long g, long long k) {\n    if (k == 1 || k == g) return 1;\n    if (k == 2 || k == g - 1) return g - 1;\n    return -1;\n}\n\nint main() {\n    int C;\n    fin >> C >> N;\n    for (int i = 1; i <= N; i++) fin >> A[i];\n    stanga(L, 1, +1);\n    stanga(R, N, -1);\n    for (int i = 1; i <= N; i++) G[i] = R[i] - L[i] + 1;\n    if (C == 1) {\n        int best = 1;\n        for (int i = 2; i <= N; i++) if (G[i] > G[best]) best = i;\n        fout << best;\n        return 0;\n    }\n    if (N <= 2000)\n        for (int n = 0; n <= N; n++) {\n            comb[n][0] = 1;\n            for (int k = 1; k <= n; k++) comb[n][k] = (comb[n - 1][k - 1] + comb[n - 1][k]) % MOD;\n        }\n    int Q;\n    fin >> Q;\n    for (int q = 0; q < Q; q++) {\n        int i, st, dr;\n        fin >> i >> st >> dr;\n        long long s = 0;\n        for (int k = st; k <= dr; k++) {\n            long long v = (N <= 2000) ? comb[G[i] - 1][k - 1] : vSimplu(G[i], k);\n            if (v < 0) v = 0;\n            s = (s + v) % MOD;\n        }\n        fout << s << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Grupurile pentru orice valori, cu stiva de lcm-uri (explicată pe larg la sursa de 100 de puncte). Fără factoriale: pentru $N$ mic folosim triunghiul lui Pascal, iar pentru $N$ mare știm doar patru valori ale lui $v_i(k)$, cele de la subtaskurile 6 și 7.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"inghetata.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"inghetata.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       9,
+       "const long long CAP = 1000000001;",
+       "Orice lcm mai mare de $10^9$ îl înlocuim cu acest număr: oricum nu mai divide niciun $A_i$."
+      ],
+      [
+       10,
+       "int N;",
+       ""
+      ],
+      [
+       11,
+       "long long A[200005];",
+       ""
+      ],
+      [
+       12,
+       "int G[200005], L[200005], R[200005];",
+       ""
+      ],
+      [
+       13,
+       "int comb[2001][2001];",
+       "Triunghiul lui Pascal, ca în sursa de 68 de puncte."
+      ],
+      [
+       14,
+       "",
+       ""
+      ],
+      [
+       15,
+       "long long cmmdc(long long a, long long b) {",
+       ""
+      ],
+      [
+       16,
+       "    while (b) { long long r = a % b; a = b; b = r; }",
+       ""
+      ],
+      [
+       17,
+       "    return a;",
+       ""
+      ],
+      [
+       18,
+       "}",
+       ""
+      ],
+      [
+       19,
+       "",
+       ""
+      ],
+      [
+       20,
+       "long long cmmmc(long long a, long long b) {",
+       "lcm-ul, plafonat la `CAP`."
+      ],
+      [
+       21,
+       "    if (a >= CAP || b >= CAP) return CAP;",
+       ""
+      ],
+      [
+       22,
+       "    long long v = a / cmmdc(a, b) * b;",
+       "Întâi împărțim, apoi înmulțim: $a / d <= 10^9$, $b <= 10^9$, deci produsul încape în `long long`."
+      ],
+      [
+       23,
+       "    return v > CAP ? CAP : v;",
+       ""
+      ],
+      [
+       24,
+       "}",
+       ""
+      ],
+      [
+       25,
+       "",
+       ""
+      ],
+      [
+       26,
+       "void stanga(int *capat, int start, int pas) {",
+       "Identică cu cea din sursa de 100 de puncte."
+      ],
+      [
+       27,
+       "    vector<pair<long long, int>> st;",
+       ""
+      ],
+      [
+       28,
+       "    for (int i = start; i >= 1 && i <= N; i += pas) {",
+       ""
+      ],
+      [
+       29,
+       "        st.push_back({A[i], i});",
+       ""
+      ],
+      [
+       30,
+       "        for (auto &e : st) e.first = cmmmc(e.first, A[i]);",
+       ""
+      ],
+      [
+       31,
+       "        vector<pair<long long, int>> nou;",
+       ""
+      ],
+      [
+       32,
+       "        for (auto &e : st)",
+       ""
+      ],
+      [
+       33,
+       "            if (nou.empty() || nou.back().first != e.first) nou.push_back(e);",
+       ""
+      ],
+      [
+       34,
+       "        st = nou;",
+       ""
+      ],
+      [
+       35,
+       "        capat[i] = i;",
+       ""
+      ],
+      [
+       36,
+       "        for (int k = (int)st.size() - 1; k >= 0; k--) {",
+       ""
+      ],
+      [
+       37,
+       "            if (A[i] % st[k].first != 0) break;",
+       ""
+      ],
+      [
+       38,
+       "            capat[i] = st[k].second;",
+       ""
+      ],
+      [
+       39,
+       "        }",
+       ""
+      ],
+      [
+       40,
+       "    }",
+       ""
+      ],
+      [
+       41,
+       "}",
+       ""
+      ],
+      [
+       42,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "$v(k)$ pentru grupul de mărime $g$, fără combinări: o aromă înseamnă un singur mod; două arome, $g - 1$ moduri (câte înghețate de prima aromă: $1, dots, g - 1$); $g$ arome, un singur mod (câte una din fiecare); $g - 1$ arome, $g - 1$ moduri (o aromă primește două înghețate). Întoarce $-1$ dacă $k$ nu e unul din aceste cazuri.",
+     "randuri": [
+      [
+       43,
+       "long long vSimplu(long long g, long long k) {",
+       ""
+      ],
+      [
+       44,
+       "    if (k == 1 || k == g) return 1;",
+       "Când $g = 1$, cele două cazuri coincid."
+      ],
+      [
+       45,
+       "    if (k == 2 || k == g - 1) return g - 1;",
+       ""
+      ],
+      [
+       46,
+       "    return -1;",
+       ""
+      ],
+      [
+       47,
+       "}",
+       ""
+      ],
+      [
+       48,
+       "",
+       ""
+      ],
+      [
+       49,
+       "int main() {",
+       ""
+      ],
+      [
+       50,
+       "    int C;",
+       ""
+      ],
+      [
+       51,
+       "    fin >> C >> N;",
+       ""
+      ],
+      [
+       52,
+       "    for (int i = 1; i <= N; i++) fin >> A[i];",
+       ""
+      ],
+      [
+       53,
+       "    stanga(L, 1, +1);",
+       ""
+      ],
+      [
+       54,
+       "    stanga(R, N, -1);",
+       ""
+      ],
+      [
+       55,
+       "    for (int i = 1; i <= N; i++) G[i] = R[i] - L[i] + 1;",
+       ""
+      ],
+      [
+       56,
+       "    if (C == 1) {",
+       ""
+      ],
+      [
+       57,
+       "        int best = 1;",
+       ""
+      ],
+      [
+       58,
+       "        for (int i = 2; i <= N; i++) if (G[i] > G[best]) best = i;",
+       ""
+      ],
+      [
+       59,
+       "        fout << best;",
+       ""
+      ],
+      [
+       60,
+       "        return 0;",
+       ""
+      ],
+      [
+       61,
+       "    }",
+       ""
+      ],
+      [
+       62,
+       "    if (N <= 2000)",
+       ""
+      ],
+      [
+       63,
+       "        for (int n = 0; n <= N; n++) {",
+       ""
+      ],
+      [
+       64,
+       "            comb[n][0] = 1;",
+       ""
+      ],
+      [
+       65,
+       "            for (int k = 1; k <= n; k++) comb[n][k] = (comb[n - 1][k - 1] + comb[n - 1][k]) % MOD;",
+       ""
+      ],
+      [
+       66,
+       "        }",
+       ""
+      ],
+      [
+       67,
+       "    int Q;",
+       ""
+      ],
+      [
+       68,
+       "    fin >> Q;",
+       ""
+      ],
+      [
+       69,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       70,
+       "        int i, st, dr;",
+       ""
+      ],
+      [
+       71,
+       "        fin >> i >> st >> dr;",
+       ""
+      ],
+      [
+       72,
+       "        long long s = 0;",
+       ""
+      ],
+      [
+       73,
+       "        for (int k = st; k <= dr; k++) {",
+       ""
+      ],
+      [
+       74,
+       "            long long v = (N <= 2000) ? comb[G[i] - 1][k - 1] : vSimplu(G[i], k);",
+       "Pascal dacă îl avem, altfel formula simplă."
+      ],
+      [
+       75,
+       "            if (v < 0) v = 0;",
+       "Un caz pe care nu-l știm: răspunsul va fi greșit."
+      ],
+      [
+       76,
+       "            s = (s + v) % MOD;",
+       ""
+      ],
+      [
+       77,
+       "        }",
+       ""
+      ],
+      [
+       78,
+       "        fout << s << '\\n';",
+       ""
+      ],
+      [
+       79,
+       "    }",
+       ""
+      ],
+      [
+       80,
+       "    return 0;",
+       ""
+      ],
+      [
+       81,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 81,
+   "trecute": 17,
+   "oprita": "răspuns greșit pe 8 teste"
+  },
+  "s80": {
+   "nume": "s80",
+   "fisier": "inghetata_80.cpp",
+   "puncte": 80,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"inghetata.in\");\nofstream fout(\"inghetata.out\");\n\nconst long long MOD = 1000000007;\nint N;\nlong long A[200005];\nint G[200005];\nint L[200005], R[200005];\nlong long fact[200005], inv[200005];\nint stiva[200005];\n\nlong long putere(long long b, long long e) {\n    long long r = 1;\n    b %= MOD;\n    while (e > 0) {\n        if (e & 1) r = r * b % MOD;\n        b = b * b % MOD;\n        e >>= 1;\n    }\n    return r;\n}\n\nlong long comb(int n, int k) {\n    if (k < 0 || k > n) return 0;\n    return fact[n] * inv[k] % MOD * inv[n - k] % MOD;\n}\n\nint exponent(long long x) {\n    int p = 0;\n    while (x > 1) { x /= 2; p++; }\n    return p;\n}\n\nint main() {\n    int C;\n    fin >> C >> N;\n    for (int i = 1; i <= N; i++) fin >> A[i];\n    bool egale = true;\n    for (int i = 2; i <= N; i++) if (A[i] != A[1]) egale = false;\n    if (N <= 2000) {\n        for (int i = 1; i <= N; i++) {\n            int st = i, dr = i;\n            while (st > 1 && A[i] % A[st - 1] == 0) st--;\n            while (dr < N && A[i] % A[dr + 1] == 0) dr++;\n            G[i] = dr - st + 1;\n        }\n    } else if (egale) {\n        for (int i = 1; i <= N; i++) G[i] = N;\n    } else {\n        int top = 0;\n        for (int i = 1; i <= N; i++) {\n            while (top > 0 && exponent(A[stiva[top]]) <= exponent(A[i])) top--;\n            L[i] = (top == 0) ? 1 : stiva[top] + 1;\n            stiva[++top] = i;\n        }\n        top = 0;\n        for (int i = N; i >= 1; i--) {\n            while (top > 0 && exponent(A[stiva[top]]) <= exponent(A[i])) top--;\n            R[i] = (top == 0) ? N : stiva[top] - 1;\n            stiva[++top] = i;\n        }\n        for (int i = 1; i <= N; i++) G[i] = R[i] - L[i] + 1;\n    }\n    if (C == 1) {\n        int best = 1;\n        for (int i = 2; i <= N; i++) if (G[i] > G[best]) best = i;\n        fout << best;\n        return 0;\n    }\n    fact[0] = 1;\n    for (int n = 1; n <= N; n++) fact[n] = fact[n - 1] * n % MOD;\n    inv[N] = putere(fact[N], MOD - 2);\n    for (int n = N; n >= 1; n--) inv[n - 1] = inv[n] * n % MOD;\n    int Q;\n    fin >> Q;\n    for (int q = 0; q < Q; q++) {\n        int i, st, dr;\n        fin >> i >> st >> dr;\n        long long s = 0;\n        for (int k = st; k <= dr; k++)\n            s = (s + comb(G[i] - 1, k - 1)) % MOD;\n        fout << s << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Pentru $N <= 2000$, sursa de 68 de puncte. Pentru $N$ mare știm două cazuri speciale: toate valorile egale (subtaskul 4) și toate puteri ale lui 2 (subtaskul 5). Combinările le calculăm cu factoriale și inverse modulare, pentru orice $n$ până la $N$.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"inghetata.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"inghetata.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       8,
+       "int N;",
+       ""
+      ],
+      [
+       9,
+       "long long A[200005];",
+       ""
+      ],
+      [
+       10,
+       "int G[200005];",
+       ""
+      ],
+      [
+       11,
+       "int L[200005], R[200005];",
+       "Capetele grupului fiecărui elev."
+      ],
+      [
+       12,
+       "long long fact[200005], inv[200005];",
+       "$n!$ și $(n!)^(-1)$, modulo $10^9 + 7$."
+      ],
+      [
+       13,
+       "int stiva[200005];",
+       ""
+      ],
+      [
+       14,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Ridicare la putere în timp logaritmic: $b^e = (b^2)^(e / 2)$, înmulțit cu $b$ dacă $e$ e impar.",
+     "randuri": [
+      [
+       15,
+       "long long putere(long long b, long long e) {",
+       ""
+      ],
+      [
+       16,
+       "    long long r = 1;",
+       ""
+      ],
+      [
+       17,
+       "    b %= MOD;",
+       ""
+      ],
+      [
+       18,
+       "    while (e > 0) {",
+       ""
+      ],
+      [
+       19,
+       "        if (e & 1) r = r * b % MOD;",
+       "Bitul curent al exponentului e 1."
+      ],
+      [
+       20,
+       "        b = b * b % MOD;",
+       "Trecem la următorul bit: $b, b^2, b^4, dots$"
+      ],
+      [
+       21,
+       "        e >>= 1;",
+       ""
+      ],
+      [
+       22,
+       "    }",
+       ""
+      ],
+      [
+       23,
+       "    return r;",
+       ""
+      ],
+      [
+       24,
+       "}",
+       ""
+      ],
+      [
+       25,
+       "",
+       ""
+      ],
+      [
+       26,
+       "long long comb(int n, int k) {",
+       "$C_n^k = n! / (k! (n - k)!)$, cu împărțirile făcute prin înmulțire cu inverse."
+      ],
+      [
+       27,
+       "    if (k < 0 || k > n) return 0;",
+       ""
+      ],
+      [
+       28,
+       "    return fact[n] * inv[k] % MOD * inv[n - k] % MOD;",
+       ""
+      ],
+      [
+       29,
+       "}",
+       ""
+      ],
+      [
+       30,
+       "",
+       ""
+      ],
+      [
+       31,
+       "int exponent(long long x) {",
+       "Pentru $x = 2^p$, întoarce $p$."
+      ],
+      [
+       32,
+       "    int p = 0;",
+       ""
+      ],
+      [
+       33,
+       "    while (x > 1) { x /= 2; p++; }",
+       ""
+      ],
+      [
+       34,
+       "    return p;",
+       ""
+      ],
+      [
+       35,
+       "}",
+       ""
+      ],
+      [
+       36,
+       "",
+       ""
+      ],
+      [
+       37,
+       "int main() {",
+       ""
+      ],
+      [
+       38,
+       "    int C;",
+       ""
+      ],
+      [
+       39,
+       "    fin >> C >> N;",
+       ""
+      ],
+      [
+       40,
+       "    for (int i = 1; i <= N; i++) fin >> A[i];",
+       ""
+      ],
+      [
+       41,
+       "    bool egale = true;",
+       ""
+      ],
+      [
+       42,
+       "    for (int i = 2; i <= N; i++) if (A[i] != A[1]) egale = false;",
+       ""
+      ],
+      [
+       43,
+       "    if (N <= 2000) {",
+       "Forța brută, ca în sursa de 68 de puncte."
+      ],
+      [
+       44,
+       "        for (int i = 1; i <= N; i++) {",
+       ""
+      ],
+      [
+       45,
+       "            int st = i, dr = i;",
+       ""
+      ],
+      [
+       46,
+       "            while (st > 1 && A[i] % A[st - 1] == 0) st--;",
+       ""
+      ],
+      [
+       47,
+       "            while (dr < N && A[i] % A[dr + 1] == 0) dr++;",
+       ""
+      ],
+      [
+       48,
+       "            G[i] = dr - st + 1;",
+       ""
+      ],
+      [
+       49,
+       "        }",
+       ""
+      ],
+      [
+       50,
+       "    } else if (egale) {",
+       "Subtaskul 4: fiecare grup e toată clasa."
+      ],
+      [
+       51,
+       "        for (int i = 1; i <= N; i++) G[i] = N;",
+       ""
+      ],
+      [
+       52,
+       "    } else {",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Subtaskul 5: $A_j = 2^(p_j)$ divide $A_i = 2^(p_i)$ exact când $p_j <= p_i$. Grupul lui $i$ se oprește la stânga la primul element cu exponent *mai mare*. Îl găsim pentru toți $i$ cu o stivă („cel mai apropiat element mai mare”).",
+     "randuri": [
+      [
+       53,
+       "        int top = 0;",
+       ""
+      ],
+      [
+       54,
+       "        for (int i = 1; i <= N; i++) {",
+       ""
+      ],
+      [
+       55,
+       "            while (top > 0 && exponent(A[stiva[top]]) <= exponent(A[i])) top--;",
+       "Elementele mai mici sau egale nu mai pot opri pe nimeni de după $i$: $i$ e mai aproape și cel puțin la fel de mare."
+      ],
+      [
+       56,
+       "            L[i] = (top == 0) ? 1 : stiva[top] + 1;",
+       "Primul mai mare din stânga e în vârful stivei; grupul începe imediat după el."
+      ],
+      [
+       57,
+       "            stiva[++top] = i;",
+       ""
+      ],
+      [
+       58,
+       "        }",
+       ""
+      ],
+      [
+       59,
+       "        top = 0;",
+       ""
+      ],
+      [
+       60,
+       "        for (int i = N; i >= 1; i--) {",
+       "La fel, de la dreapta la stânga."
+      ],
+      [
+       61,
+       "            while (top > 0 && exponent(A[stiva[top]]) <= exponent(A[i])) top--;",
+       ""
+      ],
+      [
+       62,
+       "            R[i] = (top == 0) ? N : stiva[top] - 1;",
+       ""
+      ],
+      [
+       63,
+       "            stiva[++top] = i;",
+       ""
+      ],
+      [
+       64,
+       "        }",
+       ""
+      ],
+      [
+       65,
+       "        for (int i = 1; i <= N; i++) G[i] = R[i] - L[i] + 1;",
+       ""
+      ],
+      [
+       66,
+       "    }",
+       ""
+      ],
+      [
+       67,
+       "    if (C == 1) {",
+       ""
+      ],
+      [
+       68,
+       "        int best = 1;",
+       ""
+      ],
+      [
+       69,
+       "        for (int i = 2; i <= N; i++) if (G[i] > G[best]) best = i;",
+       ""
+      ],
+      [
+       70,
+       "        fout << best;",
+       ""
+      ],
+      [
+       71,
+       "        return 0;",
+       ""
+      ],
+      [
+       72,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Factorialele și inversele lor. Inversul modular: $10^9 + 7$ e prim, deci (mica teoremă a lui Fermat) $a^(-1) = a^(10^9 + 5) mod (10^9 + 7)$. Calculăm o singură putere, pentru $N!$, apoi $(n!)^(-1) = ((n+1)!)^(-1) dot (n + 1)$, mergând în jos.",
+     "randuri": [
+      [
+       73,
+       "    fact[0] = 1;",
+       ""
+      ],
+      [
+       74,
+       "    for (int n = 1; n <= N; n++) fact[n] = fact[n - 1] * n % MOD;",
+       ""
+      ],
+      [
+       75,
+       "    inv[N] = putere(fact[N], MOD - 2);",
+       ""
+      ],
+      [
+       76,
+       "    for (int n = N; n >= 1; n--) inv[n - 1] = inv[n] * n % MOD;",
+       ""
+      ],
+      [
+       77,
+       "    int Q;",
+       ""
+      ],
+      [
+       78,
+       "    fin >> Q;",
+       ""
+      ],
+      [
+       79,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       80,
+       "        int i, st, dr;",
+       ""
+      ],
+      [
+       81,
+       "        fin >> i >> st >> dr;",
+       ""
+      ],
+      [
+       82,
+       "        long long s = 0;",
+       ""
+      ],
+      [
+       83,
+       "        for (int k = st; k <= dr; k++)",
+       ""
+      ],
+      [
+       84,
+       "            s = (s + comb(G[i] - 1, k - 1)) % MOD;",
+       ""
+      ],
+      [
+       85,
+       "        fout << s << '\\n';",
+       ""
+      ],
+      [
+       86,
+       "    }",
+       ""
+      ],
+      [
+       87,
+       "    return 0;",
+       ""
+      ],
+      [
+       88,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 88,
+   "trecute": 18,
+   "oprita": "răspuns greșit pe 7 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "inghetata_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "cod": "#include <fstream>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"inghetata.in\");\nofstream fout(\"inghetata.out\");\n\nconst long long MOD = 1000000007;\nconst long long CAP = 1000000001;\nint N;\nlong long A[200005];\nint G[200005], L[200005], R[200005];\nlong long fact[200005], inv[200005];\n\nlong long cmmdc(long long a, long long b) {\n    while (b) { long long r = a % b; a = b; b = r; }\n    return a;\n}\n\nlong long cmmmc(long long a, long long b) {\n    if (a >= CAP || b >= CAP) return CAP;\n    long long v = a / cmmdc(a, b) * b;\n    return v > CAP ? CAP : v;\n}\n\nvoid stanga(int *capat, int start, int pas) {\n    vector<pair<long long, int>> st;\n    for (int i = start; i >= 1 && i <= N; i += pas) {\n        st.push_back({A[i], i});\n        for (auto &e : st) e.first = cmmmc(e.first, A[i]);\n        vector<pair<long long, int>> nou;\n        for (auto &e : st)\n            if (nou.empty() || nou.back().first != e.first) nou.push_back(e);\n        st = nou;\n        capat[i] = i;\n        for (int k = (int)st.size() - 1; k >= 0; k--) {\n            if (A[i] % st[k].first != 0) break;\n            capat[i] = st[k].second;\n        }\n    }\n}\n\nlong long putere(long long b, long long e) {\n    long long r = 1;\n    b %= MOD;\n    while (e > 0) {\n        if (e & 1) r = r * b % MOD;\n        b = b * b % MOD;\n        e >>= 1;\n    }\n    return r;\n}\n\nlong long comb(int n, int k) {\n    if (k < 0 || k > n) return 0;\n    return fact[n] * inv[k] % MOD * inv[n - k] % MOD;\n}\n\nint main() {\n    int C;\n    fin >> C >> N;\n    for (int i = 1; i <= N; i++) fin >> A[i];\n    stanga(L, 1, +1);\n    stanga(R, N, -1);\n    for (int i = 1; i <= N; i++) G[i] = R[i] - L[i] + 1;\n    if (C == 1) {\n        int best = 1;\n        for (int i = 2; i <= N; i++) if (G[i] > G[best]) best = i;\n        fout << best;\n        return 0;\n    }\n    fact[0] = 1;\n    for (int n = 1; n <= N; n++) fact[n] = fact[n - 1] * n % MOD;\n    inv[N] = putere(fact[N], MOD - 2);\n    for (int n = N; n >= 1; n--) inv[n - 1] = inv[n] * n % MOD;\n    int Q;\n    fin >> Q;\n    for (int q = 0; q < Q; q++) {\n        int i, st, dr;\n        fin >> i >> st >> dr;\n        long long s = 0;\n        for (int k = st; k <= dr; k++)\n            s = (s + comb(G[i] - 1, k - 1)) % MOD;\n        fout << s << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă: grupurile cu stiva de lcm-uri (pentru orice valori), iar combinările cu factoriale, ca în sursa de 80 de puncte.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <vector>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"inghetata.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"inghetata.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "const long long MOD = 1000000007;",
+       ""
+      ],
+      [
+       9,
+       "const long long CAP = 1000000001;",
+       "Orice lcm mai mare de $10^9$ îl înlocuim cu acest număr: oricum nu mai divide niciun $A_i$."
+      ],
+      [
+       10,
+       "int N;",
+       ""
+      ],
+      [
+       11,
+       "long long A[200005];",
+       ""
+      ],
+      [
+       12,
+       "int G[200005], L[200005], R[200005];",
+       ""
+      ],
+      [
+       13,
+       "long long fact[200005], inv[200005];",
+       ""
+      ],
+      [
+       14,
+       "",
+       ""
+      ],
+      [
+       15,
+       "long long cmmdc(long long a, long long b) {",
+       ""
+      ],
+      [
+       16,
+       "    while (b) { long long r = a % b; a = b; b = r; }",
+       ""
+      ],
+      [
+       17,
+       "    return a;",
+       ""
+      ],
+      [
+       18,
+       "}",
+       ""
+      ],
+      [
+       19,
+       "",
+       ""
+      ],
+      [
+       20,
+       "long long cmmmc(long long a, long long b) {",
+       "lcm-ul, plafonat la `CAP`."
+      ],
+      [
+       21,
+       "    if (a >= CAP || b >= CAP) return CAP;",
+       ""
+      ],
+      [
+       22,
+       "    long long v = a / cmmdc(a, b) * b;",
+       "Întâi împărțim, apoi înmulțim: $a / d <= 10^9$, $b <= 10^9$, deci produsul încape în `long long`."
+      ],
+      [
+       23,
+       "    return v > CAP ? CAP : v;",
+       ""
+      ],
+      [
+       24,
+       "}",
+       ""
+      ],
+      [
+       25,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Capetele din stânga. Stiva ține perechi (valoare, poziție): valorile distincte ale lui $\"lcm\"(A_j, dots, A_i)$ când $j$ merge de la $i$ spre stânga, fiecare cu cea mai din stânga poziție $j$ la care apare. Valorile cresc spre baza stivei și fiecare o divide pe următoarea, deci sunt cel mult 31 (fiecare e cel puțin dublul celei de deasupra).",
+     "randuri": [
+      [
+       26,
+       "void stanga(int *capat, int start, int pas) {",
+       ""
+      ],
+      [
+       27,
+       "    vector<pair<long long, int>> st;",
+       "`st[0]` = baza (cel mai mare lcm), `st.back()` = vârful."
+      ],
+      [
+       28,
+       "    for (int i = start; i >= 1 && i <= N; i += pas) {",
+       ""
+      ],
+      [
+       29,
+       "        st.push_back({A[i], i});",
+       "Secvența formată doar din elevul $i$."
+      ],
+      [
+       30,
+       "        for (auto &e : st) e.first = cmmmc(e.first, A[i]);",
+       "Toate secvențele care se termină acum la $i$ îl conțin și pe $A_i$."
+      ],
+      [
+       31,
+       "        vector<pair<long long, int>> nou;",
+       ""
+      ],
+      [
+       32,
+       "        for (auto &e : st)",
+       "De la bază spre vârf: pozițiile se apropie de $i$."
+      ],
+      [
+       33,
+       "            if (nou.empty() || nou.back().first != e.first) nou.push_back(e);",
+       "Valoare egală cu cea de dedesubt: o păstrăm pe cea de dedesubt, care are poziția mai departe de $i$."
+      ],
+      [
+       34,
+       "        st = nou;",
+       ""
+      ],
+      [
+       35,
+       "        capat[i] = i;",
+       ""
+      ],
+      [
+       36,
+       "        for (int k = (int)st.size() - 1; k >= 0; k--) {",
+       "De la vârf în jos, cât timp lcm-ul divide $A_i$."
+      ],
+      [
+       37,
+       "            if (A[i] % st[k].first != 0) break;",
+       "Un lcm care nu divide $A_i$: niciunul de dedesubt nu-l mai divide (sunt multipli ai lui)."
+      ],
+      [
+       38,
+       "            capat[i] = st[k].second;",
+       "Grupul poate merge până la această poziție."
+      ],
+      [
+       39,
+       "        }",
+       ""
+      ],
+      [
+       40,
+       "    }",
+       ""
+      ],
+      [
+       41,
+       "}",
+       ""
+      ],
+      [
+       42,
+       "",
+       ""
+      ],
+      [
+       43,
+       "long long putere(long long b, long long e) {",
+       ""
+      ],
+      [
+       44,
+       "    long long r = 1;",
+       ""
+      ],
+      [
+       45,
+       "    b %= MOD;",
+       ""
+      ],
+      [
+       46,
+       "    while (e > 0) {",
+       ""
+      ],
+      [
+       47,
+       "        if (e & 1) r = r * b % MOD;",
+       ""
+      ],
+      [
+       48,
+       "        b = b * b % MOD;",
+       ""
+      ],
+      [
+       49,
+       "        e >>= 1;",
+       ""
+      ],
+      [
+       50,
+       "    }",
+       ""
+      ],
+      [
+       51,
+       "    return r;",
+       ""
+      ],
+      [
+       52,
+       "}",
+       ""
+      ],
+      [
+       53,
+       "",
+       ""
+      ],
+      [
+       54,
+       "long long comb(int n, int k) {",
+       ""
+      ],
+      [
+       55,
+       "    if (k < 0 || k > n) return 0;",
+       ""
+      ],
+      [
+       56,
+       "    return fact[n] * inv[k] % MOD * inv[n - k] % MOD;",
+       ""
+      ],
+      [
+       57,
+       "}",
+       ""
+      ],
+      [
+       58,
+       "",
+       ""
+      ],
+      [
+       59,
+       "int main() {",
+       ""
+      ],
+      [
+       60,
+       "    int C;",
+       ""
+      ],
+      [
+       61,
+       "    fin >> C >> N;",
+       ""
+      ],
+      [
+       62,
+       "    for (int i = 1; i <= N; i++) fin >> A[i];",
+       ""
+      ],
+      [
+       63,
+       "    stanga(L, 1, +1);",
+       "Parcurgere de la stânga la dreapta: capetele din stânga."
+      ],
+      [
+       64,
+       "    stanga(R, N, -1);",
+       "Aceeași funcție, de la dreapta la stânga: capetele din dreapta."
+      ],
+      [
+       65,
+       "    for (int i = 1; i <= N; i++) G[i] = R[i] - L[i] + 1;",
+       ""
+      ],
+      [
+       66,
+       "    if (C == 1) {",
+       ""
+      ],
+      [
+       67,
+       "        int best = 1;",
+       ""
+      ],
+      [
+       68,
+       "        for (int i = 2; i <= N; i++) if (G[i] > G[best]) best = i;",
+       ""
+      ],
+      [
+       69,
+       "        fout << best;",
+       ""
+      ],
+      [
+       70,
+       "        return 0;",
+       ""
+      ],
+      [
+       71,
+       "    }",
+       ""
+      ],
+      [
+       72,
+       "    fact[0] = 1;",
+       "Factoriale și inverse, ca în sursa de 80 de puncte."
+      ],
+      [
+       73,
+       "    for (int n = 1; n <= N; n++) fact[n] = fact[n - 1] * n % MOD;",
+       ""
+      ],
+      [
+       74,
+       "    inv[N] = putere(fact[N], MOD - 2);",
+       ""
+      ],
+      [
+       75,
+       "    for (int n = N; n >= 1; n--) inv[n - 1] = inv[n] * n % MOD;",
+       ""
+      ],
+      [
+       76,
+       "    int Q;",
+       ""
+      ],
+      [
+       77,
+       "    fin >> Q;",
+       ""
+      ],
+      [
+       78,
+       "    for (int q = 0; q < Q; q++) {",
+       ""
+      ],
+      [
+       79,
+       "        int i, st, dr;",
+       ""
+      ],
+      [
+       80,
+       "        fin >> i >> st >> dr;",
+       ""
+      ],
+      [
+       81,
+       "        long long s = 0;",
+       ""
+      ],
+      [
+       82,
+       "        for (int k = st; k <= dr; k++)",
+       ""
+      ],
+      [
+       83,
+       "            s = (s + comb(G[i] - 1, k - 1)) % MOD;",
+       ""
+      ],
+      [
+       84,
+       "        fout << s << '\\n';",
+       ""
+      ],
+      [
+       85,
+       "    }",
+       ""
+      ],
+      [
+       86,
+       "    return 0;",
+       ""
+      ],
+      [
+       87,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 87,
+   "trecute": 25,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s60",
+  "s68",
+  "s75",
+  "s80",
+  "s100"
+ ],
+ "teste": 25,
+ "teste_app": 23,
+ "enunt": "În clasa lui Ionuț sunt #mi(\"N\") elevi numerotați cu numere naturale de la #mi(\"1\") la #mi(\"N\") așezați în ordinea din catalog. Fiecare elev #mi(\"i\") (#mi(\"1 \\\\le i \\\\le N\")) are ceea ce se numește un coeficient de popularitate #mi(\"A_i\"), un număr natural nenul. Fiecare elev din clasă are un grup de simpatizanți. Grupul de simpatizanți ai elevului #mi(\"i\"), notat cu #mi(\"G_i\"), este reprezentat de cea mai lungă secvență de elevi din șirul dat în catalog, care îl conține pe elevul #mi(\"i\"), astfel încât coeficientul de popularitate ai fiecărui elev #mi(\"j\") din secvență, #mi(\"A_j\"), să fie divizor al lui #mi(\"A_i\"). Lungimea secvenței, deci numărul elevilor din grupul de simpatizanți ai lui #mi(\"i\"), se notează cu #mi(\"|G_i|\"). Evident, elevul #mi(\"i\") face parte din propriul său grup de simpatizanți. Dacă elevul #mi(\"i\") face parte din grupul de simpatizanți ai elevului #mi(\"j\"), atunci #strong[nu] este neapărat necesar ca și #mi(\"j\") să facă parte din grupul de simpatizanți al elevului #mi(\"i\").\n\nDupă ore, unii elevi își invită la cofetărie grupul de simpatizanți, pentru câte o înghețată. Pentru un grup de simpatizanți #mi(\"G_i\"), elevul #mi(\"i\") merge și îi cere vânzătoarei exact #mi(\"|G_i|\") înghețate, dar vânzătoarea are o fire năstrușnică și îi spune că este disponibil doar un anumit număr de arome #mi(\"k\"), mereu cel mult egal cu numărul de înghețate cerute (#mi(\"1 \\\\le k \\\\le |G_i|\")). Elevii, creativi, calculează numărul de moduri în care se poate cumpăra înghețată pentru grup, astfel încât să achiziționeze fiecare sortiment cel puțin o dată; pentru grupul #mi(\"G_i\"), acest număr se notează cu #mi(\"v_i(k)\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\n+ Determinați numărul de ordine din catalog al elevului care are cel mai numeros grup de simpatizanți. Se garantează că există un singur astfel de elev.\n+ Lui Ionuț îi place foarte mult să analizeze vânzările magazinelor de înghețată și vă lansează #mi(\"Q\") întrebări de tipul: #mi(\"(i, st, dr)\") (cu #mi(\"1 \\\\le i \\\\le N\") și #mi(\"1 \\\\le st \\\\le dr \\\\le |G_i|\")); pentru fiecare determinați valoarea expresiei: #mi(\"v_i(st) + v_i(st + 1) + \\\\cdots + v_i(dr)\"); cum valoarea poate fi foarte mare, luați în considerare restul împărțirii ei la #mi(\"10^9 + 7\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"inghetata.in\") conține pe prima linie un număr natural #mi(\"C\"), care indică cerința ce trebuie rezolvată (#mi(\"C = 1\") sau #mi(\"C = 2\")), pe a doua linie numărul #mi(\"N\"), reprezentând numărul de elevi din clasa lui Ionuț, iar pe următoarea linie se găsesc #mi(\"N\") numere naturale #mi(\"A_1, A_2, \\\\ldots, A_N\"), reprezentând coeficienții de popularitate ai colegilor lui Ionuț. Dacă #mi(\"C = 2\"), în continuarea datelor precizate, începând cu următoarea linie, fișierul conține #mi(\"Q\"), numărul de întrebări, iar pe următoarele #mi(\"Q\") linii câte #mi(\"3\") numere naturale #mi(\"i\"), #mi(\"st\") și #mi(\"dr\") cu semnificația din enunț. Numerele de pe aceeași linie sunt separate prin câte un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nDacă #mi(\"C = 1\"), atunci fișierul de ieșire #raw(\"inghetata.out\") va conține, pe o singură linie numărul determinat la cerința #mi(\"1\").\n\nDacă #mi(\"C = 2\"), atunci fișierul de ieșire #raw(\"inghetata.out\") va conține cele #mi(\"Q\") valori determinate la cerința #mi(\"2\"), fiecare număr pe câte o linie a fișierului în ordinea întrebărilor corespunzătoare.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\le N \\\\le 200 \\\\ 000\");\n- #mi(\"1 \\\\le A_i \\\\le 10^9\") pentru orice #mi(\"i = 1, \\\\ldots, N\");\n- #mi(\"1 \\\\le Q \\\\le 200 \\\\ 000\");\n- #mi(\"0 \\\\le dr - st \\\\le 60\") pentru fiecare din cele #mi(\"Q\") întrebări.\n\n#tabel(columns: 7, [\\#], [Punctaj], [Restricții], [], [], [], [], [1], [60], [#mi(\"C = 1\") și #mi(\"1 \\\\le N \\\\le 1 \\\\ 000\")], [], [], [], [], [2], [4], [#mi(\"C = 2\") și #mi(\"1 \\\\le N \\\\le 500\") și #mi(\"1 \\\\le Q \\\\le 500\")], [], [], [], [], [3], [4], [#mi(\"C = 2\") și #mi(\"1 \\\\le N \\\\le 2 \\\\ 000\") și #mi(\"1 \\\\le Q \\\\le 2 \\\\ 000\") și #mi(\"st = dr\") pentru fiecare dintre cele #mi(\"Q\") întrebări], [], [], [], [], [4], [3], [#mi(\"C = 2\") și #mi(\"A_1 = A_2 = \\\\cdots = A_N\")], [], [], [], [], [5], [9], [#mi(\"C = 2\") și #mi(\"A_i\") este putere a lui #mi(\"2\") pentru orice #mi(\"i = 1, 2, \\\\ldots, N\")], [], [], [], [], [6], [3], [#mi(\"C = 2\") și \\$1 \\\\le st \\\\le dr \\\\le \\\\min(2, \\\\], [G\\_i\\\\], [)#mi(\" pentru fiecare din cele \")Q\\$ întrebări], [], [], [7], [4], [#mi(\"C = 2\") și \\$\\\\max(1, \\\\], [G\\_i\\\\], [\\- 1) \\\\le st \\\\le dr \\\\le \\\\], [G\\_i\\\\], [#mi(\" pentru fiecare din cele \")Q\\$ întrebări], [8], [13], [#mi(\"C = 2\")], [], [], [], [])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"inghetata.in\", \"1\\n5\\n1 9 3 3 1\")\n\n#fisier(\"inghetata.out\", \"2\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPentru primul exemplu, #mi(\"C = 1\"), deci se rezolvă prima cerință. #mi(\"G_1 = \\\\{1\\\\}\") (în stânga nu mai sunt elevi, iar în dreapta #mi(\"9\") nu este divizor al lui #mi(\"1\")), #mi(\"G_2 = \\\\{1, 2, 3, 4, 5\\\\}\") (toate numerele din șir sunt divizori ai lui #mi(\"9\"), deci grupul de simpatizanți ai lui #mi(\"2\") este format din toți elevii), #mi(\"G_3 = \\\\{3, 4, 5\\\\}\") (în stânga, #mi(\"9\") nu este divizor al lui #mi(\"3\"), iar în dreapta #mi(\"3\") și #mi(\"1\") sunt divizori ai lui #mi(\"3\")), #mi(\"G_4 = \\\\{3, 4, 5\\\\}\") (în stânga, #mi(\"3\") este divizor al lui #mi(\"3\"), dar #mi(\"9\") nu este divizor al lui #mi(\"3\"), iar în dreapta #mi(\"1\") este divizor al lui #mi(\"3\")), #mi(\"G_5 = \\\\{5\\\\}\") (în stânga #mi(\"3\") nu este divizor al lui #mi(\"1\"), iar în dreapta nu mai sunt elevi). Așadar numărul de ordine al elevului cu cel mai numeros grup de simpatizanți este #mi(\"2\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n#fisier(\"inghetata.in\", \"2\\n10\\n1 2 2 4 4 8 8 3 1 3\\n2\\n10 1 2\\n4 3 3\")\n\n#fisier(\"inghetata.out\", \"3\\n6\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPentru al doilea exemplu, #mi(\"C = 2\"), deci se rezolvă a doua cerință. Pentru prima întrebare #mi(\"G_{10} = \\\\{8, 9, 10\\\\}\") și se calculează #mi(\"v_{10}(1) + v_{10}(2)\"). Dacă vânzătoarea le spune că la magazin se vinde o singură aromă (#mi(\"k = 1\")), atunci este un singur mod de a face cumpărături, anume aceeași aromă pentru toate înghețatele achiziționate. Dacă se vând două arome (#mi(\"k = 2\")), de exemplu ciocolată și vanilie, atunci sunt două posibilități: prima variantă cu una de ciocolată și două de vanilie și a doua variantă cu două de ciocolată și una de vanilie. Deci #mi(\"v_{10}(1) = 1\"), #mi(\"v_{10}(2) = 2\") și #mi(\"v_{10}(1) + v_{10}(2) = 3\").\n\nPentru a doua întrebare #mi(\"G_4 = \\\\{1, 2, 3, 4, 5\\\\}\"). Dacă vânzătoarea le spune că se vând trei arome (#mi(\"k = 3\")), de exemplu ciocolată, vanilie și mentă, sunt #mi(\"6\") posibilități, deci #mi(\"v_4(3) = 6\"):\n\n+ una de ciocolată, una de vanilie, trei de mentă;\n+ una de ciocolată, două de vanilie, două de mentă;\n+ una de ciocolată, trei de vanilie, una de mentă;\n+ două de ciocolată, una de vanilie, două de mentă;\n+ două de ciocolată, două de vanilie, una de mentă;\n+ trei de ciocolată, una de vanilie, una de mentă.\n",
+ "per_subtask": {
+  "1": 10,
+  "2": 2,
+  "3": 2,
+  "4": 1,
+  "5": 3,
+  "6": 1,
+  "7": 2,
+  "8": 4
+ }
+}

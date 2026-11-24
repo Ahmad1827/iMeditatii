@@ -1,0 +1,1879 @@
+{
+ "titlu": "Unuzero",
+ "titlu_doc": "Unuzero · OJI 2026 · rezolvare pe puncte",
+ "antet": "Unuzero · OJI 2026 · clasa a X-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2026",
+ "subtitlu": "Clasa a X-a · problema 1 · rezolvată pe puncte, linie cu linie",
+ "fisier": "unuzero",
+ "timp": "0,2 s",
+ "memorie": "64 MB",
+ "autor": "Mihai Bunget",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 65,
+   "text": "#mi(\"M = 1\"), #mi(\"1 \\\\le N \\\\le 100\"), #mi(\"K = 1\"), #mi(\"Q = 2\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 3,
+   "text": "#mi(\"M = 1\"), #mi(\"1 \\\\le N \\\\le 100\\\\,000\"), #mi(\"K = 1\")"
+  },
+  {
+   "nr": 3,
+   "puncte": 2,
+   "text": "#mi(\"M = 1\"), #mi(\"1 \\\\le N \\\\le 100\\\\,000\")"
+  },
+  {
+   "nr": 4,
+   "puncte": 7,
+   "text": "#mi(\"1 \\\\le M, N \\\\le 1\\\\,000\"), #mi(\"K = 1\")"
+  },
+  {
+   "nr": 5,
+   "puncte": 2,
+   "text": "#mi(\"M = 1\")"
+  },
+  {
+   "nr": 6,
+   "puncte": 4,
+   "text": "#mi(\"1 \\\\le M \\\\cdot K \\\\le 1\\\\,000\"), #mi(\"1 \\\\le N \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 7,
+   "puncte": 5,
+   "text": "#mi(\"K = 1\")"
+  },
+  {
+   "nr": 8,
+   "puncte": 6,
+   "text": "#mi(\"1 \\\\le M, N \\\\le 1\\\\,000\")"
+  },
+  {
+   "nr": 9,
+   "puncte": 6,
+   "text": "fără alte restricții"
+  }
+ ],
+ "surse": {
+  "s65": {
+   "nume": "s65",
+   "fisier": "unuzero_65.cpp",
+   "puncte": 65,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"unuzero.in\");\nofstream fout(\"unuzero.out\");\n\nint main() {\n    long long M, N, K, Q;\n    fin >> M >> N >> K >> Q;\n    long long p1, p2;\n    fin >> p1 >> p2;\n    if (p2 == p1 + 1)\n        fout << 1;\n    else\n        fout << 2;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Subtaskul 1: o singură linie și doar doi de $1$. Sunt un singur grup dacă stau unul lângă altul, altfel două.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"unuzero.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"unuzero.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int main() {",
+       ""
+      ],
+      [
+       8,
+       "    long long M, N, K, Q;",
+       ""
+      ],
+      [
+       9,
+       "    fin >> M >> N >> K >> Q;",
+       "Prima linie. Aici $M = 1$, $K = 1$, $Q = 2$."
+      ],
+      [
+       10,
+       "    long long p1, p2;",
+       ""
+      ],
+      [
+       11,
+       "    fin >> p1 >> p2;",
+       "Pozițiile celor doi de $1$, în ordine crescătoare."
+      ],
+      [
+       12,
+       "    if (p2 == p1 + 1)",
+       "Pe o singură linie, pozițiile consecutive sunt celule vecine."
+      ],
+      [
+       13,
+       "        fout << 1;",
+       "Un singur grup."
+      ],
+      [
+       14,
+       "    else",
+       ""
+      ],
+      [
+       15,
+       "        fout << 2;",
+       "Între ei e cel puțin un $0$: două grupuri."
+      ],
+      [
+       16,
+       "    return 0;",
+       ""
+      ],
+      [
+       17,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 17,
+   "trecute": 12,
+   "oprita": "răspuns greșit pe 14 teste"
+  },
+  "s72": {
+   "nume": "s72",
+   "fisier": "unuzero_72.cpp",
+   "puncte": 72,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"unuzero.in\");\nofstream fout(\"unuzero.out\");\n\nint main() {\n    long long M, N, K, Q;\n    fin >> M >> N >> K >> Q;\n    long long grupuri = 0, prev = -5;\n    for (long long i = 0; i < Q; i++) {\n        long long p;\n        fin >> p;\n        if (p != prev + 1)\n            grupuri++;\n        prev = p;\n    }\n    fout << grupuri;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "O singură linie ($M = 1$), oricât de lungă, oricâte copii. Un grup-1 e o secvență de poziții consecutive. Copiile puse una sub alta nu schimbă nimic: fiecare $1$ are dedesubt un $1$ (aceeași coloană a copiei următoare), deci fiecare secvență se lipește de copia ei într-o singură „coloană” de grupuri.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"unuzero.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"unuzero.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "int main() {",
+       ""
+      ],
+      [
+       8,
+       "    long long M, N, K, Q;",
+       ""
+      ],
+      [
+       9,
+       "    fin >> M >> N >> K >> Q;",
+       ""
+      ],
+      [
+       10,
+       "    long long grupuri = 0, prev = -5;",
+       "`prev` = poziția precedentă; $-5$ ca primul $1$ să nu pară lipit de ceva."
+      ],
+      [
+       11,
+       "    for (long long i = 0; i < Q; i++) {",
+       ""
+      ],
+      [
+       12,
+       "        long long p;",
+       ""
+      ],
+      [
+       13,
+       "        fin >> p;",
+       ""
+      ],
+      [
+       14,
+       "        if (p != prev + 1)",
+       "Nu continuă secvența precedentă…"
+      ],
+      [
+       15,
+       "            grupuri++;",
+       "…deci începe un grup nou."
+      ],
+      [
+       16,
+       "        prev = p;",
+       ""
+      ],
+      [
+       17,
+       "    }",
+       ""
+      ],
+      [
+       18,
+       "    fout << grupuri;",
+       "$Q$ minus numărul de perechi de poziții consecutive."
+      ],
+      [
+       19,
+       "    return 0;",
+       ""
+      ],
+      [
+       20,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 20,
+   "trecute": 13,
+   "oprita": "răspuns greșit pe 13 teste"
+  },
+  "s83": {
+   "nume": "s83",
+   "fisier": "unuzero_83.cpp",
+   "puncte": 83,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "cod": "#include <fstream>\nusing namespace std;\n\nifstream fin(\"unuzero.in\");\nofstream fout(\"unuzero.out\");\n\nlong long M, N, K, Q;\nlong long P[100005];\nbool a[1002][1002];\nint coadaL[1000005], coadaC[1000005];\n\nint main() {\n    fin >> M >> N >> K >> Q;\n    for (int i = 0; i < Q; i++) fin >> P[i];\n    if (M == 1) {\n        long long grupuri = 0;\n        for (int i = 0; i < Q; i++)\n            if (i == 0 || P[i] != P[i - 1] + 1) grupuri++;\n        fout << grupuri;\n        return 0;\n    }\n    if (M * K > 1000 || N > 1000) {\n        fout << 0;\n        return 0;\n    }\n    for (int i = 0; i < Q; i++) {\n        int l = (P[i] - 1) / N + 1;\n        int c = (P[i] - 1) % N + 1;\n        for (int j = 0; j < K; j++)\n            a[l + j * M][c] = true;\n    }\n    int R = M * K;\n    int dl[4] = {-1, 1, 0, 0}, dc[4] = {0, 0, -1, 1};\n    long long grupuri = 0;\n    for (int i = 1; i <= R; i++)\n        for (int j = 1; j <= N; j++) {\n            if (!a[i][j]) continue;\n            grupuri++;\n            int prim = 0, ultim = 0;\n            coadaL[ultim] = i; coadaC[ultim] = j; ultim++;\n            a[i][j] = false;\n            while (prim < ultim) {\n                int l = coadaL[prim], c = coadaC[prim]; prim++;\n                for (int d = 0; d < 4; d++) {\n                    int nl = l + dl[d], nc = c + dc[d];\n                    if (a[nl][nc]) {\n                        a[nl][nc] = false;\n                        coadaL[ultim] = nl; coadaC[ultim] = nc; ultim++;\n                    }\n                }\n            }\n        }\n    fout << grupuri;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Când matricea finală e mică ($M dot K <= 1000$, $N <= 1000$), o construim de-a binelea și numărăm grupurile cu algoritmul de umplere (fill), cu o coadă. Cazul $M = 1$ rămâne cel din sursa de 72 de puncte.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "using namespace std;",
+       ""
+      ],
+      [
+       3,
+       "",
+       ""
+      ],
+      [
+       4,
+       "ifstream fin(\"unuzero.in\");",
+       ""
+      ],
+      [
+       5,
+       "ofstream fout(\"unuzero.out\");",
+       ""
+      ],
+      [
+       6,
+       "",
+       ""
+      ],
+      [
+       7,
+       "long long M, N, K, Q;",
+       ""
+      ],
+      [
+       8,
+       "long long P[100005];",
+       ""
+      ],
+      [
+       9,
+       "bool a[1002][1002];",
+       "Matricea finală, cu linii și coloane de la 1. Bordura (linia 0, coloana 0 etc.) rămâne 0."
+      ],
+      [
+       10,
+       "int coadaL[1000005], coadaC[1000005];",
+       "Coada pentru fill: linia și coloana fiecărei celule."
+      ],
+      [
+       11,
+       "",
+       ""
+      ],
+      [
+       12,
+       "int main() {",
+       ""
+      ],
+      [
+       13,
+       "    fin >> M >> N >> K >> Q;",
+       ""
+      ],
+      [
+       14,
+       "    for (int i = 0; i < Q; i++) fin >> P[i];",
+       ""
+      ],
+      [
+       15,
+       "    if (M == 1) {",
+       "Ca în sursa de 72 de puncte."
+      ],
+      [
+       16,
+       "        long long grupuri = 0;",
+       ""
+      ],
+      [
+       17,
+       "        for (int i = 0; i < Q; i++)",
+       ""
+      ],
+      [
+       18,
+       "            if (i == 0 || P[i] != P[i - 1] + 1) grupuri++;",
+       ""
+      ],
+      [
+       19,
+       "        fout << grupuri;",
+       ""
+      ],
+      [
+       20,
+       "        return 0;",
+       ""
+      ],
+      [
+       21,
+       "    }",
+       ""
+      ],
+      [
+       22,
+       "    if (M * K > 1000 || N > 1000) {",
+       "Matricea nu încape: această sursă nu știe."
+      ],
+      [
+       23,
+       "        fout << 0;",
+       ""
+      ],
+      [
+       24,
+       "        return 0;",
+       ""
+      ],
+      [
+       25,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Poziția $p$ (numerotată de la 1, pe linii) e în linia $(p - 1) / N + 1$ și coloana $(p - 1) mod N + 1$. Copia numărul $j$ (de la 0) e deplasată în jos cu $j dot M$ linii.",
+     "randuri": [
+      [
+       26,
+       "    for (int i = 0; i < Q; i++) {",
+       ""
+      ],
+      [
+       27,
+       "        int l = (P[i] - 1) / N + 1;",
+       "Linia în matricea inițială."
+      ],
+      [
+       28,
+       "        int c = (P[i] - 1) % N + 1;",
+       "Coloana."
+      ],
+      [
+       29,
+       "        for (int j = 0; j < K; j++)",
+       "Aceeași celulă în fiecare copie."
+      ],
+      [
+       30,
+       "            a[l + j * M][c] = true;",
+       ""
+      ],
+      [
+       31,
+       "    }",
+       ""
+      ],
+      [
+       32,
+       "    int R = M * K;",
+       "Numărul de linii al matricei finale."
+      ],
+      [
+       33,
+       "    int dl[4] = {-1, 1, 0, 0}, dc[4] = {0, 0, -1, 1};",
+       "Cei patru vecini: sus, jos, stânga, dreapta."
+      ],
+      [
+       34,
+       "    long long grupuri = 0;",
+       ""
+      ],
+      [
+       35,
+       "    for (int i = 1; i <= R; i++)",
+       ""
+      ],
+      [
+       36,
+       "        for (int j = 1; j <= N; j++) {",
+       ""
+      ],
+      [
+       37,
+       "            if (!a[i][j]) continue;",
+       "Un $0$ sau un $1$ deja vizitat (îl ștergem când îl vizităm)."
+      ],
+      [
+       38,
+       "            grupuri++;",
+       "Un $1$ nevizitat începe un grup nou."
+      ],
+      [
+       39,
+       "            int prim = 0, ultim = 0;",
+       "Coada: elementele de la `prim` la `ultim - 1`."
+      ],
+      [
+       40,
+       "            coadaL[ultim] = i; coadaC[ultim] = j; ultim++;",
+       ""
+      ],
+      [
+       41,
+       "            a[i][j] = false;",
+       "Îl marcăm vizitat punând $0$, ca să nu-l mai numărăm."
+      ],
+      [
+       42,
+       "            while (prim < ultim) {",
+       "Cât timp mai sunt celule de extins."
+      ],
+      [
+       43,
+       "                int l = coadaL[prim], c = coadaC[prim]; prim++;",
+       ""
+      ],
+      [
+       44,
+       "                for (int d = 0; d < 4; d++) {",
+       ""
+      ],
+      [
+       45,
+       "                    int nl = l + dl[d], nc = c + dc[d];",
+       "Vecinul în direcția $d$."
+      ],
+      [
+       46,
+       "                    if (a[nl][nc]) {",
+       "Bordura de zerouri ne scutește de verificarea marginilor."
+      ],
+      [
+       47,
+       "                        a[nl][nc] = false;",
+       ""
+      ],
+      [
+       48,
+       "                        coadaL[ultim] = nl; coadaC[ultim] = nc; ultim++;",
+       ""
+      ],
+      [
+       49,
+       "                    }",
+       ""
+      ],
+      [
+       50,
+       "                }",
+       ""
+      ],
+      [
+       51,
+       "            }",
+       ""
+      ],
+      [
+       52,
+       "        }",
+       ""
+      ],
+      [
+       53,
+       "    fout << grupuri;",
+       ""
+      ],
+      [
+       54,
+       "    return 0;",
+       ""
+      ],
+      [
+       55,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 55,
+   "trecute": 18,
+   "oprita": "răspuns greșit pe 8 teste"
+  },
+  "s88": {
+   "nume": "s88",
+   "fisier": "unuzero_88.cpp",
+   "puncte": 88,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "cod": "#include <fstream>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"unuzero.in\");\nofstream fout(\"unuzero.out\");\n\nconst int MAXP = 1000005;\nlong long M, N, K;\nint Q;\nlong long P[MAXP];\nint grup[MAXP];\nint coada[MAXP];\n\nint gaseste(long long p) {\n    int i = lower_bound(P, P + Q, p) - P;\n    if (i < Q && P[i] == p) return i;\n    return -1;\n}\n\nint numara() {\n    for (int i = 0; i < Q; i++) grup[i] = -1;\n    int A = 0;\n    for (int s = 0; s < Q; s++) {\n        if (grup[s] != -1) continue;\n        int prim = 0, ultim = 0;\n        coada[ultim++] = s;\n        grup[s] = A;\n        while (prim < ultim) {\n            int x = coada[prim++];\n            long long p = P[x];\n            long long col = (p - 1) % N + 1;\n            long long vec[4];\n            int nv = 0;\n            if (col > 1) vec[nv++] = p - 1;\n            if (col < N) vec[nv++] = p + 1;\n            if (p > N) vec[nv++] = p - N;\n            if (p + N <= M * N) vec[nv++] = p + N;\n            for (int d = 0; d < nv; d++) {\n                int y = gaseste(vec[d]);\n                if (y != -1 && grup[y] == -1) {\n                    grup[y] = A;\n                    coada[ultim++] = y;\n                }\n            }\n        }\n        A++;\n    }\n    return A;\n}\n\nint main() {\n    fin >> M >> N >> K >> Q;\n    for (int i = 0; i < Q; i++) fin >> P[i];\n    if (M == 1) {\n        long long g = 0;\n        for (int i = 0; i < Q; i++)\n            if (i == 0 || P[i] != P[i - 1] + 1) g++;\n        fout << g;\n        return 0;\n    }\n    if ((long long)Q * K > 1000000) {\n        fout << 0;\n        return 0;\n    }\n    long long MN = M * N;\n    for (long long j = 1; j < K; j++)\n        for (int i = 0; i < Q; i++)\n            P[j * Q + i] = P[i] + j * MN;\n    Q = Q * K;\n    M = M * K;\n    fout << numara();\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Fill fără matrice: lucrăm direct pe șirul $P$ al pozițiilor de $1$. Pentru $K = 1$ matricea poate avea $10^18$ celule, dar $1$-urile sunt cel mult $10^5$.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <algorithm>",
+       "Pentru `lower_bound` (căutare binară)."
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"unuzero.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"unuzero.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "const int MAXP = 1000005;",
+       ""
+      ],
+      [
+       9,
+       "long long M, N, K;",
+       ""
+      ],
+      [
+       10,
+       "int Q;",
+       ""
+      ],
+      [
+       11,
+       "long long P[MAXP];",
+       "Pozițiile de $1$, crescătoare. După copiere pot fi până la $10^6$."
+      ],
+      [
+       12,
+       "int grup[MAXP];",
+       "`grup[i]` = numărul grupului din care face parte $P_i$; $-1$ = nevizitat."
+      ],
+      [
+       13,
+       "int coada[MAXP];",
+       "Coada pentru fill, cu indici în $P$."
+      ],
+      [
+       14,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Unde e poziția $p$ în $P$? Căutare binară: $O(log Q)$. Întoarce $-1$ dacă $p$ nu e un $1$.",
+     "randuri": [
+      [
+       15,
+       "int gaseste(long long p) {",
+       ""
+      ],
+      [
+       16,
+       "    int i = lower_bound(P, P + Q, p) - P;",
+       "Primul indice cu $P_i >= p$."
+      ],
+      [
+       17,
+       "    if (i < Q && P[i] == p) return i;",
+       "Chiar $p$."
+      ],
+      [
+       18,
+       "    return -1;",
+       ""
+      ],
+      [
+       19,
+       "}",
+       ""
+      ],
+      [
+       20,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Fill pe poziții. Vecinii lui $p$ în matricea cu $M$ linii și $N$ coloane: $p - 1$ și $p + 1$ (doar dacă sunt pe aceeași linie), $p - N$ (linia de sus) și $p + N$ (linia de jos).",
+     "randuri": [
+      [
+       21,
+       "int numara() {",
+       ""
+      ],
+      [
+       22,
+       "    for (int i = 0; i < Q; i++) grup[i] = -1;",
+       ""
+      ],
+      [
+       23,
+       "    int A = 0;",
+       "Câte grupuri am găsit."
+      ],
+      [
+       24,
+       "    for (int s = 0; s < Q; s++) {",
+       ""
+      ],
+      [
+       25,
+       "        if (grup[s] != -1) continue;",
+       "Deja într-un grup."
+      ],
+      [
+       26,
+       "        int prim = 0, ultim = 0;",
+       ""
+      ],
+      [
+       27,
+       "        coada[ultim++] = s;",
+       ""
+      ],
+      [
+       28,
+       "        grup[s] = A;",
+       "Un grup nou, cu numărul $A$."
+      ],
+      [
+       29,
+       "        while (prim < ultim) {",
+       ""
+      ],
+      [
+       30,
+       "            int x = coada[prim++];",
+       ""
+      ],
+      [
+       31,
+       "            long long p = P[x];",
+       ""
+      ],
+      [
+       32,
+       "            long long col = (p - 1) % N + 1;",
+       "Coloana lui $p$."
+      ],
+      [
+       33,
+       "            long long vec[4];",
+       ""
+      ],
+      [
+       34,
+       "            int nv = 0;",
+       ""
+      ],
+      [
+       35,
+       "            if (col > 1) vec[nv++] = p - 1;",
+       "Stânga, dacă nu suntem pe prima coloană (altfel $p - 1$ ar fi capătul liniei de sus)."
+      ],
+      [
+       36,
+       "            if (col < N) vec[nv++] = p + 1;",
+       "Dreapta, dacă nu suntem pe ultima coloană."
+      ],
+      [
+       37,
+       "            if (p > N) vec[nv++] = p - N;",
+       "Sus, dacă nu suntem pe prima linie."
+      ],
+      [
+       38,
+       "            if (p + N <= M * N) vec[nv++] = p + N;",
+       "Jos, dacă nu suntem pe ultima linie. $M dot N <= 10^18$ încape în `long long`."
+      ],
+      [
+       39,
+       "            for (int d = 0; d < nv; d++) {",
+       ""
+      ],
+      [
+       40,
+       "                int y = gaseste(vec[d]);",
+       "E $1$ acolo?"
+      ],
+      [
+       41,
+       "                if (y != -1 && grup[y] == -1) {",
+       "Un $1$ nevizitat: intră în grup."
+      ],
+      [
+       42,
+       "                    grup[y] = A;",
+       ""
+      ],
+      [
+       43,
+       "                    coada[ultim++] = y;",
+       ""
+      ],
+      [
+       44,
+       "                }",
+       ""
+      ],
+      [
+       45,
+       "            }",
+       ""
+      ],
+      [
+       46,
+       "        }",
+       ""
+      ],
+      [
+       47,
+       "        A++;",
+       ""
+      ],
+      [
+       48,
+       "    }",
+       ""
+      ],
+      [
+       49,
+       "    return A;",
+       ""
+      ],
+      [
+       50,
+       "}",
+       ""
+      ],
+      [
+       51,
+       "",
+       ""
+      ],
+      [
+       52,
+       "int main() {",
+       ""
+      ],
+      [
+       53,
+       "    fin >> M >> N >> K >> Q;",
+       ""
+      ],
+      [
+       54,
+       "    for (int i = 0; i < Q; i++) fin >> P[i];",
+       ""
+      ],
+      [
+       55,
+       "    if (M == 1) {",
+       "Ca în sursa de 72 de puncte."
+      ],
+      [
+       56,
+       "        long long g = 0;",
+       ""
+      ],
+      [
+       57,
+       "        for (int i = 0; i < Q; i++)",
+       ""
+      ],
+      [
+       58,
+       "            if (i == 0 || P[i] != P[i - 1] + 1) g++;",
+       ""
+      ],
+      [
+       59,
+       "        fout << g;",
+       ""
+      ],
+      [
+       60,
+       "        return 0;",
+       ""
+      ],
+      [
+       61,
+       "    }",
+       ""
+      ],
+      [
+       62,
+       "    if ((long long)Q * K > 1000000) {",
+       "Prea multe $1$-uri în matricea finală pentru această sursă."
+      ],
+      [
+       63,
+       "        fout << 0;",
+       ""
+      ],
+      [
+       64,
+       "        return 0;",
+       ""
+      ],
+      [
+       65,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Copiile, ca poziții: în matricea finală, copia $j$ (de la 0) începe după $j dot M dot N$ celule, deci $1$-ul de pe poziția $p$ apare și pe $p + j dot M dot N$. Șirul rămâne crescător dacă scriem copiile în ordine.",
+     "randuri": [
+      [
+       66,
+       "    long long MN = M * N;",
+       ""
+      ],
+      [
+       67,
+       "    for (long long j = 1; j < K; j++)",
+       ""
+      ],
+      [
+       68,
+       "        for (int i = 0; i < Q; i++)",
+       ""
+      ],
+      [
+       69,
+       "            P[j * Q + i] = P[i] + j * MN;",
+       "A $j$-a copie, după primele $j dot Q$ poziții."
+      ],
+      [
+       70,
+       "    Q = Q * K;",
+       "Acum avem $Q dot K$ poziții…"
+      ],
+      [
+       71,
+       "    M = M * K;",
+       "…într-o matrice cu $M dot K$ linii."
+      ],
+      [
+       72,
+       "    fout << numara();",
+       ""
+      ],
+      [
+       73,
+       "    return 0;",
+       ""
+      ],
+      [
+       74,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 74,
+   "trecute": 20,
+   "oprita": "răspuns greșit pe 6 teste"
+  },
+  "sform": {
+   "nume": "sform",
+   "fisier": "unuzero_formula.cpp",
+   "puncte": 88,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "cod": "#include <fstream>\n#include <algorithm>\nusing namespace std;\n\nifstream fin(\"unuzero.in\");\nofstream fout(\"unuzero.out\");\n\nconst int MAXP = 200005;\nlong long M, N, K;\nint Q;\nlong long P[MAXP];\nint grup[MAXP];\nint coada[MAXP];\n\nint gaseste(long long p) {\n    int i = lower_bound(P, P + Q, p) - P;\n    if (i < Q && P[i] == p) return i;\n    return -1;\n}\n\nint numara() {\n    for (int i = 0; i < Q; i++) grup[i] = -1;\n    int A = 0;\n    for (int s = 0; s < Q; s++) {\n        if (grup[s] != -1) continue;\n        int prim = 0, ultim = 0;\n        coada[ultim++] = s;\n        grup[s] = A;\n        while (prim < ultim) {\n            int x = coada[prim++];\n            long long p = P[x], col = (p - 1) % N + 1;\n            long long vec[4];\n            int nv = 0;\n            if (col > 1) vec[nv++] = p - 1;\n            if (col < N) vec[nv++] = p + 1;\n            if (p > N) vec[nv++] = p - N;\n            if (p + N <= M * N) vec[nv++] = p + N;\n            for (int d = 0; d < nv; d++) {\n                int y = gaseste(vec[d]);\n                if (y != -1 && grup[y] == -1) { grup[y] = A; coada[ultim++] = y; }\n            }\n        }\n        A++;\n    }\n    return A;\n}\n\nint main() {\n    fin >> M >> N >> K >> Q;\n    for (int i = 0; i < Q; i++) fin >> P[i];\n    long long A = numara();\n    for (int i = 0; i < Q; i++) P[Q + i] = P[i] + M * N;\n    Q = 2 * Q;\n    M = 2 * M;\n    long long B = numara();\n    fout << A * K - (2 * A - B) * (K - 1);\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Formula din descrierea oficială a soluțiilor. $A$ = grupurile unei copii, $B$ = grupurile a două copii lipite. Se presupune că la fiecare lipitură se pierd $2A - B$ grupuri, deci răspunsul ar fi $A dot K - (2A - B)(K - 1)$. Funcția `numara()` e cea din sursa de 88 de puncte.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"unuzero.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"unuzero.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "const int MAXP = 200005;",
+       ""
+      ],
+      [
+       9,
+       "long long M, N, K;",
+       ""
+      ],
+      [
+       10,
+       "int Q;",
+       ""
+      ],
+      [
+       11,
+       "long long P[MAXP];",
+       ""
+      ],
+      [
+       12,
+       "int grup[MAXP];",
+       ""
+      ],
+      [
+       13,
+       "int coada[MAXP];",
+       ""
+      ],
+      [
+       14,
+       "",
+       ""
+      ],
+      [
+       15,
+       "int gaseste(long long p) {",
+       ""
+      ],
+      [
+       16,
+       "    int i = lower_bound(P, P + Q, p) - P;",
+       ""
+      ],
+      [
+       17,
+       "    if (i < Q && P[i] == p) return i;",
+       ""
+      ],
+      [
+       18,
+       "    return -1;",
+       ""
+      ],
+      [
+       19,
+       "}",
+       ""
+      ],
+      [
+       20,
+       "",
+       ""
+      ],
+      [
+       21,
+       "int numara() {",
+       "Fill pe poziții, identic cu sursa de 88 de puncte."
+      ],
+      [
+       22,
+       "    for (int i = 0; i < Q; i++) grup[i] = -1;",
+       ""
+      ],
+      [
+       23,
+       "    int A = 0;",
+       ""
+      ],
+      [
+       24,
+       "    for (int s = 0; s < Q; s++) {",
+       ""
+      ],
+      [
+       25,
+       "        if (grup[s] != -1) continue;",
+       ""
+      ],
+      [
+       26,
+       "        int prim = 0, ultim = 0;",
+       ""
+      ],
+      [
+       27,
+       "        coada[ultim++] = s;",
+       ""
+      ],
+      [
+       28,
+       "        grup[s] = A;",
+       ""
+      ],
+      [
+       29,
+       "        while (prim < ultim) {",
+       ""
+      ],
+      [
+       30,
+       "            int x = coada[prim++];",
+       ""
+      ],
+      [
+       31,
+       "            long long p = P[x], col = (p - 1) % N + 1;",
+       ""
+      ],
+      [
+       32,
+       "            long long vec[4];",
+       ""
+      ],
+      [
+       33,
+       "            int nv = 0;",
+       ""
+      ],
+      [
+       34,
+       "            if (col > 1) vec[nv++] = p - 1;",
+       ""
+      ],
+      [
+       35,
+       "            if (col < N) vec[nv++] = p + 1;",
+       ""
+      ],
+      [
+       36,
+       "            if (p > N) vec[nv++] = p - N;",
+       ""
+      ],
+      [
+       37,
+       "            if (p + N <= M * N) vec[nv++] = p + N;",
+       ""
+      ],
+      [
+       38,
+       "            for (int d = 0; d < nv; d++) {",
+       ""
+      ],
+      [
+       39,
+       "                int y = gaseste(vec[d]);",
+       ""
+      ],
+      [
+       40,
+       "                if (y != -1 && grup[y] == -1) { grup[y] = A; coada[ultim++] = y; }",
+       ""
+      ],
+      [
+       41,
+       "            }",
+       ""
+      ],
+      [
+       42,
+       "        }",
+       ""
+      ],
+      [
+       43,
+       "        A++;",
+       ""
+      ],
+      [
+       44,
+       "    }",
+       ""
+      ],
+      [
+       45,
+       "    return A;",
+       ""
+      ],
+      [
+       46,
+       "}",
+       ""
+      ],
+      [
+       47,
+       "",
+       ""
+      ],
+      [
+       48,
+       "int main() {",
+       ""
+      ],
+      [
+       49,
+       "    fin >> M >> N >> K >> Q;",
+       ""
+      ],
+      [
+       50,
+       "    for (int i = 0; i < Q; i++) fin >> P[i];",
+       ""
+      ],
+      [
+       51,
+       "    long long A = numara();",
+       "O copie."
+      ],
+      [
+       52,
+       "    for (int i = 0; i < Q; i++) P[Q + i] = P[i] + M * N;",
+       "A doua copie, sub prima."
+      ],
+      [
+       53,
+       "    Q = 2 * Q;",
+       ""
+      ],
+      [
+       54,
+       "    M = 2 * M;",
+       ""
+      ],
+      [
+       55,
+       "    long long B = numara();",
+       "Două copii."
+      ],
+      [
+       56,
+       "    fout << A * K - (2 * A - B) * (K - 1);",
+       "Formula: corectă de cele mai multe ori, dar nu mereu (vezi ghidul)."
+      ],
+      [
+       57,
+       "    return 0;",
+       ""
+      ],
+      [
+       58,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 58,
+   "trecute": 24,
+   "oprita": "răspuns greșit pe 2 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "unuzero_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cod": "#include <fstream>\n#include <algorithm>\n#include <vector>\nusing namespace std;\n\nifstream fin(\"unuzero.in\");\nofstream fout(\"unuzero.out\");\n\nconst int MAXP = 100005;\nlong long M, N, K;\nint Q;\nlong long P[MAXP];\nint grup[MAXP];\nint coada[MAXP];\n\nint gaseste(long long p) {\n    int i = lower_bound(P, P + Q, p) - P;\n    if (i < Q && P[i] == p) return i;\n    return -1;\n}\n\nint numara() {\n    for (int i = 0; i < Q; i++) grup[i] = -1;\n    int A = 0;\n    for (int s = 0; s < Q; s++) {\n        if (grup[s] != -1) continue;\n        int prim = 0, ultim = 0;\n        coada[ultim++] = s;\n        grup[s] = A;\n        while (prim < ultim) {\n            int x = coada[prim++];\n            long long p = P[x], col = (p - 1) % N + 1;\n            long long vec[4];\n            int nv = 0;\n            if (col > 1) vec[nv++] = p - 1;\n            if (col < N) vec[nv++] = p + 1;\n            if (p > N) vec[nv++] = p - N;\n            if (p + N <= M * N) vec[nv++] = p + N;\n            for (int d = 0; d < nv; d++) {\n                int y = gaseste(vec[d]);\n                if (y != -1 && grup[y] == -1) { grup[y] = A; coada[ultim++] = y; }\n            }\n        }\n        A++;\n    }\n    return A;\n}\n\nvector<int> tata;\nint sef(int x) {\n    while (tata[x] != x) {\n        tata[x] = tata[tata[x]];\n        x = tata[x];\n    }\n    return x;\n}\nbool uneste(int x, int y) {\n    x = sef(x); y = sef(y);\n    if (x == y) return false;\n    tata[x] = y;\n    return true;\n}\n\nint main() {\n    fin >> M >> N >> K >> Q;\n    for (int i = 0; i < Q; i++) fin >> P[i];\n    int A = numara();\n    vector<pair<int, int>> muchii;\n    for (int i = 0; i < Q; i++) {\n        if (P[i] <= (M - 1) * N) continue;\n        long long col = (P[i] - 1) % N + 1;\n        int j = gaseste(col);\n        if (j != -1) muchii.push_back({grup[i], grup[j]});\n    }\n    vector<int> cls(A), nou(A), id(2 * A);\n    for (int x = 0; x < A; x++) cls[x] = x;\n    long long total = A;\n    for (long long k = 1; k < K; k++) {\n        tata.assign(2 * A, 0);\n        for (int x = 0; x < 2 * A; x++) tata[x] = x;\n        long long unite = 0;\n        for (auto &m : muchii)\n            if (uneste(cls[m.first], A + m.second)) unite++;\n        total += A - unite;\n        for (int x = 0; x < 2 * A; x++) id[x] = -1;\n        int cate = 0;\n        for (int x = 0; x < A; x++) {\n            int r = sef(A + x);\n            if (id[r] == -1) id[r] = cate++;\n            nou[x] = id[r];\n        }\n        if (nou == cls) {\n            total += (K - 1 - k) * (A - unite);\n            break;\n        }\n        cls = nou;\n    }\n    fout << total;\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă. Numărăm grupurile unei copii, ca în sursa de 88 de puncte, apoi adăugăm copiile una câte una. Nu ținem minte celulele, doar cum sunt legate grupurile ultimei copii între ele.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <algorithm>",
+       ""
+      ],
+      [
+       3,
+       "#include <vector>",
+       ""
+      ],
+      [
+       4,
+       "using namespace std;",
+       ""
+      ],
+      [
+       5,
+       "",
+       ""
+      ],
+      [
+       6,
+       "ifstream fin(\"unuzero.in\");",
+       ""
+      ],
+      [
+       7,
+       "ofstream fout(\"unuzero.out\");",
+       ""
+      ],
+      [
+       8,
+       "",
+       ""
+      ],
+      [
+       9,
+       "const int MAXP = 100005;",
+       ""
+      ],
+      [
+       10,
+       "long long M, N, K;",
+       ""
+      ],
+      [
+       11,
+       "int Q;",
+       ""
+      ],
+      [
+       12,
+       "long long P[MAXP];",
+       ""
+      ],
+      [
+       13,
+       "int grup[MAXP];",
+       ""
+      ],
+      [
+       14,
+       "int coada[MAXP];",
+       ""
+      ],
+      [
+       15,
+       "",
+       ""
+      ],
+      [
+       16,
+       "int gaseste(long long p) {",
+       "Căutarea binară din sursa de 88 de puncte."
+      ],
+      [
+       17,
+       "    int i = lower_bound(P, P + Q, p) - P;",
+       ""
+      ],
+      [
+       18,
+       "    if (i < Q && P[i] == p) return i;",
+       ""
+      ],
+      [
+       19,
+       "    return -1;",
+       ""
+      ],
+      [
+       20,
+       "}",
+       ""
+      ],
+      [
+       21,
+       "",
+       ""
+      ],
+      [
+       22,
+       "int numara() {",
+       "Fill pe poziții, identic cu sursa de 88 de puncte."
+      ],
+      [
+       23,
+       "    for (int i = 0; i < Q; i++) grup[i] = -1;",
+       ""
+      ],
+      [
+       24,
+       "    int A = 0;",
+       ""
+      ],
+      [
+       25,
+       "    for (int s = 0; s < Q; s++) {",
+       ""
+      ],
+      [
+       26,
+       "        if (grup[s] != -1) continue;",
+       ""
+      ],
+      [
+       27,
+       "        int prim = 0, ultim = 0;",
+       ""
+      ],
+      [
+       28,
+       "        coada[ultim++] = s;",
+       ""
+      ],
+      [
+       29,
+       "        grup[s] = A;",
+       ""
+      ],
+      [
+       30,
+       "        while (prim < ultim) {",
+       ""
+      ],
+      [
+       31,
+       "            int x = coada[prim++];",
+       ""
+      ],
+      [
+       32,
+       "            long long p = P[x], col = (p - 1) % N + 1;",
+       ""
+      ],
+      [
+       33,
+       "            long long vec[4];",
+       ""
+      ],
+      [
+       34,
+       "            int nv = 0;",
+       ""
+      ],
+      [
+       35,
+       "            if (col > 1) vec[nv++] = p - 1;",
+       ""
+      ],
+      [
+       36,
+       "            if (col < N) vec[nv++] = p + 1;",
+       ""
+      ],
+      [
+       37,
+       "            if (p > N) vec[nv++] = p - N;",
+       ""
+      ],
+      [
+       38,
+       "            if (p + N <= M * N) vec[nv++] = p + N;",
+       ""
+      ],
+      [
+       39,
+       "            for (int d = 0; d < nv; d++) {",
+       ""
+      ],
+      [
+       40,
+       "                int y = gaseste(vec[d]);",
+       ""
+      ],
+      [
+       41,
+       "                if (y != -1 && grup[y] == -1) { grup[y] = A; coada[ultim++] = y; }",
+       ""
+      ],
+      [
+       42,
+       "            }",
+       ""
+      ],
+      [
+       43,
+       "        }",
+       ""
+      ],
+      [
+       44,
+       "        A++;",
+       ""
+      ],
+      [
+       45,
+       "    }",
+       ""
+      ],
+      [
+       46,
+       "    return A;",
+       ""
+      ],
+      [
+       47,
+       "}",
+       ""
+      ],
+      [
+       48,
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "Păduri de mulțimi disjuncte (union-find): `tata[x]` = un nod din aceeași mulțime, mai aproape de „șef”.",
+     "randuri": [
+      [
+       49,
+       "vector<int> tata;",
+       ""
+      ],
+      [
+       50,
+       "int sef(int x) {",
+       ""
+      ],
+      [
+       51,
+       "    while (tata[x] != x) {",
+       ""
+      ],
+      [
+       52,
+       "        tata[x] = tata[tata[x]];",
+       "Scurtăm drumul pe parcurs (fiecare nod sare la bunicul lui)."
+      ],
+      [
+       53,
+       "        x = tata[x];",
+       ""
+      ],
+      [
+       54,
+       "    }",
+       ""
+      ],
+      [
+       55,
+       "    return x;",
+       ""
+      ],
+      [
+       56,
+       "}",
+       ""
+      ],
+      [
+       57,
+       "bool uneste(int x, int y) {",
+       "Întoarce `true` dacă $x$ și $y$ erau în mulțimi diferite."
+      ],
+      [
+       58,
+       "    x = sef(x); y = sef(y);",
+       ""
+      ],
+      [
+       59,
+       "    if (x == y) return false;",
+       ""
+      ],
+      [
+       60,
+       "    tata[x] = y;",
+       ""
+      ],
+      [
+       61,
+       "    return true;",
+       ""
+      ],
+      [
+       62,
+       "}",
+       ""
+      ],
+      [
+       63,
+       "",
+       ""
+      ],
+      [
+       64,
+       "int main() {",
+       ""
+      ],
+      [
+       65,
+       "    fin >> M >> N >> K >> Q;",
+       ""
+      ],
+      [
+       66,
+       "    for (int i = 0; i < Q; i++) fin >> P[i];",
+       ""
+      ],
+      [
+       67,
+       "    int A = numara();",
+       "Grupurile unei copii, numerotate $0, dots, A - 1$."
+      ]
+     ]
+    },
+    {
+     "text": "Lipitura dintre două copii: un $1$ de pe ultima linie a unei copii atinge $1$-ul din aceeași coloană de pe prima linie a copiei de dedesubt. Pentru fiecare astfel de pereche ținem o muchie (grupul de jos, grupul de sus).",
+     "randuri": [
+      [
+       68,
+       "    vector<pair<int, int>> muchii;",
+       ""
+      ],
+      [
+       69,
+       "    for (int i = 0; i < Q; i++) {",
+       ""
+      ],
+      [
+       70,
+       "        if (P[i] <= (M - 1) * N) continue;",
+       "Nu e pe ultima linie."
+      ],
+      [
+       71,
+       "        long long col = (P[i] - 1) % N + 1;",
+       ""
+      ],
+      [
+       72,
+       "        int j = gaseste(col);",
+       "Pe prima linie, poziția din coloana $\"col\"$ este chiar $\"col\"$."
+      ],
+      [
+       73,
+       "        if (j != -1) muchii.push_back({grup[i], grup[j]});",
+       "Grupul lui $P_i$ (copia de sus) atinge grupul lui $P_j$ (copia de jos)."
+      ],
+      [
+       74,
+       "    }",
+       ""
+      ]
+     ]
+    },
+    {
+     "text": "`cls[x]` = „clasa” grupului $x$ din ultima copie: două grupuri au aceeași clasă dacă sunt legate prin copiile de deasupra. La o singură copie, fiecare grup e singur.",
+     "randuri": [
+      [
+       75,
+       "    vector<int> cls(A), nou(A), id(2 * A);",
+       ""
+      ],
+      [
+       76,
+       "    for (int x = 0; x < A; x++) cls[x] = x;",
+       ""
+      ],
+      [
+       77,
+       "    long long total = A;",
+       "Grupurile cu o copie."
+      ],
+      [
+       78,
+       "    for (long long k = 1; k < K; k++) {",
+       "Adăugăm copia $k + 1$."
+      ],
+      [
+       79,
+       "        tata.assign(2 * A, 0);",
+       ""
+      ],
+      [
+       80,
+       "        for (int x = 0; x < 2 * A; x++) tata[x] = x;",
+       "Nodurile $0..A - 1$ = clasele copiei vechi, $A..2A - 1$ = grupurile copiei noi."
+      ],
+      [
+       81,
+       "        long long unite = 0;",
+       "Câte grupuri dispar prin lipire."
+      ],
+      [
+       82,
+       "        for (auto &m : muchii)",
+       ""
+      ],
+      [
+       83,
+       "            if (uneste(cls[m.first], A + m.second)) unite++;",
+       "Fiecare unire reușită scade cu 1 numărul de grupuri."
+      ],
+      [
+       84,
+       "        total += A - unite;",
+       "Copia nouă aduce $A$ grupuri, minus cele lipite."
+      ],
+      [
+       85,
+       "        for (int x = 0; x < 2 * A; x++) id[x] = -1;",
+       ""
+      ],
+      [
+       86,
+       "        int cate = 0;",
+       ""
+      ],
+      [
+       87,
+       "        for (int x = 0; x < A; x++) {",
+       "Clasele copiei noi, numerotate în ordinea primei apariții."
+      ],
+      [
+       88,
+       "            int r = sef(A + x);",
+       ""
+      ],
+      [
+       89,
+       "            if (id[r] == -1) id[r] = cate++;",
+       ""
+      ],
+      [
+       90,
+       "            nou[x] = id[r];",
+       ""
+      ],
+      [
+       91,
+       "        }",
+       ""
+      ],
+      [
+       92,
+       "        if (nou == cls) {",
+       "Legăturile ultimei copii nu s-au schimbat…"
+      ],
+      [
+       93,
+       "            total += (K - 1 - k) * (A - unite);",
+       "…deci fiecare copie rămasă aduce exact la fel de multe grupuri."
+      ],
+      [
+       94,
+       "            break;",
+       ""
+      ],
+      [
+       95,
+       "        }",
+       ""
+      ],
+      [
+       96,
+       "        cls = nou;",
+       ""
+      ],
+      [
+       97,
+       "    }",
+       ""
+      ],
+      [
+       98,
+       "    fout << total;",
+       ""
+      ],
+      [
+       99,
+       "    return 0;",
+       ""
+      ],
+      [
+       100,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 100,
+   "trecute": 26,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s65",
+  "s72",
+  "s83",
+  "s88",
+  "sform",
+  "s100"
+ ],
+ "teste": 26,
+ "teste_app": 20,
+ "enunt": "Se consideră un șir format din #mi(\"M \\\\cdot N\") termeni a căror valoare poate fi #mi(\"0\") sau #mi(\"1\"), cele #mi(\"Q\") poziții în care se găsesc termenii egali cu #mi(\"1\") fiind #mi(\"P_1, P_2, \\\\ldots, P_Q\"). Termenii șirului sunt memorați, într\\-o matrice inițială cu #mi(\"M\") linii și #mi(\"N\") coloane, astfel încât șirul se obține dacă se parcurge matricea linie cu linie, în ordine, de sus în jos, și fiecare linie de la stânga la dreapta. Pentru un număr #mi(\"K\") dat, se obține o matrice nouă, cu #mi(\"M \\\\cdot K\") linii și #mi(\"N\") coloane, prin scrierea matricei inițiale de #mi(\"K\") ori, de sus în jos, astfel încât fiecare copie este plasată sub cea de la pasul anterior.\n\nUn grup\\-1 în matrice este format din una sau mai multe valori #mi(\"1\") și se consideră că două valori egale cu #mi(\"1\") fac parte din același grup\\-1 dacă se poate ajunge de la una la cealaltă parcurgând matricea pe un traseu format doar din elemente egale cu #mi(\"1\"), astfel încât oricare două elemente parcurse consecutiv să fie pe aceeași linie și coloane vecine sau pe aceeași coloană și linii vecine.\n\nDe exemplu, dacă #mi(\"M = 2\"), #mi(\"N = 4\"), #mi(\"Q = 4\"), #mi(\"P_1 = 1\"), #mi(\"P_2 = 3\"), #mi(\"P_3 = 7\"), #mi(\"P_4 = 8\"), șirul va avea 8 termeni, #mi(\"1\"), #mi(\"0\"), #mi(\"1\"), #mi(\"0\"), #mi(\"0\"), #mi(\"0\"), #mi(\"1\"), #mi(\"1\"), iar pentru #mi(\"K\") având valorile #mi(\"1\"), #mi(\"2\"), respectiv #mi(\"3\"), matricele formate sunt:\n\n#mi(\"\")\n\\\\begin{pmatrix}\n{\\\\color{red}1} & 0 & {\\\\color{blue}1} & 0 \\\\\\\\\n0 & 0 & {\\\\color{blue}1} & {\\\\color{blue}1}\n\\\\end{pmatrix}\n\\\\quad\n\\\\begin{pmatrix}\n{\\\\color{red}1} & 0 & {\\\\color{blue}1} & 0 \\\\\\\\\n0 & 0 & {\\\\color{blue}1} & {\\\\color{blue}1} \\\\\\\\\n{\\\\color{green}1} & 0 & {\\\\color{blue}1} & 0 \\\\\\\\\n0 & 0 & {\\\\color{blue}1} & {\\\\color{blue}1}\n\\\\end{pmatrix}\n\\\\quad\n\\\\begin{pmatrix}\n{\\\\color{red}1} & 0 & {\\\\color{blue}1} & 0 \\\\\\\\\n0 & 0 & {\\\\color{blue}1} & {\\\\color{blue}1} \\\\\\\\\n{\\\\color{green}1} & 0 & {\\\\color{blue}1} & 0 \\\\\\\\\n0 & 0 & {\\\\color{blue}1} & {\\\\color{blue}1} \\\\\\\\\n{\\\\color{orange}1} & 0 & {\\\\color{blue}1} & 0 \\\\\\\\\n0 & 0 & {\\\\color{blue}1} & {\\\\color{blue}1}\n\\\\end{pmatrix}\n#mi(\"\")\n\nCele trei matrice au #mi(\"2\"), #mi(\"3\"), respectiv #mi(\"4\") grupuri\\-1. Cele #mi(\"3\") grupuri\\-1 din a doua matrice sunt formate cu elementele: #mi(\"\\\\{(1, 1)\\\\}\"), #mi(\"\\\\{(3, 1)\\\\}\"), respectiv #mi(\"\\\\{(1, 3), (2, 3), (2, 4), (3, 3), (4, 3), (4, 4)\\\\}\"), elementele din același grup\\-1 având aceeași culoare.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nSe cere numărul grupurilor\\-1 din matricea cu #mi(\"M \\\\cdot K\") linii și #mi(\"N\") coloane formată.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"unuzero.in\") conține, în această ordine, pe prima linie numerele #mi(\"M\"), #mi(\"N\"), #mi(\"K\"), #mi(\"Q\"), iar pe a doua linie cele #mi(\"Q\") numere #mi(\"P_1, P_2, \\\\ldots, P_Q\"), separate prin câte un spațiu.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nÎn fișierul de ieșire #raw(\"unuzero.out\") se afișează numărul grupurilor\\-1 cerut.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\le M, N, K \\\\le 1 \\\\ 000 \\\\ 000 \\\\ 000\");\n- #mi(\"1 \\\\le Q \\\\le \\\\min(M \\\\cdot N, 100 \\\\ 000)\");\n- #mi(\"1 \\\\le P_1 < P_2 < \\\\cdots < P_Q \\\\le M \\\\cdot N\").\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [65], [#mi(\"M = 1\"), #mi(\"1 \\\\le N \\\\le 100\"), #mi(\"K = 1\"), #mi(\"Q = 2\")], [2], [3], [#mi(\"M = 1\"), #mi(\"1 \\\\le N \\\\le 100 \\\\ 000\"), #mi(\"K = 1\")], [3], [2], [#mi(\"M = 1\"), #mi(\"1 \\\\le N \\\\le 100 \\\\ 000\")], [4], [7], [#mi(\"1 \\\\le M, N \\\\le 1 \\\\ 000\"), #mi(\"K = 1\")], [5], [2], [#mi(\"M = 1\")], [6], [4], [#mi(\"1 \\\\le M \\\\cdot K \\\\le 1 \\\\ 000\"), #mi(\"1 \\\\le N \\\\le 1 \\\\ 000\")], [7], [5], [#mi(\"K = 1\")], [8], [6], [#mi(\"1 \\\\le M, N \\\\le 1 \\\\ 000\")], [9], [6], [fără alte restricții])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"unuzero.in\", \"1 5 1 2\\n3 5\")\n\n#fisier(\"unuzero.out\", \"2\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPentru primul exemplu termenii egali cu #mi(\"1\") sunt pe pozițiile #mi(\"3\") și #mi(\"5\"), deci șirul este #mi(\"0, 0, 1, 0, 1\"), iar matricea formată are o linie și #mi(\"5\") coloane, conține două grupuri\\-1 și este:\n\n#mi(\"\")\n\\\\begin{pmatrix}\n0 & 0 & {\\\\color{blue}1} & 0 & {\\\\color{red}1}\n\\\\end{pmatrix}\n#mi(\"\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n#fisier(\"unuzero.in\", \"3 4 1 5\\n2 5 7 8 11\")\n\n#fisier(\"unuzero.out\", \"3\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPentru al doilea exemplu termenii egali cu #mi(\"1\") sunt pe pozițiile #mi(\"2\"), #mi(\"5\"), #mi(\"7\"), #mi(\"8\") și #mi(\"11\"), deci șirul este #mi(\"0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0\"), iar matricea formată are #mi(\"3\") linii și #mi(\"4\") coloane, conține trei grupuri\\-1 și este:\n\n#mi(\"\")\n\\\\begin{pmatrix}\n0 & {\\\\color{red}1} & 0 & 0 \\\\\\\\\n{\\\\color{green}1} & 0 & {\\\\color{blue}1} & {\\\\color{blue}1} \\\\\\\\\n0 & 0 & {\\\\color{blue}1} & 0\n\\\\end{pmatrix}\n#mi(\"\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 3])\n\n\n#fisier(\"unuzero.in\", \"2 5 3 4\\n1 4 7 9\")\n\n#fisier(\"unuzero.out\", \"7\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPentru al treilea exemplu termenii egali cu #mi(\"1\") sunt pe pozițiile #mi(\"1\"), #mi(\"4\"), #mi(\"7\") și #mi(\"9\"), deci șirul este #mi(\"1, 0, 0, 1, 0, 0, 1, 0, 1, 0\"), iar matricea formată are #mi(\"6\") linii și #mi(\"5\") coloane (cele #mi(\"2\") linii au fost multiplicate de #mi(\"3\") ori), conține #mi(\"7\") grupuri\\-1 și este:\n\n#mi(\"\")\n\\\\begin{pmatrix}\n{\\\\color{red}1} & 0 & 0 & {\\\\color{blue}1} & 0 \\\\\\\\\n0 & {\\\\color{green}1} & 0 & {\\\\color{blue}1} & 0 \\\\\\\\\n{\\\\color{orange}1} & 0 & 0 & {\\\\color{blue}1} & 0 \\\\\\\\\n0 & {\\\\color{cyan}1} & 0 & {\\\\color{blue}1} & 0 \\\\\\\\\n{\\\\color{yellow}1} & 0 & 0 & {\\\\color{blue}1} & 0 \\\\\\\\\n0 & {\\\\color{magenta}1} & 0 & {\\\\color{blue}1} & 0\n\\\\end{pmatrix}\n#mi(\"\")\n",
+ "per_subtask": {
+  "1": 9,
+  "2": 2,
+  "3": 1,
+  "4": 3,
+  "5": 1,
+  "6": 2,
+  "7": 2,
+  "8": 3,
+  "9": 3
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "3006", "an": 2026, "clasa": "X", "nr": 3, "titlu": "Mister", "fisier": "mister",
+  "timp": "0,3 s", "memorie": "64 MB", "autor": "Tamio-Vesa Nakajima", "dificultate": "grea", "tl": 0.6,
+  "checker": "mister",
+  "indiciu": "Algoritmul e maximul pe fereastră glisantă cu o coadă (deque): B_i e câte elemente are coada după pasul i. Simulează coada pe poziții, scoțând din spate până rămân B_i − 1, și dă valorile la sfârșit: celor scoase din spate valori mici, în ordinea scoaterii, celor care ies prin față (fereastra a trecut) și celor rămase valori mari.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 15, "text": "$N = 4$"},
+    {"nr": 2, "puncte": 50, "text": "$B_i = 1$ pentru orice $i$"},
+    {"nr": 3, "puncte": 10, "text": "$K = 2$"},
+    {"nr": 4, "puncte": 12, "text": "$K = N$"},
+    {"nr": 5, "puncte": 4, "text": "$N \\le 2\\,000$"},
+    {"nr": 6, "puncte": 4, "text": "$K \\le 100$"},
+    {"nr": 7, "puncte": 5, "text": "fără alte restricții"}
+  ],
+  "surse": [
+    {"nume": "s15", "fisier": "mister_15.cpp", "puncte": 15, "subtaskuri": [1]},
+    {"nume": "s65", "fisier": "mister_65.cpp", "puncte": 65, "subtaskuri": [1, 2]},
+    {"nume": "s77", "fisier": "mister_77.cpp", "puncte": 77, "subtaskuri": [1, 2, 4]},
+    {"nume": "s100", "fisier": "mister_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4, 5, 6, 7]}
+  ],
+  "oficiala": "s100"
+}

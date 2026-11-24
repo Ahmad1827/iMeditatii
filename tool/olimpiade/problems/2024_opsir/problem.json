@@ -1,0 +1,18 @@
+{
+  "id": "3023", "an": 2024, "clasa": "X", "nr": 2, "titlu": "Opșir", "fisier": "opsir",
+  "timp": "0,5 s", "memorie": "128 MB", "autor": "Ștefan-Alexandru Popescu", "dificultate": "medie", "tl": 1.0,
+  "indiciu": "Ștergerile se pot face toate la început, iar sortările pe bucăți disjuncte. Împarte S în secvențe crescătoare maximale; fiecare trebuie să provină dintr-o bucată consecutivă a lui T care conține cel puțin literele ei. Ia, pentru fiecare secvență a lui S în ordine, cel mai scurt prefix rămas din T care are destule litere de fiecare fel.",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 20, "text": "$c = 1$"},
+    {"nr": 2, "puncte": 15, "text": "$c = 2$, șirurile $S$ au literele sortate"},
+    {"nr": 3, "puncte": 25, "text": "$c = 2$, $T$ se transformă în $S$ doar prin ștergeri"},
+    {"nr": 4, "puncte": 40, "text": "$c = 2$"}
+  ],
+  "surse": [
+    {"nume": "s20", "fisier": "opsir_20.cpp", "puncte": 20, "subtaskuri": [1]},
+    {"nume": "s35", "fisier": "opsir_35.cpp", "puncte": 35, "subtaskuri": [1, 2]},
+    {"nume": "s60", "fisier": "opsir_60.cpp", "puncte": 60, "subtaskuri": [1, 2, 3]},
+    {"nume": "s100", "fisier": "opsir_100.cpp", "puncte": 100, "subtaskuri": [1, 2, 3, 4]}
+  ],
+  "oficiala": "s100"
+}

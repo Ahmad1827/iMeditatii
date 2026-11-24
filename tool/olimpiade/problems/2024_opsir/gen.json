@@ -1,0 +1,927 @@
+{
+ "titlu": "Opșir",
+ "titlu_doc": "Opșir · OJI 2024 · rezolvare pe puncte",
+ "antet": "Opșir · OJI 2024 · clasa a X-a",
+ "concurs": "Olimpiada de Informatică · etapa județeană 2024",
+ "subtitlu": "Clasa a X-a · problema 2 · rezolvată pe puncte, linie cu linie",
+ "fisier": "opsir",
+ "timp": "0,5 s",
+ "memorie": "128 MB",
+ "autor": "Ștefan-Alexandru Popescu",
+ "subtaskuri": [
+  {
+   "nr": 1,
+   "puncte": 20,
+   "text": "#mi(\"c = 1\")"
+  },
+  {
+   "nr": 2,
+   "puncte": 15,
+   "text": "#mi(\"c = 2\"), șirurile #mi(\"S\") au literele sortate"
+  },
+  {
+   "nr": 3,
+   "puncte": 25,
+   "text": "#mi(\"c = 2\"), #mi(\"T\") se transformă în #mi(\"S\") doar prin ștergeri"
+  },
+  {
+   "nr": 4,
+   "puncte": 40,
+   "text": "#mi(\"c = 2\")"
+  }
+ ],
+ "surse": {
+  "s20": {
+   "nume": "s20",
+   "fisier": "opsir_20.cpp",
+   "puncte": 20,
+   "subtaskuri": [
+    1
+   ],
+   "cod": "#include <fstream>\n#include <string>\nusing namespace std;\n\nifstream fin(\"opsir.in\");\nofstream fout(\"opsir.out\");\n\nint main() {\n    int c, k;\n    fin >> c >> k;\n    for (int t = 0; t < k; t++) {\n        int n, m;\n        string S, T;\n        fin >> n >> m >> S >> T;\n        if (c == 1) {\n            int fs[26] = {0}, ft[26] = {0};\n            for (char ch : S) fs[ch - 'a']++;\n            for (char ch : T) ft[ch - 'a']++;\n            int nr = 0;\n            for (int l = 0; l < 26; l++) if (fs[l] + ft[l] > 0) nr++;\n            fout << nr << '\\n';\n            for (int l = 0; l < 26; l++)\n                if (fs[l] + ft[l] > 0)\n                    fout << char('a' + l) << ' ' << (fs[l] > ft[l] ? 'S' : 'T') << '\\n';\n            continue;\n        }\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1: doi vectori de frecvență.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"opsir.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"opsir.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    int c, k;",
+       ""
+      ],
+      [
+       10,
+       "    fin >> c >> k;",
+       ""
+      ],
+      [
+       11,
+       "    for (int t = 0; t < k; t++) {",
+       ""
+      ],
+      [
+       12,
+       "        int n, m;",
+       ""
+      ],
+      [
+       13,
+       "        string S, T;",
+       ""
+      ],
+      [
+       14,
+       "        fin >> n >> m >> S >> T;",
+       ""
+      ],
+      [
+       15,
+       "        if (c == 1) {",
+       "Cerința 1: frecvențele literelor în fiecare șir."
+      ],
+      [
+       16,
+       "            int fs[26] = {0}, ft[26] = {0};",
+       ""
+      ],
+      [
+       17,
+       "            for (char ch : S) fs[ch - 'a']++;",
+       ""
+      ],
+      [
+       18,
+       "            for (char ch : T) ft[ch - 'a']++;",
+       ""
+      ],
+      [
+       19,
+       "            int nr = 0;",
+       ""
+      ],
+      [
+       20,
+       "            for (int l = 0; l < 26; l++) if (fs[l] + ft[l] > 0) nr++;",
+       "Apare în cel puțin unul."
+      ],
+      [
+       21,
+       "            fout << nr << '\\n';",
+       ""
+      ],
+      [
+       22,
+       "            for (int l = 0; l < 26; l++)",
+       ""
+      ],
+      [
+       23,
+       "                if (fs[l] + ft[l] > 0)",
+       ""
+      ],
+      [
+       24,
+       "                    fout << char('a' + l) << ' ' << (fs[l] > ft[l] ? 'S' : 'T') << '\\n';",
+       "La egalitate, T."
+      ],
+      [
+       25,
+       "            continue;",
+       ""
+      ],
+      [
+       26,
+       "        }",
+       ""
+      ],
+      [
+       27,
+       "    }",
+       ""
+      ],
+      [
+       28,
+       "    return 0;",
+       ""
+      ],
+      [
+       29,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 29,
+   "trecute": 5,
+   "oprita": "răspuns greșit pe 17 teste"
+  },
+  "s35": {
+   "nume": "s35",
+   "fisier": "opsir_35.cpp",
+   "puncte": 35,
+   "subtaskuri": [
+    1,
+    2
+   ],
+   "cod": "#include <fstream>\n#include <string>\nusing namespace std;\n\nifstream fin(\"opsir.in\");\nofstream fout(\"opsir.out\");\n\nint main() {\n    int c, k;\n    fin >> c >> k;\n    for (int t = 0; t < k; t++) {\n        int n, m;\n        string S, T;\n        fin >> n >> m >> S >> T;\n        if (c == 1) {\n            int fs[26] = {0}, ft[26] = {0};\n            for (char ch : S) fs[ch - 'a']++;\n            for (char ch : T) ft[ch - 'a']++;\n            int nr = 0;\n            for (int l = 0; l < 26; l++) if (fs[l] + ft[l] > 0) nr++;\n            fout << nr << '\\n';\n            for (int l = 0; l < 26; l++)\n                if (fs[l] + ft[l] > 0)\n                    fout << char('a' + l) << ' ' << (fs[l] > ft[l] ? 'S' : 'T') << '\\n';\n            continue;\n        }\n        bool sortat = true;\n        for (int i = 1; i < n; i++) if (S[i] < S[i - 1]) sortat = false;\n        if (sortat) {\n            int fs[26] = {0}, ft[26] = {0};\n            for (char ch : S) fs[ch - 'a']++;\n            for (char ch : T) ft[ch - 'a']++;\n            bool ok = true;\n            for (int l = 0; l < 26; l++) if (ft[l] < fs[l]) ok = false;\n            fout << (ok ? \"DA\" : \"NU\") << '\\n';\n            continue;\n        }\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Cerința 1, plus cerința 2 când $S$ e sortat.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"opsir.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"opsir.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    int c, k;",
+       ""
+      ],
+      [
+       10,
+       "    fin >> c >> k;",
+       ""
+      ],
+      [
+       11,
+       "    for (int t = 0; t < k; t++) {",
+       ""
+      ],
+      [
+       12,
+       "        int n, m;",
+       ""
+      ],
+      [
+       13,
+       "        string S, T;",
+       ""
+      ],
+      [
+       14,
+       "        fin >> n >> m >> S >> T;",
+       ""
+      ],
+      [
+       15,
+       "        if (c == 1) {",
+       "Cerința 1: frecvențele literelor în fiecare șir."
+      ],
+      [
+       16,
+       "            int fs[26] = {0}, ft[26] = {0};",
+       ""
+      ],
+      [
+       17,
+       "            for (char ch : S) fs[ch - 'a']++;",
+       ""
+      ],
+      [
+       18,
+       "            for (char ch : T) ft[ch - 'a']++;",
+       ""
+      ],
+      [
+       19,
+       "            int nr = 0;",
+       ""
+      ],
+      [
+       20,
+       "            for (int l = 0; l < 26; l++) if (fs[l] + ft[l] > 0) nr++;",
+       "Apare în cel puțin unul."
+      ],
+      [
+       21,
+       "            fout << nr << '\\n';",
+       ""
+      ],
+      [
+       22,
+       "            for (int l = 0; l < 26; l++)",
+       ""
+      ],
+      [
+       23,
+       "                if (fs[l] + ft[l] > 0)",
+       ""
+      ],
+      [
+       24,
+       "                    fout << char('a' + l) << ' ' << (fs[l] > ft[l] ? 'S' : 'T') << '\\n';",
+       "La egalitate, T."
+      ],
+      [
+       25,
+       "            continue;",
+       ""
+      ],
+      [
+       26,
+       "        }",
+       ""
+      ],
+      [
+       27,
+       "        bool sortat = true;",
+       ""
+      ],
+      [
+       28,
+       "        for (int i = 1; i < n; i++) if (S[i] < S[i - 1]) sortat = false;",
+       ""
+      ],
+      [
+       29,
+       "        if (sortat) {",
+       "Subtaskul 2: sortăm tot $T$ și ștergem literele în plus. Merge exact când $T$ are din fiecare literă cel puțin cât $S$."
+      ],
+      [
+       30,
+       "            int fs[26] = {0}, ft[26] = {0};",
+       ""
+      ],
+      [
+       31,
+       "            for (char ch : S) fs[ch - 'a']++;",
+       ""
+      ],
+      [
+       32,
+       "            for (char ch : T) ft[ch - 'a']++;",
+       ""
+      ],
+      [
+       33,
+       "            bool ok = true;",
+       ""
+      ],
+      [
+       34,
+       "            for (int l = 0; l < 26; l++) if (ft[l] < fs[l]) ok = false;",
+       ""
+      ],
+      [
+       35,
+       "            fout << (ok ? \"DA\" : \"NU\") << '\\n';",
+       ""
+      ],
+      [
+       36,
+       "            continue;",
+       ""
+      ],
+      [
+       37,
+       "        }",
+       ""
+      ],
+      [
+       38,
+       "    }",
+       ""
+      ],
+      [
+       39,
+       "    return 0;",
+       ""
+      ],
+      [
+       40,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 40,
+   "trecute": 9,
+   "oprita": "răspuns greșit pe 13 teste"
+  },
+  "s60": {
+   "nume": "s60",
+   "fisier": "opsir_60.cpp",
+   "puncte": 60,
+   "subtaskuri": [
+    1,
+    2,
+    3
+   ],
+   "cod": "#include <fstream>\n#include <string>\nusing namespace std;\n\nifstream fin(\"opsir.in\");\nofstream fout(\"opsir.out\");\n\nint main() {\n    int c, k;\n    fin >> c >> k;\n    for (int t = 0; t < k; t++) {\n        int n, m;\n        string S, T;\n        fin >> n >> m >> S >> T;\n        if (c == 1) {\n            int fs[26] = {0}, ft[26] = {0};\n            for (char ch : S) fs[ch - 'a']++;\n            for (char ch : T) ft[ch - 'a']++;\n            int nr = 0;\n            for (int l = 0; l < 26; l++) if (fs[l] + ft[l] > 0) nr++;\n            fout << nr << '\\n';\n            for (int l = 0; l < 26; l++)\n                if (fs[l] + ft[l] > 0)\n                    fout << char('a' + l) << ' ' << (fs[l] > ft[l] ? 'S' : 'T') << '\\n';\n            continue;\n        }\n        bool sortat = true;\n        for (int i = 1; i < n; i++) if (S[i] < S[i - 1]) sortat = false;\n        if (sortat) {\n            int fs[26] = {0}, ft[26] = {0};\n            for (char ch : S) fs[ch - 'a']++;\n            for (char ch : T) ft[ch - 'a']++;\n            bool ok = true;\n            for (int l = 0; l < 26; l++) if (ft[l] < fs[l]) ok = false;\n            fout << (ok ? \"DA\" : \"NU\") << '\\n';\n            continue;\n        }\n        {\n            int j = 0;\n            for (int i = 0; i < m && j < n; i++)\n                if (T[i] == S[j]) j++;\n            fout << (j == n ? \"DA\" : \"NU\") << '\\n';\n        }\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Plus cazul în care sunt de ajuns ștergerile: $S$ subșir al lui $T$. Dacă nu e nici sortat, nici subșir, această sursă răspunde NU, ceea ce e corect doar în subtaskul 3.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"opsir.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"opsir.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    int c, k;",
+       ""
+      ],
+      [
+       10,
+       "    fin >> c >> k;",
+       ""
+      ],
+      [
+       11,
+       "    for (int t = 0; t < k; t++) {",
+       ""
+      ],
+      [
+       12,
+       "        int n, m;",
+       ""
+      ],
+      [
+       13,
+       "        string S, T;",
+       ""
+      ],
+      [
+       14,
+       "        fin >> n >> m >> S >> T;",
+       ""
+      ],
+      [
+       15,
+       "        if (c == 1) {",
+       "Cerința 1: frecvențele literelor în fiecare șir."
+      ],
+      [
+       16,
+       "            int fs[26] = {0}, ft[26] = {0};",
+       ""
+      ],
+      [
+       17,
+       "            for (char ch : S) fs[ch - 'a']++;",
+       ""
+      ],
+      [
+       18,
+       "            for (char ch : T) ft[ch - 'a']++;",
+       ""
+      ],
+      [
+       19,
+       "            int nr = 0;",
+       ""
+      ],
+      [
+       20,
+       "            for (int l = 0; l < 26; l++) if (fs[l] + ft[l] > 0) nr++;",
+       "Apare în cel puțin unul."
+      ],
+      [
+       21,
+       "            fout << nr << '\\n';",
+       ""
+      ],
+      [
+       22,
+       "            for (int l = 0; l < 26; l++)",
+       ""
+      ],
+      [
+       23,
+       "                if (fs[l] + ft[l] > 0)",
+       ""
+      ],
+      [
+       24,
+       "                    fout << char('a' + l) << ' ' << (fs[l] > ft[l] ? 'S' : 'T') << '\\n';",
+       "La egalitate, T."
+      ],
+      [
+       25,
+       "            continue;",
+       ""
+      ],
+      [
+       26,
+       "        }",
+       ""
+      ],
+      [
+       27,
+       "        bool sortat = true;",
+       ""
+      ],
+      [
+       28,
+       "        for (int i = 1; i < n; i++) if (S[i] < S[i - 1]) sortat = false;",
+       ""
+      ],
+      [
+       29,
+       "        if (sortat) {",
+       "Subtaskul 2: sortăm tot $T$ și ștergem literele în plus. Merge exact când $T$ are din fiecare literă cel puțin cât $S$."
+      ],
+      [
+       30,
+       "            int fs[26] = {0}, ft[26] = {0};",
+       ""
+      ],
+      [
+       31,
+       "            for (char ch : S) fs[ch - 'a']++;",
+       ""
+      ],
+      [
+       32,
+       "            for (char ch : T) ft[ch - 'a']++;",
+       ""
+      ],
+      [
+       33,
+       "            bool ok = true;",
+       ""
+      ],
+      [
+       34,
+       "            for (int l = 0; l < 26; l++) if (ft[l] < fs[l]) ok = false;",
+       ""
+      ],
+      [
+       35,
+       "            fout << (ok ? \"DA\" : \"NU\") << '\\n';",
+       ""
+      ],
+      [
+       36,
+       "            continue;",
+       ""
+      ],
+      [
+       37,
+       "        }",
+       ""
+      ],
+      [
+       38,
+       "        {",
+       "Subtaskul 3: doar ștergeri, deci $S$ trebuie să fie subșir al lui $T$. Greedy: potrivim fiecare literă a lui $S$ cu prima apariție potrivită din $T$."
+      ],
+      [
+       39,
+       "            int j = 0;",
+       ""
+      ],
+      [
+       40,
+       "            for (int i = 0; i < m && j < n; i++)",
+       ""
+      ],
+      [
+       41,
+       "                if (T[i] == S[j]) j++;",
+       ""
+      ],
+      [
+       42,
+       "            fout << (j == n ? \"DA\" : \"NU\") << '\\n';",
+       ""
+      ],
+      [
+       43,
+       "        }",
+       ""
+      ],
+      [
+       44,
+       "    }",
+       ""
+      ],
+      [
+       45,
+       "    return 0;",
+       ""
+      ],
+      [
+       46,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 46,
+   "trecute": 16,
+   "oprita": "răspuns greșit pe 6 teste"
+  },
+  "s100": {
+   "nume": "s100",
+   "fisier": "opsir_100.cpp",
+   "puncte": 100,
+   "subtaskuri": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "cod": "#include <fstream>\n#include <string>\nusing namespace std;\n\nifstream fin(\"opsir.in\");\nofstream fout(\"opsir.out\");\n\nint main() {\n    int c, k;\n    fin >> c >> k;\n    for (int t = 0; t < k; t++) {\n        int n, m;\n        string S, T;\n        fin >> n >> m >> S >> T;\n        if (c == 1) {\n            int fs[26] = {0}, ft[26] = {0};\n            for (char ch : S) fs[ch - 'a']++;\n            for (char ch : T) ft[ch - 'a']++;\n            int nr = 0;\n            for (int l = 0; l < 26; l++) if (fs[l] + ft[l] > 0) nr++;\n            fout << nr << '\\n';\n            for (int l = 0; l < 26; l++)\n                if (fs[l] + ft[l] > 0) fout << char('a' + l) << ' ' << (fs[l] > ft[l] ? 'S' : 'T') << '\\n';\n            continue;\n        }\n        int j = 0;\n        bool ok = true;\n        int i = 0;\n        while (i < n && ok) {\n            int e = i;\n            while (e + 1 < n && S[e + 1] >= S[e]) e++;\n            int nevoie[26] = {0}, lipsa = 0;\n            for (int p = i; p <= e; p++) { nevoie[S[p] - 'a']++; lipsa++; }\n            while (lipsa > 0 && j < m) {\n                int l = T[j++] - 'a';\n                if (nevoie[l] > 0) { nevoie[l]--; lipsa--; }\n            }\n            if (lipsa > 0) ok = false;\n            i = e + 1;\n        }\n        fout << (ok ? \"DA\" : \"NU\") << '\\n';\n    }\n    return 0;\n}\n",
+   "blocuri": [
+    {
+     "text": "Soluția completă. Ștergerile se pot face toate la început, iar sortările sunt pe bucăți disjuncte ale lui $T$. Împărțim $S$ în secvențe crescătoare maximale. Fiecare trebuie să iasă dintr-o bucată consecutivă a lui $T$ (sortată, apoi cu literele în plus șterse). Luăm bucățile lacom: pentru fiecare secvență a lui $S$, cel mai scurt prefix rămas din $T$ care are destule litere de fiecare fel.",
+     "randuri": [
+      [
+       1,
+       "#include <fstream>",
+       ""
+      ],
+      [
+       2,
+       "#include <string>",
+       ""
+      ],
+      [
+       3,
+       "using namespace std;",
+       ""
+      ],
+      [
+       4,
+       "",
+       ""
+      ],
+      [
+       5,
+       "ifstream fin(\"opsir.in\");",
+       ""
+      ],
+      [
+       6,
+       "ofstream fout(\"opsir.out\");",
+       ""
+      ],
+      [
+       7,
+       "",
+       ""
+      ],
+      [
+       8,
+       "int main() {",
+       ""
+      ],
+      [
+       9,
+       "    int c, k;",
+       ""
+      ],
+      [
+       10,
+       "    fin >> c >> k;",
+       ""
+      ],
+      [
+       11,
+       "    for (int t = 0; t < k; t++) {",
+       ""
+      ],
+      [
+       12,
+       "        int n, m;",
+       ""
+      ],
+      [
+       13,
+       "        string S, T;",
+       ""
+      ],
+      [
+       14,
+       "        fin >> n >> m >> S >> T;",
+       ""
+      ],
+      [
+       15,
+       "        if (c == 1) {",
+       "Cerința 1, ca în sursa de 20 de puncte."
+      ],
+      [
+       16,
+       "            int fs[26] = {0}, ft[26] = {0};",
+       ""
+      ],
+      [
+       17,
+       "            for (char ch : S) fs[ch - 'a']++;",
+       ""
+      ],
+      [
+       18,
+       "            for (char ch : T) ft[ch - 'a']++;",
+       ""
+      ],
+      [
+       19,
+       "            int nr = 0;",
+       ""
+      ],
+      [
+       20,
+       "            for (int l = 0; l < 26; l++) if (fs[l] + ft[l] > 0) nr++;",
+       ""
+      ],
+      [
+       21,
+       "            fout << nr << '\\n';",
+       ""
+      ],
+      [
+       22,
+       "            for (int l = 0; l < 26; l++)",
+       ""
+      ],
+      [
+       23,
+       "                if (fs[l] + ft[l] > 0) fout << char('a' + l) << ' ' << (fs[l] > ft[l] ? 'S' : 'T') << '\\n';",
+       ""
+      ],
+      [
+       24,
+       "            continue;",
+       ""
+      ],
+      [
+       25,
+       "        }",
+       ""
+      ],
+      [
+       26,
+       "        int j = 0;",
+       "Câte litere din $T$ am folosit deja."
+      ],
+      [
+       27,
+       "        bool ok = true;",
+       ""
+      ],
+      [
+       28,
+       "        int i = 0;",
+       ""
+      ],
+      [
+       29,
+       "        while (i < n && ok) {",
+       ""
+      ],
+      [
+       30,
+       "            int e = i;",
+       ""
+      ],
+      [
+       31,
+       "            while (e + 1 < n && S[e + 1] >= S[e]) e++;",
+       "Secvența crescătoare maximală $S[i..e]$."
+      ],
+      [
+       32,
+       "            int nevoie[26] = {0}, lipsa = 0;",
+       "Câte litere din fiecare fel mai trebuie găsite, și câte în total."
+      ],
+      [
+       33,
+       "            for (int p = i; p <= e; p++) { nevoie[S[p] - 'a']++; lipsa++; }",
+       ""
+      ],
+      [
+       34,
+       "            while (lipsa > 0 && j < m) {",
+       "Înaintăm în $T$ până avem tot ce trebuie."
+      ],
+      [
+       35,
+       "                int l = T[j++] - 'a';",
+       ""
+      ],
+      [
+       36,
+       "                if (nevoie[l] > 0) { nevoie[l]--; lipsa--; }",
+       "O literă utilă; celelalte vor fi șterse."
+      ],
+      [
+       37,
+       "            }",
+       ""
+      ],
+      [
+       38,
+       "            if (lipsa > 0) ok = false;",
+       "$T$ s-a terminat înainte."
+      ],
+      [
+       39,
+       "            i = e + 1;",
+       ""
+      ],
+      [
+       40,
+       "        }",
+       ""
+      ],
+      [
+       41,
+       "        fout << (ok ? \"DA\" : \"NU\") << '\\n';",
+       "Ce rămâne din $T$ după ultima bucată se șterge."
+      ],
+      [
+       42,
+       "    }",
+       ""
+      ],
+      [
+       43,
+       "    return 0;",
+       ""
+      ],
+      [
+       44,
+       "}",
+       ""
+      ]
+     ]
+    }
+   ],
+   "linii": 44,
+   "trecute": 22,
+   "oprita": "—"
+  }
+ },
+ "ordine": [
+  "s20",
+  "s35",
+  "s60",
+  "s100"
+ ],
+ "teste": 22,
+ "teste_app": 16,
+ "enunt": "Se consideră o pereche de șiruri de caractere, #mi(\"S\") și #mi(\"T\"), de lungime #mi(\"n\"), respectiv #mi(\"m\"), formate exclusiv din litere mici ale alfabetului englez. Pozițiile literelor sunt numerotate în șir începând de la #mi(\"1\").\n\nSunt două tipuri de operații ce se pot efectua asupra șirului #mi(\"T\"):\n\n- #mi(\"1 \\\\ p\") : se șterge litera de pe poziția #mi(\"p\");\n- #mi(\"2 \\\\ st \\\\ dr\") (cu #mi(\"st \\\\leq dr\")) : se sortează crescător (alfabetic) literele din subsecvența ce corespunde intervalului de poziții #mi(\"[st, dr]\");\n\nunde #mi(\"p\"), #mi(\"st\") și #mi(\"dr\") sunt poziții ale unor litere din șirul #mi(\"T\").\n\nInițial, toate literele șirului #mi(\"T\") sunt necolorate. O operație de tip #mi(\"2\") poate fi realizată doar dacă toate literele din subsecvența corespunzătoare intervalului de poziții #mi(\"[st, dr]\") sunt necolorate. După efectuarea sortării, toate literele din această subsecvență devin colorate.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Cerință])\n\n\nPentru fiecare dintre perechile de șiruri de tipul #mi(\"S\") și #mi(\"T\") date:\n\n- Să se afișeze literele distincte care apar în cel puțin unul dintre șiruri și, pentru fiecare dintre acestea, simbolul șirului (literele #mi(\"S\") sau #mi(\"T\")) în care apare de mai multe ori. În caz de egalitate, se alege șirul #mi(\"T\").\n- Să se determine o succesiune de operații de tipul #mi(\"1\") și\\/sau #mi(\"2\") ce pot fi aplicate șirului #mi(\"T\"), care să îl transforme într\\-un șir egal cu #mi(\"S\"). Să se afișeze #raw(\"DA\") în cazul în care există o astfel de succesiune de operații, sau #raw(\"NU\") în caz contrar.\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de intrare])\n\n\nFișierul de intrare #raw(\"opsir.in\") conține pe prima linie numărul natural #mi(\"c\"), reprezentând cerința care trebuie rezolvată (#mi(\"1\") sau #mi(\"2\")) pentru fiecare dintre perechile de șiruri date.\n\nPe a doua linie a fișierului se găsește numărul natural #mi(\"k\"), ce reprezintă numărul de teste. Fiecare test cuprinde datele specifice pentru o pereche de șiruri de tipul celei precizate în enunț, date care se găsesc pe câte trei linii în fișier, astfel: pe prima linie #mi(\"n\") și #mi(\"m\"), în această ordine, cu semnificația din enunț, pe a doua linie șirul #mi(\"S\"), iar pe a treia linie șirul #mi(\"T\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Date de ieșire])\n\n\nPentru #mi(\"c = 1\"), fișierul de ieșire #raw(\"opsir.out\") va conține, pentru fiecare test, câte un număr natural #mi(\"nr\"), ce reprezintă numărul de litere distincte ce apar în cel puțin unul dintre șiruri, iar pe următoarele #mi(\"nr\") linii, câte o astfel de litera, precum și litera mare #mi(\"S\") sau #mi(\"T\"), corespunzătoare șirului în care apare de mai multe ori. Literele mici vor fi afișate în ordine alfabetică.\n\nPentru #mi(\"c = 2\"), fișierul de ieșire #raw(\"opsir.out\") va conține #mi(\"k\") linii, pe fiecare linie aflându\\-se răspunsul (#raw(\"DA\") sau #raw(\"NU\")) corespunzător câte unui test, în ordinea în care acestea se găsesc în fișierul de intrare.  \n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Restricții și precizări])\n\n\n- #mi(\"1 \\\\leq k \\\\leq 100\");\n- #mi(\"1 \\\\leq n, m \\\\leq 200 \\\\ 000\");\n- Pentru #mi(\"c = 2\"), #mi(\"n \\\\leq m\");\n- Suma lungimilor șirurilor de tip #mi(\"S\") din cele #mi(\"k\") teste nu depășește #mi(\"200 \\\\ 000\");\n- Suma lungimilor șirurilor de tip #mi(\"T\") din cele #mi(\"k\") teste nu depășește #mi(\"200 \\\\ 000\").\n\n#tabel(columns: 3, [\\#], [Punctaj], [Restricții], [1], [20], [#mi(\"c = 1\")], [2], [15], [#mi(\"c = 2\"), șirurile de tip #mi(\"S\") din fiecare test au literele sortate crescător\\/alfabetic.], [3], [25], [#mi(\"c = 2\"), șirurile de tip #mi(\"T\") din fiecare test pot fi transformate în șirul corespunzător de tip #mi(\"S\") aplicând doar operații de tip #mi(\"1\").], [4], [40], [#mi(\"c = 2\")])\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 1])\n\n\n#fisier(\"opsir.in\", \"1 \\n3\\n2 4\\ncc\\ncbbd\\n3 2\\naab\\naa\\n2 2\\nac\\nda\")\n\n#fisier(\"opsir.out\", \"3\\nb T\\nc S\\nd T\\n2\\na T\\nb S\\n3\\na T\\nc S\\nd T\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nSunt #mi(\"3\") litere distincte conform cerinței: litera #raw(\"b\") apare de mai multe ori în #mi(\"T\"), #raw(\"c\") apare de mai multe ori în #mi(\"S\"), iar #raw(\"d\") apare doar în #mi(\"T\").\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 2])\n\n\n#fisier(\"opsir.in\", \"2 \\n1\\n2 2\\nzx\\nzx\")\n\n#fisier(\"opsir.out\", \"DA\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nȘirurile sunt egale fără a fi necesară aplicarea vreunei operații.\n\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(11.5pt, weight: \"bold\", fill: albastru.darken(15%))[Exemplul 3])\n\n\n#fisier(\"opsir.in\", \"2\\n2\\n2 3\\nab\\nbca\\n4 4\\nbacc\\ncbac\")\n\n#fisier(\"opsir.out\", \"DA\\nNU\")\n\n\n#block(above: 1.1em, below: 0.5em, sticky: true, text(10.5pt, weight: \"bold\", fill: albastru.darken(15%))[Explicație])\n\n\nPentru primul test putem sorta întregul șir #mi(\"T\"), obținând \\\"#mi(\"\\\\texttt{\\\\underline{abc}}\")\\\" Putem șterge apoi a treia literă, obținând un șir egal cu #mi(\"S\").\n\nPentru al doilea test, dacă aplicăm o operație de tip #mi(\"2\") pentru subsecvența formată din primele #mi(\"2\") litere, obținem \\\"#mi(\"\\\\texttt{\\\\underline{bc}ac}\")\\\". Având în vedere că primele #mi(\"2\") litere devin colorate în urma sortării (fapt reprezentat prin subliniere în acest caz), nu mai putem aplica o operație de tip #mi(\"2\") pentru subsecvența \\\"#mi(\"\\\\texttt{\\\\underline{c}a}\")\\\". Prin urmare, nu putem transforma șirul #mi(\"T\") într\\-un șir egal cu #mi(\"S\").",
+ "per_subtask": {
+  "1": 5,
+  "2": 3,
+  "3": 5,
+  "4": 9
+ }
+}

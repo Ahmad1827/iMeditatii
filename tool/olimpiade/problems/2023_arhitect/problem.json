@@ -1,0 +1,14 @@
+{
+  "id": "3031", "an": 2023, "clasa": "X", "nr": 1, "titlu": "Arhitect", "fisier": "arhitect",
+  "timp": "0,3 s", "memorie": "32 MB", "autor": "Paul Diac", "dificultate": "medie", "tl": 0.6,
+  "indiciu": "Două segmente se aliniază la aceeași rotație dacă direcțiile lor sunt paralele sau perpendiculare. Adu fiecare direcție (dx, dy) la o formă standard: rotește-o cu 90° până are dx > 0 și dy ≥ 0, apoi împarte la cmmdc. Răspunsul e cea mai frecventă formă (sortează și numără).",
+  "subtaskuri": [
+    {"nr": 1, "puncte": 40, "text": "segmentele sunt paralele cu $Ox$, $Oy$ sau cu bisectoarele"},
+    {"nr": 2, "puncte": 60, "text": "fără restricții suplimentare"}
+  ],
+  "surse": [
+    {"nume": "s40", "fisier": "arhitect_40.cpp", "puncte": 40, "subtaskuri": [1]},
+    {"nume": "s100", "fisier": "arhitect_100.cpp", "puncte": 100, "subtaskuri": [1, 2]}
+  ],
+  "oficiala": "s100"
+}
