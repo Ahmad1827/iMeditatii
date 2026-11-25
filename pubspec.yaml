@@ -121,6 +121,7 @@ flutter:
     - assets/data/acs/
     - assets/data/acs/teorie/
     - assets/data/problem_quizzes.json
+    - assets/data/bac_papers.json
     - assets/icons/
     - .env
     - assets/images/

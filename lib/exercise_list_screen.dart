@@ -23,6 +23,7 @@ import 'row_glow.dart';
 import 'theme_manager.dart';
 import 'exercise_facets.dart';
 import 'homework_export.dart';
+import 'bac_papers.dart';
 
 part 'exercise_list_views.dart';
 
@@ -62,6 +63,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
   List<Map<String, dynamic>> displayedExercises = [];
 
   String selectedGrade = "9";
+  bool _bac = false; // the BAC papers (PDFs) shown instead of the problems, Informatică only
   String selectedCategory = "Toate";
   String searchQuery = "";
 
@@ -121,6 +123,10 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
   void initState() {
     super.initState();
     selectedGrade = widget.grade ?? "9";
+    if (selectedGrade == 'BAC') {
+      _bac = widget.subject == 'Informatică';
+      selectedGrade = '12';
+    }
     selectedCategory = widget.category ?? "Toate";
     if ((widget.search ?? '').trim().isNotEmpty) {
       searchQuery = widget.search!;
@@ -413,8 +419,17 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
     if (mounted) _updateCategoriesAndFilter();
   }
 
+  /// A problem from the BAC papers' tab, opened in its own grade.
+  Future<void> _openFromPaper(Map<String, dynamic> ex) async {
+    final m = Uri.encodeComponent(widget.subject);
+    final c = Uri.encodeComponent('${ex['grade'] ?? '12'}');
+    await context.push('/exercitiu/${ex["id"]}?materie=$m&clasa=$c');
+    if (mounted) _updateCategoriesAndFilter();
+  }
+
   void _selectGrade(String g) {
     setState(() {
+      _bac = false;
       selectedGrade = g;
       _cLimit = 25;
       _fYear = null;
@@ -508,7 +523,9 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
         );
 
     final Widget body;
-    if (isLoading) {
+    if (_bac && !isLoading) {
+      body = slide(1.6, BacPapersView(problems: allExercises, onOpenProblem: _openFromPaper, isMobile: isMobile));
+    } else if (isLoading) {
       body = GlassBox(
         radius: 14,
         padding: const EdgeInsets.all(28),
@@ -578,7 +595,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  if (!isLoading) ...[slide(isMobile ? -1.4 : 1.6, _cFacetBar(isMobile)), SizedBox(height: isMobile ? 12 : 16)],
+                                  if (!isLoading && !_bac) ...[slide(isMobile ? -1.4 : 1.6, _cFacetBar(isMobile)), SizedBox(height: isMobile ? 12 : 16)],
                                   body,
                                 ],
                               ),
@@ -637,9 +654,18 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
         PbLineTab(
           label: _gradeLabel(g),
           count: '${allExercises.where((e) => e['grade'] == g).length}',
-          selected: selectedGrade == g,
+          selected: selectedGrade == g && !_bac,
           color: c,
           onTap: () => _selectGrade(g),
+        ),
+      // the papers themselves, as PDFs: Informatică's BAC
+      if (widget.subject == 'Informatică')
+        PbLineTab(
+          label: 'Subiecte BAC',
+          icon: Icons.picture_as_pdf_outlined,
+          selected: _bac,
+          color: c,
+          onTap: () => setState(() => _bac = true),
         ),
       // the university section: a page of its own, with its own look
       Container(width: 1, height: 18, margin: const EdgeInsets.fromLTRB(4, 0, 4, 9), color: Pb.border),
@@ -765,7 +791,9 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
         ),
         const SizedBox(height: 12),
         Text(
-          total == 0
+          _bac
+              ? 'Subiectele de bacalaureat la informatică, cu baremele lor, din 2019 până azi.'
+              : total == 0
               ? 'Nu sunt încă probleme pentru ${isSchoolGrade(selectedGrade) ? 'clasa ${_gradeLabel(selectedGrade)}' : selectedGrade}.'
               : '${isSchoolGrade(selectedGrade) ? 'Clasa ${_gradeLabel(selectedGrade)}' : selectedGrade}: $total probleme în ${availableCategories.length} capitole. '
                   '${completedCount == total && total > 0 ? 'Le-ai rezolvat pe toate!' : 'Mai ai ${total - completedCount} de rezolvat.'}',
@@ -781,8 +809,8 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           isMobile
-              ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [info, const SizedBox(height: 14), ring])
-              : Row(children: [Expanded(child: info), const SizedBox(width: 24), ring]),
+              ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [info, if (!_bac) ...[const SizedBox(height: 14), ring]])
+              : Row(children: [Expanded(child: info), if (!_bac) ...[const SizedBox(width: 24), ring]]),
           const SizedBox(height: 18),
           if (isMobile) ...[
             if (availableGrades.isNotEmpty)
