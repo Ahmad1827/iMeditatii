@@ -60,10 +60,9 @@ class StatementText extends StatelessWidget {
         );
       case BlockKind.code:
         if (paper) {
-          return SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
+          return Padding(
             padding: const EdgeInsets.only(left: 24),
-            child: Text(b.text, style: paperCode(fontSize * 0.95, height: 1.3)),
+            child: FitLines(b.text, style: paperCode(fontSize * 0.95, height: 1.3)),
           );
         }
         return Container(
@@ -134,4 +133,42 @@ class StatementText extends StatelessWidget {
         textStyle: style.copyWith(fontSize: (style.fontSize ?? 15.5) * 1.08, height: 1),
         onErrorFallback: (_) => Text(tex, style: Pb.mono((style.fontSize ?? 15.5) * 0.9, color: style.color)),
       );
+}
+
+/// Lines that must be seen whole (an example's data, code on the sheet): at
+/// their size when they fit, made smaller when one is too long, and wrapped
+/// once they would be smaller than [minScale] of it. Nothing is cut or hidden
+/// behind a scroll, which a printed page couldn't scroll anyway.
+///
+/// Give [width] when the lines sit inside an IntrinsicHeight (a LayoutBuilder
+/// can't be measured there); without it the width is the one available.
+class FitLines extends StatelessWidget {
+  final String text;
+  final TextStyle style;
+  final double? width;
+  final double minScale;
+
+  const FitLines(this.text, {super.key, required this.style, this.width, this.minScale = 0.72});
+
+  /// The font size [text] is drawn at in [width].
+  static double sizeFor(String text, TextStyle style, double width, TextScaler scaler, {double minScale = 0.72}) {
+    final size = style.fontSize ?? 14;
+    if (!width.isFinite || width <= 0) return size;
+    final p = TextPainter(text: TextSpan(text: text, style: style), textDirection: TextDirection.ltr, textScaler: scaler)..layout();
+    final natural = p.width;
+    p.dispose();
+    if (natural <= width) return size;
+    final s = width / natural * 0.995; // a hair under, so rounding can't wrap it
+    return size * (s < minScale ? minScale : s);
+  }
+
+  Widget _at(BuildContext context, double w) {
+    final t = text.isEmpty ? ' ' : text;
+    final size = sizeFor(t, style, w, MediaQuery.textScalerOf(context), minScale: minScale);
+    return Text(t, style: style.copyWith(fontSize: size));
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      width != null ? _at(context, width!) : LayoutBuilder(builder: (context, c) => _at(context, c.maxWidth));
 }

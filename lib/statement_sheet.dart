@@ -96,10 +96,7 @@ class StatementSheet extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
           child: head
               ? Text(v, style: const TextStyle(fontFamily: 'Arimo', fontWeight: FontWeight.w700, fontSize: 14, color: StatementText.ink, letterSpacing: 0))
-              : SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Text(v.isEmpty ? ' ' : v, style: StatementText.paperCode(14, height: 1.3)),
-                ),
+              : FitLines(v, style: StatementText.paperCode(14, height: 1.3)),
         );
     return Table(
       border: const TableBorder(top: line, bottom: line, left: line, right: line, verticalInside: line, horizontalInside: line),

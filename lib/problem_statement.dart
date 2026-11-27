@@ -414,7 +414,7 @@ class _ProblemStatementState extends State<ProblemStatement> {
   /// One example: what goes in and what comes out side by side (named after
   /// the files when the problem has them), with what explains it underneath.
   Widget _cExample(Map<String, String> ex, List<String> explanation) {
-    Widget box(IconData icon, String label, String v) => Container(
+    Widget box(IconData icon, String label, String v, double w) => Container(
           decoration: BoxDecoration(color: Pb.codeBg, borderRadius: BorderRadius.circular(10), border: Border.all(color: Pb.border)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -432,21 +432,21 @@ class _ProblemStatementState extends State<ProblemStatement> {
               Container(height: 1, color: Pb.border),
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Text(v.isEmpty ? ' ' : v, style: Pb.mono(14, color: Pb.text)),
-                ),
+                // the width is given: the boxes sit in an IntrinsicHeight
+                child: FitLines(v, style: Pb.mono(14, color: Pb.text), width: w - 26), // 12 + 12 padding, 1 + 1 border
               ),
             ],
           ),
         );
-    final input = box(Icons.login, _file == null ? 'Intrare' : '$_file.in', ex['input']!);
-    final output = box(Icons.logout, _file == null ? 'Ieșire' : '$_file.out', ex['output']!);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        LayoutBuilder(
-          builder: (context, c) => c.maxWidth >= 440
+        LayoutBuilder(builder: (context, c) {
+          final wide = c.maxWidth >= 440;
+          final w = wide ? (c.maxWidth - 30) / 2 : c.maxWidth; // 18 the arrow, 6 + 6 around it
+          final input = box(Icons.login, _file == null ? 'Intrare' : '$_file.in', ex['input']!, w);
+          final output = box(Icons.logout, _file == null ? 'Ieșire' : '$_file.out', ex['output']!, w);
+          return wide
               ? IntrinsicHeight(
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -457,8 +457,8 @@ class _ProblemStatementState extends State<ProblemStatement> {
                     ],
                   ),
                 )
-              : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [input, const SizedBox(height: 10), output]),
-        ),
+              : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [input, const SizedBox(height: 10), output]);
+        }),
         if (explanation.isNotEmpty) ...[const SizedBox(height: 10), _cExplanation(explanation)],
       ],
     );
