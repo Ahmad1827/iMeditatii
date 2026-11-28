@@ -225,6 +225,7 @@ void main() {
   group('grade 12 informatics: Subiectul III from every BAC paper, 2019 to 2027', () {
     final g12 = (details['Informatică']['12'] as Map<String, dynamic>);
     final bac = {for (final e in g12.entries) if ('${e.value['sursa'] ?? ''}'.startsWith('BAC ')) e.key: e.value as Map<String, dynamic>};
+    final hard = {for (final e in g12.entries) if ('${e.value['category']}'.startsWith('6. ')) e.key: e.value as Map<String, dynamic>};
 
     test('each paper with its three problems, each problem with its source, difficulty and why', () {
       expect(bac.length, 219);
@@ -275,23 +276,44 @@ void main() {
       }
     });
 
+    test('the hard chapter: 30 problems harder than the papers, ten for each of III.1, III.2 and III.3', () {
+      final names = (list['Informatică']['12'] as Map<String, dynamic>).keys.toList();
+      expect(names.last, '6. Probleme grele · în stilul Subiectului III');
+      expect(hard.length, 30);
+      var subprograms = 0, files = 0;
+      for (final e in hard.entries) {
+        final p = e.value;
+        expect(p['difficulty'], 'grea', reason: e.key);
+        expect('${p['sursa']}', startsWith('Exercițiu de antrenament'), reason: e.key);
+        expect('${p['dificultate_motiv'] ?? ''}'.trim(), isNotEmpty, reason: e.key);
+        expect('${p['explicatie'] ?? ''}'.trim(), isNotEmpty, reason: e.key);
+        expect((p['tests'] as List).length, greaterThanOrEqualTo(11), reason: e.key);
+        expect(p['examples']['output'], (p['tests'] as List).first['output'], reason: '${e.key}: the example is the first test');
+        if (p['main_verificare'] != null) subprograms++;
+        if (p['nota_examen'] != null) files++;
+      }
+      expect(subprograms, 10);
+      expect(files, 10);
+    });
+
     final gpp = Process.runSync('which', ['g++']).exitCode == 0;
     test('every official solution passes all its tests', () async {
       String norm(String s) => s.replaceAll(RegExp(r'\s+'), '').toLowerCase();
       final tmp = Directory.systemTemp.createTempSync('bac');
       addTearDown(() => tmp.deleteSync(recursive: true));
       final failures = <String>[];
-      final ids = bac.keys.toList();
+      final all = {...bac, ...hard};
+      final ids = all.keys.toList();
       final batch = Platform.numberOfProcessors.clamp(8, 32);
       for (var i = 0; i < ids.length; i += batch) {
         await Future.wait([
           for (final id in ids.skip(i).take(batch))
             () async {
               final dir = Directory('${tmp.path}/$id')..createSync();
-              File('${dir.path}/main.cpp').writeAsStringSync(bac[id]!['official_solution']['code']);
+              File('${dir.path}/main.cpp').writeAsStringSync(all[id]!['official_solution']['code']);
               final c = await Process.run('g++', ['-std=c++17', '-O2', 'main.cpp', '-o', 'main'], workingDirectory: dir.path);
               if (c.exitCode != 0) return failures.add('$id: compile error');
-              for (final t in bac[id]!['tests'] as List) {
+              for (final t in all[id]!['tests'] as List) {
                 final p = await Process.start('${dir.path}/main', [], workingDirectory: dir.path);
                 // read while writing: a program that prints as it reads would
                 // otherwise fill the pipe and wait for us forever
