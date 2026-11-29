@@ -80,6 +80,7 @@ class _ComposerState extends State<_Composer> {
   DateTime? _due;
   late final List<HwProblem> _problems = [...widget.preselectProblems];
   HwMaterial? _material;
+  final List<HwLink> _links = [];
   List<WsDoc>? _docs;
 
   bool _sending = false;
@@ -139,6 +140,7 @@ class _ComposerState extends State<_Composer> {
         toStudents: [for (final id in _students) byId[id] ?? HwStudent(id, 'Elev')],
         problems: _problems,
         material: _material,
+        links: _links,
       );
       if (mounted) Navigator.of(context).pop(true);
     } catch (_) {
@@ -416,6 +418,14 @@ class _ComposerState extends State<_Composer> {
             sub: '${p.subject}, ${gradeInline(p.grade)}',
             onRemove: () => setState(() => _problems.remove(p)),
           ),
+        for (final l in _links)
+          _attachedRow(
+            icon: Icons.link,
+            color: const Color(0xFF0EA5E9),
+            title: l.displayTitle,
+            sub: l.url,
+            onRemove: () => setState(() => _links.remove(l)),
+          ),
         if (_material != null)
           _attachedRow(
             icon: wsDocIcon(_material!.type),
@@ -441,6 +451,13 @@ class _ComposerState extends State<_Composer> {
                 if (picked != null && mounted) setState(() => _problems.addAll(picked));
               },
             ),
+            PbButton(
+              text: 'Link către o problemă',
+              icon: Icons.add_link,
+              size: PbSize.sm,
+              variant: PbVariant.outlineSecondary,
+              onPressed: _addLink,
+            ),
             if (_material == null)
               PbButton(
                 text: 'Pagină din Atelier',
@@ -460,6 +477,33 @@ class _ComposerState extends State<_Composer> {
         ),
       ],
     );
+  }
+
+  /// A pasted link: one of the site's own problems joins the problems (so its
+  /// progress counts), anything else is kept as a link.
+  Future<void> _addLink() async {
+    final r = await showDialog<(String, String)>(context: context, builder: (_) => const _LinkDialog());
+    if (r == null || !mounted) return;
+    final (url, title) = r;
+    final own = hwProblemFromUrl(url);
+    if (own != null) {
+      if (_problems.any((p) => p.progressKey == own.progressKey)) return;
+      var t = title;
+      if (t.isEmpty) {
+        try {
+          final bank = json.decode(await rootBundle.loadString('assets/data/exercises.json')) as Map;
+          for (final list in ((bank[own.subject] as Map?)?[own.grade] as Map? ?? const {}).values) {
+            for (final e in list as List) {
+              if ('${e['id']}' == own.id) t = '${e['title']}';
+            }
+          }
+        } catch (_) {}
+      }
+      if (mounted) setState(() => _problems.add(HwProblem(id: own.id, title: t, subject: own.subject, grade: own.grade)));
+      return;
+    }
+    if (_links.any((l) => l.url == url)) return;
+    setState(() => _links.add(HwLink(url: url, title: title)));
   }
 
   Widget _attachedRow({required IconData icon, required Color color, required String title, required String sub, required VoidCallback onRemove}) => Container(
@@ -703,5 +747,81 @@ class _DocPicker extends StatelessWidget {
           ],
         ),
         actions: [PbButton(text: 'Renunță', variant: PbVariant.secondary, onPressed: () => Navigator.of(context).pop())],
+      );
+}
+
+// ----------------------------------------------------------------- link dialog
+/// Returns (normalized url, title).
+class _LinkDialog extends StatefulWidget {
+  const _LinkDialog();
+
+  @override
+  State<_LinkDialog> createState() => _LinkDialogState();
+}
+
+class _LinkDialogState extends State<_LinkDialog> {
+  final _url = TextEditingController();
+  final _title = TextEditingController();
+  String? _error;
+
+  @override
+  void dispose() {
+    _url.dispose();
+    _title.dispose();
+    super.dispose();
+  }
+
+  void _done() {
+    final url = HwLink.normalize(_url.text);
+    if (url == null) {
+      setState(() => _error = 'Lipește adresa paginii, de ex. https://www.pbinfo.ro/probleme/1/sum');
+      return;
+    }
+    Navigator.of(context).pop((url, _title.text.trim()));
+  }
+
+  @override
+  Widget build(BuildContext context) => wsDialogShell(
+        title: 'Link către o problemă',
+        subtitle: 'De pe pbinfo, Codeforces sau de aici de pe site. Elevul îl deschide din temă.',
+        maxWidth: 520,
+        body: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextField(
+                controller: _url,
+                autofocus: true,
+                keyboardType: TextInputType.url,
+                style: TextStyle(fontSize: 14.5, color: Pb.text),
+                cursorColor: Pb.primary,
+                onChanged: (_) => _error == null ? null : setState(() => _error = null),
+                onSubmitted: (_) => _done(),
+                decoration: Pb.input(hint: 'https://www.pbinfo.ro/probleme/…').copyWith(
+                  prefixIcon: Icon(Icons.link, size: 18, color: Pb.muted),
+                ),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _title,
+                maxLength: 120,
+                style: TextStyle(fontSize: 14.5, color: Pb.text),
+                cursorColor: Pb.primary,
+                onSubmitted: (_) => _done(),
+                decoration: Pb.input(hint: 'Numele problemei (opțional)').copyWith(counterText: ''),
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: 10),
+                Text(_error!, style: const TextStyle(fontSize: 13, color: Color(0xFFE5484D), fontWeight: FontWeight.w600)),
+              ],
+            ],
+          ),
+        ),
+        actions: [
+          PbButton(text: 'Renunță', variant: PbVariant.secondary, onPressed: () => Navigator.of(context).pop()),
+          PbButton(text: 'Adaugă', icon: Icons.add, onPressed: _done),
+        ],
       );
 }

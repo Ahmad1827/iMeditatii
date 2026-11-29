@@ -127,6 +127,49 @@ void main() {
       expect(WsShare.fromSnap(await Workspace.shares.doc(shareId).get()).studentContent, 'int main(){ return 0; }');
     });
 
+    test('pasted links: other sites stay links, the site’s own problems become problems', () async {
+      expect(HwLink.normalize('pbinfo.ro/probleme/1/sum'), 'https://pbinfo.ro/probleme/1/sum');
+      expect(HwLink.normalize(' https://codeforces.com/problemset/problem/4/A '), 'https://codeforces.com/problemset/problem/4/A');
+      expect(HwLink.normalize('nu e un link'), isNull);
+      expect(HwLink.normalize('ftp://x.ro/a'), isNull);
+      expect(HwLink.normalize('localhost'), isNull);
+      expect(const HwLink(url: 'https://www.pbinfo.ro/probleme/1/sum').displayTitle, 'pbinfo.ro › sum');
+      expect(const HwLink(url: 'https://www.pbinfo.ro/probleme/1/sum', title: ' Sum ').displayTitle, 'Sum');
+
+      final own = hwProblemFromUrl('https://ahmad1827.github.io/exercitiu/12?materie=Informatic%C4%83&clasa=9')!;
+      expect(own.progressKey, 'Informatică_9_12');
+      expect(hwProblemFromUrl('https://www.pbinfo.ro/probleme/1/sum'), isNull);
+      expect(hwProblemFromUrl('https://ahmad1827.github.io/exercitiu/12'), isNull); // no subject: can't track it
+
+      final id = await Classes.assign(
+        teacherId: 't1',
+        teacherName: 'Ana Pop',
+        title: 'Pbinfo',
+        toStudents: [const HwStudent('s1', 'Mihai Ionescu')],
+        links: const [HwLink(url: 'https://www.pbinfo.ro/probleme/1/sum', title: 'Sum')],
+      );
+      final hw = Homework.fromSnap(await Classes.homework.doc(id).get());
+      expect(hw.links.map((l) => (l.url, l.title)), [('https://www.pbinfo.ro/probleme/1/sum', 'Sum')]);
+    });
+
+    testWidgets('the student sees a pasted link as a step of the homework', (tester) async {
+      const hw = Homework(
+        id: 'h',
+        teacherId: 't1',
+        teacherName: 'Ana Pop',
+        title: 'Pbinfo',
+        instructions: '',
+        problems: [HwProblem(id: '1', title: 'Suma a două numere', subject: 'Informatică', grade: '9')],
+        links: [HwLink(url: 'https://www.pbinfo.ro/probleme/1/sum')],
+      );
+      await tester.pumpWidget(const MaterialApp(home: Scaffold(body: SingleChildScrollView(child: HomeworkDetails(homework: hw, uid: 's1', solved: {})))));
+      await tester.pump();
+      expect(find.text('Suma a două numere'), findsOneWidget);
+      expect(find.text('pbinfo.ro › sum'), findsOneWidget);
+      expect(find.text('Link · pbinfo.ro'), findsOneWidget);
+      expect(find.text('0/1 rezolvate'), findsOneWidget); // links don't count as problems
+    });
+
     test('a logged-out invite brings the student back to the class after login', () async {
       expect(await Classes.studentLanding(), '/materii');
       await Classes.rememberInvite('K7M2QX');

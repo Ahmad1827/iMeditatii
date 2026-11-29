@@ -102,6 +102,58 @@ class HwProblem {
       );
 }
 
+/// A link the teacher pasted into a homework: a problem on another site
+/// (pbinfo, Codeforces…) or any page. Opens in a new tab.
+class HwLink {
+  final String url;
+  final String title;
+  const HwLink({required this.url, this.title = ''});
+
+  /// What the student reads: the title, or the address without "https://www.".
+  String get displayTitle {
+    if (title.trim().isNotEmpty) return title.trim();
+    final u = Uri.tryParse(url);
+    if (u == null || u.host.isEmpty) return url;
+    final segs = u.pathSegments.where((s) => s.isNotEmpty).toList();
+    final host = u.host.startsWith('www.') ? u.host.substring(4) : u.host;
+    return segs.isEmpty ? host : '$host › ${Uri.decodeComponent(segs.last)}';
+  }
+
+  String get host {
+    final h = Uri.tryParse(url)?.host ?? '';
+    return h.startsWith('www.') ? h.substring(4) : h;
+  }
+
+  /// "pbinfo.ro/probleme/1" → "https://pbinfo.ro/probleme/1"; null when it
+  /// is not a web address.
+  static String? normalize(String input) {
+    var s = input.trim();
+    if (s.isEmpty || s.contains(' ')) return null;
+    if (!RegExp(r'^[a-zA-Z][a-zA-Z0-9+.-]*://').hasMatch(s)) s = 'https://$s';
+    final u = Uri.tryParse(s);
+    if (u == null || (u.scheme != 'http' && u.scheme != 'https') || !u.host.contains('.')) return null;
+    return u.toString();
+  }
+
+  Map<String, dynamic> toJson() => {'url': url, 'title': title.trim()};
+  static HwLink fromJson(Map j) => HwLink(url: '${j['url'] ?? ''}', title: '${j['title'] ?? ''}');
+}
+
+/// The site's own problem behind [url] (a copied "/exercitiu/12?materie=…&clasa=…"
+/// address), or null. [title] comes from the bank when the caller knows it.
+HwProblem? hwProblemFromUrl(String url, {String Function(String subject, String grade, String id)? title}) {
+  final u = Uri.tryParse(url.trim());
+  if (u == null) return null;
+  final segs = u.pathSegments.where((s) => s.isNotEmpty).toList();
+  final i = segs.indexOf('exercitiu');
+  if (i < 0 || i + 1 >= segs.length) return null;
+  final subject = u.queryParameters['materie'] ?? '';
+  final grade = u.queryParameters['clasa'] ?? '';
+  if (subject.isEmpty || grade.isEmpty) return null;
+  final id = segs[i + 1];
+  return HwProblem(id: id, title: title?.call(subject, grade, id) ?? '', subject: subject, grade: grade);
+}
+
 /// An Atelier document attached to a homework. Each student gets their own
 /// copy the first time they open it (see [Classes.openMaterial]).
 class HwMaterial {
@@ -137,6 +189,7 @@ class Homework {
   final Map<String, String> studentNames; // direct recipients
   final List<HwProblem> problems;
   final HwMaterial? material;
+  final List<HwLink> links;
   final Map<String, DateTime?> done;
   final Set<String> hidden;
 
@@ -154,6 +207,7 @@ class Homework {
     this.studentNames = const {},
     this.problems = const [],
     this.material,
+    this.links = const [],
     this.done = const {},
     this.hidden = const {},
   });
@@ -189,6 +243,10 @@ class Homework {
           if (p is Map) HwProblem.fromJson(p),
       ],
       material: m['material'] is Map ? HwMaterial.fromJson(m['material'] as Map) : null,
+      links: [
+        for (final l in (m['links'] as List?) ?? const [])
+          if (l is Map && '${l['url'] ?? ''}'.isNotEmpty) HwLink.fromJson(l),
+      ],
       done: {
         for (final e in ((m['done'] as Map?) ?? const {}).entries)
           if (e.value != null && e.value != false) '${e.key}': e.value is Timestamp ? (e.value as Timestamp).toDate() : null,
@@ -329,6 +387,7 @@ class Classes {
     List<HwStudent> toStudents = const [],
     List<HwProblem> problems = const [],
     HwMaterial? material,
+    List<HwLink> links = const [],
   }) async {
     final ref = homework.doc();
     await ref.set({
@@ -343,6 +402,7 @@ class Classes {
       'studentNames': {for (final s in toStudents) s.id: s.name},
       'problems': [for (final p in problems) p.toJson()],
       'material': material?.toJson(),
+      'links': [for (final l in links) l.toJson()],
       'done': <String, dynamic>{},
       'hidden': <String, dynamic>{},
       'createdAt': FieldValue.serverTimestamp(),

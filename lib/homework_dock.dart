@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
@@ -213,7 +214,7 @@ class _HomeworkDetailsState extends State<HomeworkDetails> {
             ),
           ),
         ],
-        if (h.problems.isNotEmpty || h.material != null) ...[
+        if (h.problems.isNotEmpty || h.links.isNotEmpty || h.material != null) ...[
           const SizedBox(height: 16),
           Row(
             children: [
@@ -242,7 +243,8 @@ class _HomeworkDetailsState extends State<HomeworkDetails> {
           ],
           const SizedBox(height: 10),
           for (var i = 0; i < h.problems.length; i++) _problemStep(i + 1, h.problems[i], solved.contains(h.problems[i].progressKey)),
-          if (h.material != null) _materialStep(h.problems.length + 1),
+          for (var i = 0; i < h.links.length; i++) _linkStep(h.problems.length + i + 1, h.links[i]),
+          if (h.material != null) _materialStep(h.problems.length + h.links.length + 1),
         ],
         if (allSolved && !done) ...[
           const SizedBox(height: 6),
@@ -270,7 +272,9 @@ class _HomeworkDetailsState extends State<HomeworkDetails> {
             if (!done && next != null)
               AppLink(to: next.path, child: PbButton(text: started ? 'Continuă' : 'Începe tema', icon: Icons.play_arrow_rounded, size: PbSize.sm, onPressed: () => _go(next.path)))
             else if (!done && h.problems.isEmpty && h.material != null)
-              PbButton(text: 'Începe tema', icon: Icons.play_arrow_rounded, size: PbSize.sm, onPressed: _opening ? null : _openMaterial),
+              PbButton(text: 'Începe tema', icon: Icons.play_arrow_rounded, size: PbSize.sm, onPressed: _opening ? null : _openMaterial)
+            else if (!done && h.problems.isEmpty && h.links.isNotEmpty)
+              PbButton(text: 'Începe tema', icon: Icons.open_in_new, size: PbSize.sm, onPressed: () => _openLink(h.links.first)),
             done
                 ? PbButton(text: 'Nu am terminat', icon: Icons.undo, size: PbSize.sm, variant: PbVariant.outlineSecondary, onPressed: () => _setDone(false))
                 : PbButton(
@@ -363,6 +367,24 @@ class _HomeworkDetailsState extends State<HomeworkDetails> {
       trailing: ok ? hwPill('Rezolvată', hwGreen, icon: Icons.check) : _go2('Rezolvă', c),
       onTap: () => _go(p.path),
     ));
+  }
+
+  Future<void> _openLink(HwLink l) async {
+    final ok = await launchUrl(Uri.parse(l.url), webOnlyWindowName: '_blank').catchError((_) => false);
+    if (!ok) _toast('Nu am putut deschide linkul.');
+  }
+
+  Widget _linkStep(int n, HwLink l) {
+    const c = Color(0xFF0EA5E9);
+    return _step(
+      n: n,
+      ok: false,
+      color: c,
+      title: l.displayTitle,
+      sub: l.host.isEmpty ? l.url : 'Link · ${l.host}',
+      trailing: _go2('Deschide', c),
+      onTap: () => _openLink(l),
+    );
   }
 
   Widget _materialStep(int n) {
