@@ -141,6 +141,11 @@ const Map<String, List<AcsGhid>> acsGhiduri = {
       'Tema explicată pentru prezentare: enunțul și baremul cu locul din cod al fiecărui punct, framework-ul (mesh-uri, camera, mouse-ul), transformările 2D, fiecare formă desenată cu vârfurile ei (inima și sabia din formulele polare), fiecare funcție din Tema1.cpp linie cu linie, animațiile, inamicul, o tură pas cu pas, 31 de întrebări de la prezentare cu răspunsuri, punctele slabe, exerciții rezolvate și o foaie de memorat. 49 de pagini.',
       '/materiale/egc-tema-1.pdf',
     ),
+    AcsGhid(
+      'Tema 1 · codul pe cerințe (varianta scurtă)',
+      'Baremul luat cerință cu cerință: ce se cere, cum ai rezolvat-o, apoi codul care o face, cu fiecare linie explicată. Trece prin toate liniile din Tema1.cpp, time.cpp, shapes.cpp, object2D și headere, cu numerele pentru 1280 × 720. 35 de pagini.',
+      '/materiale/egc-tema-1-pe-cerinte.pdf',
+    ),
   ],
   'lfa': [
     AcsGhid(
