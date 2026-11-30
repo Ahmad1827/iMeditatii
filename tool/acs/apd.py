@@ -869,4 +869,7 @@ def apd_chapter(it):
 
 add_grile(P, load_grile('apd_grile'), 101, apd_chapter)
 
+# Tema 1 (Black Friday, Java): tool/acs/apd_tema1.py
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'apd_tema1.py'), encoding='utf-8').read())
+
 write_course('apd', CHAPTERS, P)
