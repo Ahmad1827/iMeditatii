@@ -443,3 +443,90 @@ thread C:
   unlock(m)
 ''', 'Semaforul `free` (capacitatea) oprește al treilea produs până pleacă lotul, `full` îl ține pe curier până lotul e complet, iar lock-ul protejează rampa. Fără `free`, curierul ar putea găsi 3.', source=TEMA)
 
+# ---------------------------------------------------------------- grile: the rules
+tq(340, 'Când e o comandă shipped', 'ușoară', 'Când primește o comandă linia `,shipped` în `orders_out.txt`?',
+   'după ce toate produsele ei au fost scrise în `order_products_out.txt` și puse pe rampă', ['când primul ei produs a fost expediat', 'când curierul a plecat cu ultimul ei produs', 'imediat ce agentul de nivel 1 a creat sarcinile ei'],
+   'O sarcină se consideră încheiată după scriere și după depunerea pe rampă.', 'Comanda e scrisă de agentul ei de nivel 1, abia după ce s-au terminat toate sarcinile create pentru ea. Marcarea mai devreme: -20p.')
+tq(341, 'Comanda cu 0 produse', 'ușoară', 'Ce se întâmplă cu o comandă din `orders.txt` cu `nr_produse = 0`?',
+   'nu apare în fișierele de ieșire, iar liniile ei din `order_products.txt` se ignoră', ['apare în `orders_out.txt` cu `0,shipped`', 'produsele ei se expediază, dar comanda nu', 'programul se termină cu eroare'],
+   'Empty Order.', 'Comanda goală lipsește din `orders_out.txt` și nu se numără în `stats_out.txt`; liniile ei, dacă există, nu se expediază.')
+tq(342, 'Coșul abandonat', 'ușoară', 'O linie din `order_products.txt` are un ID de comandă care nu există în `orders.txt`. Ce faci cu ea?',
+   'nu apare în nicio ieșire (Abandoned Cart)', ['o expediezi în valul ECONOMY', 'o numeri doar în raport', 'o expediezi, dar fără comandă în `orders_out.txt`'],
+   'Produsul a fost pus în coș, dar comanda nu a fost trimisă.', 'Coșurile abandonate nu se expediază și nu intră nici în raport, nici în statistici.')
+tq(343, 'Linii identice', 'ușoară', 'În `order_products.txt` linia `o_a,p_x` apare de 3 ori. Câte linii `o_a,p_x,shipped` trebuie să apară în `order_products_out.txt`?',
+   '3', ['1', '0, liniile duplicate sunt invalide', 'depinde de câte thread-uri le-au preluat'],
+   'Fiecare linie e un produs separat.', 'Produsul a fost comandat în 3 bucăți; fiecare bucată se expediază separat (de unde și cele 3 bucăți în raport).')
+tq(344, 'Ce verifică checkerul', 'medie', 'Cum compară checkerul `orders_out.txt` și `order_products_out.txt` cu referința?',
+   'verifică ordinea valurilor, apoi sortează liniile și le compară', ['linie cu linie, exact', 'doar numărul de linii', 'sortează liniile, fără să verifice ordinea valurilor'],
+   'Într-un val ordinea liniilor e liberă.', '`stats_out.txt` și `raport_out.txt` se compară exact, linie cu linie; celelalte două: ordinea valurilor, apoi conținutul sortat.')
+tq(345, 'Fișierele de intrare', 'ușoară', 'Cum citesc agenții de nivel 1 `orders.txt`?',
+   'în paralel: fiecare citește o parte a fișierului, iar fiecare comandă e preluată de exact un thread', ['`main` îl citește și împarte comenzile prin argumente', 'fiecare agent citește tot fișierul și ia comenzile cu ID-ul potrivit', 'un singur agent îl citește și pune comenzile într-o coadă'],
+   'Pasul 1: Citirea comenzilor.', 'Fiecare thread se ocupă de o parte a fișierului, aproximativ egală; în `order_products.txt` caută apoi produsele comenzilor lui (poate indexa totul într-o singură parcurgere).')
+tq(346, 'Valul gol', 'medie', 'Niciun agent nu are comenzi STANDARD. Ce se întâmplă cu valul STANDARD?',
+   'se încheie cu zero curse, iar `stats_out.txt` are linia `STANDARD,0,0,0`', ['se sare, iar `stats_out.txt` nu are linie pentru STANDARD', 'curierii fac o cursă goală', 'programul trece direct la raport'],
+   'Un val fără produse se încheie cu zero curse.', '`stats_out.txt` are mereu exact trei linii. Agenții trec totuși prin val și așteaptă închiderea lui.')
+tq(347, 'Agentul fără comenzi în val', 'medie', 'Un agent de nivel 1 nu are nicio comandă EXPRESS. Ce face în valul EXPRESS?',
+   'așteaptă și el ca toți ceilalți agenți să termine valul, apoi trece la STANDARD', ['trece direct la valul STANDARD', 'se termină și e repornit în valul următor', 'preia comenzi de la alt agent'],
+   '„Un thread care nu are nicio comandă într-un val trebuie să aștepte și el.”', 'Altfel ar putea scrie comenzi STANDARD cât timp alții încă scriu EXPRESS. Thread-urile nu se repornesc între valuri (-20p).')
+tq(348, 'Linia se scrie imediat', 'medie', 'De ce nu e voie să păstrezi liniile într-o colecție și să le scrii la final, în ordinea valurilor?',
+   'ordinea valurilor trebuie să vină din momentul expedierii; asta ar fi „valuri simulate” (-30p)', ['ar fi prea lent pentru limita de 60 s', 'colecțiile Java nu sunt thread-safe', 'checkerul nu citește fișiere scrise la final'],
+   'Penalizarea: produsele expediate amestecat, liniile scrise la final în ordine.', 'Fiecare linie se scrie imediat după ce produsul sau comanda a fost expediat(ă); ordinea în fișier trebuie să fie o consecință a sincronizării pe valuri.')
+tq(349, 'Thread-urile de nivel 2 nu verifică', 'medie', 'Ce n-ar trebui să facă un thread de nivel 2 înainte să scrie linia unui produs?',
+   'să verifice dacă produsul a fost deja marcat `,shipped`', ['să ia lock-ul fișierului', 'să aștepte un loc liber pe rampă', 'să preia sarcina din coadă'],
+   'Sarcinile trebuie împărțite astfel încât niciun produs să nu fie preluat de două ori.', 'Dacă fiecare produs e într-o singură sarcină, preluată de un singur thread, verificarea e inutilă: -10p. Scrierea în fișier rămâne sincronizată.')
+tq(350, 'Rampa plină', 'ușoară', 'Rampa are 20 de produse. Ce face un agent din depozit care vrea să pună încă unul?',
+   'se blochează până se eliberează un loc', ['îl pune oricum, rampa se mărește', 'îl dă direct unui curier', 'renunță și pune sarcina înapoi'],
+   'Producător–consumator cu buffer limitat.', 'Așteaptă un loc fără busy waiting: un `Semaphore` cu 20 de permise, o coadă blocantă de capacitate 20, sau `wait()`/`notifyAll()` pe monitorul rampei.')
+tq(351, 'Curierii în timpul valului', 'medie', 'Pe rampă sunt 7 produse și valul nu s-a închis. Ce face un curier?',
+   'așteaptă: în timpul valului pleacă doar cu loturi de exact 10', ['pleacă cu cele 7', 'ia 7 și așteaptă încă 3 în dubă', 'pleacă cu cele 7 doar dacă rampa e plină'],
+   'Cursa parțială e doar la închiderea valului.', 'Cât valul e deschis, un lot are exact 10 produse. După ce toate produsele valului au ajuns pe rampă, curierii iau loturile pline rămase și, dacă rămân 1–9 produse, unul face o cursă parțială.')
+tq(352, 'Dubele nu amestecă valuri', 'medie', 'La închiderea valului EXPRESS pe rampă rămân 4 produse EXPRESS. Pot pleca împreună cu 6 produse STANDARD?',
+   'nu: fiecare cursă transportă produse dintr-un singur val; pleacă o cursă parțială cu 4', ['da, dacă dubele sunt pline', 'da, cursa se numără la STANDARD', 'da, cursa se numără la amândouă'],
+   'Cursele se numără o singură dată, pe tier.', 'Cele 4 pleacă într-o cursă parțială numărată la EXPRESS. Abia apoi agenții pot trimite sarcinile valului STANDARD.')
+tq(353, 'Când se trimit sarcinile următorului val', 'medie', 'Când pot agenții de nivel 1 să creeze sarcinile valului STANDARD?',
+   'după ce valul EXPRESS s-a închis: comenzile scrise și toate produsele plecate de pe rampă', ['imediat ce și-au creat sarcinile EXPRESS', 'când rampa are loc', 'după ce primul curier EXPRESS a plecat'],
+   'Un val se încheie după ce comenzile lui au fost scrise în `orders_out.txt` și toate produsele au plecat în curse.', 'Altfel produsele STANDARD ar putea fi expediate înaintea celor EXPRESS.')
+tq(354, 'Raportul', 'ușoară', 'Cu ce trebuie calculate frecvențele din raport?',
+   '`ForkJoinPool` și `RecursiveTask`, în afara metodei `main`', ['un `ExecutorService` cu `Future`-uri', 'secvențial, în `main`, după închiderea ultimului val', 'de thread-urile de nivel 2, în timpul expedierii'],
+   'Penalizare de -20p altfel.', 'Agregarea se face cu ForkJoin; sortarea și selecția primelor 5 pot fi secvențiale, într-un thread de lucru, dar nu în `main`.')
+tq(355, 'Egalitate în raport', 'ușoară', 'Produsele `p_b` și `p_a` au câte 4 bucăți, `p_c` are 5. Care e ordinea în raport?',
+   '`p_c`, `p_a`, `p_b`', ['`p_c`, `p_b`, `p_a`', '`p_a`, `p_b`, `p_c`', '`p_b`, `p_a`, `p_c`'],
+   'Descrescător după bucăți, apoi alfabetic.', '5 > 4, iar între cele cu 4: `p_a` < `p_b`.')
+tq(356, 'Thread-uri pentru fiecare comandă', 'ușoară', 'Ce penalizare are o temă care creează câte un thread nou pentru fiecare comandă?',
+   'depășește limita de P thread-uri (-30p)', ['niciuna, dacă rezultatele sunt corecte', '-10p', '-100p'],
+   '„Nu creați câte un thread nou pentru fiecare comandă, pentru fiecare produs sau pentru fiecare val.”', 'Fiecare nivel are cel mult `P` thread-uri, pornite o singură dată la început; munca se împarte între ele.')
+tq(357, 'Recrearea între valuri', 'ușoară', 'O temă pornește cele trei grupuri de thread-uri din nou pentru fiecare val. Cât pierde?',
+   '-20p', ['-10p', '-30p', '-100p'], 'Thread-urile se pornesc o singură dată și se termină o singură dată.', 'Recrearea grupurilor de thread-uri între valuri: -20p.')
+tq(358, 'Nedeterminism', 'medie', 'O temă trece testele doar la unele rulări. Ce penalizare primește?',
+   '-100p', ['-20p', 'pierde doar punctele testelor picate la rularea oficială', '-30p'], 'Blocajele și rezultatele nedeterministe se tratează la fel.',
+   'Deadlock sau rezultate nedeterministe: -100p, ca și implementarea secvențială.')
+tq(359, 'Busy waiting', 'medie', 'Care dintre următoarele e așteptare activă (busy waiting)?',
+   '`while (remaining.get() > 0) { }` în agentul de nivel 1', ['`semaphore.acquire(n)`', '`barrier.await()`', '`wait()` într-un bloc `synchronized`, în buclă cu condiția'],
+   'Firul ocupă procesorul cât timp așteaptă.', 'Bucla goală consumă CPU (-20p). `acquire`, `await` și `wait()` adorm firul până e trezit; bucla din jurul lui `wait()` doar re-verifică condiția după trezire.')
+tq(360, 'Ce înseamnă secvențial', 'medie', 'Care implementare primește -100p ca „secvențială”?',
+   'thread-urile pornesc, dar `main` scrie singur toate fișierele de ieșire', ['nivelul 2 are un singur thread pentru `P = 1`', 'sortarea raportului e secvențială', 'agenții de nivel 1 citesc fișierul pe rând, câte o linie'],
+   'Output scris direct, fără prelucrarea produselor de către thread-uri.', 'Cu `P = 1` fiecare nivel are un thread: e o rulare legitimă. Sortarea finală poate fi secvențială. Penalizarea e pentru ocolirea celor trei niveluri.')
+tq(361, 'Mecanisme permise', 'medie', 'Care dintre acestea NU e un mecanism din laboratoarele de Java, potrivit pentru temă?',
+   'o bibliotecă externă de cozi de mesaje (de exemplu Kafka)', ['`Semaphore`', '`CyclicBarrier`', '`ForkJoinPool` cu `RecursiveTask`'],
+   '„Vom accepta doar rezolvări construite exclusiv cu conceptele studiate la laboratoarele de Java.”', 'Altfel tema nu e acceptată, chiar dacă trece testele.')
+tq(362, 'CyclicBarrier pentru valuri', 'medie', 'De ce se potrivește `CyclicBarrier` mai bine decât un `CountDownLatch` pentru trecerea agenților de la un val la altul?',
+   'se reutilizează: aceeași barieră închide toate cele trei valuri', ['e mai rapid', 'permite unui thread să treacă fără ceilalți', 'numără produsele expediate'],
+   'Thread-urile se întâlnesc de trei ori.', 'Un `CountDownLatch` nu se poate reseta; ar trebui trei. `CyclicBarrier` revine la starea inițială după ce trec toți.')
+tq(363, 'Cine scrie comanda', 'ușoară', 'Ce thread scrie linia unei comenzi în `orders_out.txt`?',
+   'agentul de nivel 1 care s-a ocupat de comandă', ['ultimul thread de nivel 2 care i-a expediat un produs', 'curierul care a dus ultimul produs', '`main`, la finalul valului'],
+   'Pasul 4: Expedierea comenzii.', 'Agentul află, printr-un mecanism de sincronizare (nu prin busy waiting), că toate sarcinile comenzii lui s-au încheiat, apoi scrie linia.')
+tq(364, 'Sarcinile, indiferent de comandă', 'ușoară', 'Pot două produse ale aceleiași comenzi să fie expediate de două thread-uri de nivel 2 diferite, în același timp?',
+   'da: thread-urile de nivel 2 preiau sarcinile indiferent de comanda din care provin', ['nu, o comandă aparține unui singur thread de nivel 2', 'doar dacă sunt produse diferite', 'doar în valul EXPRESS'],
+   'Figura 1: produsele lui `o_A` pot fi expediate de agenți diferiți.', 'Asta e paralelismul pe produs din aceeași comandă; de aceea agentul comenzii are nevoie de un semnal la sfârșit.')
+tq(365, 'Scrierea în fișier', 'ușoară', 'De ce trebuie sincronizată scrierea în `order_products_out.txt`?',
+   'mai multe thread-uri de nivel 2 scriu în același fișier și liniile s-ar putea amesteca', ['ca liniile să iasă sortate', 'ca să se păstreze ordinea din `order_products.txt`', 'nu trebuie, fiecare thread are fișierul lui'],
+   'Un singur fișier de ieșire, multe thread-uri.', 'Fără sincronizare, două scrieri se pot întrepătrunde și pot produce linii corupte. Ordinea din interiorul valului rămâne liberă.')
+tq(366, 'Statisticile și raportul', 'ușoară', 'Când se scriu `stats_out.txt` și `raport_out.txt`?',
+   'după închiderea valului ECONOMY, chiar dacă valul e gol', ['după fiecare val', 'la începutul programului, după citire', 'când s-a expediat ultima comandă, înainte ca ultima dubă să plece'],
+   'Pasul 6.', 'Contoarele se actualizează pe parcurs (sincronizat); fișierele se scriu o dată, la final, în afara metodei `main`.')
+tq(367, 'Limita de timp', 'ușoară', 'Un test rulează mai mult de 60 de secunde, din cauza unui deadlock. Ce se întâmplă?',
+   'testul primește 0p, iar rezultatele lui nu se mai verifică', ['primește punctele subtestelor deja scrise', 'se rulează din nou cu `P = 1`', 'checkerul așteaptă până se termină'],
+   'Pașii checkerului.', 'Testul e 0p; în plus, un blocaj observat poate aduce -100p la corectare.')
+tq(368, 'Arhiva', 'ușoară', 'Ce trebuie să conțină, în rădăcină, arhiva ZIP de pe Moodle?',
+   'sursele `.java` fără pachete (cu clasa `Tema1`), `Makefile` cu `build` și `clean`, `README.pdf`', ['doar `Tema1.class`', 'folderul `src` cu un proiect Maven', 'sursele și fișierele de ieșire generate'],
+   'Secțiunea Predare pe Moodle.', '`make build` trebuie să genereze `Tema1.class` în rădăcină; README-ul explică împărțirea comenzilor, trecerea între valuri, sarcinile, rampa și curierii, sincronizarea și cum află un agent că o comandă e gata.')
