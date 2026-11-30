@@ -3252,6 +3252,314 @@
      }
     ]
    }
+  },
+  {
+   "id": "320",
+   "title": "Comanda marcată prea devreme",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Agentul de nivel 1 `A` are o comandă cu 2 produse; `W1` și `W2` (nivelul 2) expediază câte unul. `A` scrie comanda în `orders_out.txt` fără să aștepte, iar `out` ține câte produse erau expediate atunci.\n\n```\nshared shipped = 0, out = 0\nlock m\nthread A:\n  out = shipped\nthread W1:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)\nthread W2:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)\n```\n\nCare sunt **toate** valorile cu care se poate termina `out`?",
+   "hint": "`A` poate citi oricând: înainte de ambele, între ele sau după.",
+   "solution": "`0`, `1` sau `2`. Doar `2` e corect: o comandă primește `,shipped` abia după ce toate produsele ei au fost expediate (altfel -20p). Lock-ul protejează contorul, dar nu îl face pe `A` să aștepte.",
+   "kind": "threads",
+   "spec": {
+    "mode": "outcomes",
+    "program": "shared shipped = 0, out = 0\nlock m\nthread A:\n  out = shipped\nthread W1:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)\nthread W2:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)",
+    "ask": "out",
+    "values": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "321",
+   "title": "Agentul află că s-au expediat toate",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Cele două produse ale comenzii lui `A` sunt expediate de `W1` și `W2`, fiecare scriind linia lui (`p1 = 1`, `p2 = 1`). `A` scrie comanda (`ord = p1 + p2`) doar după ce sunt scrise amândouă.\n\n```\nshared p1 = 0, p2 = 0, ord = 0\nthread A:\n  ord = p1 + p2\nthread W1:\n  p1 = 1\nthread W2:\n  p2 = 1\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `ord = 2`. Instrucțiunile date rămân; adaugi doar sincronizare. Fără lock-uri: folosește semafoare.",
+   "hint": "Un semafor pe comandă, pornit de la 0: fiecare sarcină face `V` după ce și-a scris linia, iar agentul face `P` de câte ori are produse (în Java: `new Semaphore(0)` și `acquire(nr_produse)`).",
+   "solution": "O rezolvare:\n```\nshared p1 = 0, p2 = 0, ord = 0\nsem done = 0\nthread A:\n  P(done)\n  P(done)\n  ord = p1 + p2\nthread W1:\n  p1 = 1\n  V(done)\nthread W2:\n  p2 = 1\n  V(done)\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared p1 = 0, p2 = 0, ord = 0\nthread A:\n  ord = p1 + p2\nthread W1:\n  p1 = 1\nthread W2:\n  p2 = 1",
+    "expect": {
+     "ord": 2
+    },
+    "keep": {
+     "A": [
+      "ord=p1+p2"
+     ],
+     "W1": [
+      "p1=1"
+     ],
+     "W2": [
+      "p2=1"
+     ]
+    },
+    "reference": "shared p1 = 0, p2 = 0, ord = 0\nsem done = 0\nthread A:\n  P(done)\n  P(done)\n  ord = p1 + p2\nthread W1:\n  p1 = 1\n  V(done)\nthread W2:\n  p2 = 1\n  V(done)",
+    "forbid": [
+     "lock"
+    ]
+   }
+  },
+  {
+   "id": "322",
+   "title": "Contorul comenzii și semnalul",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "grea",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). De data asta produsele comenzii sunt numărate într-un singur contor, `shipped`, crescut de fiecare sarcină. `A` scrie `out = shipped` când comanda e gata.\n\n```\nshared shipped = 0, out = 0\nthread A:\n  out = shipped\nthread W1:\n  shipped = shipped + 1\nthread W2:\n  shipped = shipped + 1\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `shipped = 2`, `out = 2`. Instrucțiunile date rămân; adaugi doar sincronizare.",
+   "hint": "Sunt două probleme: incrementările se pot pierde și `A` nu așteaptă. Fiecare cere alt mecanism.",
+   "solution": "O rezolvare:\n```\nshared shipped = 0, out = 0\nlock m\nsem done = 0\nthread A:\n  P(done)\n  P(done)\n  out = shipped\nthread W1:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)\n  V(done)\nthread W2:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)\n  V(done)\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared shipped = 0, out = 0\nthread A:\n  out = shipped\nthread W1:\n  shipped = shipped + 1\nthread W2:\n  shipped = shipped + 1",
+    "expect": {
+     "shipped": 2,
+     "out": 2
+    },
+    "keep": {
+     "A": [
+      "out=shipped"
+     ],
+     "W1": [
+      "shipped=shipped+1"
+     ],
+     "W2": [
+      "shipped=shipped+1"
+     ]
+    },
+    "reference": "shared shipped = 0, out = 0\nlock m\nsem done = 0\nthread A:\n  P(done)\n  P(done)\n  out = shipped\nthread W1:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)\n  V(done)\nthread W2:\n  lock(m)\n  shipped = shipped + 1\n  unlock(m)\n  V(done)"
+   }
+  },
+  {
+   "id": "323",
+   "title": "Statistica pierde produse",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Trei thread-uri de nivel 2 cresc același contor `nr_produse` din statistici, fără sincronizare.\n\n```\nshared nr_produse = 0\nthread W1:\n  nr_produse = nr_produse + 1\nthread W2:\n  nr_produse = nr_produse + 1\nthread W3:\n  nr_produse = nr_produse + 1\n```\n\nRulează firele pas cu pas, în ordinea pe care o alegi, astfel încât programul să se termine cu `nr_produse = 1`.",
+   "hint": "Toate trei trebuie să citească 0 înainte ca vreunul să scrie.",
+   "solution": "O ordine: `W1 W2 W3 W1 W2 W3`: toate citesc 0, toate scriu 1. De aceea enunțul cere acces sincronizat la contoare (`synchronized` sau `AtomicInteger`).",
+   "kind": "threads",
+   "spec": {
+    "mode": "schedule",
+    "program": "shared nr_produse = 0\nthread W1:\n  nr_produse = nr_produse + 1\nthread W2:\n  nr_produse = nr_produse + 1\nthread W3:\n  nr_produse = nr_produse + 1",
+    "goal": {
+     "nr_produse": 1
+    }
+   }
+  },
+  {
+   "id": "324",
+   "title": "Contoarele din stats",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Două sarcini cresc `nr_produse`, iar un curier crește `nr_curse`. La final trebuie `nr_produse = 2`, `nr_curse = 1`.\n\n```\nshared nr_produse = 0, nr_curse = 0\nthread W1:\n  nr_produse = nr_produse + 1\nthread W2:\n  nr_produse = nr_produse + 1\nthread C:\n  nr_curse = nr_curse + 1\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `nr_produse = 2`, `nr_curse = 1`. Instrucțiunile date rămân; adaugi doar sincronizare.",
+   "hint": "Doar contorul scris de mai multe fire are nevoie de protecție.",
+   "solution": "O rezolvare:\n```\nshared nr_produse = 0, nr_curse = 0\nlock m\nthread W1:\n  lock(m)\n  nr_produse = nr_produse + 1\n  unlock(m)\nthread W2:\n  lock(m)\n  nr_produse = nr_produse + 1\n  unlock(m)\nthread C:\n  nr_curse = nr_curse + 1\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared nr_produse = 0, nr_curse = 0\nthread W1:\n  nr_produse = nr_produse + 1\nthread W2:\n  nr_produse = nr_produse + 1\nthread C:\n  nr_curse = nr_curse + 1",
+    "expect": {
+     "nr_produse": 2,
+     "nr_curse": 1
+    },
+    "keep": {
+     "W1": [
+      "nr_produse=nr_produse+1"
+     ],
+     "W2": [
+      "nr_produse=nr_produse+1"
+     ],
+     "C": [
+      "nr_curse=nr_curse+1"
+     ]
+    },
+    "reference": "shared nr_produse = 0, nr_curse = 0\nlock m\nthread W1:\n  lock(m)\n  nr_produse = nr_produse + 1\n  unlock(m)\nthread W2:\n  lock(m)\n  nr_produse = nr_produse + 1\n  unlock(m)\nthread C:\n  nr_curse = nr_curse + 1"
+   }
+  },
+  {
+   "id": "325",
+   "title": "Scrierea sincronizată nu ține ordinea valurilor",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Agentul `A` scrie o comandă EXPRESS (cifra 1), agentul `B` una STANDARD (cifra 2), fiecare sub lock-ul fișierului. `log` păstrează cifrele în ordinea scrierii: `12` înseamnă EXPRESS, apoi STANDARD.\n\n```\nshared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)\n```\n\nCare sunt **toate** valorile cu care se poate termina `log`?",
+   "hint": "Lock-ul face ca scrierile să nu se amestece, dar nu spune cine scrie primul.",
+   "solution": "`12` sau `21`. `21` încalcă ordinea valurilor: o comandă STANDARD apare înaintea uneia EXPRESS. Lipsește bariera dintre valuri.",
+   "kind": "threads",
+   "spec": {
+    "mode": "outcomes",
+    "program": "shared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)",
+    "ask": "log",
+    "values": [
+     12,
+     21
+    ]
+   }
+  },
+  {
+   "id": "326",
+   "title": "STANDARD înaintea lui EXPRESS",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "ușoară",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Același program: `A` scrie o comandă EXPRESS (1), `B` una STANDARD (2).\n\n```\nshared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)\n```\n\nRulează firele pas cu pas, în ordinea pe care o alegi, astfel încât programul să se termine cu `log = 21`.",
+   "hint": "`B` trebuie să ia lock-ul primul.",
+   "solution": "O ordine: `B B B B A A A A`: `log = 2`, apoi `21`.",
+   "kind": "threads",
+   "spec": {
+    "mode": "schedule",
+    "program": "shared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)",
+    "goal": {
+     "log": 21
+    }
+   }
+  },
+  {
+   "id": "327",
+   "title": "Bariera dintre valuri",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Fă ca `B` (STANDARD) să scrie mereu după `A` (EXPRESS), așa cum trec agenții de nivel 1 de la un val la altul.\n\n```\nshared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `log = 12`. Instrucțiunile date rămân; adaugi doar sincronizare. Fără semafoare.",
+   "hint": "Ambii agenți ajung la o barieră la sfârșitul valului EXPRESS; `B` nu are nimic în EXPRESS, dar trebuie să aștepte și el.",
+   "solution": "O rezolvare:\n```\nshared log = 0\nlock f\nbarrier v = 2\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\n  await(v)\nthread B:\n  await(v)\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)",
+    "expect": {
+     "log": 12
+    },
+    "keep": {
+     "A": [
+      "log=log*10+1"
+     ],
+     "B": [
+      "log=log*10+2"
+     ]
+    },
+    "reference": "shared log = 0\nlock f\nbarrier v = 2\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\n  await(v)\nthread B:\n  await(v)\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)",
+    "forbid": [
+     "sem"
+    ]
+   }
+  },
+  {
+   "id": "328",
+   "title": "Trei valuri, doi agenți",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "grea",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). `A` are o comandă EXPRESS (1) și una ECONOMY (3), `B` una STANDARD (2). Ordinea corectă e `123`. Bariera de aici nu se reia, deci declară câte una pentru fiecare închidere de val (în Java, același `CyclicBarrier` se reutilizează).\n\n```\nshared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\n  lock(f)\n  log = log * 10 + 3\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `log = 123`. Instrucțiunile date rămân; adaugi doar sincronizare. Fără semafoare.",
+   "hint": "Fiecare agent trece prin toate valurile și așteaptă la sfârșitul fiecăruia, chiar dacă nu are nicio comandă în el.",
+   "solution": "O rezolvare:\n```\nshared log = 0\nlock f\nbarrier v1 = 2, v2 = 2\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\n  await(v1)\n  await(v2)\n  lock(f)\n  log = log * 10 + 3\n  unlock(f)\nthread B:\n  await(v1)\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)\n  await(v2)\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared log = 0\nlock f\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\n  lock(f)\n  log = log * 10 + 3\n  unlock(f)\nthread B:\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)",
+    "expect": {
+     "log": 123
+    },
+    "keep": {
+     "A": [
+      "log=log*10+1",
+      "log=log*10+3"
+     ],
+     "B": [
+      "log=log*10+2"
+     ]
+    },
+    "reference": "shared log = 0\nlock f\nbarrier v1 = 2, v2 = 2\nthread A:\n  lock(f)\n  log = log * 10 + 1\n  unlock(f)\n  await(v1)\n  await(v2)\n  lock(f)\n  log = log * 10 + 3\n  unlock(f)\nthread B:\n  await(v1)\n  lock(f)\n  log = log * 10 + 2\n  unlock(f)\n  await(v2)",
+    "forbid": [
+     "sem"
+    ]
+   }
+  },
+  {
+   "id": "329",
+   "title": "Curierul așteaptă cu lock-ul luat",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Rampa are loc pentru un produs (`free = 1`). Agenții din depozit și curierul folosesc toți lock-ul `r` al rampei, iar așteptarea pe semafoare se face cu lock-ul luat.\n\n```\nshared ramp = 0\nlock r\nsem free = 1, full = 0\nthread W1:\n  lock(r)\n  P(free)\n  ramp = ramp + 1\n  V(full)\n  unlock(r)\nthread W2:\n  lock(r)\n  P(free)\n  ramp = ramp + 1\n  V(full)\n  unlock(r)\nthread C:\n  lock(r)\n  P(full)\n  ramp = ramp - 1\n  V(free)\n  unlock(r)\n```\n\nRulează firele pas cu pas, în ordinea pe care o alegi, astfel încât toate firele rămase să fie blocate (deadlock).",
+   "hint": "Ce se întâmplă dacă un thread adoarme pe un semafor ținând lock-ul de care are nevoie cel care l-ar trezi?",
+   "solution": "O ordine: `C C`: curierul ia lock-ul și adoarme în `P(full)`; agenții nu mai pot lua lock-ul ca să pună produsul. Altă ordine: `W1` pune produsul, `W2` ia lock-ul și așteaptă loc, curierul așteaptă lock-ul. Regula: nu aștepta pe o condiție ținând lock-ul (în Java `wait()` eliberează monitorul, un `Semaphore` nu).",
+   "kind": "threads",
+   "spec": {
+    "mode": "schedule",
+    "program": "shared ramp = 0\nlock r\nsem free = 1, full = 0\nthread W1:\n  lock(r)\n  P(free)\n  ramp = ramp + 1\n  V(full)\n  unlock(r)\nthread W2:\n  lock(r)\n  P(free)\n  ramp = ramp + 1\n  V(full)\n  unlock(r)\nthread C:\n  lock(r)\n  P(full)\n  ramp = ramp - 1\n  V(free)\n  unlock(r)",
+    "goalDeadlock": true
+   }
+  },
+  {
+   "id": "330",
+   "title": "Curierul numără rampa fără sincronizare",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "medie",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). Două sarcini pun câte un produs pe rampă; curierul se uită o singură dată cât e pe rampă (`seen`).\n\n```\nshared ramp = 0, seen = 0\nlock r\nthread W1:\n  lock(r)\n  ramp = ramp + 1\n  unlock(r)\nthread W2:\n  lock(r)\n  ramp = ramp + 1\n  unlock(r)\nthread C:\n  seen = ramp\n```\n\nCare sunt **toate** valorile cu care se poate termina `seen`?",
+   "hint": "Curierul nu ia lock-ul și nu așteaptă nimic.",
+   "solution": "`0`, `1` sau `2`: un curier care „se uită” nu știe când lotul e complet. De aici cele două semafoare ale producător–consumator: locuri libere și produse puse.",
+   "kind": "threads",
+   "spec": {
+    "mode": "outcomes",
+    "program": "shared ramp = 0, seen = 0\nlock r\nthread W1:\n  lock(r)\n  ramp = ramp + 1\n  unlock(r)\nthread W2:\n  lock(r)\n  ramp = ramp + 1\n  unlock(r)\nthread C:\n  seen = ramp",
+    "ask": "seen",
+    "values": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "331",
+   "title": "Rampa: producător–consumator",
+   "chapter": "10. Tema 1: Black Friday (Java)",
+   "difficulty": "grea",
+   "source": "Tema 1 APD (Black Friday)",
+   "statement": "Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). O rampă în mic: încap **2** produse, un curier ia lotul de 2, iar la închiderea valului, ultimul produs. Trei agenți din depozit pun câte un produs (`ramp = ramp + 1`). Curierul notează câte produse găsește când pleacă cu lotul (`got`) și la ultima cursă (`last`). La final trebuie `got = 2` (lot plin, rampa n-a depășit capacitatea), `last = 1` și `ramp = 0`.\n\n```\nshared ramp = 0, got = 0, last = 0\nthread W1:\n  ramp = ramp + 1\nthread W2:\n  ramp = ramp + 1\nthread W3:\n  ramp = ramp + 1\nthread C:\n  got = ramp\n  ramp = ramp - 2\n  last = ramp\n  ramp = ramp - 1\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `got = 2`, `last = 1`, `ramp = 0`. Instrucțiunile date rămân; adaugi doar sincronizare.",
+   "hint": "Semaforul `free` (capacitatea) oprește al treilea produs până pleacă lotul, `full` îl ține pe curier până lotul e complet, iar lock-ul protejează rampa. Fără `free`, curierul ar putea găsi 3.",
+   "solution": "O rezolvare:\n```\nshared ramp = 0, got = 0, last = 0\nlock m\nsem free = 2, full = 0\nthread W1:\n  P(free)\n  lock(m)\n  ramp = ramp + 1\n  unlock(m)\n  V(full)\nthread W2:\n  P(free)\n  lock(m)\n  ramp = ramp + 1\n  unlock(m)\n  V(full)\nthread W3:\n  P(free)\n  lock(m)\n  ramp = ramp + 1\n  unlock(m)\n  V(full)\nthread C:\n  P(full)\n  P(full)\n  lock(m)\n  got = ramp\n  ramp = ramp - 2\n  unlock(m)\n  V(free)\n  V(free)\n  P(full)\n  lock(m)\n  last = ramp\n  ramp = ramp - 1\n  unlock(m)\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared ramp = 0, got = 0, last = 0\nthread W1:\n  ramp = ramp + 1\nthread W2:\n  ramp = ramp + 1\nthread W3:\n  ramp = ramp + 1\nthread C:\n  got = ramp\n  ramp = ramp - 2\n  last = ramp\n  ramp = ramp - 1",
+    "expect": {
+     "got": 2,
+     "last": 1,
+     "ramp": 0
+    },
+    "keep": {
+     "W1": [
+      "ramp=ramp+1"
+     ],
+     "W2": [
+      "ramp=ramp+1"
+     ],
+     "W3": [
+      "ramp=ramp+1"
+     ],
+     "C": [
+      "got=ramp",
+      "ramp=ramp-2",
+      "last=ramp",
+      "ramp=ramp-1"
+     ]
+    },
+    "reference": "shared ramp = 0, got = 0, last = 0\nlock m\nsem free = 2, full = 0\nthread W1:\n  P(free)\n  lock(m)\n  ramp = ramp + 1\n  unlock(m)\n  V(full)\nthread W2:\n  P(free)\n  lock(m)\n  ramp = ramp + 1\n  unlock(m)\n  V(full)\nthread W3:\n  P(free)\n  lock(m)\n  ramp = ramp + 1\n  unlock(m)\n  V(full)\nthread C:\n  P(full)\n  P(full)\n  lock(m)\n  got = ramp\n  ramp = ramp - 2\n  unlock(m)\n  V(free)\n  V(free)\n  P(full)\n  lock(m)\n  last = ramp\n  ramp = ramp - 1\n  unlock(m)"
+   }
   }
  ]
 }

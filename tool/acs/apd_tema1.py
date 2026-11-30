@@ -153,3 +153,293 @@ tc(312, 'Punctajul', 'ușoară',
    [num('t', 'testele automate', 62), num('b', 'înainte de penalizări', 77), num('f', 'final', 57)],
    '10 teste × 4 subteste × 2p = 80p; claritatea 20p; busy waiting: -20p.', '`31 · 2 = 62`, `62 + 15 = 77`, `77 - 20 = 57`.')
 
+# ---------------------------------------------------------------- the mechanisms, every interleaving
+NOTE = 'Modelăm tema în mic: fiecare fir e un thread al temei, iar `x = x + 1` pe o variabilă partajată se execută în doi pași (citește, apoi scrie). '
+
+outcomes(320, 'Comanda marcată prea devreme', CT, 'ușoară',
+         NOTE + 'Agentul de nivel 1 `A` are o comandă cu 2 produse; `W1` și `W2` (nivelul 2) expediază câte unul. `A` scrie comanda în `orders_out.txt` fără să aștepte, iar `out` ține câte produse erau expediate atunci.',
+         '''
+shared shipped = 0, out = 0
+lock m
+thread A:
+  out = shipped
+thread W1:
+  lock(m)
+  shipped = shipped + 1
+  unlock(m)
+thread W2:
+  lock(m)
+  shipped = shipped + 1
+  unlock(m)
+''', 'out', [0, 1, 2],
+         '`A` poate citi oricând: înainte de ambele, între ele sau după.',
+         '`0`, `1` sau `2`. Doar `2` e corect: o comandă primește `,shipped` abia după ce toate produsele ei au fost expediate (altfel -20p). Lock-ul protejează contorul, dar nu îl face pe `A` să aștepte.', source=TEMA)
+
+fix(321, 'Agentul află că s-au expediat toate', CT, 'medie',
+    NOTE + 'Cele două produse ale comenzii lui `A` sunt expediate de `W1` și `W2`, fiecare scriind linia lui (`p1 = 1`, `p2 = 1`). `A` scrie comanda (`ord = p1 + p2`) doar după ce sunt scrise amândouă.',
+    '''
+shared p1 = 0, p2 = 0, ord = 0
+thread A:
+  ord = p1 + p2
+thread W1:
+  p1 = 1
+thread W2:
+  p2 = 1
+''', {'ord': 2}, '''
+shared p1 = 0, p2 = 0, ord = 0
+sem done = 0
+thread A:
+  P(done)
+  P(done)
+  ord = p1 + p2
+thread W1:
+  p1 = 1
+  V(done)
+thread W2:
+  p2 = 1
+  V(done)
+''', 'Un semafor pe comandă, pornit de la 0: fiecare sarcină face `V` după ce și-a scris linia, iar agentul face `P` de câte ori are produse (în Java: `new Semaphore(0)` și `acquire(nr_produse)`).',
+    '',
+    forbid=('lock',), source=TEMA)
+
+fix(322, 'Contorul comenzii și semnalul', CT, 'grea',
+    NOTE + 'De data asta produsele comenzii sunt numărate într-un singur contor, `shipped`, crescut de fiecare sarcină. `A` scrie `out = shipped` când comanda e gata.',
+    '''
+shared shipped = 0, out = 0
+thread A:
+  out = shipped
+thread W1:
+  shipped = shipped + 1
+thread W2:
+  shipped = shipped + 1
+''', {'shipped': 2, 'out': 2}, '''
+shared shipped = 0, out = 0
+lock m
+sem done = 0
+thread A:
+  P(done)
+  P(done)
+  out = shipped
+thread W1:
+  lock(m)
+  shipped = shipped + 1
+  unlock(m)
+  V(done)
+thread W2:
+  lock(m)
+  shipped = shipped + 1
+  unlock(m)
+  V(done)
+''', 'Sunt două probleme: incrementările se pot pierde și `A` nu așteaptă. Fiecare cere alt mecanism.', source=TEMA)
+
+schedule(323, 'Statistica pierde produse', CT, 'ușoară',
+         NOTE + 'Trei thread-uri de nivel 2 cresc același contor `nr_produse` din statistici, fără sincronizare.',
+         '''
+shared nr_produse = 0
+thread W1:
+  nr_produse = nr_produse + 1
+thread W2:
+  nr_produse = nr_produse + 1
+thread W3:
+  nr_produse = nr_produse + 1
+''', 'Toate trei trebuie să citească 0 înainte ca vreunul să scrie.',
+         'O ordine: `W1 W2 W3 W1 W2 W3`: toate citesc 0, toate scriu 1. De aceea enunțul cere acces sincronizat la contoare (`synchronized` sau `AtomicInteger`).', goal={'nr_produse': 1}, source=TEMA)
+
+fix(324, 'Contoarele din stats', CT, 'ușoară',
+    NOTE + 'Două sarcini cresc `nr_produse`, iar un curier crește `nr_curse`. La final trebuie `nr_produse = 2`, `nr_curse = 1`.',
+    '''
+shared nr_produse = 0, nr_curse = 0
+thread W1:
+  nr_produse = nr_produse + 1
+thread W2:
+  nr_produse = nr_produse + 1
+thread C:
+  nr_curse = nr_curse + 1
+''', {'nr_produse': 2, 'nr_curse': 1}, '''
+shared nr_produse = 0, nr_curse = 0
+lock m
+thread W1:
+  lock(m)
+  nr_produse = nr_produse + 1
+  unlock(m)
+thread W2:
+  lock(m)
+  nr_produse = nr_produse + 1
+  unlock(m)
+thread C:
+  nr_curse = nr_curse + 1
+''', 'Doar contorul scris de mai multe fire are nevoie de protecție.', source=TEMA)
+
+WAVE = '''
+shared log = 0
+lock f
+thread A:
+  lock(f)
+  log = log * 10 + 1
+  unlock(f)
+thread B:
+  lock(f)
+  log = log * 10 + 2
+  unlock(f)
+'''
+outcomes(325, 'Scrierea sincronizată nu ține ordinea valurilor', CT, 'ușoară',
+         NOTE + 'Agentul `A` scrie o comandă EXPRESS (cifra 1), agentul `B` una STANDARD (cifra 2), fiecare sub lock-ul fișierului. `log` păstrează cifrele în ordinea scrierii: `12` înseamnă EXPRESS, apoi STANDARD.',
+         WAVE, 'log', [12, 21],
+         'Lock-ul face ca scrierile să nu se amestece, dar nu spune cine scrie primul.',
+         '`12` sau `21`. `21` încalcă ordinea valurilor: o comandă STANDARD apare înaintea uneia EXPRESS. Lipsește bariera dintre valuri.', source=TEMA)
+schedule(326, 'STANDARD înaintea lui EXPRESS', CT, 'ușoară',
+         NOTE + 'Același program: `A` scrie o comandă EXPRESS (1), `B` una STANDARD (2).',
+         WAVE, '`B` trebuie să ia lock-ul primul.', 'O ordine: `B B B B A A A A`: `log = 2`, apoi `21`.', goal={'log': 21}, source=TEMA)
+fix(327, 'Bariera dintre valuri', CT, 'medie',
+    NOTE + 'Fă ca `B` (STANDARD) să scrie mereu după `A` (EXPRESS), așa cum trec agenții de nivel 1 de la un val la altul.',
+    WAVE, {'log': 12}, '''
+shared log = 0
+lock f
+barrier v = 2
+thread A:
+  lock(f)
+  log = log * 10 + 1
+  unlock(f)
+  await(v)
+thread B:
+  await(v)
+  lock(f)
+  log = log * 10 + 2
+  unlock(f)
+''', 'Ambii agenți ajung la o barieră la sfârșitul valului EXPRESS; `B` nu are nimic în EXPRESS, dar trebuie să aștepte și el.', forbid=('sem',), source=TEMA)
+fix(328, 'Trei valuri, doi agenți', CT, 'grea',
+    NOTE + '`A` are o comandă EXPRESS (1) și una ECONOMY (3), `B` una STANDARD (2). Ordinea corectă e `123`. Bariera de aici nu se reia, deci declară câte una pentru fiecare închidere de val (în Java, același `CyclicBarrier` se reutilizează).',
+    '''
+shared log = 0
+lock f
+thread A:
+  lock(f)
+  log = log * 10 + 1
+  unlock(f)
+  lock(f)
+  log = log * 10 + 3
+  unlock(f)
+thread B:
+  lock(f)
+  log = log * 10 + 2
+  unlock(f)
+''', {'log': 123}, '''
+shared log = 0
+lock f
+barrier v1 = 2, v2 = 2
+thread A:
+  lock(f)
+  log = log * 10 + 1
+  unlock(f)
+  await(v1)
+  await(v2)
+  lock(f)
+  log = log * 10 + 3
+  unlock(f)
+thread B:
+  await(v1)
+  lock(f)
+  log = log * 10 + 2
+  unlock(f)
+  await(v2)
+''', 'Fiecare agent trece prin toate valurile și așteaptă la sfârșitul fiecăruia, chiar dacă nu are nicio comandă în el.', forbid=('sem',), source=TEMA)
+
+schedule(329, 'Curierul așteaptă cu lock-ul luat', CT, 'medie',
+         NOTE + 'Rampa are loc pentru un produs (`free = 1`). Agenții din depozit și curierul folosesc toți lock-ul `r` al rampei, iar așteptarea pe semafoare se face cu lock-ul luat.',
+         '''
+shared ramp = 0
+lock r
+sem free = 1, full = 0
+thread W1:
+  lock(r)
+  P(free)
+  ramp = ramp + 1
+  V(full)
+  unlock(r)
+thread W2:
+  lock(r)
+  P(free)
+  ramp = ramp + 1
+  V(full)
+  unlock(r)
+thread C:
+  lock(r)
+  P(full)
+  ramp = ramp - 1
+  V(free)
+  unlock(r)
+''', 'Ce se întâmplă dacă un thread adoarme pe un semafor ținând lock-ul de care are nevoie cel care l-ar trezi?',
+         'O ordine: `C C`: curierul ia lock-ul și adoarme în `P(full)`; agenții nu mai pot lua lock-ul ca să pună produsul. Altă ordine: `W1` pune produsul, `W2` ia lock-ul și așteaptă loc, curierul așteaptă lock-ul. Regula: nu aștepta pe o condiție ținând lock-ul (în Java `wait()` eliberează monitorul, un `Semaphore` nu).', deadlock=True, source=TEMA)
+
+outcomes(330, 'Curierul numără rampa fără sincronizare', CT, 'medie',
+         NOTE + 'Două sarcini pun câte un produs pe rampă; curierul se uită o singură dată cât e pe rampă (`seen`).',
+         '''
+shared ramp = 0, seen = 0
+lock r
+thread W1:
+  lock(r)
+  ramp = ramp + 1
+  unlock(r)
+thread W2:
+  lock(r)
+  ramp = ramp + 1
+  unlock(r)
+thread C:
+  seen = ramp
+''', 'seen', [0, 1, 2],
+         'Curierul nu ia lock-ul și nu așteaptă nimic.',
+         '`0`, `1` sau `2`: un curier care „se uită” nu știe când lotul e complet. De aici cele două semafoare ale producător–consumator: locuri libere și produse puse.', source=TEMA)
+
+fix(331, 'Rampa: producător–consumator', CT, 'grea',
+    NOTE + 'O rampă în mic: încap **2** produse, un curier ia lotul de 2, iar la închiderea valului, ultimul produs. Trei agenți din depozit pun câte un produs (`ramp = ramp + 1`). Curierul notează câte produse găsește când pleacă cu lotul (`got`) și la ultima cursă (`last`). La final trebuie `got = 2` (lot plin, rampa n-a depășit capacitatea), `last = 1` și `ramp = 0`.',
+    '''
+shared ramp = 0, got = 0, last = 0
+thread W1:
+  ramp = ramp + 1
+thread W2:
+  ramp = ramp + 1
+thread W3:
+  ramp = ramp + 1
+thread C:
+  got = ramp
+  ramp = ramp - 2
+  last = ramp
+  ramp = ramp - 1
+''', {'got': 2, 'last': 1, 'ramp': 0}, '''
+shared ramp = 0, got = 0, last = 0
+lock m
+sem free = 2, full = 0
+thread W1:
+  P(free)
+  lock(m)
+  ramp = ramp + 1
+  unlock(m)
+  V(full)
+thread W2:
+  P(free)
+  lock(m)
+  ramp = ramp + 1
+  unlock(m)
+  V(full)
+thread W3:
+  P(free)
+  lock(m)
+  ramp = ramp + 1
+  unlock(m)
+  V(full)
+thread C:
+  P(full)
+  P(full)
+  lock(m)
+  got = ramp
+  ramp = ramp - 2
+  unlock(m)
+  V(free)
+  V(free)
+  P(full)
+  lock(m)
+  last = ramp
+  ramp = ramp - 1
+  unlock(m)
+''', 'Semaforul `free` (capacitatea) oprește al treilea produs până pleacă lotul, `full` îl ține pe curier până lotul e complet, iar lock-ul protejează rampa. Fără `free`, curierul ar putea găsi 3.', source=TEMA)
+
