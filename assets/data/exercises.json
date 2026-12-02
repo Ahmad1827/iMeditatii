@@ -813,6 +813,41 @@
           "id": "1135",
           "title": "Ziua cea mai bună",
           "difficulty": "ușoară"
+        },
+        {
+          "id": "3080",
+          "title": "Static Range Sum Queries",
+          "difficulty": "ușoară"
+        },
+        {
+          "id": "3081",
+          "title": "Range Xor Queries",
+          "difficulty": "ușoară"
+        },
+        {
+          "id": "3082",
+          "title": "Forest Queries",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3083",
+          "title": "Maximum Subarray Sum",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3084",
+          "title": "ssm",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3085",
+          "title": "Subarray Sums II",
+          "difficulty": "grea"
+        },
+        {
+          "id": "3086",
+          "title": "Subarray Divisibility",
+          "difficulty": "grea"
         }
       ],
       "8. Structuri repetitive: șiruri de numere": [

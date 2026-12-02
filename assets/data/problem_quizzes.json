@@ -4843,6 +4843,251 @@
      "a": 0,
      "e": "Prima cifră a, a doua b < a: pentru a de la 1 la 9 sunt a variante, total 45."
     }
+   ],
+   "3080": [
+    {
+     "q": "Cu s[i] = x₁ + … + xᵢ, ce formulă dă suma de la a la b?",
+     "o": [
+      "s[b] − s[a − 1]",
+      "s[b] − s[a]",
+      "s[b − 1] − s[a]",
+      "s[b] + s[a]"
+     ],
+     "a": 0,
+     "e": "Din s[b] scădem tot ce e înainte de a, adică s[a − 1]."
+    },
+    {
+     "q": "De ce s e de tip long long?",
+     "o": [
+      "Suma tuturor poate fi 2·10⁵ · 10⁹ = 2·10¹⁴, mult peste int",
+      "Pentru că n e mare",
+      "Ca programul să meargă mai repede",
+      "Nu e nevoie"
+     ],
+     "a": 0,
+     "e": "int ține până la aproximativ 2,1·10⁹."
+    },
+    {
+     "q": "Care e complexitatea totală?",
+     "o": [
+      "O(n + q)",
+      "O(n · q)",
+      "O(q log n)",
+      "O(n²)"
+     ],
+     "a": 0,
+     "e": "O(n) pentru sumele parțiale și O(1) pe întrebare."
+    }
+   ],
+   "3081": [
+    {
+     "q": "De ce merge p[b] ^ p[a − 1]?",
+     "o": [
+      "Pentru că v ^ v = 0: elementele de dinainte de a apar de două ori și se anulează",
+      "Pentru că XOR e la fel cu scăderea",
+      "Pentru că elementele sunt pozitive",
+      "Nu merge, trebuie parcurs intervalul"
+     ],
+     "a": 0,
+     "e": "p[a − 1] conține x₁…xₐ₋₁, care apar și în p[b]; XOR-ul lor cu ele însele dă 0."
+    },
+    {
+     "q": "E nevoie de long long pentru p?",
+     "o": [
+      "Nu: XOR-ul unor numere sub 2³⁰ rămâne sub 2³⁰",
+      "Da, ca la sume",
+      "Da, pentru că n e mare",
+      "Doar dacă q e mare"
+     ],
+     "a": 0,
+     "e": "XOR nu „crește” peste cel mai mare bit al operanzilor; 10⁹ < 2³⁰."
+    },
+    {
+     "q": "Cât face 5 ^ 3?",
+     "o": [
+      "6",
+      "8",
+      "2",
+      "7"
+     ],
+     "a": 0,
+     "e": "101 ^ 011 = 110 = 6."
+    }
+   ],
+   "3082": [
+    {
+     "q": "De ce se adună înapoi s[y₁ − 1][x₁ − 1]?",
+     "o": [
+      "Colțul de sus-stânga a fost scăzut de două ori",
+      "Ca să numărăm și copacul din (y₁, x₁)",
+      "Pentru că indicii încep de la 1",
+      "Nu trebuie adunat"
+     ],
+     "a": 0,
+     "e": "Dreptunghiul de deasupra și cel din stânga se suprapun exact în acel colț."
+    },
+    {
+     "q": "Cât costă răspunsul la o întrebare, după precalculare?",
+     "o": [
+      "O(1)",
+      "O(n)",
+      "O(n²)",
+      "O(log n)"
+     ],
+     "a": 0,
+     "e": "Patru valori din tabel."
+    },
+    {
+     "q": "De ce matricea s are dimensiunea 1001 × 1001 și nu 1000 × 1000?",
+     "o": [
+      "Linia și coloana 0 rămân 0, ca formula să meargă și la marginea hărții",
+      "Pentru siguranță",
+      "Pentru caracterul de final de șir",
+      "Ca să încapă q"
+     ],
+     "a": 0,
+     "e": "Când y₁ = 1, formula folosește s[0][…] = 0."
+    }
+   ],
+   "3083": [
+    {
+     "q": "Care e răspunsul pentru șirul −3 −1 −2?",
+     "o": [
+      "−1",
+      "0",
+      "−6",
+      "−3"
+     ],
+     "a": 0,
+     "e": "Secvența trebuie să fie nevidă, deci cea mai bună e doar −1."
+    },
+    {
+     "q": "De ce se actualizează best înainte de mn la fiecare pas?",
+     "o": [
+      "Ca secvența să conțină cel puțin elementul curent (nu poate fi vidă)",
+      "E indiferent",
+      "Ca să fie mai rapid",
+      "Pentru numerele pozitive"
+     ],
+     "a": 0,
+     "e": "Dacă mn ar include deja s curent, s − mn ar putea fi 0, adică secvența vidă."
+    },
+    {
+     "q": "Încape rezultatul în int?",
+     "o": [
+      "Nu: poate ajunge la 2·10¹⁴",
+      "Da",
+      "Doar pentru numere pozitive",
+      "Da, dacă n ≤ 10⁵"
+     ],
+     "a": 0,
+     "e": "2·10⁵ elemente de 10⁹."
+    }
+   ],
+   "3084": [
+    {
+     "q": "Pentru 1 −1 1 −1 1 ce se afișează?",
+     "o": [
+      "1 1 1",
+      "1 5 5",
+      "1 1 5",
+      "1 3 3"
+     ],
+     "a": 0,
+     "e": "Mai multe secvențe au suma 1; prima începe la 1 și cea mai scurtă de acolo e chiar 1."
+    },
+    {
+     "q": "De ce mutăm poziția minimului doar când s < mn (strict)?",
+     "o": [
+      "La egalitate, minimul mai vechi dă un început mai devreme",
+      "Ca să fie mai scurtă secvența",
+      "E indiferent",
+      "Pentru că sumele sunt pozitive"
+     ],
+     "a": 0,
+     "e": "Același minim mai la stânga înseamnă o secvență cu aceeași sumă care începe mai devreme."
+    },
+    {
+     "q": "De ce nu păstrăm șirul într-un vector?",
+     "o": [
+      "Nu e nevoie: fiecare număr e folosit o singură dată, când e citit",
+      "Nu încape în memorie nici cu int",
+      "Vectorii sunt lenți",
+      "Așa cere enunțul"
+     ],
+     "a": 0,
+     "e": "Ajung câteva variabile; memoria rămâne O(1)."
+    }
+   ],
+   "3085": [
+    {
+     "q": "De ce nu merge metoda cu doi indici, ca la numere pozitive?",
+     "o": [
+      "Cu numere negative, suma nu mai crește când lărgești secvența",
+      "Pentru că n e prea mare",
+      "Pentru că x poate fi 0",
+      "Merge și aici"
+     ],
+     "a": 0,
+     "e": "Doi indici se bazează pe monotonia sumei."
+    },
+    {
+     "q": "De ce seen[0] = 1 de la început?",
+     "o": [
+      "Pentru secvențele care încep la prima poziție (s[0] = 0)",
+      "Ca map-ul să nu fie gol",
+      "Pentru x = 0",
+      "Nu e necesar"
+     ],
+     "a": 0,
+     "e": "Fără el, o secvență 1..j cu suma x n-ar fi numărată."
+    },
+    {
+     "q": "Cât de mare poate fi rezultatul pentru n = 2·10⁵?",
+     "o": [
+      "Aproximativ 2·10¹⁰, deci long long",
+      "Cel mult n",
+      "Cel mult 10⁹",
+      "Cel mult 2·10⁵ · 2"
+     ],
+     "a": 0,
+     "e": "Dacă toate elementele și x sunt 0, toate n(n+1)/2 secvențele contează."
+    }
+   ],
+   "3086": [
+    {
+     "q": "Cât face −7 % 5 în C++?",
+     "o": [
+      "−2",
+      "3",
+      "2",
+      "−3"
+     ],
+     "a": 0,
+     "e": "Semnul restului e cel al deîmpărțitului; de aceea se adaugă n și se ia iar % n."
+    },
+    {
+     "q": "Când e suma de la i + 1 la j divizibilă cu n?",
+     "o": [
+      "Când s[i] și s[j] au același rest la n",
+      "Când s[j] e divizibil cu n",
+      "Când j − i e divizibil cu n",
+      "Când s[i] = s[j]"
+     ],
+     "a": 0,
+     "e": "s[j] − s[i] ≡ 0 (mod n) ⇔ s[i] ≡ s[j] (mod n)."
+    },
+    {
+     "q": "De ce vectorul cnt poate avea doar n elemente?",
+     "o": [
+      "Resturile la n sunt între 0 și n − 1",
+      "Pentru că sunt n numere",
+      "Pentru că sumele sunt mici",
+      "Nu poate, trebuie map"
+     ],
+     "a": 0,
+     "e": "Aici împărțitorul este chiar n ≤ 2·10⁵."
+    }
    ]
   },
   "10": {

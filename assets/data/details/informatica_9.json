@@ -8033,5 +8033,184 @@
     "cerinta": "Scrie programul C++ corespunzător algoritmului dat.",
     "explicatie": "Cifrele 9, 6, 3, 1 scad strict.",
     "context": "Algoritmul de mai jos este scris în pseudocod, ca la bacalaureat. Operația [a/b] este câtul întreg al împărțirii lui a la b, iar a%b este restul.\n\n```\ncitește n (număr natural)\nok ← 1\n┌cât timp n > 9 execută\n│ ┌dacă n%10 ≥ [n/10]%10 atunci\n│ │ ok ← 0\n│ └■\n│ n ← [n/10]\n└■\nscrie ok\n```"
+  },
+  "3080": {
+    "title": "Static Range Sum Queries",
+    "category": "7. Sume parțiale și doi indici",
+    "difficulty": "ușoară",
+    "description": "Se dă un șir de n numere naturale. Trebuie să răspunzi la q întrebări de forma „care este suma elementelor de pe pozițiile de la a la b?”.",
+    "input": "Pe prima linie, n și q. Pe a doua linie, cele n elemente x₁, x₂, …, xₙ. Pe fiecare dintre următoarele q linii, câte o întrebare: a și b.",
+    "output": "Pentru fiecare întrebare, pe câte o linie, suma xₐ + xₐ₊₁ + … + x_b.",
+    "hint": "Calculează o singură dată s[i] = x₁ + … + xᵢ (cu s[0] = 0). Atunci suma de la a la b este s[b] − s[a−1], deci fiecare întrebare se rezolvă în O(1). Suma poate ajunge la 2·10¹⁴: folosește long long.",
+    "constraints": [
+      "1 ≤ n, q ≤ 2·10⁵",
+      "1 ≤ xᵢ ≤ 10⁹",
+      "1 ≤ a ≤ b ≤ n"
+    ],
+    "examples": {
+      "input": "8 4\n3 2 4 5 1 1 5 3\n2 4\n5 6\n1 8\n3 3",
+      "output": "11\n2\n24\n4"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nlong long s[200001];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n, q;\n    cin >> n >> q;\n    for (int i = 1; i <= n; i++) {\n        long long x;\n        cin >> x;\n        s[i] = s[i - 1] + x;\n    }\n    while (q--) {\n        int a, b;\n        cin >> a >> b;\n        cout << s[b] - s[a - 1] << '\\n';\n    }\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_9_3080.json",
+    "cerinta": "Se dă un șir de n numere naturale. Trebuie să răspunzi la q întrebări de forma „care este suma elementelor de pe pozițiile de la a la b?”.",
+    "explicatie": "Pentru șirul 3 2 4 5 1 1 5 3: s = 0 3 5 9 14 15 16 21 24. Întrebarea 2 4 dă s[4] − s[1] = 14 − 3 = 11 (2 + 4 + 5); 5 6 dă 16 − 14 = 2; 1 8 dă 24; 3 3 dă 4.",
+    "sursa": "CSES Problem Set · Range Queries"
+  },
+  "3081": {
+    "title": "Range Xor Queries",
+    "category": "7. Sume parțiale și doi indici",
+    "difficulty": "ușoară",
+    "description": "Se dă un șir de n numere naturale. Trebuie să răspunzi la q întrebări de forma „cât face xₐ XOR xₐ₊₁ XOR … XOR x_b?”. XOR (operatorul ^ din C++) este „sau exclusiv” bit cu bit.",
+    "input": "Pe prima linie, n și q. Pe a doua linie, cele n elemente. Pe fiecare dintre următoarele q linii, câte o întrebare: a și b.",
+    "output": "Pentru fiecare întrebare, pe câte o linie, rezultatul XOR pe intervalul [a, b].",
+    "hint": "Același truc ca la sume: p[i] = x₁ ^ x₂ ^ … ^ xᵢ, cu p[0] = 0. XOR-ul își este propriul invers (v ^ v = 0), deci rezultatul pe [a, b] este p[b] ^ p[a−1].",
+    "constraints": [
+      "1 ≤ n, q ≤ 2·10⁵",
+      "1 ≤ xᵢ ≤ 10⁹",
+      "1 ≤ a ≤ b ≤ n"
+    ],
+    "examples": {
+      "input": "8 4\n3 2 4 5 1 1 5 3\n2 4\n5 6\n1 8\n3 3",
+      "output": "3\n0\n6\n4"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nint p[200001];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n, q;\n    cin >> n >> q;\n    for (int i = 1; i <= n; i++) {\n        int x;\n        cin >> x;\n        p[i] = p[i - 1] ^ x;\n    }\n    while (q--) {\n        int a, b;\n        cin >> a >> b;\n        cout << (p[b] ^ p[a - 1]) << '\\n';\n    }\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_9_3081.json",
+    "cerinta": "Se dă un șir de n numere naturale. Trebuie să răspunzi la q întrebări de forma „cât face xₐ XOR xₐ₊₁ XOR … XOR x_b?”. XOR (operatorul ^ din C++) este „sau exclusiv” bit cu bit.",
+    "explicatie": "Pentru 3 2 4 5 1 1 5 3: p = 0 3 1 5 0 1 0 5 6. Întrebarea 2 4 dă p[4] ^ p[1] = 0 ^ 3 = 3 (2 ^ 4 ^ 5 = 3); 5 6 dă 0 ^ 1 = 0; 1 8 dă 6; 3 3 dă 4.",
+    "sursa": "CSES Problem Set · Range Queries"
+  },
+  "3082": {
+    "title": "Forest Queries",
+    "category": "7. Sume parțiale și doi indici",
+    "difficulty": "medie",
+    "description": "O pădure este o hartă de n × n pătrățele; fiecare pătrățel este gol (.) sau are un copac (*). Trebuie să răspunzi la q întrebări: câți copaci sunt în dreptunghiul cu colțul stânga-sus în (y₁, x₁) și colțul dreapta-jos în (y₂, x₂)? y este linia, x este coloana, numerotate de la 1.",
+    "input": "Pe prima linie, n și q. Pe următoarele n linii, harta: câte n caractere . sau *. Pe fiecare dintre următoarele q linii, câte o întrebare: y₁ x₁ y₂ x₂.",
+    "output": "Pentru fiecare întrebare, pe câte o linie, numărul de copaci din dreptunghi.",
+    "hint": "Sume parțiale pe matrice: s[i][j] = câți copaci sunt în dreptunghiul (1, 1)–(i, j). Se calculează cu s[i][j] = s[i−1][j] + s[i][j−1] − s[i−1][j−1] + (copac în (i, j)). Răspunsul este s[y₂][x₂] − s[y₁−1][x₂] − s[y₂][x₁−1] + s[y₁−1][x₁−1]: colțul scăzut de două ori se adună înapoi.",
+    "constraints": [
+      "1 ≤ n ≤ 1000",
+      "1 ≤ q ≤ 2·10⁵",
+      "1 ≤ y₁ ≤ y₂ ≤ n",
+      "1 ≤ x₁ ≤ x₂ ≤ n"
+    ],
+    "examples": {
+      "input": "4 3\n.*..\n*.**\n**..\n****\n2 2 3 4\n3 1 3 1\n1 1 1 4",
+      "output": "3\n1\n1"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nint s[1001][1001];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n, q;\n    cin >> n >> q;\n    for (int i = 1; i <= n; i++) {\n        string row;\n        cin >> row;\n        for (int j = 1; j <= n; j++)\n            s[i][j] = s[i - 1][j] + s[i][j - 1] - s[i - 1][j - 1] + (row[j - 1] == '*');\n    }\n    while (q--) {\n        int y1, x1, y2, x2;\n        cin >> y1 >> x1 >> y2 >> x2;\n        cout << s[y2][x2] - s[y1 - 1][x2] - s[y2][x1 - 1] + s[y1 - 1][x1 - 1] << '\\n';\n    }\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_9_3082.json",
+    "cerinta": "O pădure este o hartă de n × n pătrățele; fiecare pătrățel este gol (.) sau are un copac (*). Trebuie să răspunzi la q întrebări: câți copaci sunt în dreptunghiul cu colțul stânga-sus în (y₁, x₁) și colțul dreapta-jos în (y₂, x₂)? y este linia, x este coloana, numerotate de la 1.",
+    "explicatie": "În exemplu, dreptunghiul 2 2 3 4 cuprinde liniile 2–3 și coloanele 2–4: „*..” și „**.” — 3 copaci. 3 1 3 1 este un singur pătrățel, cu copac. 1 1 1 4 este prima linie, „.*..”, cu 1 copac.",
+    "sursa": "CSES Problem Set · Range Queries"
+  },
+  "3083": {
+    "title": "Maximum Subarray Sum",
+    "category": "7. Sume parțiale și doi indici",
+    "difficulty": "medie",
+    "description": "Se dă un șir de n numere întregi. Afișează cea mai mare sumă a unei secvențe nevide (elemente aflate pe poziții consecutive).",
+    "input": "Pe prima linie, n. Pe a doua linie, cele n elemente.",
+    "output": "Suma maximă a unei secvențe nevide.",
+    "hint": "Cu sume parțiale: secvența care se termină în j are suma maximă s[j] − min(s[0], …, s[j−1]). Parcurgi o dată, ținând minimul sumelor parțiale de până acum (algoritmul lui Kadane spune același lucru: cur = max(x, cur + x)). Dacă toate numerele sunt negative, răspunsul este cel mai mare dintre ele, nu 0.",
+    "constraints": [
+      "1 ≤ n ≤ 2·10⁵",
+      "−10⁹ ≤ xᵢ ≤ 10⁹"
+    ],
+    "examples": {
+      "input": "8\n-1 3 -2 5 3 -5 2 2",
+      "output": "9"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    cin >> n;\n    long long s = 0, mn = 0, best = -4e18;\n    for (int i = 0; i < n; i++) {\n        long long x;\n        cin >> x;\n        s += x;                       // s = suma primelor i + 1 elemente\n        if (s - mn > best) best = s - mn;\n        if (s < mn) mn = s;           // minimul lui s[0..i]\n    }\n    cout << best;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_9_3083.json",
+    "cerinta": "Se dă un șir de n numere întregi. Afișează cea mai mare sumă a unei secvențe nevide (elemente aflate pe poziții consecutive).",
+    "explicatie": "Pentru −1 3 −2 5 3 −5 2 2 cea mai bună secvență este 3 −2 5 3, cu suma 9.",
+    "sursa": "CSES Problem Set · Sorting and Searching"
+  },
+  "3084": {
+    "title": "ssm",
+    "category": "7. Sume parțiale și doi indici",
+    "difficulty": "medie",
+    "description": "Se dă un șir de n numere întregi. Găsește secvența (elemente pe poziții consecutive, cel puțin unul) cu suma maximă. Dacă sunt mai multe, alege-o pe cea care începe cel mai devreme, iar dintre acestea pe cea mai scurtă. Pe infoarena datele se citesc din ssm.in și se scriu în ssm.out; aici, de la tastatură și pe ecran.",
+    "input": "Pe prima linie, n. Pe a doua linie, cele n elemente.",
+    "output": "Suma maximă, poziția de început și poziția de sfârșit a secvenței, separate prin spațiu (pozițiile numerotate de la 1).",
+    "hint": "Sume parțiale cu minimul de până acum, ca la Maximum Subarray Sum, dar ții minte și unde a fost minimul. Ca secvența să înceapă cât mai devreme, mută poziția minimului doar când găsești o sumă strict mai mică; ca ea să fie cât mai scurtă, actualizează răspunsul doar la o sumă strict mai mare. n e mare: citește repede (ios::sync_with_stdio(false)) și nu păstra șirul.",
+    "constraints": [
+      "1 ≤ n ≤ 6·10⁶",
+      "|xᵢ| ≤ 10⁴"
+    ],
+    "examples": {
+      "input": "7\n5 -6 3 4 -2 3 -3",
+      "output": "8 3 6"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    cin >> n;\n    long long s = 0, mn = 0, best = -4e18;\n    int mnPos = 0, beg = 1, end = 1;  // s[mnPos] = mn, minimul lui s[0..i-1]\n    for (int i = 1; i <= n; i++) {\n        int x;\n        cin >> x;\n        s += x;\n        if (s - mn > best) {          // strict: la egalitate rămâne secvența mai scurtă\n            best = s - mn;\n            beg = mnPos + 1;\n            end = i;\n        }\n        if (s < mn) {                 // strict: la egalitate rămâne începutul mai devreme\n            mn = s;\n            mnPos = i;\n        }\n    }\n    cout << best << ' ' << beg << ' ' << end;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_9_3084.json",
+    "cerinta": "Se dă un șir de n numere întregi. Găsește secvența (elemente pe poziții consecutive, cel puțin unul) cu suma maximă. Dacă sunt mai multe, alege-o pe cea care începe cel mai devreme, iar dintre acestea pe cea mai scurtă. Pe infoarena datele se citesc din ssm.in și se scriu în ssm.out; aici, de la tastatură și pe ecran.",
+    "explicatie": "Pentru 5 −6 3 4 −2 3 −3: secvența 3 4 −2 3, de pe pozițiile 3–6, are suma 8, cea mai mare.",
+    "sursa": "infoarena · ssm (Subsecvență de sumă maximă)"
+  },
+  "3085": {
+    "title": "Subarray Sums II",
+    "category": "7. Sume parțiale și doi indici",
+    "difficulty": "grea",
+    "description": "Se dă un șir de n numere întregi și un număr x. Numără secvențele (elemente pe poziții consecutive, cel puțin unul) care au suma exact x.",
+    "input": "Pe prima linie, n și x. Pe a doua linie, cele n elemente.",
+    "output": "Numărul de secvențe cu suma x.",
+    "hint": "Secvența (i, j] are suma s[j] − s[i]. Ea e egală cu x dacă s[i] = s[j] − x. Parcurgi șirul și, pentru fiecare j, aduni de câte ori a apărut deja suma s[j] − x. Sumele pot fi negative și foarte mari, deci nu merge un vector de frecvență: folosește map<long long, int> (sau unordered_map). Doi indici nu merg, pentru că numerele pot fi negative.",
+    "constraints": [
+      "1 ≤ n ≤ 2·10⁵",
+      "−10⁹ ≤ x, aᵢ ≤ 10⁹"
+    ],
+    "examples": {
+      "input": "5 2\n2 -1 3 5 -2",
+      "output": "2"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\n#include <map>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    long long x;\n    cin >> n >> x;\n    map<long long, int> seen;         // de câte ori a apărut fiecare sumă parțială\n    seen[0] = 1;                      // s[0] = 0\n    long long s = 0, cnt = 0;\n    for (int i = 0; i < n; i++) {\n        long long a;\n        cin >> a;\n        s += a;\n        auto it = seen.find(s - x);\n        if (it != seen.end()) cnt += it->second;\n        seen[s]++;\n    }\n    cout << cnt;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_9_3085.json",
+    "cerinta": "Se dă un șir de n numere întregi și un număr x. Numără secvențele (elemente pe poziții consecutive, cel puțin unul) care au suma exact x.",
+    "explicatie": "Pentru 2 −1 3 5 −2 și x = 2: s = 0 2 1 4 9 7. Perechile i < j cu s[j] − s[i] = 2 sunt (0, 1) și (1, 3), adică secvențele 2 și −1 3. Răspunsul este 2.",
+    "sursa": "CSES Problem Set · Sorting and Searching"
+  },
+  "3086": {
+    "title": "Subarray Divisibility",
+    "category": "7. Sume parțiale și doi indici",
+    "difficulty": "grea",
+    "description": "Se dă un șir de n numere întregi. Numără secvențele (elemente pe poziții consecutive, cel puțin unul) a căror sumă se împarte exact la n.",
+    "input": "Pe prima linie, n. Pe a doua linie, cele n elemente.",
+    "output": "Numărul de secvențe cu suma divizibilă cu n.",
+    "hint": "Suma s[j] − s[i] se împarte la n exact când s[i] și s[j] dau același rest la împărțirea cu n. Numără câte sume parțiale (inclusiv s[0] = 0) dau fiecare rest r; fiecare pereche cu același rest e o secvență: cnt[r]·(cnt[r] − 1)/2. Atenție: în C++, −7 % 5 este −2, nu 3; restul corect se obține cu ((s % n) + n) % n.",
+    "constraints": [
+      "1 ≤ n ≤ 2·10⁵",
+      "−10⁹ ≤ aᵢ ≤ 10⁹"
+    ],
+    "examples": {
+      "input": "5\n3 1 2 7 2",
+      "output": "2"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nlong long cnt[200000];\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    cin >> n;\n    cnt[0] = 1;                       // s[0] = 0\n    long long r = 0, ans = 0;\n    for (int i = 0; i < n; i++) {\n        long long a;\n        cin >> a;\n        r = ((r + a) % n + n) % n;    // restul lui s[i], mereu între 0 și n - 1\n        ans += cnt[r];\n        cnt[r]++;\n    }\n    cout << ans;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_9_3086.json",
+    "cerinta": "Se dă un șir de n numere întregi. Numără secvențele (elemente pe poziții consecutive, cel puțin unul) a căror sumă se împarte exact la n.",
+    "explicatie": "Pentru 3 1 2 7 2 (n = 5): sumele parțiale 0 3 4 6 13 15 dau resturile 0 3 4 1 3 0. Restul 0 apare de 2 ori (s[0] și s[5]: tot șirul, cu suma 15), iar restul 3 de 2 ori (s[1] și s[4]: secvența 1 2 7, cu suma 10). Răspunsul este 2.",
+    "sursa": "CSES Problem Set · Sorting and Searching"
   }
 }
