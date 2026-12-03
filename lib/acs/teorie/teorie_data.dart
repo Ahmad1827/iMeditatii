@@ -158,6 +158,11 @@ const Map<String, List<AcsGhid>> acsGhiduri = {
       '140 de exerciții pe itemii testului, fiecare cu rezolvarea explicată pas cu pas: AFD, AFN și ER, conversii cu tabelele algoritmilor, închidere, algoritmi, pompare, bonus, grilele vechi explicate și două teste simulate cu barem. 50 de pagini.',
       '/materiale/lfa-testul-1-culegere.pdf',
     ),
+    AcsGhid(
+      'Parțialul grilă · cele 30 de grile din cursul 12',
+      'Tot ce întreabă grila: definițiile exacte (AFD, AFN, ER, gramatici, APD), ∅ și e, cardinalități, tabelul de închidere pentru finite, LR și LIC, metoda pentru „în cel mai strict sens” cu limbajele-șablon, capcanele. Apoi grilele din curs una câte una: de ce e corect răspunsul și de ce e greșită fiecare altă variantă. Foaie de memorat la final. 26 de pagini.',
+      '/materiale/lfa-grila-curs-12.pdf',
+    ),
   ],
 };
 
