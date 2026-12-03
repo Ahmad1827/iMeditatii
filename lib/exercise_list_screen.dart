@@ -24,6 +24,7 @@ import 'theme_manager.dart';
 import 'exercise_facets.dart';
 import 'homework_export.dart';
 import 'bac_papers.dart';
+import 'grile.dart';
 
 part 'exercise_list_views.dart';
 
@@ -64,6 +65,9 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
 
   String selectedGrade = "9";
   bool _bac = false; // the BAC papers (PDFs) shown instead of the problems, Informatică only
+  bool _grile = false; // the multiple-choice zone (lib/grile.dart) instead of the problems
+  String? _grileSet; // the set to show first there, when opened from its chapter
+  List<GrileSet> _grileSets = const []; // the subject's sets: a tab when there are any
   String selectedCategory = "Toate";
   String searchQuery = "";
 
@@ -127,6 +131,13 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
       _bac = widget.subject == 'Informatică';
       selectedGrade = '12';
     }
+    if (selectedGrade == 'Grile') {
+      _grile = true;
+      selectedGrade = '9';
+    }
+    GrileSet.load().then((s) {
+      if (mounted) setState(() => _grileSets = GrileSet.forSubject(s, widget.subject));
+    });
     selectedCategory = widget.category ?? "Toate";
     if ((widget.search ?? '').trim().isNotEmpty) {
       searchQuery = widget.search!;
@@ -419,6 +430,21 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
     if (mounted) _updateCategoriesAndFilter();
   }
 
+  /// The Grile tab, with [set] first (from its chapter's link).
+  void _openGrile(String? set) => setState(() {
+        _grile = true;
+        _bac = false;
+        _grileSet = set;
+      });
+
+  /// The grile set made for the chapter on screen, if there is one.
+  GrileSet? get _chapterGrile {
+    for (final s in _grileSets) {
+      if (s.grade == selectedGrade && s.chapter == selectedCategory) return s;
+    }
+    return null;
+  }
+
   /// A problem from the BAC papers' tab, opened in its own grade.
   Future<void> _openFromPaper(Map<String, dynamic> ex) async {
     final m = Uri.encodeComponent(widget.subject);
@@ -430,6 +456,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
   void _selectGrade(String g) {
     setState(() {
       _bac = false;
+      _grile = false;
       selectedGrade = g;
       _cLimit = 25;
       _fYear = null;
@@ -523,7 +550,9 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
         );
 
     final Widget body;
-    if (_bac && !isLoading) {
+    if (_grile) {
+      body = slide(1.6, GrileView(key: ValueKey('grile-$_grileSet'), subject: widget.subject, isMobile: isMobile, openSet: _grileSet));
+    } else if (_bac && !isLoading) {
       body = slide(1.6, BacPapersView(problems: allExercises, onOpenProblem: _openFromPaper, isMobile: isMobile));
     } else if (isLoading) {
       body = GlassBox(
@@ -595,7 +624,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  if (!isLoading && !_bac) ...[slide(isMobile ? -1.4 : 1.6, _cFacetBar(isMobile)), SizedBox(height: isMobile ? 12 : 16)],
+                                  if (!isLoading && !_bac && !_grile) ...[slide(isMobile ? -1.4 : 1.6, _cFacetBar(isMobile)), SizedBox(height: isMobile ? 12 : 16)],
                                   body,
                                 ],
                               ),
@@ -654,7 +683,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
         PbLineTab(
           label: _gradeLabel(g),
           count: '${allExercises.where((e) => e['grade'] == g).length}',
-          selected: selectedGrade == g && !_bac,
+          selected: selectedGrade == g && !_bac && !_grile,
           color: c,
           onTap: () => _selectGrade(g),
         ),
@@ -665,7 +694,20 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
           icon: Icons.picture_as_pdf_outlined,
           selected: _bac,
           color: c,
-          onTap: () => setState(() => _bac = true),
+          onTap: () => setState(() {
+            _bac = true;
+            _grile = false;
+          }),
+        ),
+      // the multiple-choice zone, when the subject has grile
+      if (_grileSets.isNotEmpty)
+        PbLineTab(
+          label: 'Grile',
+          icon: Icons.checklist_rtl,
+          count: '${_grileSets.fold<int>(0, (n, s) => n + s.all.length)}',
+          selected: _grile,
+          color: c,
+          onTap: () => _openGrile(null),
         ),
       // the university section: a page of its own, with its own look
       Container(width: 1, height: 18, margin: const EdgeInsets.fromLTRB(4, 0, 4, 9), color: Pb.border),
@@ -791,7 +833,9 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
         ),
         const SizedBox(height: 12),
         Text(
-          _bac
+          _grile
+              ? 'Grile pe capitole, cu explicații: teste rapide, secțiuni întregi și greșelile tale, reluate până le știi.'
+              : _bac
               ? 'Subiectele de bacalaureat la informatică, cu baremele lor, din 2019 până azi.'
               : total == 0
               ? 'Nu sunt încă probleme pentru ${isSchoolGrade(selectedGrade) ? 'clasa ${_gradeLabel(selectedGrade)}' : selectedGrade}.'
@@ -809,8 +853,8 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           isMobile
-              ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [info, if (!_bac) ...[const SizedBox(height: 14), ring]])
-              : Row(children: [Expanded(child: info), if (!_bac) ...[const SizedBox(width: 24), ring]]),
+              ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [info, if (!_bac && !_grile) ...[const SizedBox(height: 14), ring]])
+              : Row(children: [Expanded(child: info), if (!_bac && !_grile) ...[const SizedBox(width: 24), ring]]),
           const SizedBox(height: 18),
           if (isMobile) ...[
             if (availableGrades.isNotEmpty)

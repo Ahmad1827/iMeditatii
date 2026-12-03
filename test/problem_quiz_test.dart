@@ -42,7 +42,7 @@ void main() {
         }
       }
     }
-    expect(problems, 1352);
+    expect(problems, 1389);
     // and nothing for a problem that doesn't exist
     for (final subject in bank.keys) {
       for (final grade in (bank[subject] as Map<String, dynamic>).keys) {

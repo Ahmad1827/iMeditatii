@@ -8033,5 +8033,1259 @@
     "tests_file": "tests/informatica_10_3046.json",
     "cerinta": "Se dă un vector cu n numere întregi, strict crescător (v[1] < v[2] < … < v[n]). Află cea mai mică poziție i pentru care v[i] == i, prin căutare binară recursivă. Pozițiile se numără de la 1. Dacă nu există o astfel de poziție, afișează -1.",
     "explicatie": "v[3] = 3. Înainte, v[1] = −3 < 1 și v[2] = 0 < 2."
+  },
+  "3087": {
+    "title": "Primul zero, prin înjumătățire",
+    "category": "4. Divide et Impera",
+    "difficulty": "ușoară",
+    "description": "Se dă un vector cu n elemente care conține mai întâi numai valori 1, apoi numai valori 0 (oricare dintre cele două părți poate lipsi). Determină, prin căutare binară, poziția primului 0 (pozițiile se numără de la 1). Dacă vectorul nu conține niciun 0, afișează -1.",
+    "input": "Pe prima linie, n. Pe a doua linie, cele n elemente, fiecare 0 sau 1.",
+    "output": "Poziția primului 0 sau -1.",
+    "hint": "Păstrează intervalul [st, dr] în care se poate afla primul 0. Dacă v[m] == 0, primul zero este la m sau în stânga lui: dr = m. Altfel este sigur în dreapta: st = m + 1. Când st == dr ai găsit poziția; verifică la sfârșit că acolo chiar e 0.",
+    "constraints": [
+      "1 ≤ n ≤ 10⁵",
+      "toate valorile 1 sunt înaintea tuturor valorilor 0"
+    ],
+    "examples": {
+      "input": "5\n1 1 1 0 0",
+      "output": "4"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nint v[100001];\n\nint main() {\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> v[i];\n    int st = 1, dr = n;\n    while (st < dr) {\n        int m = (st + dr) / 2;\n        if (v[m] == 0) dr = m;      // primul 0 e la m sau mai la stânga\n        else st = m + 1;            // v[m] == 1: primul 0 e la dreapta lui m\n    }\n    if (v[st] == 0) cout << st;\n    else cout << -1;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3087.json",
+    "cerinta": "Se dă un vector cu n elemente care conține mai întâi numai valori 1, apoi numai valori 0 (oricare dintre cele două părți poate lipsi). Determină, prin căutare binară, poziția primului 0 (pozițiile se numără de la 1). Dacă vectorul nu conține niciun 0, afișează -1.",
+    "explicatie": "Pentru 1 1 1 0 0 (n = 5): st = 1, dr = 5, m = 3, v[3] = 1, deci st = 4; m = 4, v[4] = 0, deci dr = 4; st == dr == 4 și v[4] = 0, răspunsul este 4."
+  },
+  "3088": {
+    "title": "Pașii căutării binare",
+    "category": "4. Divide et Impera",
+    "difficulty": "ușoară",
+    "description": "Se dă un vector cu n numere naturale distincte, sortat crescător, și un număr x. Simulează căutarea binară a lui x: pornești cu st = 1 și dr = n; cât timp st ≤ dr, calculezi m = (st + dr) / 2 (împărțire întreagă); dacă v[m] == x te oprești, dacă x < v[m] continui cu dr = m − 1, altfel cu st = m + 1. Afișează pozițiile m prin care trece căutarea și dacă x a fost găsit.",
+    "input": "Pe prima linie, n. Pe a doua linie, cele n elemente, în ordine crescătoare. Pe a treia linie, x.",
+    "output": "Pe prima linie, pozițiile m, în ordinea în care sunt calculate, separate prin spații. Pe a doua linie, DA dacă x a fost găsit, altfel NU.",
+    "hint": "Scrie exact bucla din enunț și afișează m de fiecare dată când îl calculezi. Atenție: când x nu există, bucla se oprește abia când st > dr.",
+    "constraints": [
+      "1 ≤ n ≤ 10⁵",
+      "elementele și x sunt între 0 și 10⁹"
+    ],
+    "examples": {
+      "input": "10\n2 5 8 12 16 23 38 56 72 91\n23",
+      "output": "5 8 6\nDA"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nint v[100001];\n\nint main() {\n    int n, x;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> v[i];\n    cin >> x;\n    int st = 1, dr = n;\n    bool gasit = false;\n    while (st <= dr) {\n        int m = (st + dr) / 2;\n        cout << m << ' ';\n        if (v[m] == x) { gasit = true; break; }\n        if (x < v[m]) dr = m - 1;\n        else st = m + 1;\n    }\n    cout << '\\n' << (gasit ? \"DA\" : \"NU\");\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3088.json",
+    "cerinta": "Se dă un vector cu n numere naturale distincte, sortat crescător, și un număr x. Simulează căutarea binară a lui x: pornești cu st = 1 și dr = n; cât timp st ≤ dr, calculezi m = (st + dr) / 2 (împărțire întreagă); dacă v[m] == x te oprești, dacă x < v[m] continui cu dr = m − 1, altfel cu st = m + 1. Afișează pozițiile m prin care trece căutarea și dacă x a fost găsit.",
+    "explicatie": "Pentru 2 5 8 12 16 23 38 56 72 91 și x = 23: m = 5 (16 < 23, st = 6), m = 8 (56 > 23, dr = 7), m = 6 (v[6] = 23, găsit). Se afișează 5 8 6 și DA."
+  },
+  "3089": {
+    "title": "Câte valori sunt în intervalul [a, b]",
+    "category": "4. Divide et Impera",
+    "difficulty": "medie",
+    "description": "Se dă un vector cu n numere întregi și q întrebări. Fiecare întrebare are forma a b și cere câte elemente ale vectorului sunt cuprinse între a și b, inclusiv capetele. Răspunde la toate întrebările eficient.",
+    "input": "Pe prima linie, n și q. Pe a doua linie, cele n elemente. Pe fiecare dintre următoarele q linii, câte o întrebare: a și b, cu a ≤ b.",
+    "output": "Pentru fiecare întrebare, pe câte o linie, numărul de elemente din [a, b].",
+    "hint": "Sortează vectorul o singură dată. Apoi, cu două căutări binare, află p = prima poziție cu v[p] ≥ a și u = prima poziție cu v[u] > b. Răspunsul este u − p. Fiecare întrebare costă O(log n).",
+    "constraints": [
+      "1 ≤ n, q ≤ 10⁵",
+      "0 ≤ elemente ≤ 10⁹",
+      "−10⁹ ≤ a ≤ b ≤ 2·10⁹"
+    ],
+    "examples": {
+      "input": "6 4\n7 1 9 3 3 5\n3 7\n0 0\n10 20\n1 9",
+      "output": "4\n0\n0\n6"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nint v[100000], n;\n\n// prima poziție p cu v[p] >= x (n dacă nu există)\nint primaMaiMareSauEgala(long long x) {\n    int st = 0, dr = n;\n    while (st < dr) {\n        int m = (st + dr) / 2;\n        if (v[m] >= x) dr = m;\n        else st = m + 1;\n    }\n    return st;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int q;\n    cin >> n >> q;\n    for (int i = 0; i < n; i++) cin >> v[i];\n    sort(v, v + n);\n    while (q--) {\n        long long a, b;\n        cin >> a >> b;\n        cout << primaMaiMareSauEgala(b + 1) - primaMaiMareSauEgala(a) << '\\n';\n    }\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3089.json",
+    "cerinta": "Se dă un vector cu n numere întregi și q întrebări. Fiecare întrebare are forma a b și cere câte elemente ale vectorului sunt cuprinse între a și b, inclusiv capetele. Răspunde la toate întrebările eficient.",
+    "explicatie": "Pentru 7 1 9 3 3 5 sortat: 1 3 3 5 7 9. La întrebarea 3 7: prima valoare ≥ 3 e pe poziția 2 (indexând de la 1), prima valoare > 7 e pe poziția 6, deci 6 − 2 = 4 valori (3 3 5 7)."
+  },
+  "3090": {
+    "title": "Vârful muntelui",
+    "category": "4. Divide et Impera",
+    "difficulty": "ușoară",
+    "description": "Un vector este „munte” dacă valorile lui cresc strict până la un element, numit vârf, apoi scad strict (urcarea sau coborârea pot lipsi). Se dă un vector munte cu n elemente. Determină poziția vârfului (pozițiile se numără de la 1), făcând O(log n) comparații.",
+    "input": "Pe prima linie, n. Pe a doua linie, cele n elemente.",
+    "output": "Poziția vârfului.",
+    "hint": "Compară v[m] cu vecinul din dreapta. Dacă v[m] < v[m + 1], ești încă pe urcare, deci vârful e în dreapta: st = m + 1. Altfel ești pe vârf sau pe coborâre: dr = m.",
+    "constraints": [
+      "1 ≤ n ≤ 10⁵",
+      "1 ≤ elemente ≤ 2·10⁹"
+    ],
+    "examples": {
+      "input": "6\n1 4 8 9 6 2",
+      "output": "4"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nlong long v[100001];\n\nint main() {\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> v[i];\n    int st = 1, dr = n;\n    while (st < dr) {\n        int m = (st + dr) / 2;          // m < dr, deci v[m + 1] există\n        if (v[m] < v[m + 1]) st = m + 1; // pe urcare\n        else dr = m;                    // pe vârf sau pe coborâre\n    }\n    cout << st;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3090.json",
+    "cerinta": "Un vector este „munte” dacă valorile lui cresc strict până la un element, numit vârf, apoi scad strict (urcarea sau coborârea pot lipsi). Se dă un vector munte cu n elemente. Determină poziția vârfului (pozițiile se numără de la 1), făcând O(log n) comparații.",
+    "explicatie": "Pentru 1 4 8 9 6 2: m = 3, v[3] = 8 < v[4] = 9, deci st = 4; m = 5, v[5] = 6 > v[6] = 2, deci dr = 5; m = 4, v[4] = 9 > v[5] = 6, deci dr = 4. Vârful este pe poziția 4."
+  },
+  "3091": {
+    "title": "Minimul unui vector sortat și rotit",
+    "category": "4. Divide et Impera",
+    "difficulty": "medie",
+    "description": "Un vector cu n valori distincte, sortat crescător, a fost rotit: primele câteva elemente au fost mutate, în aceeași ordine, la sfârșit (de exemplu 2 5 7 9 11 a devenit 9 11 2 5 7). Rotirea poate fi și de 0 poziții. Află valoarea minimă și poziția ei (de la 1) în O(log n).",
+    "input": "Pe prima linie, n. Pe a doua linie, vectorul rotit.",
+    "output": "Minimul și poziția lui, separate printr-un spațiu.",
+    "hint": "Compară v[m] cu ultimul element al intervalului, v[dr]. Dacă v[m] > v[dr], între m și dr există „ruptura”, deci minimul e în dreapta: st = m + 1. Altfel porțiunea m..dr e crescătoare și minimul e la m sau în stânga: dr = m.",
+    "constraints": [
+      "1 ≤ n ≤ 10⁵",
+      "valori distincte între 1 și 10⁹"
+    ],
+    "examples": {
+      "input": "5\n9 11 2 5 7",
+      "output": "2 3"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nint v[100001];\n\nint main() {\n    int n;\n    cin >> n;\n    for (int i = 1; i <= n; i++) cin >> v[i];\n    int st = 1, dr = n;\n    while (st < dr) {\n        int m = (st + dr) / 2;\n        if (v[m] > v[dr]) st = m + 1;   // ruptura e între m și dr\n        else dr = m;                    // m..dr e crescător\n    }\n    cout << v[st] << ' ' << st;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3091.json",
+    "cerinta": "Un vector cu n valori distincte, sortat crescător, a fost rotit: primele câteva elemente au fost mutate, în aceeași ordine, la sfârșit (de exemplu 2 5 7 9 11 a devenit 9 11 2 5 7). Rotirea poate fi și de 0 poziții. Află valoarea minimă și poziția ei (de la 1) în O(log n).",
+    "explicatie": "Pentru 9 11 2 5 7: m = 3, v[3] = 2 < v[5] = 7, deci dr = 3; m = 2, v[2] = 11 > v[3] = 2, deci st = 3. Minimul este 2, pe poziția 3."
+  },
+  "3092": {
+    "title": "Căutare într-un vector sortat și rotit",
+    "category": "4. Divide et Impera",
+    "difficulty": "medie",
+    "description": "Se dă un vector cu n valori distincte care a fost sortat crescător, apoi rotit (primele câteva elemente au fost mutate, în aceeași ordine, la sfârșit; rotirea poate fi și de 0 poziții). Răspunde la q întrebări: pe ce poziție (de la 1) se află valoarea x? Dacă x nu apare, răspunsul este -1. Fiecare întrebare trebuie rezolvată în O(log n).",
+    "input": "Pe prima linie, n și q. Pe a doua linie, vectorul. Pe fiecare dintre următoarele q linii, câte o valoare x.",
+    "output": "Pentru fiecare întrebare, pe câte o linie, poziția lui x sau -1.",
+    "hint": "La fiecare pas, una dintre jumătățile [st, m] și [m, dr] este sigur sortată. Dacă v[st] ≤ v[m], stânga e sortată: dacă v[st] ≤ x < v[m] cauți acolo, altfel în dreapta. Altfel dreapta e sortată: dacă v[m] < x ≤ v[dr] cauți acolo, altfel în stânga.",
+    "constraints": [
+      "1 ≤ n, q ≤ 10⁵",
+      "valori între 0 și 10⁹"
+    ],
+    "examples": {
+      "input": "6 4\n15 18 22 3 7 11\n7\n15\n11\n10",
+      "output": "5\n1\n6\n-1"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nint v[100001], n;\n\nint cauta(int x) {\n    int st = 1, dr = n;\n    while (st <= dr) {\n        int m = (st + dr) / 2;\n        if (v[m] == x) return m;\n        if (v[st] <= v[m]) {                    // [st, m] e sortat\n            if (v[st] <= x && x < v[m]) dr = m - 1;\n            else st = m + 1;\n        } else {                                // [m, dr] e sortat\n            if (v[m] < x && x <= v[dr]) st = m + 1;\n            else dr = m - 1;\n        }\n    }\n    return -1;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int q;\n    cin >> n >> q;\n    for (int i = 1; i <= n; i++) cin >> v[i];\n    while (q--) {\n        int x;\n        cin >> x;\n        cout << cauta(x) << '\\n';\n    }\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3092.json",
+    "cerinta": "Se dă un vector cu n valori distincte care a fost sortat crescător, apoi rotit (primele câteva elemente au fost mutate, în aceeași ordine, la sfârșit; rotirea poate fi și de 0 poziții). Răspunde la q întrebări: pe ce poziție (de la 1) se află valoarea x? Dacă x nu apare, răspunsul este -1. Fiecare întrebare trebuie rezolvată în O(log n).",
+    "explicatie": "Pentru 15 18 22 3 7 11 și x = 7: m = 3, v[1] = 15 ≤ 22, stânga 15..22 e sortată, dar 7 nu e între 15 și 22, deci st = 4; m = 5, v[5] = 7, găsit pe poziția 5."
+  },
+  "3093": {
+    "title": "Rădăcina de ordin k, prin înjumătățire",
+    "category": "4. Divide et Impera",
+    "difficulty": "medie",
+    "description": "Se dau numerele naturale n și k. Determină cel mai mare număr natural r pentru care rᵏ ≤ n, folosind căutarea binară pe rezultat.",
+    "input": "Pe o singură linie, n și k.",
+    "output": "Numărul r.",
+    "hint": "Răspunsul e între 0 și 10⁹ (căci 10⁹ la pătrat e deja 10¹⁸). Pentru un candidat m, calculează mᵏ înmulțind pe rând, dar oprește-te imediat ce produsul depășește n: altfel înmulțirea poate depăși long long. Funcția „mᵏ ≤ n” e adevărată până la un prag, apoi falsă: cauți ultimul m pentru care e adevărată.",
+    "constraints": [
+      "0 ≤ n ≤ 10¹⁸",
+      "2 ≤ k ≤ 60"
+    ],
+    "examples": {
+      "input": "100 3",
+      "output": "4"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nlong long n;\nint k;\n\n// adevărat dacă m^k <= n, fără să depășească long long\nbool merge(long long m) {\n    long long p = 1;\n    for (int i = 0; i < k; i++) {\n        if (m != 0 && p > n / m) return false;  // p * m ar depăși n\n        p *= m;\n    }\n    return p <= n;\n}\n\nint main() {\n    cin >> n >> k;\n    long long st = 0, dr = 1000000000;\n    while (st < dr) {\n        long long m = (st + dr + 1) / 2;    // rotunjit în sus: cel mai mare m bun\n        if (merge(m)) st = m;\n        else dr = m - 1;\n    }\n    cout << st;\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "100 3",
+        "output": "4"
+      },
+      {
+        "input": "0 2",
+        "output": "0"
+      },
+      {
+        "input": "1 60",
+        "output": "1"
+      },
+      {
+        "input": "99 2",
+        "output": "9"
+      },
+      {
+        "input": "100 2",
+        "output": "10"
+      },
+      {
+        "input": "1000000000000000000 2",
+        "output": "1000000000"
+      },
+      {
+        "input": "1000000000000000000 3",
+        "output": "1000000"
+      },
+      {
+        "input": "1000000000000000000 60",
+        "output": "1"
+      },
+      {
+        "input": "999999999999999999 2",
+        "output": "999999999"
+      },
+      {
+        "input": "576460752303423488 59",
+        "output": "2"
+      },
+      {
+        "input": "576460752303423487 59",
+        "output": "1"
+      },
+      {
+        "input": "576460752303423488 60",
+        "output": "1"
+      },
+      {
+        "input": "758639990195250010 55",
+        "output": "2"
+      },
+      {
+        "input": "180304535102274719 19",
+        "output": "8"
+      },
+      {
+        "input": "616013038123174644 45",
+        "output": "2"
+      },
+      {
+        "input": "151654186354733610 48",
+        "output": "2"
+      },
+      {
+        "input": "179291328261608336 51",
+        "output": "2"
+      },
+      {
+        "input": "6155670235843903 37",
+        "output": "2"
+      }
+    ],
+    "cerinta": "Se dau numerele naturale n și k. Determină cel mai mare număr natural r pentru care rᵏ ≤ n, folosind căutarea binară pe rezultat.",
+    "explicatie": "Pentru n = 100 și k = 3: 4³ = 64 ≤ 100, dar 5³ = 125 > 100, deci r = 4. Căutarea pornește cu st = 0, dr = 10⁹ și înjumătățește intervalul până rămâne o singură valoare."
+  },
+  "3094": {
+    "title": "Factorialul cu cel puțin k zerouri",
+    "category": "4. Divide et Impera",
+    "difficulty": "medie",
+    "description": "Se dă un număr natural k. Determină cel mai mic număr natural n pentru care n! se termină cu cel puțin k cifre 0.",
+    "input": "Pe o singură linie, k.",
+    "output": "Numărul n.",
+    "hint": "Numărul de zerouri de la sfârșitul lui n! este z(n) = [n/5] + [n/25] + [n/125] + …, iar z crește odată cu n. Caută binar cel mai mic n cu z(n) ≥ k între 0 și 5k (pentru n = 5k avem deja z(n) ≥ k).",
+    "constraints": [
+      "1 ≤ k ≤ 10¹⁵"
+    ],
+    "examples": {
+      "input": "5",
+      "output": "25"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nlong long zerouri(long long n) {\n    long long z = 0;\n    while (n > 0) {\n        n /= 5;\n        z += n;\n    }\n    return z;\n}\n\nint main() {\n    long long k;\n    cin >> k;\n    long long st = 0, dr = 5 * k;\n    while (st < dr) {\n        long long m = (st + dr) / 2;\n        if (zerouri(m) >= k) dr = m;\n        else st = m + 1;\n    }\n    cout << st;\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "5",
+        "output": "25"
+      },
+      {
+        "input": "1",
+        "output": "5"
+      },
+      {
+        "input": "6",
+        "output": "25"
+      },
+      {
+        "input": "24",
+        "output": "100"
+      },
+      {
+        "input": "30",
+        "output": "125"
+      },
+      {
+        "input": "100",
+        "output": "405"
+      },
+      {
+        "input": "1000000",
+        "output": "4000005"
+      },
+      {
+        "input": "1000000000000000",
+        "output": "4000000000000025"
+      },
+      {
+        "input": "123456789012",
+        "output": "493827156090"
+      },
+      {
+        "input": "999999999999999",
+        "output": "4000000000000020"
+      }
+    ],
+    "cerinta": "Se dă un număr natural k. Determină cel mai mic număr natural n pentru care n! se termină cu cel puțin k cifre 0.",
+    "explicatie": "z(24) = 4 + 0 = 4, z(25) = 5 + 1 = 6. Pentru k = 5 nu există n cu exact 5 zerouri, iar cel mai mic n cu cel puțin 5 zerouri este 25."
+  },
+  "3095": {
+    "title": "Transport cu un camion",
+    "category": "4. Divide et Impera",
+    "difficulty": "medie",
+    "description": "Pe o rampă stau n colete, în ordine, cu greutățile g₁, g₂, …, gₙ. Un camion le duce pe toate, în cel mult k drumuri. La fiecare drum încarcă următoarele colete din șir (nu are voie să sară peste vreunul sau să le schimbe ordinea), fără să depășească o capacitate C. Determină cea mai mică valoare a lui C pentru care transportul este posibil.",
+    "input": "Pe prima linie, n și k. Pe a doua linie, cele n greutăți.",
+    "output": "Capacitatea minimă C.",
+    "hint": "Pentru o capacitate dată C, numărul de drumuri se află greedy: încarci cât încape, apoi pleci. Cu cât C e mai mare, cu atât sunt necesare mai puține drumuri, deci poți căuta binar cel mai mic C între max(gᵢ) și suma tuturor greutăților.",
+    "constraints": [
+      "1 ≤ k ≤ n ≤ 10⁵",
+      "1 ≤ gᵢ ≤ 10⁴"
+    ],
+    "examples": {
+      "input": "5 2\n7 2 5 10 8",
+      "output": "18"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nint g[100000], n, k;\n\nint drumuri(long long C) {\n    int d = 1;\n    long long incarcat = 0;\n    for (int i = 0; i < n; i++) {\n        if (incarcat + g[i] > C) {   // nu mai încape: camionul pleacă\n            d++;\n            incarcat = 0;\n        }\n        incarcat += g[i];\n    }\n    return d;\n}\n\nint main() {\n    cin >> n >> k;\n    long long st = 0, dr = 0;\n    for (int i = 0; i < n; i++) {\n        cin >> g[i];\n        if (g[i] > st) st = g[i];\n        dr += g[i];\n    }\n    while (st < dr) {\n        long long m = (st + dr) / 2;\n        if (drumuri(m) <= k) dr = m;\n        else st = m + 1;\n    }\n    cout << st;\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "5 2\n7 2 5 10 8",
+        "output": "18"
+      },
+      {
+        "input": "1 1\n9",
+        "output": "9"
+      },
+      {
+        "input": "4 4\n3 1 4 1",
+        "output": "4"
+      },
+      {
+        "input": "4 1\n3 1 4 1",
+        "output": "9"
+      },
+      {
+        "input": "8 3\n3 6 9 2 6 10 10 2",
+        "output": "18"
+      },
+      {
+        "input": "12 4\n99 51 86 11 15 38 65 3 76 88 83 46",
+        "output": "215"
+      },
+      {
+        "input": "30 5\n39 7 5 50 46 48 47 32 28 26 50 21 42 44 30 40 48 47 45 21 29 21 43 48 31 11 31 48 29 1",
+        "output": "206"
+      },
+      {
+        "input": "60 7\n2207 9212 7247 3051 7342 2191 9514 6754 5389 9609 2000 4177 6003 5064 8537 1100 6388 9398 5195 9950 9102 2613 35 8913 2660 6037 7410 8680 877 2921 7843 6758 2952 1151 1307 1275 3315 4100 3510 2457 2661 9373 3489 2030 8380 1746 9856 4103 4491 3393 7097 2957 1404 6154 6140 9988 2009 7995 280 9065",
+        "output": "47518"
+      },
+      {
+        "input": "80 80\n10 8 8 1 9 10 4 9 8 8 5 4 5 5 3 5 3 6 2 7 9 6 3 3 7 1 10 7 9 9 2 10 10 6 5 7 4 9 9 6 10 1 8 10 7 4 1 8 6 9 8 4 7 4 2 7 6 8 6 8 1 3 10 10 4 6 6 7 7 6 5 10 8 9 2 7 4 6 1 3",
+        "output": "10"
+      },
+      {
+        "input": "80 1\n2964 8660 690 3642 5389 9417 8135 7487 857 8505 8495 3487 21 7616 2584 253 1933 841 4002 121 9957 8057 7783 6977 1698 2706 1142 9917 6167 1738 7361 7169 8906 3540 2950 752 6839 1026 5542 4453 2539 5880 2192 2425 5559 608 1850 2084 426 7549 4055 7686 4079 8690 6194 8768 5882 6733 3740 6960 3160 2784 2148 5230 9580 8203 9 8838 2416 9825 5769 8932 2145 766 7065 7102 5665 4542 470 5681",
+        "output": "384008"
+      }
+    ],
+    "cerinta": "Pe o rampă stau n colete, în ordine, cu greutățile g₁, g₂, …, gₙ. Un camion le duce pe toate, în cel mult k drumuri. La fiecare drum încarcă următoarele colete din șir (nu are voie să sară peste vreunul sau să le schimbe ordinea), fără să depășească o capacitate C. Determină cea mai mică valoare a lui C pentru care transportul este posibil.",
+    "explicatie": "Pentru greutățile 7 2 5 10 8 și k = 2: cu C = 18 drumurile sunt 7 2 5 (14) și 10 8 (18), deci merge; cu C = 17 sunt 7 2 5, 10, 8: trei drumuri. Răspunsul este 18."
+  },
+  "3096": {
+    "title": "Al k-lea număr din tabla înmulțirii",
+    "category": "4. Divide et Impera",
+    "difficulty": "grea",
+    "description": "Tabla înmulțirii n × m are pe linia i și coloana j numărul i · j. Dacă scriem toate cele n · m numere în ordine crescătoare (cu repetiții), care este al k-lea?",
+    "input": "Pe o singură linie, n, m și k.",
+    "output": "Al k-lea număr din tabla înmulțirii, în ordine crescătoare.",
+    "hint": "Nu construi tabla. Pentru o valoare x, pe linia i sunt min(m, x / i) numere ≤ x, deci câte(x) se calculează în O(n). Al k-lea număr este cel mai mic x cu câte(x) ≥ k: caută-l binar între 1 și n · m.",
+    "constraints": [
+      "1 ≤ n, m ≤ 5·10⁵",
+      "1 ≤ k ≤ n · m"
+    ],
+    "examples": {
+      "input": "3 3 5",
+      "output": "3"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nlong long n, m, k;\n\nlong long cate(long long x) {      // câte numere din tablă sunt <= x\n    long long c = 0;\n    for (long long i = 1; i <= n; i++) c += min(m, x / i);\n    return c;\n}\n\nint main() {\n    cin >> n >> m >> k;\n    long long st = 1, dr = n * m;\n    while (st < dr) {\n        long long mij = (st + dr) / 2;\n        if (cate(mij) >= k) dr = mij;\n        else st = mij + 1;\n    }\n    cout << st;\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "3 3 5",
+        "output": "3"
+      },
+      {
+        "input": "1 1 1",
+        "output": "1"
+      },
+      {
+        "input": "2 3 6",
+        "output": "6"
+      },
+      {
+        "input": "1 10 7",
+        "output": "7"
+      },
+      {
+        "input": "10 1 4",
+        "output": "4"
+      },
+      {
+        "input": "10 10 50",
+        "output": "24"
+      },
+      {
+        "input": "20 30 1",
+        "output": "1"
+      },
+      {
+        "input": "20 30 600",
+        "output": "600"
+      },
+      {
+        "input": "37 41 777",
+        "output": "312"
+      },
+      {
+        "input": "100 100 5000",
+        "output": "1917"
+      },
+      {
+        "input": "200 150 12345",
+        "output": "4218"
+      }
+    ],
+    "cerinta": "Tabla înmulțirii n × m are pe linia i și coloana j numărul i · j. Dacă scriem toate cele n · m numere în ordine crescătoare (cu repetiții), care este al k-lea?",
+    "explicatie": "Pentru n = 3, m = 3 tabla conține 1 2 3 2 4 6 3 6 9; sortate: 1 2 2 3 3 4 6 6 9. Al 5-lea este 3: câte(2) = 3 < 5, câte(3) = 3 + 1 + 1 = 5 ≥ 5."
+  },
+  "3097": {
+    "title": "Căutare într-o matrice sortată",
+    "category": "4. Divide et Impera",
+    "difficulty": "ușoară",
+    "description": "Se dă o matrice cu n linii și m coloane ale cărei valori, citite linie cu linie, de la stânga la dreapta, formează un șir strict crescător. Răspunde la q întrebări: pe ce linie și ce coloană se află valoarea x? Folosește o singură căutare binară pe întreaga matrice, ca și cum ar fi un vector cu n · m elemente.",
+    "input": "Pe prima linie, n, m și q. Pe următoarele n linii, câte m numere. Pe fiecare dintre următoarele q linii, câte o valoare x.",
+    "output": "Pentru fiecare întrebare, pe câte o linie, linia și coloana lui x (numerotate de la 1) sau NU dacă x nu apare.",
+    "hint": "Numerotează elementele de la 0 la n · m − 1: elementul cu numărul p este pe linia p / m și coloana p % m. Cauți binar pe p ca într-un vector obișnuit.",
+    "constraints": [
+      "1 ≤ n, m ≤ 1000",
+      "1 ≤ q ≤ 10⁵",
+      "valori între 0 și 2·10⁹"
+    ],
+    "examples": {
+      "input": "3 4 3\n1 3 5 7\n10 11 16 20\n23 30 34 60\n16\n60\n13",
+      "output": "2 3\n3 4\nNU"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nlong long a[1000][1000];\nint n, m;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int q;\n    cin >> n >> m >> q;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++) cin >> a[i][j];\n    while (q--) {\n        long long x;\n        cin >> x;\n        int st = 0, dr = n * m - 1;\n        bool gasit = false;\n        while (st <= dr) {\n            int p = (st + dr) / 2;\n            long long v = a[p / m][p % m];\n            if (v == x) {\n                cout << p / m + 1 << ' ' << p % m + 1 << '\\n';\n                gasit = true;\n                break;\n            }\n            if (x < v) dr = p - 1;\n            else st = p + 1;\n        }\n        if (!gasit) cout << \"NU\\n\";\n    }\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3097.json",
+    "cerinta": "Se dă o matrice cu n linii și m coloane ale cărei valori, citite linie cu linie, de la stânga la dreapta, formează un șir strict crescător. Răspunde la q întrebări: pe ce linie și ce coloană se află valoarea x? Folosește o singură căutare binară pe întreaga matrice, ca și cum ar fi un vector cu n · m elemente.",
+    "explicatie": "Pentru matricea 3 × 4 cu 1 3 5 7 / 10 11 16 20 / 23 30 34 60 și x = 16: p = 6 dă linia 6 / 4 = 1 și coloana 6 % 4 = 2 (de la 0), adică linia 2, coloana 3."
+  },
+  "3098": {
+    "title": "Suma unei progresii geometrice, modulo m",
+    "category": "4. Divide et Impera",
+    "difficulty": "grea",
+    "description": "Se dau numerele naturale a, n și m. Calculează restul împărțirii la m a sumei S = 1 + a + a² + … + aⁿ. Numărul m nu este neapărat prim, deci formula (aⁿ⁺¹ − 1) / (a − 1) nu se poate folosi cu resturi.",
+    "input": "Pe o singură linie, a, n și m.",
+    "output": "S mod m.",
+    "hint": "Fie S(n) = 1 + a + … + aⁿ. Dacă n este impar, termenii se împart în două jumătăți egale de câte h + 1 termeni, cu h = (n − 1) / 2: S(n) = S(h) · (1 + aʰ⁺¹). Dacă n este par și pozitiv, S(n) = 1 + a · S(n − 1). Cazul de bază: S(0) = 1. Puterea aʰ⁺¹ se calculează prin exponențiere rapidă. La fiecare pas n cel puțin se înjumătățește la două apeluri, deci sunt O(log n) apeluri.",
+    "constraints": [
+      "1 ≤ a ≤ 10⁹",
+      "0 ≤ n ≤ 10¹⁸",
+      "1 ≤ m ≤ 10⁹"
+    ],
+    "examples": {
+      "input": "2 5 100",
+      "output": "63"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nlong long a, m;\n\nlong long putere(long long b, long long e) {\n    long long r = 1 % m;\n    b %= m;\n    while (e > 0) {\n        if (e % 2 == 1) r = r * b % m;\n        b = b * b % m;\n        e /= 2;\n    }\n    return r;\n}\n\nlong long S(long long n) {                     // 1 + a + ... + a^n, modulo m\n    if (n == 0) return 1 % m;\n    if (n % 2 == 1) {\n        long long h = (n - 1) / 2;\n        return S(h) * ((1 + putere(a, h + 1)) % m) % m;\n    }\n    return (1 + a % m * S(n - 1)) % m;\n}\n\nint main() {\n    long long n;\n    cin >> a >> n >> m;\n    cout << S(n);\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "2 5 100",
+        "output": "63"
+      },
+      {
+        "input": "1 0 1",
+        "output": "0"
+      },
+      {
+        "input": "1 1000000000000000000 1000000000",
+        "output": "1"
+      },
+      {
+        "input": "3 0 7",
+        "output": "1"
+      },
+      {
+        "input": "7 1 1",
+        "output": "0"
+      },
+      {
+        "input": "10 3 1000000000",
+        "output": "1111"
+      },
+      {
+        "input": "2 62 1000000000",
+        "output": "854775807"
+      },
+      {
+        "input": "999999999 1000000000000000000 999999937",
+        "output": "890608649"
+      },
+      {
+        "input": "6 999999999999999999 1000000000",
+        "output": "357421875"
+      },
+      {
+        "input": "151021154 906680588437807352 595272083",
+        "output": "100798425"
+      },
+      {
+        "input": "598142688 388160033694513972 69321217",
+        "output": "63144950"
+      },
+      {
+        "input": "623722664 424433657149237443 112209323",
+        "output": "163033"
+      },
+      {
+        "input": "291925846 632031871486248952 623502941",
+        "output": "324171422"
+      },
+      {
+        "input": "321646865 178396535721221137 473466313",
+        "output": "354344258"
+      },
+      {
+        "input": "9 0 600",
+        "output": "1"
+      },
+      {
+        "input": "15 29 138",
+        "output": "130"
+      },
+      {
+        "input": "11 6 305",
+        "output": "72"
+      },
+      {
+        "input": "9 39 710",
+        "output": "210"
+      }
+    ],
+    "cerinta": "Se dau numerele naturale a, n și m. Calculează restul împărțirii la m a sumei S = 1 + a + a² + … + aⁿ. Numărul m nu este neapărat prim, deci formula (aⁿ⁺¹ − 1) / (a − 1) nu se poate folosi cu resturi.",
+    "explicatie": "Pentru a = 2, n = 5, m = 100: S(5) = S(2) · (1 + 2³) = 7 · 9 = 63, iar 1 + 2 + 4 + 8 + 16 + 32 = 63. S(2) = 1 + 2 · S(1) = 1 + 2 · 3 = 7."
+  },
+  "3099": {
+    "title": "Înmulțire modulară prin înjumătățire",
+    "category": "4. Divide et Impera",
+    "difficulty": "medie",
+    "description": "Se dau numerele naturale a, b și m, fiecare până la 10¹⁸. Calculează a · b mod m. Produsul a · b nu încape în long long, așa că trebuie calculat prin divide et impera: a · b = 2 · (a · [b/2]) dacă b e par și a · b = 2 · (a · [b/2]) + a dacă b e impar, luând restul la m după fiecare adunare.",
+    "input": "Pe o singură linie, a, b și m.",
+    "output": "a · b mod m.",
+    "hint": "inm(a, b) = 0 dacă b = 0; altfel t = inm(a, b / 2), apoi t = (t + t) % m și, dacă b e impar, t = (t + a) % m. Ia mai întâi a %= m: atunci toate valorile sunt sub 10¹⁸, iar o sumă de două e sub 2·10¹⁸, care încape în long long (până la ~9,2·10¹⁸).",
+    "constraints": [
+      "0 ≤ a, b ≤ 10¹⁸",
+      "1 ≤ m ≤ 10¹⁸"
+    ],
+    "examples": {
+      "input": "7 13 10",
+      "output": "1"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nlong long m;\n\nlong long inm(long long a, long long b) {      // a * b % m, cu a < m\n    if (b == 0) return 0;\n    long long t = inm(a, b / 2);\n    t = (t + t) % m;\n    if (b % 2 == 1) t = (t + a) % m;\n    return t;\n}\n\nint main() {\n    long long a, b;\n    cin >> a >> b >> m;\n    cout << inm(a % m, b);\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "7 13 10",
+        "output": "1"
+      },
+      {
+        "input": "0 5 3",
+        "output": "0"
+      },
+      {
+        "input": "5 0 3",
+        "output": "0"
+      },
+      {
+        "input": "123 456 1",
+        "output": "0"
+      },
+      {
+        "input": "1000000000000000000 1000000000000000000 999999999999999989",
+        "output": "121"
+      },
+      {
+        "input": "999999999999999999 999999999999999999 1000000000000000000",
+        "output": "1"
+      },
+      {
+        "input": "969932470804383193 548630211746824284 199755142746802860",
+        "output": "132638092959002652"
+      },
+      {
+        "input": "746227796342334096 174117106688365237 535137610400921242",
+        "output": "184199354323071372"
+      },
+      {
+        "input": "599138308331514037 920121787743482723 9284438053688635",
+        "output": "8043349037218536"
+      },
+      {
+        "input": "298570839073981072 866624211918257602 267833798430238234",
+        "output": "229062319589667740"
+      },
+      {
+        "input": "446226269637804259 684473499059312631 82554838898355054",
+        "output": "43219350976047303"
+      },
+      {
+        "input": "171537466391713431 775058828434791620 669382717469850925",
+        "output": "426055191999030445"
+      },
+      {
+        "input": "357358116635425086 654247790236489343 572773960239419701",
+        "output": "246832986017465520"
+      },
+      {
+        "input": "565365581013994175 452721104564812195 431185773543349034",
+        "output": "111426659073610223"
+      }
+    ],
+    "cerinta": "Se dau numerele naturale a, b și m, fiecare până la 10¹⁸. Calculează a · b mod m. Produsul a · b nu încape în long long, așa că trebuie calculat prin divide et impera: a · b = 2 · (a · [b/2]) dacă b e par și a · b = 2 · (a · [b/2]) + a dacă b e impar, luând restul la m după fiecare adunare.",
+    "explicatie": "Pentru a = 7, b = 13, m = 10: 13 = 1101 în baza 2. inm(7, 1) = 7, inm(7, 3) = 14 + 7 = 21 → 1, inm(7, 6) = 2 → 2, inm(7, 13) = 4 + 7 = 11 → 1. Într-adevăr 7 · 13 = 91, restul 1."
+  },
+  "3100": {
+    "title": "Exponențiere cu numere până la 10¹⁸",
+    "category": "4. Divide et Impera",
+    "difficulty": "medie",
+    "description": "Se dau numerele naturale a, b și m, fiecare până la 10¹⁸. Calculează aᵇ mod m prin exponențiere rapidă. Cum produsele intermediare nu încap în long long, înmulțirile modulo m se fac și ele prin înjumătățire (ca în problema „Înmulțire modulară prin înjumătățire”).",
+    "input": "Pe o singură linie, a, b și m.",
+    "output": "aᵇ mod m.",
+    "hint": "putere(a, b): dacă b = 0 rezultatul e 1 % m; altfel p = putere(a, b / 2), p = inm(p, p), iar dacă b e impar, p = inm(p, a). Sunt O(log b) apeluri de putere, fiecare cu O(log m) pași în inm.",
+    "constraints": [
+      "0 ≤ a, b ≤ 10¹⁸",
+      "1 ≤ m ≤ 10¹⁸",
+      "prin convenție, 0⁰ = 1"
+    ],
+    "examples": {
+      "input": "3 13 100",
+      "output": "23"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nlong long m;\n\nlong long inm(long long a, long long b) {      // a * b % m, cu a, b < m\n    if (b == 0) return 0;\n    long long t = inm(a, b / 2);\n    t = (t + t) % m;\n    if (b % 2 == 1) t = (t + a) % m;\n    return t;\n}\n\nlong long putere(long long a, long long b) {\n    if (b == 0) return 1 % m;\n    long long p = putere(a, b / 2);\n    p = inm(p, p);\n    if (b % 2 == 1) p = inm(p, a);\n    return p;\n}\n\nint main() {\n    long long a, b;\n    cin >> a >> b >> m;\n    cout << putere(a % m, b);\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "3 13 100",
+        "output": "23"
+      },
+      {
+        "input": "0 0 7",
+        "output": "1"
+      },
+      {
+        "input": "0 0 1",
+        "output": "0"
+      },
+      {
+        "input": "5 0 1000",
+        "output": "1"
+      },
+      {
+        "input": "0 9 5",
+        "output": "0"
+      },
+      {
+        "input": "2 1000000000000000000 1000000000000000000",
+        "output": "743740081787109376"
+      },
+      {
+        "input": "999999999999999999 999999999999999999 999999999999999989",
+        "output": "100000000000"
+      },
+      {
+        "input": "618432896757244731 135226299489037562 162802204636736299",
+        "output": "35719258814640978"
+      },
+      {
+        "input": "478090104442739208 189241707113680913 869556563862719824",
+        "output": "837674775667738512"
+      },
+      {
+        "input": "535646095374829613 827689847824437012 755579881078201472",
+        "output": "707986596605421009"
+      },
+      {
+        "input": "592029780249582625 577122313659153613 384116749308055386",
+        "output": "26215764638686195"
+      },
+      {
+        "input": "268072241751384903 779396596232988606 986466845804197674",
+        "output": "253953987473732511"
+      },
+      {
+        "input": "728673457328839166 610593669578093115 99202494780179748",
+        "output": "57554527899197888"
+      },
+      {
+        "input": "221642422297622173 224626996936878334 452721659019351344",
+        "output": "26512899558572505"
+      }
+    ],
+    "cerinta": "Se dau numerele naturale a, b și m, fiecare până la 10¹⁸. Calculează aᵇ mod m prin exponențiere rapidă. Cum produsele intermediare nu încap în long long, înmulțirile modulo m se fac și ele prin înjumătățire (ca în problema „Înmulțire modulară prin înjumătățire”).",
+    "explicatie": "Pentru a = 3, b = 13, m = 100: 3¹³ = 1 594 323, restul 23. Exponentul 13 se înjumătățește: 13 → 6 → 3 → 1 → 0."
+  },
+  "3101": {
+    "title": "Elementul majoritar, prin divide et impera",
+    "category": "4. Divide et Impera",
+    "difficulty": "medie",
+    "description": "Un element al unui vector cu n elemente este majoritar dacă apare de mai mult de n/2 ori. Determină elementul majoritar prin divide et impera, sau afișează -1 dacă nu există.",
+    "input": "Pe prima linie, n. Pe a doua linie, cele n elemente.",
+    "output": "Elementul majoritar sau -1.",
+    "hint": "Dacă x e majoritar în v[st..dr], atunci e majoritar în cel puțin una dintre jumătăți (altfel ar apărea de cel mult jumătate din ori). Deci afli candidatul fiecărei jumătăți și numeri, în tot intervalul, de câte ori apare fiecare candidat. Complexitate: O(n log n).",
+    "constraints": [
+      "1 ≤ n ≤ 10⁵",
+      "1 ≤ elemente ≤ 10⁹"
+    ],
+    "examples": {
+      "input": "5\n2 7 2 7 7",
+      "output": "7"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nint v[100000];\n\nint numara(int x, int st, int dr) {\n    int c = 0;\n    for (int i = st; i <= dr; i++) c += (v[i] == x);\n    return c;\n}\n\n// elementul majoritar din v[st..dr] sau -1\nint majoritar(int st, int dr) {\n    if (st == dr) return v[st];\n    int m = (st + dr) / 2;\n    int a = majoritar(st, m), b = majoritar(m + 1, dr);\n    int lung = dr - st + 1;\n    if (a != -1 && 2 * numara(a, st, dr) > lung) return a;\n    if (b != -1 && 2 * numara(b, st, dr) > lung) return b;\n    return -1;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> v[i];\n    cout << majoritar(0, n - 1);\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3101.json",
+    "cerinta": "Un element al unui vector cu n elemente este majoritar dacă apare de mai mult de n/2 ori. Determină elementul majoritar prin divide et impera, sau afișează -1 dacă nu există.",
+    "explicatie": "Pentru 2 7 2 7 7 (n = 5): stânga 2 7 2 are majoritarul 2, dreapta 7 7 are majoritarul 7. În tot vectorul, 2 apare de 2 ori, 7 de 3 ori, iar 3 > 5/2: răspunsul este 7."
+  },
+  "3102": {
+    "title": "Perechi inversate de două ori",
+    "category": "4. Divide et Impera",
+    "difficulty": "grea",
+    "description": "Se dă un vector cu n numere întregi. Numără perechile de poziții (i, j), cu i < j, pentru care v[i] > 2 · v[j].",
+    "input": "Pe prima linie, n. Pe a doua linie, cele n elemente.",
+    "output": "Numărul de perechi.",
+    "hint": "Ca la numărarea inversiunilor, folosește MergeSort. După ce ai sortat cele două jumătăți, înainte de interclasare, numără perechile cu i în stânga și j în dreapta cu doi indici: pentru fiecare i din stânga (în ordine crescătoare), avansează j cât timp v[i] > 2 · v[j]; j nu se întoarce niciodată. Atenție: 2 · v[j] poate depăși int.",
+    "constraints": [
+      "1 ≤ n ≤ 10⁵",
+      "−10⁹ ≤ elemente ≤ 10⁹"
+    ],
+    "examples": {
+      "input": "5\n1 3 2 3 1",
+      "output": "2"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nlong long v[100000], aux[100000];\n\nlong long sorteaza(int st, int dr) {\n    if (st >= dr) return 0;\n    int m = (st + dr) / 2;\n    long long c = sorteaza(st, m) + sorteaza(m + 1, dr);\n    // perechile cu i în stânga și j în dreapta (ambele jumătăți sunt sortate)\n    int j = m + 1;\n    for (int i = st; i <= m; i++) {\n        while (j <= dr && v[i] > 2 * v[j]) j++;\n        c += j - (m + 1);\n    }\n    // interclasarea\n    int i = st, k = st;\n    j = m + 1;\n    while (i <= m && j <= dr) aux[k++] = (v[i] <= v[j] ? v[i++] : v[j++]);\n    while (i <= m) aux[k++] = v[i++];\n    while (j <= dr) aux[k++] = v[j++];\n    for (k = st; k <= dr; k++) v[k] = aux[k];\n    return c;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> v[i];\n    cout << sorteaza(0, n - 1);\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3102.json",
+    "cerinta": "Se dă un vector cu n numere întregi. Numără perechile de poziții (i, j), cu i < j, pentru care v[i] > 2 · v[j].",
+    "explicatie": "Pentru 1 3 2 3 1: perechile sunt (3, 1) de pe pozițiile 2 și 5 și (3, 1) de pe pozițiile 4 și 5, deci 2. Perechea (3, 2) nu contează, căci 3 < 4."
+  },
+  "3103": {
+    "title": "Cele mai apropiate două puncte",
+    "category": "4. Divide et Impera",
+    "difficulty": "grea",
+    "description": "Se dau n puncte în plan, cu coordonate întregi. Determină pătratul celei mai mici distanțe dintre două puncte (pătratul, ca să rămână număr întreg). Două puncte pot coincide.",
+    "input": "Pe prima linie, n. Pe fiecare dintre următoarele n linii, coordonatele x și y ale unui punct.",
+    "output": "Pătratul distanței minime.",
+    "hint": "Sortează punctele după x. Împarte-le în două jumătăți printr-o linie verticală, află recursiv distanța minimă d din fiecare jumătate. O pereche mai bună trebuie să aibă un punct de fiecare parte și ambele la distanță < d de linie: pune-le într-o „bandă”, sortate după y, și compară fiecare punct doar cu următoarele din bandă cât timp diferența pe y e < d (sunt cel mult câteva). Complexitate O(n log² n), sau O(n log n) dacă sortezi după y prin interclasare.",
+    "constraints": [
+      "2 ≤ n ≤ 10⁵",
+      "−10⁹ ≤ x, y ≤ 10⁹"
+    ],
+    "examples": {
+      "input": "5\n0 0\n5 5\n1 2\n8 1\n6 6",
+      "output": "2"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\n#include <algorithm>\n#include <climits>\n#include <vector>\nusing namespace std;\n\nstruct Punct { long long x, y; };\nPunct p[100000], aux[100000];\n\nlong long d2(const Punct &a, const Punct &b) {\n    return (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y);\n}\n\n// cel mai mic d2 din p[st..dr]; la ieșire, p[st..dr] e sortat după y\nlong long rezolva(int st, int dr) {\n    if (st == dr) return LLONG_MAX;           // un singur punct: nicio pereche\n    int m = (st + dr) / 2;\n    long long xm = p[m].x;                   // linia verticală\n    long long d = min(rezolva(st, m), rezolva(m + 1, dr));\n    // interclasare după y\n    int i = st, j = m + 1, k = st;\n    while (i <= m && j <= dr) aux[k++] = (p[i].y <= p[j].y ? p[i++] : p[j++]);\n    while (i <= m) aux[k++] = p[i++];\n    while (j <= dr) aux[k++] = p[j++];\n    for (k = st; k <= dr; k++) p[k] = aux[k];\n    // banda: punctele cu (x - xm)^2 < d, deja în ordinea lui y\n    vector<Punct> b;\n    for (k = st; k <= dr; k++)\n        if ((p[k].x - xm) * (p[k].x - xm) < d) b.push_back(p[k]);\n    for (int a = 0; a < (int)b.size(); a++)\n        for (int c = a + 1; c < (int)b.size() && (b[c].y - b[a].y) * (b[c].y - b[a].y) < d; c++)\n            d = min(d, d2(b[a], b[c]));\n    return d;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> p[i].x >> p[i].y;\n    sort(p, p + n, [](const Punct &a, const Punct &b) { return a.x < b.x; });\n    cout << rezolva(0, n - 1);\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3103.json",
+    "cerinta": "Se dau n puncte în plan, cu coordonate întregi. Determină pătratul celei mai mici distanțe dintre două puncte (pătratul, ca să rămână număr întreg). Două puncte pot coincide.",
+    "explicatie": "Pentru punctele (0, 0), (5, 5), (1, 2), (8, 1), (6, 6): perechea cea mai apropiată este (5, 5)–(6, 6), cu distanța la pătrat 1 + 1 = 2."
+  },
+  "3104": {
+    "title": "Covorul lui Sierpinski",
+    "category": "4. Divide et Impera",
+    "difficulty": "medie",
+    "description": "Covorul lui Sierpinski de ordin 0 este un singur pătrățel plin. Covorul de ordin n este un pătrat de 3ⁿ × 3ⁿ pătrățele, împărțit în 9 pătrate egale de 3ⁿ⁻¹ × 3ⁿ⁻¹: pătratul din mijloc este gol, iar celelalte 8 sunt covoare de ordin n − 1. Afișează covorul de ordin n, cu # pentru plin și . pentru gol.",
+    "input": "Pe o singură linie, n.",
+    "output": "3ⁿ linii a câte 3ⁿ caractere.",
+    "hint": "Scrie o funcție deseneaza(x, y, latura, plin) care completează pătratul cu colțul (x, y): dacă latura e 1, pune # sau .; altfel împarte latura la 3 și apelează-se pentru cele 9 bucăți, cea din mijloc cu plin = false (un pătrat gol rămâne gol în întregime).",
+    "constraints": [
+      "0 ≤ n ≤ 6"
+    ],
+    "examples": {
+      "input": "1",
+      "output": "###\n#.#\n###"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nchar a[729][730];\n\nvoid deseneaza(int x, int y, int lat, bool plin) {\n    if (lat == 1) {\n        a[x][y] = plin ? '#' : '.';\n        return;\n    }\n    int t = lat / 3;\n    for (int i = 0; i < 3; i++)\n        for (int j = 0; j < 3; j++)\n            deseneaza(x + i * t, y + j * t, t, plin && !(i == 1 && j == 1));\n}\n\nint main() {\n    int n;\n    cin >> n;\n    int lat = 1;\n    for (int i = 0; i < n; i++) lat *= 3;\n    deseneaza(0, 0, lat, true);\n    for (int i = 0; i < lat; i++) {\n        a[i][lat] = 0;\n        cout << a[i] << '\\n';\n    }\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3104.json",
+    "cerinta": "Covorul lui Sierpinski de ordin 0 este un singur pătrățel plin. Covorul de ordin n este un pătrat de 3ⁿ × 3ⁿ pătrățele, împărțit în 9 pătrate egale de 3ⁿ⁻¹ × 3ⁿ⁻¹: pătratul din mijloc este gol, iar celelalte 8 sunt covoare de ordin n − 1. Afișează covorul de ordin n, cu # pentru plin și . pentru gol.",
+    "explicatie": "Pentru n = 1 covorul are 3 × 3 pătrățele: ###, #.#, ###. Pentru n = 2, fiecare dintre cele 8 bucăți pline este un covor de ordin 1, iar mijlocul de 3 × 3 este gol."
+  },
+  "3105": {
+    "title": "Triunghiul lui Sierpinski",
+    "category": "4. Divide et Impera",
+    "difficulty": "medie",
+    "description": "Triunghiul de ordin 0 este o singură linie cu caracterul *. Triunghiul de ordin n are 2ⁿ linii, linia i (numerotată de la 0) având i + 1 caractere: primele 2ⁿ⁻¹ linii sunt triunghiul de ordin n − 1, iar fiecare dintre următoarele 2ⁿ⁻¹ linii se obține din linia r a triunghiului de ordin n − 1 scrisă de două ori, cu atâtea puncte între ele încât linia să aibă lungimea corectă. Afișează triunghiul de ordin n.",
+    "input": "Pe o singură linie, n.",
+    "output": "2ⁿ linii, linia i având i + 1 caractere * sau .",
+    "hint": "Construiește recursiv vectorul de linii: T(0) = {\"*\"}; pentru T(n), ia T(n − 1) = L, adaugă liniile lui L, apoi pentru fiecare r, linia L[r] + (2ⁿ⁻¹ − r − 1 puncte) + L[r]. Lungimea: (r + 1) + (2ⁿ⁻¹ − r − 1) + (r + 1) = 2ⁿ⁻¹ + r + 1, cât trebuie.",
+    "constraints": [
+      "0 ≤ n ≤ 9"
+    ],
+    "examples": {
+      "input": "2",
+      "output": "*\n**\n*.*\n****"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nvector<string> triunghi(int n) {\n    if (n == 0) return {\"*\"};\n    vector<string> L = triunghi(n - 1), T = L;\n    int h = L.size();                          // 2^(n-1)\n    for (int r = 0; r < h; r++)\n        T.push_back(L[r] + string(h - r - 1, '.') + L[r]);\n    return T;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    for (const string &s : triunghi(n)) cout << s << '\\n';\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3105.json",
+    "cerinta": "Triunghiul de ordin 0 este o singură linie cu caracterul *. Triunghiul de ordin n are 2ⁿ linii, linia i (numerotată de la 0) având i + 1 caractere: primele 2ⁿ⁻¹ linii sunt triunghiul de ordin n − 1, iar fiecare dintre următoarele 2ⁿ⁻¹ linii se obține din linia r a triunghiului de ordin n − 1 scrisă de două ori, cu atâtea puncte între ele încât linia să aibă lungimea corectă. Afișează triunghiul de ordin n.",
+    "explicatie": "Pentru n = 2: T(1) are liniile * și **, deci h = 2. Liniile de jos: pentru r = 0, 2 − 0 − 1 = 1 punct între copii: *.*; pentru r = 1, 0 puncte: ****. Triunghiul este *, **, *.*, ****. Caracterul de pe linia i, coloana j este * exact când combinări de i luate câte j este impar."
+  },
+  "3106": {
+    "title": "Arbore echilibrat dintr-un vector sortat",
+    "category": "4. Divide et Impera",
+    "difficulty": "ușoară",
+    "description": "Dintr-un vector sortat crescător cu n elemente se construiește un arbore binar de căutare echilibrat astfel: rădăcina este elementul din mijloc, v[m] cu m = (st + dr) / 2, subarborele stâng se construiește la fel din v[st..m − 1], iar cel drept din v[m + 1..dr]. Afișează elementele în ordinea în care devin noduri (rădăcina, apoi tot subarborele stâng, apoi tot subarborele drept) și numărul de niveluri ale arborelui.",
+    "input": "Pe prima linie, n. Pe a doua linie, cele n elemente, crescător.",
+    "output": "Pe prima linie, elementele în ordinea cerută. Pe a doua linie, numărul de niveluri.",
+    "hint": "O funcție construieste(st, dr, nivel): dacă st > dr se oprește; altfel afișează v[m], ține minte cel mai mare nivel atins, apoi se apelează pentru (st, m − 1, nivel + 1) și (m + 1, dr, nivel + 1).",
+    "constraints": [
+      "1 ≤ n ≤ 10⁵"
+    ],
+    "examples": {
+      "input": "7\n1 2 3 4 5 6 7",
+      "output": "4 2 1 3 6 5 7\n3"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nint v[100000], niveluri = 0;\n\nvoid construieste(int st, int dr, int nivel) {\n    if (st > dr) return;\n    int m = (st + dr) / 2;\n    cout << v[m] << ' ';\n    if (nivel > niveluri) niveluri = nivel;\n    construieste(st, m - 1, nivel + 1);\n    construieste(m + 1, dr, nivel + 1);\n}\n\nint main() {\n    int n;\n    cin >> n;\n    for (int i = 0; i < n; i++) cin >> v[i];\n    construieste(0, n - 1, 1);\n    cout << '\\n' << niveluri;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3106.json",
+    "cerinta": "Dintr-un vector sortat crescător cu n elemente se construiește un arbore binar de căutare echilibrat astfel: rădăcina este elementul din mijloc, v[m] cu m = (st + dr) / 2, subarborele stâng se construiește la fel din v[st..m − 1], iar cel drept din v[m + 1..dr]. Afișează elementele în ordinea în care devin noduri (rădăcina, apoi tot subarborele stâng, apoi tot subarborele drept) și numărul de niveluri ale arborelui.",
+    "explicatie": "Pentru 1 2 3 4 5 6 7 (pozițiile 0–6): m = 3 dă rădăcina 4; stânga 1 2 3 dă 2, apoi 1 și 3; dreapta 5 6 7 dă 6, apoi 5 și 7. Ordinea: 4 2 1 3 6 5 7, cu 3 niveluri."
+  },
+  "3107": {
+    "title": "Plierea vectorului",
+    "category": "4. Divide et Impera",
+    "difficulty": "medie",
+    "description": "Elementele unui vector sunt numerotate de la 1 la n. O pliere a unei secvențe de lungime L > 1 se face astfel: dacă L e impar, elementul din mijloc se aruncă; apoi una dintre jumătățile rămase (de câte L/2 elemente, împărțire întreagă) se suprapune peste cealaltă și dispare. Plierile continuă până rămâne un singur element. Care elemente pot rămâne la sfârșit, alegând potrivit la fiecare pliere jumătatea care se păstrează?",
+    "input": "Pe o singură linie, n.",
+    "output": "Numerele elementelor care pot rămâne, în ordine crescătoare, separate prin spații.",
+    "hint": "Funcția plieaza(st, dr) primește o secvență: dacă st == dr, elementul st poate rămâne. Altfel h = (dr − st + 1) / 2 și se apelează pentru jumătatea stângă (st, st + h − 1) și pentru cea dreaptă (dr − h + 1, dr). Pe fiecare nivel al recursiei lungimile însumate sunt cel mult n, iar nivelurile sunt log n.",
+    "constraints": [
+      "1 ≤ n ≤ 10⁶"
+    ],
+    "examples": {
+      "input": "7",
+      "output": "1 3 5 7"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nbool poate[1000001];\n\nvoid plieaza(int st, int dr) {\n    if (st == dr) {\n        poate[st] = true;\n        return;\n    }\n    int h = (dr - st + 1) / 2;\n    plieaza(st, st + h - 1);         // se păstrează jumătatea stângă\n    plieaza(dr - h + 1, dr);         // se păstrează jumătatea dreaptă\n}\n\nint main() {\n    int n;\n    cin >> n;\n    plieaza(1, n);\n    for (int i = 1; i <= n; i++)\n        if (poate[i]) cout << i << ' ';\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3107.json",
+    "cerinta": "Elementele unui vector sunt numerotate de la 1 la n. O pliere a unei secvențe de lungime L > 1 se face astfel: dacă L e impar, elementul din mijloc se aruncă; apoi una dintre jumătățile rămase (de câte L/2 elemente, împărțire întreagă) se suprapune peste cealaltă și dispare. Plierile continuă până rămâne un singur element. Care elemente pot rămâne la sfârșit, alegând potrivit la fiecare pliere jumătatea care se păstrează?",
+    "explicatie": "Pentru n = 7: mijlocul 4 se aruncă, rămân 1 2 3 sau 5 6 7. Din 1 2 3 se aruncă 2, rămân 1 sau 3; la fel 5 sau 7. Răspuns: 1 3 5 7."
+  },
+  "3108": {
+    "title": "Perechi cu suma cel mult x",
+    "category": "4. Divide et Impera",
+    "difficulty": "medie",
+    "description": "Se dau un vector cu n numere întregi și un număr x. Numără perechile de poziții (i, j), cu i < j, pentru care v[i] + v[j] ≤ x.",
+    "input": "Pe prima linie, n și x. Pe a doua linie, cele n elemente.",
+    "output": "Numărul de perechi.",
+    "hint": "Ordinea în vector nu contează pentru numărul de perechi, deci sortează. Pentru fiecare i, caută binar ultima poziție u > i cu v[i] + v[u] ≤ x: perechile lui i sunt cele cu j de la i + 1 la u. Rezultatul poate fi aproape 5·10⁹: long long.",
+    "constraints": [
+      "1 ≤ n ≤ 10⁵",
+      "−10⁹ ≤ elemente ≤ 10⁹",
+      "−2·10⁹ ≤ x ≤ 2·10⁹"
+    ],
+    "examples": {
+      "input": "4 6\n5 1 4 2",
+      "output": "4"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\n#include <algorithm>\nusing namespace std;\n\nlong long v[100000];\n\nint main() {\n    int n;\n    long long x;\n    cin >> n >> x;\n    for (int i = 0; i < n; i++) cin >> v[i];\n    sort(v, v + n);\n    long long total = 0;\n    for (int i = 0; i < n; i++) {\n        // ultima poziție u din [i + 1, n - 1] cu v[i] + v[u] <= x (u = i dacă nu există)\n        int st = i, dr = n - 1;\n        while (st < dr) {\n            int m = (st + dr + 1) / 2;\n            if (v[i] + v[m] <= x) st = m;\n            else dr = m - 1;\n        }\n        total += st - i;\n    }\n    cout << total;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3108.json",
+    "cerinta": "Se dau un vector cu n numere întregi și un număr x. Numără perechile de poziții (i, j), cu i < j, pentru care v[i] + v[j] ≤ x.",
+    "explicatie": "Pentru 5 1 4 2 și x = 6, sortat 1 2 4 5: pentru 1, perechile cu 2, 4, 5 (3); pentru 2, cu 4 (1); pentru 4 niciuna. Total 4."
+  },
+  "3109": {
+    "title": "Interclasarea a k vectori",
+    "category": "4. Divide et Impera",
+    "difficulty": "medie",
+    "description": "Se dau k vectori, fiecare sortat crescător. Interclasează-i într-un singur vector sortat, prin divide et impera: interclasarea vectorilor de la a la b se obține interclasând rezultatul pentru a..m cu rezultatul pentru m + 1..b.",
+    "input": "Pe prima linie, k. Pe fiecare dintre următoarele k linii, lungimea unui vector urmată de elementele lui.",
+    "output": "Toate elementele, în ordine crescătoare.",
+    "hint": "Dacă ai interclasa vectorii unul câte unul în rezultat, primele elemente ar fi copiate de k ori. Cu divide et impera, fiecare element trece prin cel mult log₂ k + 1 interclasări, deci totalul este O(N log k).",
+    "constraints": [
+      "1 ≤ k ≤ 10⁴",
+      "fiecare vector are cel puțin un element",
+      "în total cel mult 2·10⁵ elemente",
+      "elemente între 0 și 10⁹"
+    ],
+    "examples": {
+      "input": "3\n3 1 4 9\n2 2 3\n2 0 10",
+      "output": "0 1 2 3 4 9 10"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvector<int> v[10000];\n\nvector<int> interclaseaza(const vector<int> &a, const vector<int> &b) {\n    vector<int> r;\n    size_t i = 0, j = 0;\n    while (i < a.size() && j < b.size()) r.push_back(a[i] <= b[j] ? a[i++] : b[j++]);\n    while (i < a.size()) r.push_back(a[i++]);\n    while (j < b.size()) r.push_back(b[j++]);\n    return r;\n}\n\nvector<int> rezolva(int a, int b) {\n    if (a == b) return v[a];\n    int m = (a + b) / 2;\n    return interclaseaza(rezolva(a, m), rezolva(m + 1, b));\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int k;\n    cin >> k;\n    for (int i = 0; i < k; i++) {\n        int l;\n        cin >> l;\n        v[i].resize(l);\n        for (int &x : v[i]) cin >> x;\n    }\n    for (int x : rezolva(0, k - 1)) cout << x << ' ';\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3109.json",
+    "cerinta": "Se dau k vectori, fiecare sortat crescător. Interclasează-i într-un singur vector sortat, prin divide et impera: interclasarea vectorilor de la a la b se obține interclasând rezultatul pentru a..m cu rezultatul pentru m + 1..b.",
+    "explicatie": "Pentru vectorii 1 4 9, 2 3 și 0 10: se interclasează (1 4 9 cu 2 3) = 1 2 3 4 9, apoi acesta cu 0 10, rezultând 0 1 2 3 4 9 10."
+  },
+  "3110": {
+    "title": "Secvențe cu suma între L și R",
+    "category": "4. Divide et Impera",
+    "difficulty": "grea",
+    "description": "Se dă un vector cu n numere întregi (și negative). Numără secvențele (elemente pe poziții consecutive, cel puțin unul) a căror sumă este cel puțin L și cel mult R.",
+    "input": "Pe prima linie, n, L și R. Pe a doua linie, cele n elemente.",
+    "output": "Numărul de secvențe.",
+    "hint": "Cu sumele parțiale s[0..n], cerința devine: câte perechi i < j au L ≤ s[j] − s[i] ≤ R. Fă MergeSort pe vectorul s. Înainte de interclasarea a două jumătăți sortate, pentru fiecare s[i] din stânga, valorile s[j] bune din dreapta sunt într-un interval [s[i] + L, s[i] + R], găsit cu doi indici care doar avansează.",
+    "constraints": [
+      "1 ≤ n ≤ 10⁵",
+      "−10⁹ ≤ elemente ≤ 10⁹",
+      "−10¹⁴ ≤ L ≤ R ≤ 10¹⁴"
+    ],
+    "examples": {
+      "input": "3 2 3\n2 -1 3",
+      "output": "3"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nlong long s[100001], aux[100001], L, R;\n\nlong long numara(int st, int dr) {\n    if (st >= dr) return 0;\n    int m = (st + dr) / 2;\n    long long c = numara(st, m) + numara(m + 1, dr);\n    int lo = m + 1, hi = m + 1;\n    for (int i = st; i <= m; i++) {\n        while (lo <= dr && s[lo] - s[i] < L) lo++;   // primul j cu s[j] - s[i] >= L\n        while (hi <= dr && s[hi] - s[i] <= R) hi++;  // primul j cu s[j] - s[i] > R\n        c += hi - lo;\n    }\n    int i = st, j = m + 1, k = st;\n    while (i <= m && j <= dr) aux[k++] = (s[i] <= s[j] ? s[i++] : s[j++]);\n    while (i <= m) aux[k++] = s[i++];\n    while (j <= dr) aux[k++] = s[j++];\n    for (k = st; k <= dr; k++) s[k] = aux[k];\n    return c;\n}\n\nint main() {\n    int n;\n    cin >> n >> L >> R;\n    for (int i = 1; i <= n; i++) {\n        long long x;\n        cin >> x;\n        s[i] = s[i - 1] + x;\n    }\n    cout << numara(0, n);\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3110.json",
+    "cerinta": "Se dă un vector cu n numere întregi (și negative). Numără secvențele (elemente pe poziții consecutive, cel puțin unul) a căror sumă este cel puțin L și cel mult R.",
+    "explicatie": "Pentru 2 −1 3 cu L = 2, R = 3: sumele sunt 2, −1, 3, 1, 2, 4; cele între 2 și 3: 2 (prima), 3 (a treia), 2 (−1 + 3). Răspunsul este 3."
+  },
+  "3111": {
+    "title": "Câte elemente mai mici sunt la dreapta",
+    "category": "4. Divide et Impera",
+    "difficulty": "grea",
+    "description": "Se dă un vector cu n numere întregi. Pentru fiecare poziție i, află câte elemente aflate după ea (pe pozițiile j > i) sunt strict mai mici decât v[i].",
+    "input": "Pe prima linie, n. Pe a doua linie, cele n elemente.",
+    "output": "n numere: pentru fiecare poziție, câte elemente mai mici sunt în dreapta ei.",
+    "hint": "Sortează prin interclasare perechi (valoare, poziția inițială). La interclasarea a două jumătăți, când un element din stânga e pus în rezultat, toate elementele din dreapta puse deja înaintea lui sunt mai mici și se aflau după el în vector: adaugă numărul lor la răspunsul poziției lui. La egalitate pune întâi elementul din stânga, ca valorile egale să nu fie numărate.",
+    "constraints": [
+      "1 ≤ n ≤ 10⁵",
+      "−10⁹ ≤ elemente ≤ 10⁹"
+    ],
+    "examples": {
+      "input": "4\n5 2 6 1",
+      "output": "2 1 1 0"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nint val[100000], poz[100000], auxv[100000], auxp[100000], rez[100000];\n\nvoid sorteaza(int st, int dr) {\n    if (st >= dr) return;\n    int m = (st + dr) / 2;\n    sorteaza(st, m);\n    sorteaza(m + 1, dr);\n    int i = st, j = m + 1, k = st;\n    while (i <= m || j <= dr) {\n        if (j > dr || (i <= m && val[i] <= val[j])) {\n            rez[poz[i]] += j - (m + 1);    // cele din dreapta deja puse sunt mai mici\n            auxv[k] = val[i]; auxp[k++] = poz[i++];\n        } else {\n            auxv[k] = val[j]; auxp[k++] = poz[j++];\n        }\n    }\n    for (k = st; k <= dr; k++) { val[k] = auxv[k]; poz[k] = auxp[k]; }\n}\n\nint main() {\n    int n;\n    cin >> n;\n    for (int i = 0; i < n; i++) { cin >> val[i]; poz[i] = i; }\n    sorteaza(0, n - 1);\n    for (int i = 0; i < n; i++) cout << rez[i] << ' ';\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3111.json",
+    "cerinta": "Se dă un vector cu n numere întregi. Pentru fiecare poziție i, află câte elemente aflate după ea (pe pozițiile j > i) sunt strict mai mici decât v[i].",
+    "explicatie": "Pentru 5 2 6 1: după 5 sunt mai mici 2 și 1 (2); după 2 doar 1 (1); după 6, 1 (1); după 1 nimic (0). Răspunsul: 2 1 1 0."
+  },
+  "3112": {
+    "title": "Secvența în care fiecare literă apare de cel puțin k ori",
+    "category": "4. Divide et Impera",
+    "difficulty": "grea",
+    "description": "Se dă un cuvânt format din litere mici și un număr k. Determină lungimea celei mai lungi secvențe (litere pe poziții consecutive) în care fiecare literă care apare, apare de cel puțin k ori. Dacă nu există nicio astfel de secvență, răspunsul este 0.",
+    "input": "Pe o singură linie, cuvântul și k, separate printr-un spațiu.",
+    "output": "Lungimea maximă.",
+    "hint": "În secvența curentă numără aparițiile fiecărei litere. O literă care apare de mai puțin de k ori (dar măcar o dată) nu poate face parte din nicio secvență bună: împarte secvența în bucățile dintre aparițiile ei și rezolvă fiecare bucată separat. Dacă nu există o astfel de literă, toată secvența e bună. La fiecare nivel al recursiei dispare cel puțin o literă, deci sunt cel mult 26 de niveluri.",
+    "constraints": [
+      "1 ≤ lungimea cuvântului ≤ 10⁵",
+      "1 ≤ k ≤ 10⁵"
+    ],
+    "examples": {
+      "input": "aaabbcbb 3",
+      "output": "3"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstring s;\nint k;\n\nint rezolva(int st, int dr) {                    // secvența s[st..dr]\n    if (dr - st + 1 < k) return 0;\n    int cnt[26] = {0};\n    for (int i = st; i <= dr; i++) cnt[s[i] - 'a']++;\n    int best = 0, start = st;\n    bool taiat = false;\n    for (int i = st; i <= dr; i++) {\n        int c = cnt[s[i] - 'a'];\n        if (c > 0 && c < k) {                    // litera asta nu poate fi în răspuns\n            taiat = true;\n            best = max(best, rezolva(start, i - 1));\n            start = i + 1;\n        }\n    }\n    if (!taiat) return dr - st + 1;\n    return max(best, rezolva(start, dr));\n}\n\nint main() {\n    cin >> s >> k;\n    cout << rezolva(0, (int)s.size() - 1);\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "aaabbcbb 3",
+        "output": "3"
+      },
+      {
+        "input": "a 1",
+        "output": "1"
+      },
+      {
+        "input": "a 2",
+        "output": "0"
+      },
+      {
+        "input": "ababbc 2",
+        "output": "5"
+      },
+      {
+        "input": "abcabc 2",
+        "output": "6"
+      },
+      {
+        "input": "ccbbcccaacccacabbaca 2",
+        "output": "20"
+      },
+      {
+        "input": "ababbbbacdaccdacbadcacdabcccccaaacccdbdacabbbccbadbbbbaccddd 3",
+        "output": "60"
+      },
+      {
+        "input": "ddedaaccccbededaaddbcebeeecdbaddcabbeaaddebbaeddbdebcdcbeaeaeacedeabcceaaddcddbbaebaceceedbaabaeeeddaecebddabcddccecaedeebbdabbdcccdbbdccbbddbdaddcebd 4",
+        "output": "150"
+      },
+      {
+        "input": "aaaaaabbaaabbabbaabbbabaaabaaabaababaaabababbbbaabbbabbabaabbbbabaaaaababaaaaaaaabbaaaaabaaabaabbbbaabbbaabaaabbaaabbabbbbbabaaababaababbbbbbbababaaaaaaabbbbaaaaabbbabaababaaaaaababbabaaaababaabbbabbaabbaabbbbbbbabababaaaabaaabbabaaaabbbaaaabaaaaabbb 10",
+        "output": "250"
+      },
+      {
+        "input": "wbxolezevmyoqixqulbobsspdxxfyhabmoayjbmvynumrqswgeqezuvdgyaxmqadezbexbsqhsvtxaoedyhnccduglcdarcwyxxwcaioiawmofeszuzwelkylzbohmwauyriyuxkoepacycspxtiorlsugzcvsiazwjigwwaoagxsnjzbntrrliyzqfdzjibfpcizatrkrjsrsuhbimwpjaonsmocpfipjkwzukdwdzxqpqbipnfegciti 1",
+        "output": "250"
+      },
+      {
+        "input": "acabcabbccbccbacbcaaaccacbabcabbabaaabcccaacbacabacbbbbacbccabaccaccbcabcacabbccacbaabacbcbacacbabcccbbbacacbaabaccccacaacbbcccbbbaccaccbbbabcbacccbbccabbccacaccabbcbcacaaaacbbcbbcaacccccabccbcabcbcaccbccccbcbaabcccbaacacabaabbbbbbacbcbccbabcbbacacccabcaaabcbbcbcbabbbabaabaaabaabbabbacbccbacbcccbaab 7",
+        "output": "300"
+      }
+    ],
+    "cerinta": "Se dă un cuvânt format din litere mici și un număr k. Determină lungimea celei mai lungi secvențe (litere pe poziții consecutive) în care fiecare literă care apare, apare de cel puțin k ori. Dacă nu există nicio astfel de secvență, răspunsul este 0.",
+    "explicatie": "Pentru aaabbcbb și k = 3: c apare o dată, deci împărțim în aaabb și bb. În aaabb, b apare de 2 ori: rămâne aaa, cu lungimea 3. În bb, b apare de 2 ori, iar bucățile sunt goale. Răspunsul este 3."
+  },
+  "3113": {
+    "title": "A k-a mutare din Turnurile din Hanoi",
+    "category": "4. Divide et Impera",
+    "difficulty": "grea",
+    "description": "În problema Turnurilor din Hanoi, n discuri (1 este cel mai mic, n cel mai mare) se mută de pe tija 1 pe tija 3, folosind tija 2, prin algoritmul recursiv obișnuit: se mută n − 1 discuri de pe tija 1 pe tija 2, apoi discul n de pe 1 pe 3, apoi cele n − 1 discuri de pe 2 pe 3. Sunt 2ⁿ − 1 mutări. Pentru q valori k, afișează a k-a mutare, fără să le generezi pe toate.",
+    "input": "Pe prima linie, n și q. Pe fiecare dintre următoarele q linii, câte un k.",
+    "output": "Pentru fiecare k, pe câte o linie: discul mutat, tija de pe care pleacă și tija pe care ajunge.",
+    "hint": "Mutarea discului n este chiar mutarea cu numărul 2ⁿ⁻¹. Dacă k < 2ⁿ⁻¹, mutarea face parte din mutarea celor n − 1 discuri de pe sursă pe tija auxiliară; dacă k > 2ⁿ⁻¹, face parte din mutarea lor de pe auxiliară pe destinație, ca mutarea cu numărul k − 2ⁿ⁻¹. Coboară așa până găsești discul.",
+    "constraints": [
+      "1 ≤ n ≤ 60",
+      "1 ≤ q ≤ 10⁴",
+      "1 ≤ k ≤ 2ⁿ − 1"
+    ],
+    "examples": {
+      "input": "3 7\n1\n2\n3\n4\n5\n6\n7",
+      "output": "1 1 3\n2 1 2\n1 3 2\n3 1 3\n1 2 1\n2 2 3\n1 1 3"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, q;\n    cin >> n >> q;\n    while (q--) {\n        long long k;\n        cin >> k;\n        int sursa = 1, dest = 3, aux = 2;\n        for (int d = n; d >= 1; d--) {\n            long long jum = 1LL << (d - 1);       // mutarea discului d\n            if (k == jum) {\n                cout << d << ' ' << sursa << ' ' << dest << '\\n';\n                break;\n            }\n            if (k < jum) {\n                int t = dest; dest = aux; aux = t;      // d - 1 discuri: sursa -> aux\n            } else {\n                k -= jum;\n                int t = sursa; sursa = aux; aux = t;    // d - 1 discuri: aux -> dest\n            }\n        }\n    }\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "3 7\n1\n2\n3\n4\n5\n6\n7",
+        "output": "1 1 3\n2 1 2\n1 3 2\n3 1 3\n1 2 1\n2 2 3\n1 1 3"
+      },
+      {
+        "input": "1 1\n1",
+        "output": "1 1 3"
+      },
+      {
+        "input": "5 31\n7\n1\n14\n24\n3\n1\n24\n20\n31\n29\n23\n5\n1\n5\n27\n23\n16\n9\n12\n22\n8\n23\n21\n29\n18\n26\n6\n9\n9\n17\n22",
+        "output": "1 1 3\n1 1 3\n2 1 2\n4 2 3\n1 3 2\n1 1 3\n4 2 3\n3 2 1\n1 1 3\n1 2 1\n1 2 1\n1 2 1\n1 1 3\n1 2 1\n1 3 2\n1 2 1\n5 1 3\n1 3 2\n3 3 2\n2 3 1\n4 1 2\n1 2 1\n1 3 2\n1 2 1\n2 2 3\n2 1 2\n2 2 3\n1 3 2\n1 3 2\n1 2 1\n2 3 1"
+      },
+      {
+        "input": "10 50\n1022\n267\n533\n104\n411\n930\n517\n107\n275\n859\n481\n376\n143\n927\n287\n862\n471\n901\n310\n203\n998\n217\n574\n37\n42\n259\n852\n991\n421\n787\n745\n91\n765\n683\n103\n985\n394\n634\n729\n312\n604\n617\n15\n490\n539\n632\n281\n762\n206\n677",
+        "output": "2 1 3\n1 2 3\n1 3 1\n4 1 3\n1 2 3\n2 3 2\n1 1 2\n1 3 1\n1 3 1\n1 1 2\n1 1 2\n4 2 1\n1 3 1\n1 2 3\n1 3 1\n2 2 1\n1 2 3\n1 1 2\n2 2 1\n1 3 1\n2 1 3\n1 1 2\n2 2 1\n1 1 2\n2 3 2\n1 1 2\n3 2 3\n1 1 2\n1 1 2\n1 1 2\n1 1 2\n1 1 2\n1 2 3\n1 3 1\n1 1 2\n1 1 2\n2 2 1\n2 2 1\n1 2 3\n4 3 2\n3 1 2\n1 3 1\n1 2 3\n2 2 1\n1 3 1\n4 1 3\n1 3 1\n2 3 2\n2 1 3\n1 3 1"
+      },
+      {
+        "input": "16 300\n25100\n20479\n23990\n48100\n10757\n20046\n29735\n22613\n65419\n26358\n43683\n27011\n34780\n11466\n14008\n21211\n24966\n6760\n42569\n60598\n4802\n14537\n49067\n14389\n55924\n44153\n49053\n49326\n57465\n28132\n57435\n5684\n28054\n9651\n1346\n4086\n19552\n1855\n4734\n29409\n53377\n56570\n63568\n61972\n41605\n16850\n37580\n9118\n58086\n48871\n44289\n56964\n39967\n8922\n26154\n24466\n3355\n42943\n10288\n51742\n47480\n33036\n50712\n42569\n46979\n10921\n22625\n41991\n50692\n40742\n6790\n56407\n15941\n10127\n40363\n57703\n14881\n27319\n29825\n31506\n57446\n55553\n49206\n25333\n59356\n39977\n44207\n21855\n24771\n8168\n9457\n20582\n43929\n62851\n63756\n51813\n50847\n24377\n43887\n48404\n16127\n26485\n2483\n61716\n1159\n45528\n15958\n29068\n8451\n13465\n39319\n25248\n11087\n60898\n63438\n59708\n2653\n4713\n17066\n32969\n49719\n22353\n6012\n61205\n4101\n23590\n39687\n37923\n54961\n30875\n15357\n37283\n1601\n54728\n2690\n9965\n46472\n16345\n26779\n46266\n52507\n36499\n32758\n60145\n35454\n48152\n59475\n32254\n12096\n11352\n41354\n26240\n26485\n8978\n20139\n53458\n22304\n3273\n19205\n63624\n49853\n13964\n62529\n58464\n17027\n55973\n28330\n40375\n61682\n8796\n3926\n19844\n16279\n21087\n46713\n2377\n23444\n25088\n25433\n503\n31474\n36940\n25271\n31742\n63665\n62739\n47116\n45731\n17778\n14709\n42571\n44470\n2526\n2867\n14374\n62318\n4609\n64760\n2753\n27969\n42969\n55575\n36740\n385\n48707\n26890\n9400\n43631\n17572\n55740\n64214\n53409\n47997\n17061\n27021\n31983\n8576\n11464\n56758\n988\n18485\n47538\n38778\n29215\n16855\n13814\n20575\n11301\n37338\n51245\n45504\n20590\n47425\n58969\n32086\n52163\n22017\n63646\n20068\n34867\n52021\n45112\n1182\n1545\n21694\n42876\n52095\n38143\n53739\n62493\n65319\n34674\n44319\n960\n32786\n15338\n43742\n52646\n14769\n4129\n32938\n24935\n17692\n24745\n33942\n51340\n19401\n26701\n35678\n60735\n32048\n46990\n5426\n35869\n4699\n36318\n31915\n22067\n26904\n45808\n59637\n14392\n35030\n29924\n46247\n52679\n26885\n48169\n58580\n55570\n55470\n38496\n9972\n35657\n55669\n55281\n61988\n53036\n16714\n28377",
+        "output": "3 3 1\n1 1 2\n2 1 3\n3 1 2\n1 3 1\n2 3 2\n1 3 1\n1 3 1\n1 1 2\n2 3 2\n1 2 3\n1 3 1\n3 1 2\n2 3 2\n4 2 1\n1 1 2\n2 3 2\n4 2 1\n1 3 1\n2 2 1\n2 1 3\n1 3 1\n1 3 1\n1 1 2\n3 1 2\n1 3 1\n1 2 3\n2 3 2\n1 2 3\n3 1 2\n1 2 3\n3 3 1\n2 2 1\n1 2 3\n2 1 3\n2 3 2\n6 2 1\n1 1 2\n2 3 2\n1 2 3\n1 1 2\n2 1 3\n5 1 2\n3 1 2\n1 1 2\n2 1 3\n3 3 1\n2 2 1\n2 3 2\n1 1 2\n1 2 3\n3 2 3\n1 1 2\n2 3 2\n2 3 2\n2 2 1\n1 1 2\n1 1 2\n5 1 2\n2 2 1\n4 1 3\n3 2 3\n4 3 2\n1 3 1\n1 3 1\n1 1 2\n1 3 1\n1 2 3\n3 1 2\n2 1 3\n2 2 1\n1 1 2\n1 3 1\n1 3 1\n1 1 2\n1 1 2\n1 1 2\n1 1 2\n1 3 1\n2 3 2\n2 1 3\n1 3 1\n2 3 2\n1 1 2\n3 1 2\n1 3 1\n1 3 1\n1 2 3\n1 2 3\n4 1 3\n1 1 2\n2 1 3\n1 2 3\n1 1 2\n3 2 3\n1 2 3\n1 2 3\n1 3 1\n1 2 3\n3 3 1\n1 3 1\n1 1 2\n1 3 1\n3 2 3\n1 1 2\n4 3 2\n2 2 1\n3 1 2\n1 2 3\n1 1 2\n1 1 2\n6 3 2\n1 3 1\n2 2 1\n2 3 2\n3 3 1\n1 1 2\n1 2 3\n2 1 3\n1 3 1\n1 2 3\n1 2 3\n3 2 3\n1 3 1\n1 2 3\n2 2 1\n1 2 3\n1 2 3\n1 1 2\n1 3 1\n1 2 3\n1 3 1\n1 3 1\n4 1 3\n2 1 3\n1 3 1\n4 1 3\n1 1 2\n1 1 2\n2 3 2\n1 1 2\n1 1 2\n2 2 1\n1 1 2\n2 3 2\n4 1 3\n1 2 3\n2 2 1\n7 2 3\n4 3 2\n2 1 3\n8 1 3\n1 1 2\n2 1 3\n1 2 3\n2 2 1\n6 1 3\n1 2 3\n1 3 1\n4 3 2\n1 3 1\n3 3 1\n1 2 3\n6 3 2\n1 3 1\n1 3 1\n2 2 1\n1 1 2\n2 1 3\n3 2 3\n2 1 3\n3 3 1\n1 1 2\n1 2 3\n1 2 3\n1 1 2\n3 3 1\n10 1 3\n1 3 1\n1 3 1\n2 2 1\n3 1 2\n1 3 1\n2 1 3\n1 3 1\n1 2 3\n3 1 2\n1 3 1\n2 3 2\n1 2 3\n1 1 2\n2 2 1\n2 3 2\n1 3 1\n2 2 1\n2 1 3\n1 1 2\n4 1 3\n1 3 1\n1 2 3\n1 2 3\n1 2 3\n3 3 1\n1 1 2\n1 3 1\n2 2 1\n4 2 1\n1 3 1\n3 1 2\n3 2 3\n2 1 3\n1 2 3\n1 2 3\n1 2 3\n1 2 3\n1 2 3\n8 1 3\n4 2 1\n2 2 1\n3 1 2\n1 3 1\n2 3 2\n2 3 2\n1 1 2\n1 1 2\n2 1 3\n1 1 2\n1 2 3\n2 3 2\n1 3 1\n7 2 3\n2 2 1\n1 1 2\n1 1 2\n2 2 1\n1 3 1\n1 2 3\n2 2 1\n3 1 2\n1 1 2\n1 1 2\n4 2 1\n2 3 2\n1 2 3\n2 2 1\n3 2 3\n1 2 3\n1 1 2\n1 2 3\n1 2 3\n1 2 3\n2 3 2\n1 2 3\n7 2 3\n2 1 3\n2 1 3\n2 1 3\n2 1 3\n1 2 3\n1 1 2\n2 2 1\n1 3 1\n3 1 2\n1 1 2\n2 3 2\n3 1 2\n1 2 3\n1 1 2\n2 1 3\n1 2 3\n5 3 1\n2 2 1\n2 1 3\n1 1 2\n1 1 2\n2 3 2\n1 1 2\n1 3 1\n4 3 2\n5 1 2\n1 2 3\n4 2 1\n2 1 3\n3 3 1\n1 3 1\n1 3 1\n1 3 1\n1 1 2\n3 3 1\n2 2 1\n2 3 2\n6 3 2\n3 2 3\n1 3 1\n1 1 2\n1 2 3\n3 3 1\n3 3 1\n2 2 1\n1 2 3"
+      },
+      {
+        "input": "60 3\n1\n576460752303423488\n1152921504606846975",
+        "output": "1 1 2\n60 1 3\n1 2 3"
+      },
+      {
+        "input": "19 3\n1\n262144\n524287",
+        "output": "1 1 3\n19 1 3\n1 1 3"
+      },
+      {
+        "input": "40 20\n1095685803452\n311746243278\n7190971669\n179732783579\n1048758732311\n151369865226\n324499999418\n299001789942\n349312749172\n302494933018\n243897797523\n225296326833\n354466174319\n611085342518\n583704188780\n144406873915\n1099487819929\n438351045801\n499239097096\n27882067683",
+        "output": "3 3 1\n2 3 2\n1 1 2\n1 3 1\n1 3 1\n2 3 2\n2 1 3\n2 3 2\n3 1 2\n2 2 1\n1 2 3\n1 2 3\n1 3 1\n2 1 3\n3 3 1\n1 1 2\n1 1 2\n1 2 3\n4 2 1\n1 2 3"
+      },
+      {
+        "input": "59 20\n110700691639461209\n186360904364182834\n107268120167941711\n257314628606611827\n122356011640069166\n480783651821419821\n370831626598858813\n305123084374901015\n470936576130965862\n44542315868274046\n572385373319026767\n311483288115733221\n255640379989969462\n221246557457796530\n395182025281720652\n377152487267925682\n3308319329846566\n157001704174241065\n454587862144545706\n486202457004485292",
+        "output": "1 2 1\n2 3 1\n1 1 3\n1 3 2\n2 1 2\n1 3 2\n1 1 3\n1 2 1\n2 2 3\n2 3 1\n1 3 2\n1 3 2\n2 3 1\n2 1 2\n3 2 1\n2 3 1\n2 3 1\n1 1 3\n2 3 1\n3 3 2"
+      }
+    ],
+    "cerinta": "În problema Turnurilor din Hanoi, n discuri (1 este cel mai mic, n cel mai mare) se mută de pe tija 1 pe tija 3, folosind tija 2, prin algoritmul recursiv obișnuit: se mută n − 1 discuri de pe tija 1 pe tija 2, apoi discul n de pe 1 pe 3, apoi cele n − 1 discuri de pe 2 pe 3. Sunt 2ⁿ − 1 mutări. Pentru q valori k, afișează a k-a mutare, fără să le generezi pe toate.",
+    "explicatie": "Pentru n = 3 mutările sunt: 1 1 3, 2 1 2, 1 3 2, 3 1 3, 1 2 1, 2 2 3, 1 1 3. Pentru k = 6: 6 > 4, deci căutăm mutarea 2 din mutarea a 2 discuri de pe tija 2 pe tija 3 (cu tija 1 ajutătoare); 2 = 2¹, deci discul 2 trece de pe 2 pe 3."
+  },
+  "3114": {
+    "title": "Al k-lea termen din șirul Thue–Morse",
+    "category": "4. Divide et Impera",
+    "difficulty": "medie",
+    "description": "Șirul Thue–Morse se construiește din cuvântul 0: la fiecare pas, cuvântul curent este urmat de complementul lui (0 devine 1 și 1 devine 0): 0 → 01 → 0110 → 01101001 → … Pentru q valori k, afișează al k-lea caracter al șirului (numerotat de la 1).",
+    "input": "Pe prima linie, q. Pe a doua linie, cele q valori k.",
+    "output": "Pentru fiecare k, pe câte o linie, 0 sau 1.",
+    "hint": "Fie p cea mai mare putere a lui 2 mai mică decât k. Primele 2p caractere sunt primele p urmate de complementul lor, deci caracterul k este complementul caracterului k − p. Repetă până ajungi la k = 1, care este 0. Numeri doar de câte ori ai complementat.",
+    "constraints": [
+      "1 ≤ q ≤ 10⁵",
+      "1 ≤ k ≤ 10¹⁸"
+    ],
+    "examples": {
+      "input": "8\n1 2 3 4 5 6 7 8",
+      "output": "0\n1\n1\n0\n1\n0\n0\n1"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nint termen(long long k) {                    // k >= 1\n    if (k == 1) return 0;\n    long long p = 1;\n    while (2 * p < k) p *= 2;                // cea mai mare putere a lui 2 mai mică decât k\n    return 1 - termen(k - p);\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int q;\n    cin >> q;\n    while (q--) {\n        long long k;\n        cin >> k;\n        cout << termen(k) << '\\n';\n    }\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3114.json",
+    "cerinta": "Șirul Thue–Morse se construiește din cuvântul 0: la fiecare pas, cuvântul curent este urmat de complementul lui (0 devine 1 și 1 devine 0): 0 → 01 → 0110 → 01101001 → … Pentru q valori k, afișează al k-lea caracter al șirului (numerotat de la 1).",
+    "explicatie": "Pentru k = 7: p = 4, caracterul 7 este complementul caracterului 3; pentru 3, p = 2, complementul caracterului 1, care este 0. Deci caracterul 3 este 1, iar caracterul 7 este 0. Într-adevăr, 01101001 are pe poziția 7 un 0."
+  },
+  "3115": {
+    "title": "Îndoiturile hârtiei",
+    "category": "4. Divide et Impera",
+    "difficulty": "grea",
+    "description": "O fâșie de hârtie se îndoaie în două, de n ori, mereu în același sens (capătul drept peste capătul stâng). Despăturită, fâșia are 2ⁿ − 1 îndoituri, fiecare „vale” (V) sau „munte” (M). Notând D(n) șirul îndoiturilor de la stânga la dreapta, D(1) = V și D(n) = D(n − 1), apoi V, apoi D(n − 1) citit invers și cu V și M schimbate între ele. Pentru q valori k, afișează a k-a îndoitură din D(n).",
+    "input": "Pe prima linie, n și q. Pe a doua linie, cele q valori k.",
+    "output": "Pentru fiecare k, pe câte o linie, litera V sau M.",
+    "hint": "Mijlocul lui D(n) este poziția 2ⁿ⁻¹: acolo e V. Dacă k e mai mic, e îndoitura k din D(n − 1). Dacă e mai mare, este îndoitura simetrică, 2ⁿ − k, din D(n − 1), dar schimbată. Coboară cu n până ajungi la mijloc.",
+    "constraints": [
+      "1 ≤ n ≤ 60",
+      "1 ≤ q ≤ 10⁵",
+      "1 ≤ k ≤ 2ⁿ − 1"
+    ],
+    "examples": {
+      "input": "3 7\n1 2 3 4 5 6 7",
+      "output": "V\nV\nM\nV\nV\nM\nM"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n, q;\n    cin >> n >> q;\n    while (q--) {\n        long long k;\n        cin >> k;\n        bool schimbat = false;\n        for (int d = n; d >= 1; d--) {\n            long long mij = 1LL << (d - 1);\n            if (k == mij) break;\n            if (k > mij) {\n                k = 2 * mij - k;           // poziția simetrică în D(d - 1)\n                schimbat = !schimbat;\n            }\n        }\n        cout << (schimbat ? 'M' : 'V') << '\\n';\n    }\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_10_3115.json",
+    "cerinta": "O fâșie de hârtie se îndoaie în două, de n ori, mereu în același sens (capătul drept peste capătul stâng). Despăturită, fâșia are 2ⁿ − 1 îndoituri, fiecare „vale” (V) sau „munte” (M). Notând D(n) șirul îndoiturilor de la stânga la dreapta, D(1) = V și D(n) = D(n − 1), apoi V, apoi D(n − 1) citit invers și cu V și M schimbate între ele. Pentru q valori k, afișează a k-a îndoitură din D(n).",
+    "explicatie": "D(1) = V, D(2) = V V M, D(3) = VVM V VMM. Pentru n = 3 și k = 6: 6 > 4, deci e opusul îndoiturii 8 − 6 = 2 din D(2), care este V; răspunsul e M."
+  },
+  "3116": {
+    "title": "Biții de 1 de la 1 la n",
+    "category": "4. Divide et Impera",
+    "difficulty": "grea",
+    "description": "Se scriu în baza 2 toate numerele de la 1 la n. Câte cifre de 1 s-au scris, în total?",
+    "input": "Pe o singură linie, n.",
+    "output": "Numărul total de cifre 1.",
+    "hint": "Fie p = 2ᵗ cea mai mare putere a lui 2 cu p ≤ n. Numerele de la 0 la p − 1 au, împreună, t · 2ᵗ⁻¹ cifre de 1 (pe fiecare dintre cei t biți, jumătate sunt 1). Numerele de la p la n au toate bitul t egal cu 1 (n − p + 1 cifre), iar restul biților lor sunt exact numerele de la 0 la n − p. Deci f(n) = t · 2ᵗ⁻¹ + (n − p + 1) + f(n − p), cu f(0) = 0.",
+    "constraints": [
+      "1 ≤ n ≤ 10¹⁷"
+    ],
+    "examples": {
+      "input": "6",
+      "output": "9"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\n\nlong long f(long long n) {               // cifrele de 1 ale numerelor de la 0 la n\n    if (n == 0) return 0;\n    long long p = 1;\n    int t = 0;\n    while (2 * p <= n) {\n        p *= 2;\n        t++;\n    }\n    long long sub = (t == 0 ? 0 : (long long)t * (p / 2));   // 0 .. p - 1\n    return sub + (n - p + 1) + f(n - p);\n}\n\nint main() {\n    long long n;\n    cin >> n;\n    cout << f(n);\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "6",
+        "output": "9"
+      },
+      {
+        "input": "1",
+        "output": "1"
+      },
+      {
+        "input": "2",
+        "output": "2"
+      },
+      {
+        "input": "7",
+        "output": "12"
+      },
+      {
+        "input": "8",
+        "output": "13"
+      },
+      {
+        "input": "100",
+        "output": "319"
+      },
+      {
+        "input": "1023",
+        "output": "5120"
+      },
+      {
+        "input": "1024",
+        "output": "5121"
+      },
+      {
+        "input": "100000000000000000",
+        "output": "2804216299269586964"
+      },
+      {
+        "input": "72057594037927935",
+        "output": "2017612633061982208"
+      },
+      {
+        "input": "72057594037927936",
+        "output": "2017612633061982209"
+      },
+      {
+        "input": "89694925533600644",
+        "output": "2510328708889336795"
+      },
+      {
+        "input": "56459551839615630",
+        "output": "1561468771881408369"
+      },
+      {
+        "input": "53783307927214175",
+        "output": "1487094624543852176"
+      },
+      {
+        "input": "84462024701665875",
+        "output": "2359266735751211232"
+      }
+    ],
+    "cerinta": "Se scriu în baza 2 toate numerele de la 1 la n. Câte cifre de 1 s-au scris, în total?",
+    "explicatie": "Pentru n = 6: 1, 10, 11, 100, 101, 110 au 1 + 1 + 2 + 1 + 2 + 2 = 9 cifre de 1. Cu formula: p = 4, t = 2: 2 · 2 + (6 − 4 + 1) + f(2) = 4 + 3 + 2 = 9, iar f(2) = 1 · 1 + 1 + f(0) = 2."
   }
 }

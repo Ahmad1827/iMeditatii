@@ -1,0 +1,1896 @@
+{
+ "seturi": [
+  {
+   "id": "dei",
+   "materie": "Informatică",
+   "clasa": "10",
+   "capitol": "4. Divide et Impera",
+   "titlu": "Divide et Impera",
+   "descriere": "Grile despre metoda divide et impera: ideea ei, urmărirea subprogramelor recursive, numărul de apeluri, căutarea binară, MergeSort și QuickSort, complexitatea, exponențierea rapidă, Turnurile din Hanoi și greșelile frecvente.",
+   "sectiuni": [
+    {
+     "titlu": "Ideea metodei",
+     "descriere": "Ce înseamnă divide et impera, când se poate aplica și din ce pași e făcută.",
+     "intrebari": [
+      {
+       "id": "dei-1",
+       "q": "Care sunt cele trei etape ale metodei divide et impera, în ordine?",
+       "o": [
+        "Sortarea datelor, căutarea, afișarea",
+        "Descompunerea problemei în subprobleme, rezolvarea subproblemelor, combinarea rezultatelor",
+        "Rezolvarea subproblemelor, descompunerea, combinarea",
+        "Citirea, prelucrarea, afișarea"
+       ],
+       "a": 1,
+       "e": "Divide (împarte), impera (stăpânește: rezolvă subproblemele, de obicei recursiv), apoi combină soluțiile parțiale.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-2",
+       "q": "Când se poate aplica metoda divide et impera?",
+       "o": [
+        "Doar când datele sunt sortate",
+        "Doar când n este o putere a lui 2",
+        "Când problema se poate împărți în subprobleme de același tip, independente, mai mici",
+        "Când subproblemele se suprapun mult și se rezolvă de mai multe ori"
+       ],
+       "a": 2,
+       "e": "Subproblemele trebuie să fie de același fel cu problema inițială și să nu depindă una de alta. Dacă se repetă mult, programarea dinamică e mai potrivită.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-3",
+       "q": "Ce este „cazul de bază” într-un subprogram divide et impera?",
+       "o": [
+        "Ultima linie a subprogramului",
+        "Subproblema suficient de mică pentru a fi rezolvată direct, fără o nouă împărțire",
+        "Primul apel din main",
+        "Subproblema cu cele mai multe elemente"
+       ],
+       "a": 1,
+       "e": "De exemplu, un interval cu un singur element. Fără el, recursia nu s-ar opri.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-4",
+       "q": "Care dintre următorii algoritmi NU folosește metoda divide et impera?",
+       "o": [
+        "Sortarea rapidă (QuickSort)",
+        "Căutarea binară",
+        "Căutarea secvențială",
+        "Sortarea prin interclasare (MergeSort)"
+       ],
+       "a": 2,
+       "e": "Căutarea secvențială parcurge elementele unul câte unul, fără să împartă problema.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-5",
+       "q": "Care dintre următorii algoritmi folosește metoda divide et impera?",
+       "o": [
+        "Ciurul lui Eratostene",
+        "Sortarea prin selecție",
+        "Turnurile din Hanoi",
+        "Sortarea prin metoda bulelor"
+       ],
+       "a": 2,
+       "e": "Mutarea a n discuri se reduce la două mutări de n − 1 discuri și o mutare a discului mare.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-6",
+       "q": "La sortarea prin interclasare, în ce etapă se face cea mai mare parte a muncii?",
+       "o": [
+        "La citirea datelor",
+        "La descompunere",
+        "La combinare (interclasarea celor două jumătăți sortate)",
+        "În cazul de bază"
+       ],
+       "a": 2,
+       "e": "Împărțirea e doar calculul mijlocului; interclasarea parcurge toate elementele.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-7",
+       "q": "La sortarea rapidă (QuickSort), în ce etapă se face cea mai mare parte a muncii?",
+       "o": [
+        "Nu se face nicio muncă",
+        "La combinare",
+        "La descompunere (partiționarea în jurul pivotului)",
+        "În cazul de bază"
+       ],
+       "a": 2,
+       "e": "După partiționare, cele două părți sortate stau deja la locul lor: combinarea nu mai cere nimic.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-8",
+       "q": "De ce, pentru calculul lui Fibonacci, recursia f(n) = f(n − 1) + f(n − 2) nu este un bun exemplu de divide et impera?",
+       "o": [
+        "Pentru că nu are caz de bază",
+        "Pentru că folosește adunarea",
+        "Subproblemele nu sunt independente: aceleași valori se calculează de foarte multe ori",
+        "Pentru că n e prea mic"
+       ],
+       "a": 2,
+       "e": "f(n − 1) calculează din nou f(n − 2). Numărul de apeluri crește exponențial.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-9",
+       "q": "Câte subprobleme se rezolvă la fiecare pas al căutării binare?",
+       "o": [
+        "Trei",
+        "Două",
+        "n",
+        "Una singură"
+       ],
+       "a": 3,
+       "e": "Comparând cu elementul din mijloc, știm în care jumătate să continuăm; cealaltă se aruncă.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-10",
+       "q": "Un subprogram divide et impera pentru maximul unui vector împarte v[st..dr] în v[st..m] și v[m+1..dr]. Ce face etapa de combinare?",
+       "o": [
+        "Sortează vectorul",
+        "Adună cele două valori",
+        "Afișează elementele",
+        "Alege cea mai mare dintre cele două valori întoarse"
+       ],
+       "a": 3,
+       "e": "max(st, dr) = maximul dintre max(st, m) și max(m + 1, dr).",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-11",
+       "q": "Pentru suma elementelor unui vector, prin divide et impera, care este o variantă corectă de caz de bază?",
+       "o": [
+        "Dacă st < dr, se întoarce v[st]",
+        "Dacă st == dr, se întoarce 0",
+        "Dacă st == dr, se întoarce v[st]",
+        "Dacă m == 0, se întoarce 1"
+       ],
+       "a": 2,
+       "e": "Un interval cu un singur element are suma egală cu acel element.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-12",
+       "q": "Ce condiție trebuie să îndeplinească împărțirea în subprobleme, ca recursia să se termine?",
+       "o": [
+        "Subproblemele să aibă un număr par de elemente",
+        "Subproblemele să fie egale ca mărime",
+        "Să fie exact două subprobleme",
+        "Fiecare subproblemă să fie strict mai mică decât problema din care provine"
+       ],
+       "a": 3,
+       "e": "Altfel s-ar putea ajunge la aceeași problemă la nesfârșit.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-13",
+       "q": "Ce tip de subprogram se folosește de obicei pentru a implementa metoda divide et impera?",
+       "o": [
+        "Recursiv",
+        "Care citește datele",
+        "Fără parametri",
+        "Care nu întoarce nicio valoare"
+       ],
+       "a": 0,
+       "e": "Fiecare subproblemă se rezolvă prin același subprogram, cu alți parametri (de obicei capetele unui interval).",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-14",
+       "q": "Care dintre afirmații despre metoda divide et impera este adevărată?",
+       "o": [
+        "Nu se poate scrie decât recursiv",
+        "Subproblemele au mereu exact jumătate din dimensiune",
+        "Se aplică doar vectorilor",
+        "Subproblemele pot avea dimensiuni diferite (de exemplu la QuickSort)"
+       ],
+       "a": 3,
+       "e": "La QuickSort pivotul poate împărți inegal. Metoda se aplică și numerelor (exponențiere), matricelor, figurilor; se poate scrie și iterativ (căutarea binară).",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-15",
+       "q": "Un subprogram verifică prin divide et impera dacă un vector e sortat crescător: sortat(st, dr) = sortat(st, m) și sortat(m + 1, dr) și ... ce condiție mai trebuie?",
+       "o": [
+        "v[m] ≤ v[m + 1]",
+        "v[st] ≤ v[dr]",
+        "v[m] ≥ v[m + 1]",
+        "Nicio altă condiție"
+       ],
+       "a": 0,
+       "e": "Cele două jumătăți pot fi sortate fiecare, dar „legătura” dintre ele (ultimul din stânga și primul din dreapta) trebuie verificată.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-16",
+       "q": "La numărarea inversiunilor prin MergeSort, inversiunile cu un element în fiecare jumătate se numără...",
+       "o": [
+        "Nu se pot număra așa",
+        "În cazul de bază",
+        "Înainte de împărțire",
+        "În timpul interclasării: când se ia un element din dreapta, se adaugă câte elemente au rămas în stânga"
+       ],
+       "a": 3,
+       "e": "Elementele rămase în stânga sunt mai mari decât cel luat din dreapta și se aflau înaintea lui.",
+       "nivel": "grea"
+      },
+      {
+       "id": "dei-17",
+       "q": "Ce cerință face ca metoda să fie mai rapidă decât o rezolvare directă, în cazul MergeSort?",
+       "o": [
+        "Combinarea a două părți sortate se face în timp liniar",
+        "Recursia e mai rapidă decât un for",
+        "Cazul de bază e rapid",
+        "Nu e mai rapidă"
+       ],
+       "a": 0,
+       "e": "Interclasarea e O(n), deci T(n) = 2T(n/2) + O(n) = O(n log n), față de O(n²) la sortările simple.",
+       "nivel": "grea"
+      },
+      {
+       "id": "dei-18",
+       "q": "Care afirmație despre căutarea binară este adevărată?",
+       "o": [
+        "Se poate aplica pe orice vector",
+        "Are complexitatea O(n)",
+        "Se poate aplica doar pe un vector sortat (sau pe o funcție monotonă)",
+        "Găsește mereu prima apariție a valorii"
+       ],
+       "a": 2,
+       "e": "Decizia „caut la stânga sau la dreapta” se bazează pe ordine.",
+       "nivel": "ușoară"
+      }
+     ]
+    },
+    {
+     "titlu": "Urmărește codul",
+     "descriere": "Ce afișează sau ce valoare întoarce un subprogram recursiv. Răspunsurile au fost verificate rulând codul.",
+     "intrebari": [
+      {
+       "id": "dei-19",
+       "q": "Ce valoare are f(1, 5)?",
+       "o": [
+        "10",
+        "14",
+        "5",
+        "15"
+       ],
+       "a": 3,
+       "e": "f(st, dr) este suma numerelor de la st la dr: 1 + 2 + 3 + 4 + 5 = 15.",
+       "nivel": "ușoară",
+       "cod": "int f(int st, int dr) {\n    if (st == dr) return st;\n    int m = (st + dr) / 2;\n    return f(st, m) + f(m + 1, dr);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-20",
+       "q": "Ce valoare are f(1, 6)?",
+       "o": [
+        "720",
+        "36",
+        "21",
+        "48"
+       ],
+       "a": 3,
+       "e": "f calculează produsul numerelor pare din interval: 2 · 4 · 6 = 48.",
+       "nivel": "medie",
+       "cod": "int f(int st, int dr) {\n    if (st == dr) return (st % 2 == 0) ? st : 1;\n    int m = (st + dr) / 2;\n    return f(st, m) * f(m + 1, dr);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-21",
+       "q": "Pentru v = {3, 8, 1, 9, 4, 7} (indexat de la 0), ce valoare are f(0, 5)?",
+       "o": [
+        "7",
+        "9",
+        "32",
+        "8"
+       ],
+       "a": 1,
+       "e": "f întoarce maximul din v[st..dr].",
+       "nivel": "ușoară",
+       "cod": "int v[] = {3, 8, 1, 9, 4, 7};\nint f(int st, int dr) {\n    if (st == dr) return v[st];\n    int m = (st + dr) / 2;\n    int a = f(st, m), b = f(m + 1, dr);\n    return a > b ? a : b;\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-22",
+       "q": "Pentru v = {2, 5, 4, 7, 6, 9} (indexat de la 0), ce valoare are f(0, 5)?",
+       "o": [
+        "2",
+        "0",
+        "3",
+        "6"
+       ],
+       "a": 2,
+       "e": "f numără elementele impare: 5, 7, 9.",
+       "nivel": "ușoară",
+       "cod": "int v[] = {2, 5, 4, 7, 6, 9};\nint f(int st, int dr) {\n    if (st == dr) return v[st] % 2;\n    int m = (st + dr) / 2;\n    return f(st, m) + f(m + 1, dr);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-23",
+       "q": "Ce se afișează în urma apelului f(1, 7)?",
+       "o": [
+        "1 3 2 5 7 6 4",
+        "4 2 1 3 6 5 7",
+        "4 6 7 5 2 3 1",
+        "1 2 3 4 5 6 7"
+       ],
+       "a": 1,
+       "e": "Se afișează mijlocul, apoi tot ce e în stânga lui (la fel), apoi tot ce e în dreapta.",
+       "nivel": "medie",
+       "cod": "void f(int st, int dr) {\n    if (st > dr) return;\n    int m = (st + dr) / 2;\n    cout << m << ' ';\n    f(st, m - 1);\n    f(m + 1, dr);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-24",
+       "q": "Ce se afișează în urma apelului f(1, 7)?",
+       "o": [
+        "4 2 1 3 6 5 7",
+        "1 2 3 4 5 6 7",
+        "7 6 5 4 3 2 1",
+        "1 3 2 5 7 6 4"
+       ],
+       "a": 3,
+       "e": "Acum mijlocul se afișează după ambele apeluri: întâi tot ce ține de stânga, apoi de dreapta, apoi m.",
+       "nivel": "grea",
+       "cod": "void f(int st, int dr) {\n    if (st > dr) return;\n    int m = (st + dr) / 2;\n    f(st, m - 1);\n    f(m + 1, dr);\n    cout << m << ' ';\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-25",
+       "q": "Ce se afișează în urma apelului f(1, 7)?",
+       "o": [
+        "4 2 1 3 6 5 7",
+        "1 2 3 4 5 6 7",
+        "4 2 6 1 3 5 7",
+        "1 3 2 5 7 6 4"
+       ],
+       "a": 1,
+       "e": "Mijlocul se afișează între cele două apeluri: ordinea crescătoare (ca parcurgerea în inordine).",
+       "nivel": "medie",
+       "cod": "void f(int st, int dr) {\n    if (st > dr) return;\n    int m = (st + dr) / 2;\n    f(st, m - 1);\n    cout << m << ' ';\n    f(m + 1, dr);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-26",
+       "q": "Ce se afișează în urma apelului f(1, 8)?",
+       "o": [
+        "1 2 3 4 5 6 7 8",
+        "1 8",
+        "8 7 6 5 4 3 2 1",
+        "4 2 1 3 6 5 7 8"
+       ],
+       "a": 0,
+       "e": "Fiecare număr se afișează în cazul de bază, iar stânga se tratează mereu înaintea dreptei.",
+       "nivel": "ușoară",
+       "cod": "void f(int st, int dr) {\n    if (st == dr) { cout << st << ' '; return; }\n    int m = (st + dr) / 2;\n    f(st, m);\n    f(m + 1, dr);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-27",
+       "q": "Ce se afișează în urma apelului f(1, 8)?",
+       "o": [
+        "8 7 6 5 4 3 2 1",
+        "5 6 7 8 1 2 3 4",
+        "1 2 3 4 5 6 7 8",
+        "4 3 2 1 8 7 6 5"
+       ],
+       "a": 0,
+       "e": "Jumătatea dreaptă este tratată înaintea celei stângi, la fiecare nivel.",
+       "nivel": "medie",
+       "cod": "void f(int st, int dr) {\n    if (st == dr) { cout << st << ' '; return; }\n    int m = (st + dr) / 2;\n    f(m + 1, dr);\n    f(st, m);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-28",
+       "q": "Ce valoare are f(2, 10)?",
+       "o": [
+        "512",
+        "20",
+        "1024",
+        "100"
+       ],
+       "a": 2,
+       "e": "f(a, n) calculează aⁿ prin exponențiere rapidă: 2¹⁰ = 1024.",
+       "nivel": "ușoară",
+       "cod": "long long f(long long a, int n) {\n    if (n == 0) return 1;\n    long long p = f(a, n / 2);\n    if (n % 2 == 0) return p * p;\n    return p * p * a;\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-29",
+       "q": "Ce valoare are f(3, 5)?",
+       "o": [
+        "81",
+        "125",
+        "15",
+        "243"
+       ],
+       "a": 3,
+       "e": "3⁵ = 243. Exponentul trece prin 5, 2, 1, 0.",
+       "nivel": "ușoară",
+       "cod": "long long f(long long a, int n) {\n    if (n == 0) return 1;\n    long long p = f(a, n / 2);\n    if (n % 2 == 0) return p * p;\n    return p * p * a;\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-30",
+       "q": "Pentru v = {12, 18, 30, 42} (indexat de la 0), ce valoare are f(0, 3)?",
+       "o": [
+        "3",
+        "2",
+        "6",
+        "12"
+       ],
+       "a": 2,
+       "e": "f calculează cel mai mare divizor comun al elementelor: cmmdc(12, 18, 30, 42) = 6.",
+       "nivel": "medie",
+       "cod": "int v[] = {12, 18, 30, 42};\nint cmmdc(int a, int b) { while (b) { int r = a % b; a = b; b = r; } return a; }\nint f(int st, int dr) {\n    if (st == dr) return v[st];\n    int m = (st + dr) / 2;\n    return cmmdc(f(st, m), f(m + 1, dr));\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-31",
+       "q": "Ce valoare are f(1, 20)?",
+       "o": [
+        "3",
+        "6",
+        "7",
+        "20"
+       ],
+       "a": 1,
+       "e": "f numără multiplii lui 3 din interval: 3, 6, 9, 12, 15, 18.",
+       "nivel": "medie",
+       "cod": "int f(int st, int dr) {\n    if (st == dr) return st % 3 == 0;\n    int m = (st + dr) / 2;\n    return f(st, m) + f(m + 1, dr);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-32",
+       "q": "Pentru v = {5, 1, 4, 1, 3} (indexat de la 0), ce afișează apelul f(0, 4)?",
+       "o": [
+        "0",
+        "4",
+        "1",
+        "3"
+       ],
+       "a": 2,
+       "e": "f întoarce poziția primei apariții a minimului: v[1] = 1. La egalitate se păstrează poziția din stânga (comparație strictă).",
+       "nivel": "medie",
+       "cod": "int v[] = {5, 1, 4, 1, 3};\nint f(int st, int dr) {\n    if (st == dr) return st;\n    int m = (st + dr) / 2;\n    int p = f(st, m), q = f(m + 1, dr);\n    return v[q] < v[p] ? q : p;\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-33",
+       "q": "Pentru v = {5, 1, 4, 1, 3} (indexat de la 0), ce afișează apelul f(0, 4)? (comparația e acum ≤)",
+       "o": [
+        "0",
+        "3",
+        "1",
+        "4"
+       ],
+       "a": 1,
+       "e": "Cu v[q] <= v[p], la egalitate câștigă poziția din dreapta, deci ultima apariție a minimului: 3.",
+       "nivel": "grea",
+       "cod": "int v[] = {5, 1, 4, 1, 3};\nint f(int st, int dr) {\n    if (st == dr) return st;\n    int m = (st + dr) / 2;\n    int p = f(st, m), q = f(m + 1, dr);\n    return v[q] <= v[p] ? q : p;\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-34",
+       "q": "Ce valoare are f(1, 100)?",
+       "o": [
+        "10100",
+        "100",
+        "4950",
+        "5050"
+       ],
+       "a": 3,
+       "e": "f(st, dr) = st + … + dr, deci 1 + … + 100 = 5050.",
+       "nivel": "ușoară",
+       "cod": "int f(int st, int dr) {\n    if (st > dr) return 0;\n    if (st == dr) return st;\n    int m = (st + dr) / 2;\n    return f(st, m) + f(m + 1, dr);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-35",
+       "q": "Ce afișează secvența de mai jos?",
+       "o": [
+        "15",
+        "9",
+        "13",
+        "8"
+       ],
+       "a": 2,
+       "e": "f(1) = 1, f(2) = 1 + 1 + 1 = 3, f(3) = f(1) + f(2) + 1 = 5, f(4) = f(2) + f(2) + 1 = 7, f(7) = f(3) + f(4) + 1 = 13.",
+       "nivel": "grea",
+       "cod": "int f(int n) {\n    if (n <= 1) return 1;\n    return f(n / 2) + f(n - n / 2) + 1;\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-36",
+       "q": "Ce valoare are f(10)?",
+       "o": [
+        "4",
+        "3",
+        "5",
+        "10"
+       ],
+       "a": 0,
+       "e": "f(n) = 1 + f(n / 2), cu f(1) = 1: 10 → 5 → 2 → 1, deci 4 (numărul de cifre ale lui 10 în baza 2).",
+       "nivel": "ușoară",
+       "cod": "int f(int n) {\n    if (n == 1) return 1;\n    return 1 + f(n / 2);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-37",
+       "q": "Ce se afișează în urma apelului f(13)?",
+       "o": [
+        "1011",
+        "1101",
+        "13",
+        "0111"
+       ],
+       "a": 1,
+       "e": "Se afișează întâi cifrele lui n / 2, apoi n % 2: scrierea lui 13 în baza 2.",
+       "nivel": "medie",
+       "cod": "void f(int n) {\n    if (n == 0) return;\n    f(n / 2);\n    cout << n % 2;\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-38",
+       "q": "Pentru vectorul v = {1, 3, 5, 7, 9, 11, 13} (indexat de la 0), ce afișează apelul f(0, 6, 4)?",
+       "o": [
+        "3 1 2 -1",
+        "3 1",
+        "3 1 2",
+        "3 2"
+       ],
+       "a": 2,
+       "e": "m = 3 (4 < 7, dr = 2), m = 1 (4 > 3, st = 2), m = 2 (4 < 5, dr = 1), apoi st > dr: valoarea nu există. Se afișează doar mijloacele: 3 1 2.",
+       "nivel": "grea",
+       "cod": "int v[] = {1, 3, 5, 7, 9, 11, 13};\nint f(int st, int dr, int x) {\n    if (st > dr) return -1;\n    int m = (st + dr) / 2;\n    cout << m << ' ';\n    if (v[m] == x) return m;\n    if (x < v[m]) return f(st, m - 1, x);\n    return f(m + 1, dr, x);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-39",
+       "q": "Pentru v = {1, 3, 5, 7, 9, 11, 13} (indexat de la 0), ce valoare întoarce f(0, 6, 8)?",
+       "o": [
+        "3",
+        "8",
+        "4",
+        "-1"
+       ],
+       "a": 3,
+       "e": "f este căutarea binară recursivă; 8 nu se află în vector.",
+       "nivel": "ușoară",
+       "cod": "int v[] = {1, 3, 5, 7, 9, 11, 13};\nint f(int st, int dr, int x) {\n    if (st > dr) return -1;\n    int m = (st + dr) / 2;\n    if (v[m] == x) return m;\n    if (x < v[m]) return f(st, m - 1, x);\n    return f(m + 1, dr, x);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-40",
+       "q": "Ce valoare are f(0, 7) pentru v = {4, 4, 4, 2, 4, 4, 4, 4}?",
+       "o": [
+        "1",
+        "7",
+        "4",
+        "0"
+       ],
+       "a": 3,
+       "e": "f întoarce 1 dacă toate elementele din interval sunt egale. Nu sunt (v[3] = 2).",
+       "nivel": "medie",
+       "cod": "int v[] = {4, 4, 4, 2, 4, 4, 4, 4};\nint f(int st, int dr) {\n    if (st == dr) return 1;\n    int m = (st + dr) / 2;\n    return f(st, m) && f(m + 1, dr) && v[st] == v[m + 1];\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-41",
+       "q": "Ce valoare are f(1, 4)?",
+       "o": [
+        "64",
+        "24",
+        "10",
+        "4"
+       ],
+       "a": 1,
+       "e": "Produsul numerelor de la 1 la 4: 4! = 24.",
+       "nivel": "ușoară",
+       "cod": "long long f(int st, int dr) {\n    if (st == dr) return st;\n    int m = (st + dr) / 2;\n    return f(st, m) * f(m + 1, dr);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-42",
+       "q": "Ce se afișează în urma apelului f(3)?",
+       "o": [
+        "1 2 1 3 1 2 1",
+        "3 2 2 1 1 1 1",
+        "3 2 1 2 1 2 3",
+        "1 2 3 2 1"
+       ],
+       "a": 0,
+       "e": "f(n) afișează f(n − 1), apoi n, apoi din nou f(n − 1): f(1) = 1, f(2) = 1 2 1, f(3) = 1 2 1 3 1 2 1. Sunt chiar discurile mutate în Turnurile din Hanoi cu 3 discuri.",
+       "nivel": "medie",
+       "cod": "void f(int n) {\n    if (n == 0) return;\n    f(n - 1);\n    cout << n << ' ';\n    f(n - 1);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-43",
+       "q": "Ce afișează apelul f(1, 3, 2, 2) (Turnurile din Hanoi cu 2 discuri, de pe tija 1 pe tija 3)?",
+       "o": [
+        "1-2 2-3 1-3",
+        "1-3 2-3 1-2",
+        "1-3 1-2 3-2",
+        "1-2 1-3 2-3"
+       ],
+       "a": 3,
+       "e": "Discul mic pe tija auxiliară, discul mare pe destinație, apoi discul mic peste el.",
+       "nivel": "ușoară",
+       "cod": "void f(int a, int b, int c, int n) {   // n discuri de pe a pe b, cu c auxiliar\n    if (n == 0) return;\n    f(a, c, b, n - 1);\n    cout << a << '-' << b << ' ';\n    f(c, b, a, n - 1);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-44",
+       "q": "Ce afișează apelul f(1, 3, 2, 3)?",
+       "o": [
+        "1-2 1-3 2-3 1-2 3-1 3-2 1-2",
+        "1-3 1-2 2-3 1-3 2-1 3-2 1-3",
+        "1-3 1-2 3-2 1-3 2-1 2-3 1-3",
+        "1-2 2-3 1-3 1-2 3-1 2-3 1-3"
+       ],
+       "a": 2,
+       "e": "Cu 3 discuri sunt 7 mutări; prima mută discul mic direct pe destinație (n impar).",
+       "nivel": "medie",
+       "cod": "void f(int a, int b, int c, int n) {\n    if (n == 0) return;\n    f(a, c, b, n - 1);\n    cout << a << '-' << b << ' ';\n    f(c, b, a, n - 1);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-45",
+       "q": "Pentru v = {3, 1, 2} și apelul f(0, 2), ce afișează programul?",
+       "o": [
+        "1 2 3",
+        "2 1 3",
+        "1 3 2",
+        "3 1 2"
+       ],
+       "a": 0,
+       "e": "f este MergeSort; după sortare se afișează vectorul.",
+       "nivel": "ușoară",
+       "cod": "int v[] = {3, 1, 2}, aux[3];\nvoid f(int st, int dr) {\n    if (st >= dr) return;\n    int m = (st + dr) / 2;\n    f(st, m); f(m + 1, dr);\n    int i = st, j = m + 1, k = st;\n    while (i <= m && j <= dr) aux[k++] = v[i] <= v[j] ? v[i++] : v[j++];\n    while (i <= m) aux[k++] = v[i++];\n    while (j <= dr) aux[k++] = v[j++];\n    for (k = st; k <= dr; k++) v[k] = aux[k];\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-46",
+       "q": "Ce valoare are f(5, 3)?",
+       "o": [
+        "15",
+        "125",
+        "8",
+        "53"
+       ],
+       "a": 0,
+       "e": "f(a, b) înmulțește prin înjumătățirea lui b: a · b = 2 · (a · (b / 2)) + a · (b % 2). Deci 5 · 3 = 15.",
+       "nivel": "medie",
+       "cod": "int f(int a, int b) {\n    if (b == 0) return 0;\n    int t = f(a, b / 2);\n    return b % 2 ? t + t + a : t + t;\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-47",
+       "q": "Ce valoare are f(1, 16)?",
+       "o": [
+        "16",
+        "8",
+        "5",
+        "4"
+       ],
+       "a": 2,
+       "e": "Fiecare apel adaugă 1 și coboară doar în jumătatea stângă: lungimile 16, 8, 4, 2, 1, adică 5 apeluri.",
+       "nivel": "medie",
+       "cod": "int f(int st, int dr) {\n    if (st == dr) return 1;\n    int m = (st + dr) / 2;\n    return 1 + f(st, m);\n}",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "Câte apeluri?",
+     "descriere": "Numărul de apeluri, adâncimea recursiei și de câte ori se execută o instrucțiune. Răspunsurile au fost verificate rulând codul.",
+     "intrebari": [
+      {
+       "id": "dei-48",
+       "q": "De câte ori se apelează f (inclusiv apelul din main) pentru f(1, 8)?",
+       "o": [
+        "15",
+        "7",
+        "16",
+        "8"
+       ],
+       "a": 0,
+       "e": "Arborele de apeluri are 8 frunze (intervalele cu un element) și 7 noduri interne: 2 · 8 − 1 = 15.",
+       "nivel": "medie",
+       "cod": "int nr = 0;\nvoid f(int st, int dr) {\n    nr++;\n    if (st == dr) return;\n    int m = (st + dr) / 2;\n    f(st, m);\n    f(m + 1, dr);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-49",
+       "q": "De câte ori se apelează f (inclusiv primul apel) pentru f(1, 10)?",
+       "o": [
+        "10",
+        "9",
+        "20",
+        "19"
+       ],
+       "a": 3,
+       "e": "Pentru orice n, împărțirea până la intervale de un element dă 2n − 1 apeluri: 2 · 10 − 1 = 19.",
+       "nivel": "medie",
+       "cod": "int nr = 0;\nvoid f(int st, int dr) {\n    nr++;\n    if (st == dr) return;\n    int m = (st + dr) / 2;\n    f(st, m);\n    f(m + 1, dr);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-50",
+       "q": "De câte ori se apelează f (inclusiv primul apel) pentru f(1, 7)?",
+       "o": [
+        "13",
+        "8",
+        "7",
+        "15"
+       ],
+       "a": 3,
+       "e": "Cu cazul de bază st > dr, fiecare dintre cele 7 numere e un apel, iar fiecare apel are 2 fii; plus 8 apeluri „goale”: 7 + 8 = 15.",
+       "nivel": "grea",
+       "cod": "int nr = 0;\nvoid f(int st, int dr) {\n    nr++;\n    if (st > dr) return;\n    int m = (st + dr) / 2;\n    f(st, m - 1);\n    f(m + 1, dr);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-51",
+       "q": "Câte apeluri face căutarea binară recursivă f(0, 14, x) dacă x nu este în vectorul sortat de 15 elemente și este mai mare decât toate?",
+       "o": [
+        "8",
+        "5",
+        "4",
+        "15"
+       ],
+       "a": 1,
+       "e": "Intervalele au 15, 7, 3, 1 elemente, apoi un apel cu st > dr: 5 apeluri.",
+       "nivel": "medie",
+       "cod": "int v[15], nr = 0;\nint f(int st, int dr, int x) {\n    nr++;\n    if (st > dr) return -1;\n    int m = (st + dr) / 2;\n    if (v[m] == x) return m;\n    if (x < v[m]) return f(st, m - 1, x);\n    return f(m + 1, dr, x);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-52",
+       "q": "De câte ori se apelează f (inclusiv primul apel) pentru f(2, 13)?",
+       "o": [
+        "13",
+        "4",
+        "5",
+        "7"
+       ],
+       "a": 2,
+       "e": "Exponentul trece prin 13, 6, 3, 1, 0: 5 apeluri.",
+       "nivel": "ușoară",
+       "cod": "int nr = 0;\nlong long f(long long a, int n) {\n    nr++;\n    if (n == 0) return 1;\n    long long p = f(a, n / 2);\n    return n % 2 ? p * p * a : p * p;\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-53",
+       "q": "De câte ori se apelează f (inclusiv primul apel) pentru f(2, 13) în varianta de mai jos?",
+       "o": [
+        "9",
+        "5",
+        "13",
+        "31"
+       ],
+       "a": 3,
+       "e": "f(a, n / 2) e apelat de două ori: apeluri(n) = 1 + 2 · apeluri(n / 2), cu apeluri(0) = 1. Pentru 0, 1, 3, 6, 13 se obține 1, 3, 7, 15, 31: numărul de apeluri crește proporțional cu n, nu cu log n. De aceea rezultatul unui apel se păstrează într-o variabilă.",
+       "nivel": "grea",
+       "cod": "int nr = 0;\nlong long f(long long a, int n) {\n    nr++;\n    if (n == 0) return 1;\n    if (n % 2 == 0) return f(a, n / 2) * f(a, n / 2);\n    return f(a, n / 2) * f(a, n / 2) * a;\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-54",
+       "q": "Câte mutări face algoritmul Turnurilor din Hanoi pentru 5 discuri?",
+       "o": [
+        "25",
+        "32",
+        "10",
+        "31"
+       ],
+       "a": 3,
+       "e": "M(n) = 2 · M(n − 1) + 1, cu M(1) = 1, deci M(n) = 2ⁿ − 1 = 31.",
+       "nivel": "ușoară",
+       "cod": "int nr = 0;\nvoid hanoi(int n, int a, int b, int c) {\n    if (n == 0) return;\n    hanoi(n - 1, a, c, b);\n    nr++;\n    hanoi(n - 1, c, b, a);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-55",
+       "q": "De câte ori este mutat discul cel mai mic în Turnurile din Hanoi cu 4 discuri?",
+       "o": [
+        "1",
+        "8",
+        "15",
+        "4"
+       ],
+       "a": 1,
+       "e": "Discul d se mută de 2ⁿ⁻ᵈ ori: discul 1 de 2³ = 8 ori, adică la fiecare a doua mutare.",
+       "nivel": "medie",
+       "cod": "int nr = 0;\nvoid hanoi(int n, int a, int b, int c) {\n    if (n == 0) return;\n    hanoi(n - 1, a, c, b);\n    if (n == 1) nr++;\n    hanoi(n - 1, c, b, a);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-56",
+       "q": "Care este adâncimea maximă a recursiei (numărul de apeluri active simultan) pentru f(1, 16)?",
+       "o": [
+        "5",
+        "31",
+        "4",
+        "16"
+       ],
+       "a": 0,
+       "e": "Lungimile intervalelor pe un drum: 16, 8, 4, 2, 1, adică 5 apeluri unul în altul.",
+       "nivel": "medie",
+       "cod": "int ad = 0, maxim = 0;\nvoid f(int st, int dr) {\n    ad++;\n    if (ad > maxim) maxim = ad;\n    if (st < dr) {\n        int m = (st + dr) / 2;\n        f(st, m);\n        f(m + 1, dr);\n    }\n    ad--;\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-57",
+       "q": "Câte apeluri face funcția de mai jos pentru f(5) (inclusiv primul)?",
+       "o": [
+        "9",
+        "5",
+        "8",
+        "15"
+       ],
+       "a": 3,
+       "e": "Fibonacci recursiv: apeluri(n) = apeluri(n − 1) + apeluri(n − 2) + 1, cu 1 pentru n ≤ 1: 1, 1, 3, 5, 9, 15.",
+       "nivel": "grea",
+       "cod": "int nr = 0;\nint f(int n) {\n    nr++;\n    if (n <= 1) return n;\n    return f(n - 1) + f(n - 2);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-58",
+       "q": "De câte ori se execută instrucțiunea cout << \"*\" în urma apelului f(1, 8)?",
+       "o": [
+        "7",
+        "3",
+        "15",
+        "8"
+       ],
+       "a": 0,
+       "e": "\"*\" se afișează doar în apelurile care se împart (noduri interne): 8 − 1 = 7.",
+       "nivel": "medie",
+       "cod": "void f(int st, int dr) {\n    if (st == dr) return;\n    cout << \"*\";\n    int m = (st + dr) / 2;\n    f(st, m);\n    f(m + 1, dr);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-59",
+       "q": "Câte caractere „*” se afișează în urma apelului f(1, 8)?",
+       "o": [
+        "64",
+        "24",
+        "32",
+        "8"
+       ],
+       "a": 2,
+       "e": "Fiecare apel afișează câte o stea pentru fiecare element al intervalului său; pe fiecare dintre cele 4 niveluri ale arborelui de apeluri sunt 8 elemente în total: 4 · 8 = 32 (n log₂ n + n).",
+       "nivel": "grea",
+       "cod": "void f(int st, int dr) {\n    for (int i = st; i <= dr; i++) cout << \"*\";\n    if (st == dr) return;\n    int m = (st + dr) / 2;\n    f(st, m);\n    f(m + 1, dr);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-60",
+       "q": "Câte apeluri face f(1, 27) (inclusiv primul)?",
+       "o": [
+        "81",
+        "27",
+        "40",
+        "9"
+       ],
+       "a": 2,
+       "e": "Fiecare interval se împarte în trei. Pentru 27 = 3³: 1 + 3 + 9 + 27 = 40 apeluri.",
+       "nivel": "grea",
+       "cod": "int nr = 0;\nvoid f(int st, int dr) {\n    nr++;\n    if (st == dr) return;\n    int t = (dr - st + 1) / 3;\n    f(st, st + t - 1);\n    f(st + t, st + 2 * t - 1);\n    f(st + 2 * t, dr);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-61",
+       "q": "Câte comparații între elemente face interclasarea vectorilor {1, 3, 5} și {2, 4, 6}?",
+       "o": [
+        "3",
+        "9",
+        "5",
+        "6"
+       ],
+       "a": 2,
+       "e": "Se compară până se golește unul dintre vectori: 1-2, 3-2, 3-4, 5-4, 5-6, apoi 6 se copiază fără comparație.",
+       "nivel": "medie",
+       "cod": "int nr = 0;\nvoid interclasare(int a[], int n, int b[], int m, int c[]) {\n    int i = 0, j = 0, k = 0;\n    while (i < n && j < m) {\n        nr++;\n        if (a[i] <= b[j]) c[k++] = a[i++];\n        else c[k++] = b[j++];\n    }\n    while (i < n) c[k++] = a[i++];\n    while (j < m) c[k++] = b[j++];\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-62",
+       "q": "Câte comparații între elemente face interclasarea vectorilor {1, 2, 3} și {7, 8, 9}?",
+       "o": [
+        "5",
+        "6",
+        "3",
+        "1"
+       ],
+       "a": 2,
+       "e": "Elementele din primul vector se termină după 3 comparații (fiecare cu 7); restul se copiază.",
+       "nivel": "medie",
+       "cod": "int nr = 0;\nvoid interclasare(int a[], int n, int b[], int m, int c[]) {\n    int i = 0, j = 0, k = 0;\n    while (i < n && j < m) {\n        nr++;\n        if (a[i] <= b[j]) c[k++] = a[i++];\n        else c[k++] = b[j++];\n    }\n    while (i < n) c[k++] = a[i++];\n    while (j < m) c[k++] = b[j++];\n}",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "Căutarea binară",
+     "descriere": "Mijlocul, intervalele, numărul de pași, prima și ultima apariție, căutarea pe rezultat.",
+     "intrebari": [
+      {
+       "id": "dei-63",
+       "q": "În vectorul sortat 2 5 8 12 16 23 38 56 72 91 (poziții de la 1) se caută binar valoarea 23, cu m = (st + dr) / 2. Ce poziții se verifică, în ordine?",
+       "o": [
+        "5 7 6",
+        "5 8 6",
+        "5 6",
+        "6"
+       ],
+       "a": 1,
+       "e": "m = 5 (16 < 23), st = 6; m = 8 (56 > 23), dr = 7; m = 6 (23, găsit).",
+       "nivel": "medie",
+       "cod": "int v[] = {0, 2, 5, 8, 12, 16, 23, 38, 56, 72, 91};\nvoid cauta(int x) {\n    int st = 1, dr = 10;\n    while (st <= dr) {\n        int m = (st + dr) / 2;\n        cout << m;\n        if (v[m] == x) return;\n        cout << ' ';\n        if (x < v[m]) dr = m - 1; else st = m + 1;\n    }\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-64",
+       "q": "Care este numărul maxim de comparații cu elemente ale vectorului făcute de căutarea binară într-un vector sortat cu 1000 de elemente?",
+       "o": [
+        "10",
+        "100",
+        "500",
+        "1000"
+       ],
+       "a": 0,
+       "e": "2¹⁰ = 1024 ≥ 1000: după cel mult 10 înjumătățiri intervalul se golește.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-65",
+       "q": "Care este numărul maxim de elemente pe care îl poate avea un vector sortat dacă vrem ca orice căutare binară să facă cel mult 5 comparații cu elementele lui?",
+       "o": [
+        "32",
+        "31",
+        "25",
+        "16"
+       ],
+       "a": 1,
+       "e": "Cu k comparații se pot distinge cel mult 2ᵏ − 1 poziții: 2⁵ − 1 = 31.",
+       "nivel": "grea"
+      },
+      {
+       "id": "dei-66",
+       "q": "Într-un vector sortat cu 100 de elemente, căutarea binară a unei valori care nu există face cel puțin câte comparații?",
+       "o": [
+        "50",
+        "7",
+        "1",
+        "6"
+       ],
+       "a": 3,
+       "e": "Intervalele scad, în cel mai fericit caz, ca 100, 49, 24, 11, 5, 2 și 0: cel puțin 6 comparații. În cel mai rău caz sunt 7.",
+       "nivel": "grea",
+       "cod": "int minim = 100;\nvoid cauta(int st, int dr, int k) {\n    if (st > dr) { if (k < minim) minim = k; return; }\n    int m = (st + dr) / 2;\n    cauta(st, m - 1, k + 1);\n    cauta(m + 1, dr, k + 1);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-67",
+       "q": "Pentru vectorul sortat 1 2 2 2 3 5 (poziții de la 1), ce întoarce funcția pentru x = 2?",
+       "o": [
+        "3",
+        "1",
+        "2",
+        "4"
+       ],
+       "a": 2,
+       "e": "Când v[m] ≥ x, dr = m (rămânem cu m în interval); funcția găsește prima poziție cu v[p] ≥ x, adică prima apariție a lui 2.",
+       "nivel": "medie",
+       "cod": "int v[] = {0, 1, 2, 2, 2, 3, 5};\nint f(int x) {\n    int st = 1, dr = 6;\n    while (st < dr) {\n        int m = (st + dr) / 2;\n        if (v[m] >= x) dr = m;\n        else st = m + 1;\n    }\n    return st;\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-68",
+       "q": "Pentru vectorul sortat 1 2 2 2 3 5 (poziții de la 1), ce întoarce funcția pentru x = 2?",
+       "o": [
+        "5",
+        "4",
+        "3",
+        "2"
+       ],
+       "a": 1,
+       "e": "Funcția caută ultima poziție cu v[p] ≤ x (m rotunjit în sus), adică ultima apariție a lui 2.",
+       "nivel": "grea",
+       "cod": "int v[] = {0, 1, 2, 2, 2, 3, 5};\nint f(int x) {\n    int st = 1, dr = 6;\n    while (st < dr) {\n        int m = (st + dr + 1) / 2;\n        if (v[m] <= x) st = m;\n        else dr = m - 1;\n    }\n    return st;\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-69",
+       "q": "În bucla while (st < dr) { m = (st + dr) / 2; if (cond(m)) st = m; else dr = m - 1; }, ce se poate întâmpla?",
+       "o": [
+        "Nimic, e corectă",
+        "Se poate depăși vectorul",
+        "Găsește mereu prima poziție",
+        "Bucla poate să nu se mai termine, de exemplu pentru st = 4, dr = 5 și cond(4) adevărat"
+       ],
+       "a": 3,
+       "e": "m = (4 + 5) / 2 = 4, iar st = m nu schimbă intervalul. Când se folosește st = m, mijlocul trebuie rotunjit în sus: m = (st + dr + 1) / 2.",
+       "nivel": "grea"
+      },
+      {
+       "id": "dei-70",
+       "q": "Ce face „căutarea binară pe rezultat”?",
+       "o": [
+        "Caută cea mai mică (sau cea mai mare) valoare a răspunsului pentru care o condiție monotonă e îndeplinită",
+        "Sortează rezultatele",
+        "Caută rezultatul într-un vector sortat",
+        "Verifică toate valorile posibile ale răspunsului, una câte una"
+       ],
+       "a": 0,
+       "e": "De exemplu, capacitatea minimă a unui camion: dacă merge cu C, merge și cu orice C mai mare.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-71",
+       "q": "Pentru rădăcina pătrată întreagă a lui n = 10¹⁸ prin căutare binară între 0 și 10⁹, aproximativ câți pași se fac?",
+       "o": [
+        "60",
+        "30",
+        "1000",
+        "10⁹"
+       ],
+       "a": 1,
+       "e": "log₂ 10⁹ ≈ 30.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-72",
+       "q": "De ce se scrie uneori m = st + (dr − st) / 2 în loc de m = (st + dr) / 2?",
+       "o": [
+        "E mai rapid",
+        "Ca st + dr să nu depășească tipul int când capetele sunt foarte mari",
+        "Ca m să fie par",
+        "Ca să se rotunjească în sus"
+       ],
+       "a": 1,
+       "e": "Pentru st, dr aproape de 2·10⁹, suma lor depășește int; diferența nu.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-73",
+       "q": "Ce valoare întoarce funcția pentru n = 50?",
+       "o": [
+        "25",
+        "7",
+        "6",
+        "8"
+       ],
+       "a": 1,
+       "e": "Funcția caută ultimul r cu r · r ≤ n (rădăcina pătrată întreagă): 7 · 7 = 49 ≤ 50, dar 8 · 8 = 64 > 50.",
+       "nivel": "medie",
+       "cod": "int f(int n) {\n    int st = 0, dr = n;\n    while (st < dr) {\n        int m = (st + dr + 1) / 2;\n        if ((long long)m * m <= n) st = m;\n        else dr = m - 1;\n    }\n    return st;\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-74",
+       "q": "Pentru vectorul crescător și apoi descrescător 1 3 7 12 9 4 (poziții de la 1), ce întoarce funcția?",
+       "o": [
+        "4",
+        "12",
+        "5",
+        "3"
+       ],
+       "a": 0,
+       "e": "Funcția caută vârful: dacă v[m] < v[m + 1] suntem pe urcare. Vârful 12 este pe poziția 4.",
+       "nivel": "medie",
+       "cod": "int v[] = {0, 1, 3, 7, 12, 9, 4};\nint f() {\n    int st = 1, dr = 6;\n    while (st < dr) {\n        int m = (st + dr) / 2;\n        if (v[m] < v[m + 1]) st = m + 1;\n        else dr = m;\n    }\n    return st;\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-75",
+       "q": "Care dintre vectori NU permite căutarea binară a unei valori (în forma obișnuită)?",
+       "o": [
+        "5 3 8 1 9",
+        "9 8 5 3 1 (cu comparațiile inversate)",
+        "1 3 5 8 9",
+        "1 1 1 1 1"
+       ],
+       "a": 0,
+       "e": "Vectorul trebuie să fie sortat; o ordonare descrescătoare merge dacă se inversează comparațiile.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-76",
+       "q": "Funcția lower_bound(v, v + n, x) din biblioteca algorithm întoarce...",
+       "o": [
+        "Valoarea minimă din vector",
+        "true dacă x există",
+        "Poziția ultimei apariții a lui x",
+        "Un pointer la prima poziție cu v[i] ≥ x (sau v + n dacă nu există)"
+       ],
+       "a": 3,
+       "e": "upper_bound întoarce prima poziție cu v[i] > x; diferența lor numără aparițiile lui x.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-77",
+       "q": "Câte apariții are x = 7 în vectorul sortat 1 3 7 7 7 9 11, calculat cu upper_bound − lower_bound?",
+       "o": [
+        "4",
+        "3",
+        "2",
+        "5"
+       ],
+       "a": 1,
+       "e": "lower_bound dă poziția 2 (de la 0), upper_bound dă poziția 5: 5 − 2 = 3.",
+       "nivel": "ușoară",
+       "cod": "int v[] = {1, 3, 7, 7, 7, 9, 11};",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "MergeSort și QuickSort",
+     "descriere": "Interclasarea, partiționarea, stabilitatea, cazul cel mai rău.",
+     "intrebari": [
+      {
+       "id": "dei-78",
+       "q": "Ce operație stă la baza sortării prin interclasare?",
+       "o": [
+        "Interschimbarea elementelor vecine",
+        "Alegerea unui pivot",
+        "Căutarea minimului",
+        "Interclasarea a doi vectori sortați într-unul sortat"
+       ],
+       "a": 3,
+       "e": "Vectorul se împarte în două, fiecare jumătate se sortează recursiv, apoi se interclasează.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-79",
+       "q": "Care este complexitatea sortării prin interclasare în cel mai rău caz?",
+       "o": [
+        "O(log n)",
+        "O(n)",
+        "O(n²)",
+        "O(n log n)"
+       ],
+       "a": 3,
+       "e": "T(n) = 2T(n/2) + O(n), oricum ar fi datele.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-80",
+       "q": "Care este complexitatea sortării rapide (QuickSort) în cel mai rău caz?",
+       "o": [
+        "O(n³)",
+        "O(n²)",
+        "O(n log n)",
+        "O(n)"
+       ],
+       "a": 1,
+       "e": "Dacă pivotul e mereu cel mai mic sau cel mai mare element, o parte are n − 1 elemente.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-81",
+       "q": "Când apare cel mai rău caz pentru QuickSort cu pivotul ales mereu primul element?",
+       "o": [
+        "Când vectorul e deja sortat (crescător sau descrescător)",
+        "Când n e par",
+        "Când elementele sunt distincte",
+        "Când vectorul e amestecat aleator"
+       ],
+       "a": 0,
+       "e": "Primul element e atunci minimul (sau maximul), iar împărțirea e cea mai dezechilibrată.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-82",
+       "q": "Ce memorie suplimentară folosește MergeSort pe un vector cu n elemente, în varianta obișnuită?",
+       "o": [
+        "Un singur element",
+        "Un vector auxiliar de n elemente",
+        "O matrice n × n",
+        "Nimic în plus"
+       ],
+       "a": 1,
+       "e": "Interclasarea scrie rezultatul într-un vector auxiliar, apoi îl copiază înapoi.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-83",
+       "q": "Ce înseamnă că o sortare este stabilă?",
+       "o": [
+        "Nu modifică vectorul",
+        "Elementele egale își păstrează ordinea relativă de dinainte",
+        "Are mereu aceeași complexitate",
+        "Nu folosește recursivitate"
+       ],
+       "a": 1,
+       "e": "De exemplu, elevii cu aceeași medie rămân în ordinea alfabetică dinainte.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-84",
+       "q": "De ce MergeSort este stabil dacă la interclasare se scrie if (a[i] <= b[j])?",
+       "o": [
+        "Pentru că folosește un vector auxiliar",
+        "La egalitate se ia întâi elementul din stânga, care era înainte în vector",
+        "Nu este stabil",
+        "Pentru că împarte în jumătăți egale"
+       ],
+       "a": 1,
+       "e": "Cu < în loc de <=, la egalitate s-ar lua întâi elementul din dreapta.",
+       "nivel": "grea"
+      },
+      {
+       "id": "dei-85",
+       "q": "Se interclasează 1 4 9 și 2 3 10. Care este al patrulea element scris în vectorul rezultat?",
+       "o": [
+        "2",
+        "4",
+        "3",
+        "9"
+       ],
+       "a": 1,
+       "e": "Rezultatul este 1 2 3 4 9 10.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-86",
+       "q": "MergeSort pentru 5 2 4 7 1 3 2 6: care sunt cele două jumătăți sortate, chiar înainte de ultima interclasare?",
+       "o": [
+        "1 2 2 3 și 4 5 6 7",
+        "5 2 4 7 și 1 3 2 6",
+        "2 4 5 7 și 1 2 3 6",
+        "2 5 4 7 și 1 3 2 6"
+       ],
+       "a": 2,
+       "e": "Fiecare jumătate a fost sortată recursiv: 5 2 4 7 → 2 4 5 7 și 1 3 2 6 → 1 2 3 6.",
+       "nivel": "medie",
+       "cod": "int v[] = {5, 2, 4, 7, 1, 3, 2, 6}, aux[8];\nvoid sorteaza(int st, int dr) {\n    if (st >= dr) return;\n    int m = (st + dr) / 2;\n    sorteaza(st, m); sorteaza(m + 1, dr);\n    if (st == 0 && dr == 7) {\n        for (int i = 0; i <= 3; i++) cout << v[i] << ' ';\n        cout << \"și\";\n        for (int i = 4; i <= 7; i++) cout << ' ' << v[i];\n    }\n    int i = st, j = m + 1, k = st;\n    while (i <= m && j <= dr) aux[k++] = v[i] <= v[j] ? v[i++] : v[j++];\n    while (i <= m) aux[k++] = v[i++];\n    while (j <= dr) aux[k++] = v[j++];\n    for (k = st; k <= dr; k++) v[k] = aux[k];\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-87",
+       "q": "Câte niveluri de interclasări are MergeSort pentru un vector cu 16 elemente?",
+       "o": [
+        "4",
+        "5",
+        "8",
+        "16"
+       ],
+       "a": 0,
+       "e": "Se interclasează bucăți de 1 în bucăți de 2, apoi de 4, de 8 și de 16: 4 niveluri (log₂ 16).",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-88",
+       "q": "QuickSort: pivotul ales este primul element. După partiționarea vectorului 6 2 9 1 7 3, care elemente sunt în stânga pivotului?",
+       "o": [
+        "9 7",
+        "1 2 3 6",
+        "Niciunul",
+        "2 1 3 (în ordinea dată de partiționare)"
+       ],
+       "a": 3,
+       "e": "În stânga pivotului 6 ajung elementele mai mici decât el, 2, 1 și 3; în dreapta, 9 și 7.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-89",
+       "q": "Ce afișează programul (partiționare Lomuto, pivot ultimul element)?",
+       "o": [
+        "4 2 1 3 6 7 9",
+        "1 2 3 4 6 7 9",
+        "2 1 3 6 7 9 4",
+        "2 1 3 4 7 9 6"
+       ],
+       "a": 2,
+       "e": "Pivotul este 4. Fiecare element mai mic decât el (2, 1, 3) este schimbat cu primul element de după zona „mici”: 6 2 9 1 7 3 → 2 6 9 1 7 3 → 2 1 9 6 7 3 → 2 1 3 6 7 9. Funcția afișează vectorul înainte ca pivotul să fie mutat la locul lui (poziția 3, în locul lui 6).",
+       "nivel": "grea",
+       "cod": "int v[] = {6, 2, 9, 1, 7, 3, 4};\nvoid partitie(int st, int dr) {\n    int p = v[dr], i = st - 1;\n    for (int j = st; j < dr; j++)\n        if (v[j] < p) { i++; int t = v[i]; v[i] = v[j]; v[j] = t; }\n    for (int k = 0; k < 7; k++) cout << v[k] << ' ';\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-90",
+       "q": "După o partiționare QuickSort, pivotul se află...",
+       "o": [
+        "Pe prima poziție",
+        "La mijlocul vectorului",
+        "Pe poziția lui finală din vectorul sortat",
+        "Pe ultima poziție"
+       ],
+       "a": 2,
+       "e": "Toate elementele din stânga sunt mai mici sau egale, toate din dreapta mai mari sau egale.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-91",
+       "q": "Care dintre sortări folosește divide et impera și NU are nevoie de etapa de combinare?",
+       "o": [
+        "QuickSort",
+        "Sortarea prin inserție",
+        "Sortarea prin numărare",
+        "MergeSort"
+       ],
+       "a": 0,
+       "e": "După partiționare, cele două părți sortate formează deja vectorul sortat.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-92",
+       "q": "Cum se poate evita, în practică, cel mai rău caz al lui QuickSort?",
+       "o": [
+        "Sortând întâi vectorul",
+        "Alegând mereu primul element",
+        "Folosind un vector auxiliar",
+        "Alegând pivotul aleator sau mediana a trei elemente"
+       ],
+       "a": 3,
+       "e": "Un pivot aleator face foarte puțin probabilă împărțirea dezechilibrată la fiecare pas.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-93",
+       "q": "Care este complexitatea lui QuickSort în cazul mediu?",
+       "o": [
+        "O(n)",
+        "O(log n)",
+        "O(n log n)",
+        "O(n²)"
+       ],
+       "a": 2,
+       "e": "În medie, pivotul împarte vectorul în părți comparabile.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-94",
+       "q": "Ce sortare se folosește prin sort din biblioteca algorithm?",
+       "o": [
+        "Sortarea prin selecție",
+        "O variantă de QuickSort combinată cu alte metode (introsort), O(n log n) în cel mai rău caz",
+        "Sortarea prin metoda bulelor",
+        "MergeSort pur, stabil"
+       ],
+       "a": 1,
+       "e": "Pentru o sortare stabilă există stable_sort, bazat pe MergeSort.",
+       "nivel": "grea"
+      },
+      {
+       "id": "dei-95",
+       "q": "Pentru ce problemă se folosește în mod obișnuit MergeSort „modificat”?",
+       "o": [
+        "Calculul cmmdc",
+        "Aflarea maximului",
+        "Căutarea unui element",
+        "Numărarea inversiunilor dintr-un vector"
+       ],
+       "a": 3,
+       "e": "La interclasare, fiecare element luat din dreapta formează inversiuni cu toate elementele rămase în stânga.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-96",
+       "q": "Câte inversiuni are vectorul 3 1 2?",
+       "o": [
+        "1",
+        "0",
+        "3",
+        "2"
+       ],
+       "a": 3,
+       "e": "Perechile (3, 1) și (3, 2).",
+       "nivel": "ușoară",
+       "cod": "int v[] = {3, 1, 2};",
+       "verificat": true
+      },
+      {
+       "id": "dei-97",
+       "q": "Câte inversiuni are vectorul 5 4 3 2 1?",
+       "o": [
+        "4",
+        "20",
+        "5",
+        "10"
+       ],
+       "a": 3,
+       "e": "Orice pereche e inversată: 5 · 4 / 2 = 10.",
+       "nivel": "medie",
+       "cod": "int v[] = {5, 4, 3, 2, 1};",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "Complexitate",
+     "descriere": "Recurențe, numărul de operații și comparația cu rezolvările directe.",
+     "intrebari": [
+      {
+       "id": "dei-98",
+       "q": "Ce complexitate are un algoritm cu T(n) = 2T(n/2) + O(n)?",
+       "o": [
+        "O(n log n)",
+        "O(log n)",
+        "O(n²)",
+        "O(n)"
+       ],
+       "a": 0,
+       "e": "Pe fiecare dintre cele log n niveluri se face O(n) muncă. Așa e MergeSort.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-99",
+       "q": "Ce complexitate are un algoritm cu T(n) = T(n/2) + O(1)?",
+       "o": [
+        "O(log n)",
+        "O(n log n)",
+        "O(n)",
+        "O(1)"
+       ],
+       "a": 0,
+       "e": "O singură subproblemă de jumătate, muncă constantă: căutarea binară, exponențierea rapidă.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-100",
+       "q": "Ce complexitate are un algoritm cu T(n) = 2T(n/2) + O(1)?",
+       "o": [
+        "O(n²)",
+        "O(n log n)",
+        "O(log n)",
+        "O(n)"
+       ],
+       "a": 3,
+       "e": "Arborele de apeluri are aproximativ 2n noduri, fiecare cu muncă constantă: de exemplu maximul prin divide et impera.",
+       "nivel": "grea"
+      },
+      {
+       "id": "dei-101",
+       "q": "Ce complexitate are un algoritm cu T(n) = T(n − 1) + O(n)?",
+       "o": [
+        "O(n)",
+        "O(n log n)",
+        "O(n²)",
+        "O(2ⁿ)"
+       ],
+       "a": 2,
+       "e": "n + (n − 1) + … + 1 = n(n + 1)/2. Așa e QuickSort în cel mai rău caz.",
+       "nivel": "grea"
+      },
+      {
+       "id": "dei-102",
+       "q": "Ce complexitate are un algoritm cu T(n) = 2T(n − 1) + O(1)?",
+       "o": [
+        "O(n)",
+        "O(n²)",
+        "O(2ⁿ)",
+        "O(n log n)"
+       ],
+       "a": 2,
+       "e": "Numărul de apeluri se dublează la fiecare nivel: Turnurile din Hanoi.",
+       "nivel": "grea"
+      },
+      {
+       "id": "dei-103",
+       "q": "Ce complexitate are calculul maximului unui vector cu n elemente prin divide et impera?",
+       "o": [
+        "O(n²)",
+        "O(n)",
+        "O(log n)",
+        "O(n log n)"
+       ],
+       "a": 1,
+       "e": "Fiecare element e privit o singură dată, iar combinarea e O(1). Nu e mai rapid decât parcurgerea simplă.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-104",
+       "q": "Ce complexitate are exponențierea rapidă pentru aⁿ?",
+       "o": [
+        "O(n log n)",
+        "O(log n)",
+        "O(√n)",
+        "O(n)"
+       ],
+       "a": 1,
+       "e": "Exponentul se înjumătățește la fiecare apel.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-105",
+       "q": "Câte înmulțiri face, cel mult, exponențierea rapidă pentru a¹⁰⁰⁰?",
+       "o": [
+        "1000",
+        "500",
+        "Aproximativ 20 (cel mult două pe fiecare dintre cele 10 înjumătățiri)",
+        "100"
+       ],
+       "a": 2,
+       "e": "log₂ 1000 ≈ 10 niveluri, la fiecare un pătrat și uneori o înmulțire cu a.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-106",
+       "q": "Dacă un algoritm O(n log n) sortează 10⁶ numere în aproximativ 2·10⁷ operații, câte operații ar face o sortare O(n²)?",
+       "o": [
+        "Aproximativ 10⁸",
+        "Aproximativ 10¹²",
+        "Aproximativ 2·10⁹",
+        "Aproximativ 4·10⁷"
+       ],
+       "a": 1,
+       "e": "(10⁶)² = 10¹² — mii de secunde, față de o fracțiune de secundă.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-107",
+       "q": "Care dintre aceste funcții crește cel mai încet?",
+       "o": [
+        "√n",
+        "n log n",
+        "log n",
+        "n"
+       ],
+       "a": 2,
+       "e": "log₂ 10⁶ ≈ 20, pe când √10⁶ = 1000.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-108",
+       "q": "Câte comparații face căutarea binară, cel mult, într-un vector sortat cu 10⁹ elemente?",
+       "o": [
+        "Aproximativ 1000",
+        "Aproximativ 30",
+        "Aproximativ 10⁹",
+        "Aproximativ 500 000 000"
+       ],
+       "a": 1,
+       "e": "2³⁰ ≈ 1,07·10⁹.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-109",
+       "q": "Problema celor mai apropiate două puncte, rezolvată prin divide et impera, are complexitatea...",
+       "o": [
+        "O(n³)",
+        "O(n log n)",
+        "O(n²)",
+        "O(n)"
+       ],
+       "a": 1,
+       "e": "Față de O(n²) dacă se compară toate perechile.",
+       "nivel": "grea"
+      },
+      {
+       "id": "dei-110",
+       "q": "Care este complexitatea căutării binare într-o matrice n × m sortată în întregime (citită linie cu linie)?",
+       "o": [
+        "O(n + m)",
+        "O(log(n · m))",
+        "O(n log m)",
+        "O(n · m)"
+       ],
+       "a": 1,
+       "e": "Matricea se tratează ca un vector cu n · m elemente.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-111",
+       "q": "Numărarea inversiunilor cu două for-uri are complexitatea O(n²). Cu MergeSort are...",
+       "o": [
+        "O(log n)",
+        "O(n²)",
+        "O(n)",
+        "O(n log n)"
+       ],
+       "a": 3,
+       "e": "Inversiunile se numără în timpul interclasărilor, fără muncă în plus semnificativă.",
+       "nivel": "medie"
+      }
+     ]
+    },
+    {
+     "titlu": "Exponențiere, Hanoi, fractali",
+     "descriere": "Aplicații clasice ale metodei.",
+     "intrebari": [
+      {
+       "id": "dei-112",
+       "q": "Pe ce relație se bazează exponențierea rapidă pentru n par?",
+       "o": [
+        "aⁿ = (aⁿᐟ²)²",
+        "aⁿ = a · aⁿ⁻¹",
+        "aⁿ = aⁿᐟ² + aⁿᐟ²",
+        "aⁿ = n · a"
+       ],
+       "a": 0,
+       "e": "O singură putere de jumătate, ridicată la pătrat.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-113",
+       "q": "Prin ce valori trece exponentul la calculul lui a²⁵ prin exponențiere rapidă recursivă (n → n / 2)?",
+       "o": [
+        "25, 24, 12, 6, 3, 2, 1",
+        "25, 5, 1",
+        "25, 12, 6, 3, 1, 0",
+        "25, 13, 7, 4, 2, 1"
+       ],
+       "a": 2,
+       "e": "Împărțire întreagă la 2 până la 0.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-114",
+       "q": "De ce se ia restul la fiecare înmulțire când se calculează aⁿ mod 1 000 000 007?",
+       "o": [
+        "Ca să fie mai puține înmulțiri",
+        "Ca rezultatul să fie par",
+        "Nu e nevoie",
+        "Ca valorile intermediare să nu depășească long long"
+       ],
+       "a": 3,
+       "e": "(x · y) mod M = ((x mod M) · (y mod M)) mod M. Două resturi mai mici decât 10⁹ + 7 au produsul sub aproximativ 1,0·10¹⁸, care încape în long long; fără resturi, aⁿ ar depăși repede orice tip.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-115",
+       "q": "Care este numărul minim de mutări pentru Turnurile din Hanoi cu n discuri?",
+       "o": [
+        "2ⁿ − 1",
+        "2n − 1",
+        "2ⁿ",
+        "n²"
+       ],
+       "a": 0,
+       "e": "M(n) = 2M(n − 1) + 1, M(1) = 1.",
+       "nivel": "ușoară"
+      },
+      {
+       "id": "dei-116",
+       "q": "Care este a 4-a mutare (din 7) pentru Turnurile din Hanoi cu 3 discuri, de pe tija 1 pe tija 3?",
+       "o": [
+        "Discul 1, de pe tija 1 pe tija 3",
+        "Discul 1, de pe tija 3 pe tija 2",
+        "Discul 2, de pe tija 1 pe tija 2",
+        "Discul 3, de pe tija 1 pe tija 3"
+       ],
+       "a": 3,
+       "e": "Mutarea discului mare este exact la mijloc: mutarea 2ⁿ⁻¹ = 4.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-117",
+       "q": "În algoritmul Turnurilor din Hanoi, ce disc se mută la mutarea cu numărul 12?",
+       "o": [
+        "Discul 2",
+        "Discul 3",
+        "Discul 4",
+        "Discul 1"
+       ],
+       "a": 1,
+       "e": "12 = 1100 în baza 2 are două zerouri la sfârșit: se mută discul 2 + 1 = 3.",
+       "nivel": "grea"
+      },
+      {
+       "id": "dei-118",
+       "q": "Covorul lui Sierpinski de ordin n are 3ⁿ × 3ⁿ pătrățele. Câte sunt pline pentru n = 2?",
+       "o": [
+        "64",
+        "8",
+        "72",
+        "81"
+       ],
+       "a": 0,
+       "e": "8² = 64: fiecare pătrat plin devine 8 pătrate pline.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-119",
+       "q": "Triunghiul lui Sierpinski se poate obține din triunghiul lui Pascal colorând...",
+       "o": [
+        "Numerele prime",
+        "Numerele pare",
+        "Numerele impare",
+        "Ultimul număr de pe fiecare linie"
+       ],
+       "a": 2,
+       "e": "Combinări de i luate câte j este impar exact când (j & i) == j.",
+       "nivel": "grea"
+      },
+      {
+       "id": "dei-120",
+       "q": "Într-o tablă 2ⁿ × 2ⁿ parcursă în „curba Z” (cadranele în ordinea stânga-sus, dreapta-sus, stânga-jos, dreapta-jos, recursiv), ce număr are celula din colțul dreapta-jos?",
+       "o": [
+        "2ⁿ",
+        "2ⁿ⁺¹",
+        "4ⁿ − 1",
+        "4ⁿ"
+       ],
+       "a": 3,
+       "e": "Este ultima celulă vizitată, din 4ⁿ (numerotând de la 1).",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-121",
+       "q": "În curba Z pe o tablă 4 × 4 (numerotare de la 1), ce număr are celula de pe linia 1, coloana 3 (numerotare de la 1)?",
+       "o": [
+        "9",
+        "6",
+        "3",
+        "5"
+       ],
+       "a": 3,
+       "e": "Celula e în cadranul dreapta-sus (numerele 5–8), în colțul lui stânga-sus: 5.",
+       "nivel": "grea",
+       "cod": "int z(int n, int lin, int col) {     // tabla 2^n x 2^n, totul de la 1\n    if (n == 0) return 1;\n    int h = 1 << (n - 1), cadran = 0;\n    if (lin > h) { cadran += 2; lin -= h; }\n    if (col > h) { cadran += 1; col -= h; }\n    return cadran * h * h + z(n - 1, lin, col);\n}",
+       "verificat": true
+      },
+      {
+       "id": "dei-122",
+       "q": "Ce se calculează eficient prin ridicarea la putere a matricei [[1, 1], [1, 0]]?",
+       "o": [
+        "Numerele prime",
+        "Termenii șirului lui Fibonacci",
+        "cmmdc",
+        "Factorialul"
+       ],
+       "a": 1,
+       "e": "Puterea n a matricei conține F(n + 1), F(n) și F(n − 1), calculată în O(log n).",
+       "nivel": "medie"
+      }
+     ]
+    },
+    {
+     "titlu": "Greșeli frecvente",
+     "descriere": "Ce merge prost în subprogramele divide et impera și de ce.",
+     "intrebari": [
+      {
+       "id": "dei-123",
+       "q": "Ce se întâmplă cu acest subprogram pentru f(1, 2)?",
+       "o": [
+        "Se autoapelează la nesfârșit (până la depășirea stivei)",
+        "Întoarce 1",
+        "Întoarce 2",
+        "Întoarce 3"
+       ],
+       "a": 0,
+       "e": "Pentru st = 1, dr = 2: m = 1, iar apelul f(m, dr) = f(1, 2) este chiar apelul inițial. Corect: f(st, m) și f(m + 1, dr).",
+       "nivel": "medie",
+       "cod": "int f(int st, int dr) {\n    if (st == dr) return st;\n    int m = (st + dr) / 2;\n    return f(st, m - 1) + f(m, dr);\n}"
+      },
+      {
+       "id": "dei-124",
+       "q": "Ce lipsește din subprogramul de mai jos, care ar trebui să calculeze suma din v[st..dr]?",
+       "o": [
+        "Apelul pentru jumătatea dreaptă",
+        "Nimic",
+        "Calculul lui m",
+        "Cazul de bază (st == dr)"
+       ],
+       "a": 3,
+       "e": "Fără oprire, recursia continuă și cu intervale fără elemente.",
+       "nivel": "ușoară",
+       "cod": "int suma(int st, int dr) {\n    int m = (st + dr) / 2;\n    return suma(st, m) + suma(m + 1, dr);\n}"
+      },
+      {
+       "id": "dei-125",
+       "q": "Subprogramul de mai jos ar trebui să numere elementele pare din v[st..dr]. Ce greșeală are?",
+       "o": [
+        "Împarte greșit intervalul",
+        "Nu are nicio greșeală",
+        "Nu are caz de bază",
+        "Elementul v[m] este numărat de două ori"
+       ],
+       "a": 3,
+       "e": "Intervalele [st, m] și [m, dr] se suprapun în m. Corect: [st, m] și [m + 1, dr].",
+       "nivel": "medie",
+       "cod": "int pare(int st, int dr) {\n    if (st == dr) return v[st] % 2 == 0;\n    int m = (st + dr) / 2;\n    return pare(st, m) + pare(m, dr);\n}"
+      },
+      {
+       "id": "dei-126",
+       "q": "De ce exponențierea de mai jos nu e „rapidă”, deși împarte exponentul la 2?",
+       "o": [
+        "Este rapidă",
+        "Pentru că folosește long long",
+        "Pentru că nu are caz de bază",
+        "putere(a, n / 2) se calculează de două ori, deci numărul de apeluri este proporțional cu n"
+       ],
+       "a": 3,
+       "e": "Rezultatul lui putere(a, n / 2) trebuie păstrat într-o variabilă și folosit de două ori.",
+       "nivel": "medie",
+       "cod": "long long putere(long long a, int n) {\n    if (n == 0) return 1;\n    if (n % 2 == 0) return putere(a, n / 2) * putere(a, n / 2);\n    return a * putere(a, n - 1);\n}"
+      },
+      {
+       "id": "dei-127",
+       "q": "Bucla de căutare binară de mai jos ce problemă are pentru st = 3, dr = 4 și v[3] < x?",
+       "o": [
+        "Întoarce poziția greșită",
+        "Nicio problemă",
+        "Depășește vectorul",
+        "Nu se termină: st rămâne 3"
+       ],
+       "a": 3,
+       "e": "m = 3, iar st = m nu schimbă nimic. Trebuie st = m + 1 (când v[m] < x, m sigur nu e răspunsul).",
+       "nivel": "medie",
+       "cod": "while (st < dr) {\n    int m = (st + dr) / 2;\n    if (v[m] < x) st = m;\n    else dr = m;\n}"
+      },
+      {
+       "id": "dei-128",
+       "q": "Ce se întâmplă dacă interclasarea din MergeSort uită buclele care copiază elementele rămase (while (i <= m) ... și while (j <= dr) ...)?",
+       "o": [
+        "Elementele rămase într-una dintre jumătăți se pierd (vectorul auxiliar rămâne incomplet)",
+        "Sortarea devine descrescătoare",
+        "Programul devine mai lent",
+        "Nimic"
+       ],
+       "a": 0,
+       "e": "Prima buclă se oprește când una dintre jumătăți s-a terminat; cealaltă mai are elemente.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-129",
+       "q": "Pentru un vector cu 10⁶ elemente deja sortat, un QuickSort recursiv cu pivotul primul element poate...",
+       "o": [
+        "Să nu sorteze",
+        "Să depășească stiva, recursia ajungând la adâncimea 10⁶",
+        "Să fie cel mai rapid",
+        "Să facă O(n log n) operații"
+       ],
+       "a": 1,
+       "e": "Fiecare partiție scoate doar pivotul, deci adâncimea recursiei este n.",
+       "nivel": "grea"
+      },
+      {
+       "id": "dei-130",
+       "q": "Ce greșeală are acest subprogram care ar trebui să întoarcă poziția maximului din v[st..dr]?",
+       "o": [
+        "Nu are caz de bază",
+        "Nicio greșeală",
+        "Compară pozițiile p și q în loc de valorile v[p] și v[q]",
+        "Împarte greșit"
+       ],
+       "a": 2,
+       "e": "Corect: return v[p] >= v[q] ? p : q;",
+       "nivel": "ușoară",
+       "cod": "int pozMax(int st, int dr) {\n    if (st == dr) return st;\n    int m = (st + dr) / 2;\n    int p = pozMax(st, m), q = pozMax(m + 1, dr);\n    return p >= q ? p : q;\n}"
+      },
+      {
+       "id": "dei-131",
+       "q": "De ce m = (st + dr) / 2 poate da un rezultat greșit pentru st = 1 500 000 000 și dr = 2 000 000 000, de tip int?",
+       "o": [
+        "Pentru că m ar fi negativ întotdeauna",
+        "Nu poate da un rezultat greșit",
+        "Pentru că împărțirea rotunjește",
+        "Suma depășește valoarea maximă a tipului int (~2,1·10⁹)"
+       ],
+       "a": 3,
+       "e": "Soluția: m = st + (dr − st) / 2 sau capete de tip long long.",
+       "nivel": "medie"
+      },
+      {
+       "id": "dei-132",
+       "q": "Un subprogram divide et impera întoarce corect maximul, dar e apelat f(0, n) pentru un vector v[0..n−1]. Ce se întâmplă?",
+       "o": [
+        "Se pierde v[0]",
+        "Se citește și v[n], care nu face parte din vector",
+        "Nimic, rezultatul e corect",
+        "Recursia nu se termină"
+       ],
+       "a": 1,
+       "e": "Capetele sunt incluse: apelul corect este f(0, n − 1).",
+       "nivel": "ușoară"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -10022,6 +10022,748 @@
      "a": 1,
      "e": "Pe un șir care nu scade, putem decide după mijloc în ce jumătate e răspunsul."
     }
+   ],
+   "3087": [
+    {
+     "q": "Dacă v[m] == 0, de ce punem dr = m și nu dr = m − 1?",
+     "o": [
+      "Pentru că m poate fi chiar primul 0",
+      "Pentru că altfel programul e mai lent",
+      "Pentru că m e mereu 1",
+      "Nu contează"
+     ],
+     "a": 0,
+     "e": "Cu dr = m − 1 am putea sări peste primul zero."
+    },
+    {
+     "q": "Câte comparații face, cel mult, căutarea pentru n = 10⁵?",
+     "o": [
+      "Aproximativ 17",
+      "Aproximativ 1000",
+      "Aproximativ 50 000",
+      "Exact 100 000"
+     ],
+     "a": 0,
+     "e": "Intervalul se înjumătățește la fiecare pas: log₂ 10⁵ ≈ 16,6."
+    }
+   ],
+   "3088": [
+    {
+     "q": "Pentru n = 10, care este prima poziție verificată?",
+     "o": [
+      "5",
+      "6",
+      "1",
+      "10"
+     ],
+     "a": 0,
+     "e": "m = (1 + 10) / 2 = 5, cu împărțire întreagă."
+    },
+    {
+     "q": "Câte poziții se verifică, cel mult, pentru n = 15?",
+     "o": [
+      "4",
+      "15",
+      "8",
+      "3"
+     ],
+     "a": 0,
+     "e": "Intervalele au 15, 7, 3, 1 elemente: 4 pași."
+    }
+   ],
+   "3089": [
+    {
+     "q": "De ce căutăm prima poziție cu v[p] ≥ b + 1 și nu cu v[p] ≥ b?",
+     "o": [
+      "Ca valorile egale cu b să fie numărate",
+      "Ca să evităm depășirea",
+      "Pentru că b poate fi negativ",
+      "E același lucru"
+     ],
+     "a": 0,
+     "e": "Toate elementele egale cu b sunt înaintea primei valori > b."
+    },
+    {
+     "q": "Care este complexitatea totală?",
+     "o": [
+      "O(n log n + q log n)",
+      "O(n · q)",
+      "O(q)",
+      "O(n²)"
+     ],
+     "a": 0,
+     "e": "Sortarea o dată, apoi două căutări binare pe întrebare."
+    },
+    {
+     "q": "De ce funcția primește un long long?",
+     "o": [
+      "Pentru că b + 1 poate depăși valoarea maximă a lui int",
+      "Pentru că elementele sunt long long",
+      "Ca să fie mai rapidă",
+      "Nu e nevoie"
+     ],
+     "a": 0,
+     "e": "b poate fi 2·10⁹, iar b + 1 nu mai încape într-un int."
+    }
+   ],
+   "3090": [
+    {
+     "q": "De ce v[m + 1] există mereu în buclă?",
+     "o": [
+      "Cât timp st < dr, m = (st + dr) / 2 este mai mic decât dr",
+      "Pentru că vectorul are cel puțin 2 elemente",
+      "Pentru că v[n + 1] = 0",
+      "Nu există mereu"
+     ],
+     "a": 0,
+     "e": "Împărțirea întreagă rotunjește în jos, deci m < dr ≤ n."
+    },
+    {
+     "q": "Dacă v[m] > v[m + 1], unde poate fi vârful?",
+     "o": [
+      "La m sau în stânga lui",
+      "Numai în dreapta lui m",
+      "Numai la m + 1",
+      "Oriunde"
+     ],
+     "a": 0,
+     "e": "Suntem pe coborâre sau chiar pe vârf."
+    }
+   ],
+   "3091": [
+    {
+     "q": "De ce comparăm cu v[dr] și nu cu v[st]?",
+     "o": [
+      "Dacă v[m] ≤ v[dr], porțiunea m..dr e sigur crescătoare, iar decizia nu depinde de faptul că rotirea poate fi 0",
+      "Pentru că v[st] poate fi 0",
+      "Din obișnuință, merge la fel cu v[st]",
+      "Ca să fie mai rapid"
+     ],
+     "a": 0,
+     "e": "Cu v[st] cazul vectorului nerotit cere o tratare separată."
+    },
+    {
+     "q": "Pentru 4 5 6 7 0 1 2, unde e minimul?",
+     "o": [
+      "Pe poziția 5",
+      "Pe poziția 1",
+      "Pe poziția 4",
+      "Pe poziția 7"
+     ],
+     "a": 0,
+     "e": "Valoarea 0 e pe a cincea poziție."
+    }
+   ],
+   "3092": [
+    {
+     "q": "De ce o jumătate este mereu sortată?",
+     "o": [
+      "Ruptura (locul unde valoarea scade) poate fi doar într-una dintre jumătăți",
+      "Pentru că vectorul e sortat",
+      "Pentru că valorile sunt distincte",
+      "Nu e mereu"
+     ],
+     "a": 0,
+     "e": "Vectorul rotit are cel mult o ruptură."
+    },
+    {
+     "q": "Pentru 6 7 1 2 3 4 5 și m = 4 (v[m] = 2), care jumătate e sortată?",
+     "o": [
+      "Dreapta, 2 3 4 5",
+      "Stânga, 6 7 1 2",
+      "Amândouă",
+      "Niciuna"
+     ],
+     "a": 0,
+     "e": "v[st] = 6 > v[m] = 2, deci ruptura e în stânga."
+    }
+   ],
+   "3093": [
+    {
+     "q": "De ce se calculează m = (st + dr + 1) / 2?",
+     "o": [
+      "Ca st = m să facă intervalul mai mic chiar când dr = st + 1",
+      "Ca să nu depășească int",
+      "Pentru că rădăcina e mereu impară",
+      "Nu e nevoie, merge și (st + dr) / 2"
+     ],
+     "a": 0,
+     "e": "Cu rotunjire în jos, pentru dr = st + 1 am avea m = st și bucla n-ar mai avansa."
+    },
+    {
+     "q": "De ce se verifică p > n / m înainte de înmulțire?",
+     "o": [
+      "Ca să nu depășească long long",
+      "Ca să evite împărțirea la 0",
+      "Pentru precizie",
+      "Ca să fie mai rapid"
+     ],
+     "a": 0,
+     "e": "p · m > n exact atunci când p > n / m (cu împărțire întreagă), fără să calculăm produsul."
+    }
+   ],
+   "3094": [
+    {
+     "q": "Câte zerouri are la sfârșit 100!?",
+     "o": [
+      "24",
+      "20",
+      "10",
+      "25"
+     ],
+     "a": 0,
+     "e": "100/5 + 100/25 = 20 + 4."
+    },
+    {
+     "q": "De ce putem căuta binar pe n?",
+     "o": [
+      "Pentru că z(n) nu scade când n crește",
+      "Pentru că n! e par",
+      "Pentru că k e mic",
+      "Pentru că z(n) e prim"
+     ],
+     "a": 0,
+     "e": "O funcție monotonă împarte valorile lui n în „prea mic” și „bun”."
+    }
+   ],
+   "3095": [
+    {
+     "q": "De ce căutarea pornește de la max(gᵢ)?",
+     "o": [
+      "Un colet mai greu decât C nu ar putea fi dus niciodată",
+      "Pentru că e mai rapid",
+      "Pentru că primul colet e cel mai greu",
+      "Nu contează de unde pornește"
+     ],
+     "a": 0,
+     "e": "Orice capacitate mai mică decât cel mai greu colet e imposibilă."
+    },
+    {
+     "q": "Ce proprietate face căutarea binară corectă?",
+     "o": [
+      "Dacă transportul merge cu C, merge și cu orice C mai mare",
+      "Greutățile sunt sortate",
+      "k ≤ n",
+      "Suma greutăților e pară"
+     ],
+     "a": 0,
+     "e": "Monotonia: răspunsurile „merge” formează un sufix al valorilor lui C."
+    }
+   ],
+   "3096": [
+    {
+     "q": "Câte numere ≤ x sunt pe linia i?",
+     "o": [
+      "min(m, x / i)",
+      "x / i",
+      "m",
+      "x − i"
+     ],
+     "a": 0,
+     "e": "Sunt i, 2i, 3i, … până la x, dar cel mult m."
+    },
+    {
+     "q": "De ce rezultatul căutării se află sigur în tablă?",
+     "o": [
+      "Cel mai mic x cu câte(x) ≥ k e chiar o valoare din tablă, altfel câte(x − 1) ar fi la fel de mare",
+      "Pentru că n · m e în tablă",
+      "Nu e sigur, trebuie verificat",
+      "Pentru că x e prim"
+     ],
+     "a": 0,
+     "e": "câte crește doar în valorile din tablă."
+    }
+   ],
+   "3097": [
+    {
+     "q": "Într-o matrice cu m = 4 coloane, unde e elementul cu numărul p = 9 (de la 0)?",
+     "o": [
+      "Linia 2, coloana 1 (de la 0)",
+      "Linia 1, coloana 2 (de la 0)",
+      "Linia 2, coloana 2 (de la 0)",
+      "Linia 3, coloana 0 (de la 0)"
+     ],
+     "a": 0,
+     "e": "9 / 4 = 2 și 9 % 4 = 1."
+    },
+    {
+     "q": "Câți pași face, cel mult, căutarea pentru o matrice de 1000 × 1000?",
+     "o": [
+      "Aproximativ 20",
+      "Aproximativ 1000",
+      "Aproximativ 2000",
+      "Aproximativ 10⁶"
+     ],
+     "a": 0,
+     "e": "log₂ 10⁶ ≈ 20."
+    }
+   ],
+   "3098": [
+    {
+     "q": "De ce S(n) = S(h) · (1 + aʰ⁺¹) pentru n impar?",
+     "o": [
+      "A doua jumătate a termenilor este prima jumătate înmulțită cu aʰ⁺¹",
+      "Pentru că n e impar",
+      "Din formula (aⁿ⁺¹ − 1) / (a − 1)",
+      "Nu e adevărat"
+     ],
+     "a": 0,
+     "e": "aʰ⁺¹ + … + aⁿ = aʰ⁺¹ · (1 + … + aʰ)."
+    },
+    {
+     "q": "De ce nu folosim (aⁿ⁺¹ − 1) / (a − 1) cu resturi?",
+     "o": [
+      "Împărțirea nu se poate face direct pe resturi când m nu e prim (sau a − 1 nu e prim cu m)",
+      "Pentru că aⁿ⁺¹ e prea mare",
+      "Pentru că a − 1 poate fi 1",
+      "Se poate folosi"
+     ],
+     "a": 0,
+     "e": "Ar trebui un invers modular, care nu există mereu."
+    },
+    {
+     "q": "De ce returnăm 1 % m și nu 1?",
+     "o": [
+      "Pentru m = 1 răspunsul trebuie să fie 0",
+      "Ca să evităm overflow",
+      "Pentru că 1 nu e rest",
+      "Nu e diferență"
+     ],
+     "a": 0,
+     "e": "Orice număr dă restul 0 la împărțirea cu 1."
+    }
+   ],
+   "3099": [
+    {
+     "q": "Câte apeluri face inm pentru b ≈ 10¹⁸?",
+     "o": [
+      "Aproximativ 60",
+      "Aproximativ 10⁹",
+      "Aproximativ 10¹⁸",
+      "Exact 2"
+     ],
+     "a": 0,
+     "e": "b se înjumătățește la fiecare apel: log₂ 10¹⁸ ≈ 60."
+    },
+    {
+     "q": "De ce e important a %= m la început?",
+     "o": [
+      "Ca t + a să rămână sub 2·10¹⁸ și să încapă în long long",
+      "Ca rezultatul să fie pozitiv",
+      "Ca b să fie mai mic",
+      "Nu e important"
+     ],
+     "a": 0,
+     "e": "Altfel a ar putea fi mai mare decât m și suma ar putea crește necontrolat."
+    }
+   ],
+   "3100": [
+    {
+     "q": "Câte înmulțiri modulare face putere pentru b = 10¹⁸, cel mult?",
+     "o": [
+      "Aproximativ 120 (două pe nivel, 60 de niveluri)",
+      "Aproximativ 10¹⁸",
+      "Aproximativ 10⁹",
+      "Exact 60"
+     ],
+     "a": 0,
+     "e": "La fiecare nivel: un pătrat și poate o înmulțire cu a."
+    },
+    {
+     "q": "Ce întoarce programul pentru a = 0, b = 0, m = 1?",
+     "o": [
+      "0",
+      "1",
+      "Nimic, se blochează",
+      "-1"
+     ],
+     "a": 0,
+     "e": "1 % 1 = 0: orice rest la 1 este 0."
+    }
+   ],
+   "3101": [
+    {
+     "q": "De ce elementul majoritar din tot intervalul este majoritar și într-o jumătate?",
+     "o": [
+      "Dacă ar fi cel mult jumătate în fiecare jumătate, ar fi cel mult jumătate în total",
+      "Pentru că jumătățile sunt egale",
+      "Pentru că e cel mai mare",
+      "Nu e mereu adevărat"
+     ],
+     "a": 0,
+     "e": "a ≤ L₁/2 și b ≤ L₂/2 dau a + b ≤ (L₁ + L₂)/2."
+    },
+    {
+     "q": "Care este complexitatea?",
+     "o": [
+      "O(n log n)",
+      "O(n²)",
+      "O(n)",
+      "O(log n)"
+     ],
+     "a": 0,
+     "e": "Pe fiecare nivel al recursiei numărăm în total O(n) elemente, iar nivelurile sunt log n."
+    }
+   ],
+   "3102": [
+    {
+     "q": "De ce j nu se întoarce înapoi când i avansează în stânga?",
+     "o": [
+      "Stânga e sortată crescător, deci perechile bune pentru v[i] rămân bune și pentru v[i + 1]",
+      "Pentru că j e mereu mai mare decât i",
+      "Pentru că v[j] e pozitiv",
+      "Se întoarce"
+     ],
+     "a": 0,
+     "e": "Dacă v[i] > 2·v[j] și v[i + 1] ≥ v[i], atunci și v[i + 1] > 2·v[j]."
+    },
+    {
+     "q": "De ce numărăm înainte de interclasare și nu în timpul ei?",
+     "o": [
+      "Condiția v[i] > 2·v[j] nu e aceeași cu ordinea în care interclasăm",
+      "Ca să fie mai rapid",
+      "Pentru că interclasarea strică vectorul",
+      "Nu contează"
+     ],
+     "a": 0,
+     "e": "La inversiuni simple cele două coincid, aici nu."
+    }
+   ],
+   "3103": [
+    {
+     "q": "De ce în bandă ne oprim când diferența pe y ajunge la d?",
+     "o": [
+      "Punctele următoare sunt și mai departe pe y, deci nu pot fi mai aproape de d",
+      "Ca să nu ieșim din vector",
+      "Pentru că banda are cel mult 6 puncte",
+      "Nu ne oprim"
+     ],
+     "a": 0,
+     "e": "Banda e sortată după y."
+    },
+    {
+     "q": "Care e valoarea maximă posibilă a răspunsului?",
+     "o": [
+      "8·10¹⁸, aproape de limita lui long long",
+      "4·10⁹",
+      "2·10⁹",
+      "10¹⁸"
+     ],
+     "a": 0,
+     "e": "(2·10⁹)² + (2·10⁹)² = 8·10¹⁸ < 9,22·10¹⁸."
+    }
+   ],
+   "3104": [
+    {
+     "q": "Câte pătrățele pline are covorul de ordin n?",
+     "o": [
+      "8ⁿ",
+      "9ⁿ − 1",
+      "3ⁿ",
+      "8n"
+     ],
+     "a": 0,
+     "e": "La fiecare nivel, fiecare pătrat plin devine 8 pătrate pline."
+    },
+    {
+     "q": "Câte apeluri face deseneaza pentru n = 2?",
+     "o": [
+      "1 + 9 + 81 = 91",
+      "81",
+      "9",
+      "8 + 64 = 72"
+     ],
+     "a": 0,
+     "e": "Funcția se apelează pentru toate cele 9 bucăți, chiar și pentru cele goale."
+    }
+   ],
+   "3105": [
+    {
+     "q": "Câte caractere * are triunghiul de ordin n?",
+     "o": [
+      "3ⁿ",
+      "4ⁿ",
+      "2ⁿ",
+      "n²"
+     ],
+     "a": 0,
+     "e": "Triunghiul de ordin n e format din trei triunghiuri de ordin n − 1."
+    },
+    {
+     "q": "Câte puncte sunt între cele două copii pe ultima linie?",
+     "o": [
+      "0",
+      "1",
+      "n",
+      "2ⁿ⁻¹"
+     ],
+     "a": 0,
+     "e": "Pentru r = 2ⁿ⁻¹ − 1, numărul de puncte este 2ⁿ⁻¹ − r − 1 = 0."
+    }
+   ],
+   "3106": [
+    {
+     "q": "Câte niveluri are arborele pentru n = 8?",
+     "o": [
+      "4",
+      "3",
+      "8",
+      "5"
+     ],
+     "a": 0,
+     "e": "Un arbore echilibrat are ⌊log₂ n⌋ + 1 niveluri: ⌊log₂ 8⌋ + 1 = 4."
+    },
+    {
+     "q": "Ce element e rădăcina pentru 10 20 30 40?",
+     "o": [
+      "20",
+      "30",
+      "10",
+      "25"
+     ],
+     "a": 0,
+     "e": "m = (0 + 3) / 2 = 1, deci v[1] = 20."
+    }
+   ],
+   "3107": [
+    {
+     "q": "Pentru n = 4, ce elemente pot rămâne?",
+     "o": [
+      "1 2 3 4",
+      "1 4",
+      "2 3",
+      "1 3"
+     ],
+     "a": 0,
+     "e": "Jumătățile 1 2 și 3 4, apoi fiecare se mai pliază o dată fără să se arunce nimic."
+    },
+    {
+     "q": "Pentru n = 5, ce elemente pot rămâne?",
+     "o": [
+      "1 2 4 5",
+      "1 5",
+      "3",
+      "1 3 5"
+     ],
+     "a": 0,
+     "e": "3 se aruncă la început, apoi 1 2 și 4 5 se pliază fără pierderi."
+    }
+   ],
+   "3108": [
+    {
+     "q": "De ce putem sorta vectorul fără să stricăm răspunsul?",
+     "o": [
+      "O pereche de valori se numără o singură dată oricum le-am așeza",
+      "Pentru că valorile sunt distincte",
+      "Pentru că i < j după sortare",
+      "Nu putem"
+     ],
+     "a": 0,
+     "e": "Numărul de perechi neordonate nu depinde de ordine."
+    },
+    {
+     "q": "De ce căutarea pornește de la st = i și nu de la i + 1?",
+     "o": [
+      "Ca să putem obține 0 perechi atunci când nici v[i + 1] nu merge",
+      "Ca să fie mai rapidă",
+      "Pentru că v[i] + v[i] ≤ x",
+      "E o greșeală"
+     ],
+     "a": 0,
+     "e": "Rezultatul u = i înseamnă că nu există perechi pentru i."
+    }
+   ],
+   "3109": [
+    {
+     "q": "De câte ori e copiat, cel mult, un element când se interclasează prin divide et impera 8 vectori?",
+     "o": [
+      "De 3 ori",
+      "De 8 ori",
+      "O dată",
+      "De 7 ori"
+     ],
+     "a": 0,
+     "e": "Arborele de apeluri are log₂ 8 = 3 niveluri de interclasări."
+    },
+    {
+     "q": "Care e complexitatea dacă interclasăm vectorii unul după altul, fiecare cu n/k elemente?",
+     "o": [
+      "O(n · k)",
+      "O(n log k)",
+      "O(n)",
+      "O(k²)"
+     ],
+     "a": 0,
+     "e": "Rezultatul crește mereu și se recopiază de k ori."
+    }
+   ],
+   "3110": [
+    {
+     "q": "De ce indicii lo și hi doar avansează?",
+     "o": [
+      "Valorile s[i] din stânga sunt sortate crescător, deci și capetele intervalului [s[i] + L, s[i] + R] cresc",
+      "Pentru că L ≤ R",
+      "Pentru că elementele sunt pozitive",
+      "Nu avansează doar"
+     ],
+     "a": 0,
+     "e": "Jumătatea stângă e deja sortată când ajungem aici."
+    },
+    {
+     "q": "De ce MergeSort se face pe s[0..n] și nu pe s[1..n]?",
+     "o": [
+      "Ca secvențele care încep la prima poziție (s[j] − s[0]) să fie numărate",
+      "Pentru că s[0] e cel mai mic",
+      "Ca să fie n + 1 elemente, număr par",
+      "Nu contează"
+     ],
+     "a": 0,
+     "e": "s[0] = 0 corespunde începutului vectorului."
+    }
+   ],
+   "3111": [
+    {
+     "q": "De ce ținem și poziția inițială a fiecărui element?",
+     "o": [
+      "După sortare elementele se mută, dar răspunsul trebuie dat pentru poziția din vectorul inițial",
+      "Pentru ordinea stabilă",
+      "Ca să știm câte sunt",
+      "Nu e nevoie"
+     ],
+     "a": 0,
+     "e": "rez[poz[i]] adună la locul potrivit."
+    },
+    {
+     "q": "Ce s-ar întâmpla dacă la egalitate am pune întâi elementul din dreapta?",
+     "o": [
+      "Valorile egale din dreapta ar fi numărate ca mai mici",
+      "Nimic",
+      "Programul s-ar bloca",
+      "Vectorul n-ar mai fi sortat"
+     ],
+     "a": 0,
+     "e": "Se cer elemente strict mai mici."
+    }
+   ],
+   "3112": [
+    {
+     "q": "De ce o literă care apare de mai puțin de k ori în secvența curentă nu poate fi în răspuns?",
+     "o": [
+      "Orice subsecvență o conține de și mai puține ori",
+      "Pentru că e la margine",
+      "Pentru că k e mare",
+      "Poate fi"
+     ],
+     "a": 0,
+     "e": "Numărul aparițiilor nu crește când micșorăm secvența."
+    },
+    {
+     "q": "Pentru abcabc și k = 2, care este răspunsul?",
+     "o": [
+      "6",
+      "0",
+      "2",
+      "3"
+     ],
+     "a": 0,
+     "e": "Fiecare literă apare de exact 2 ori în tot cuvântul."
+    }
+   ],
+   "3113": [
+    {
+     "q": "Ce mutare este a 2ⁿ⁻¹-a?",
+     "o": [
+      "Mutarea discului cel mai mare, de pe tija 1 pe tija 3",
+      "Mutarea discului 1",
+      "Ultima mutare",
+      "Mutarea discului n − 1"
+     ],
+     "a": 0,
+     "e": "Înaintea ei sunt cele 2ⁿ⁻¹ − 1 mutări ale celor n − 1 discuri."
+    },
+    {
+     "q": "Ce disc se mută la mutările cu număr impar?",
+     "o": [
+      "Discul 1",
+      "Discul n",
+      "Discul 2",
+      "Depinde de n"
+     ],
+     "a": 0,
+     "e": "Discul d se mută la mutările k cu exact d − 1 zerouri la sfârșitul scrierii în baza 2."
+    }
+   ],
+   "3114": [
+    {
+     "q": "Care sunt primele 8 caractere ale șirului?",
+     "o": [
+      "01101001",
+      "01010101",
+      "01100110",
+      "01101010"
+     ],
+     "a": 0,
+     "e": "0110 urmat de complementul lui, 1001."
+    },
+    {
+     "q": "Câte apeluri face termen, cel mult, pentru k ≤ 10¹⁸?",
+     "o": [
+      "Aproximativ 60",
+      "Aproximativ 10⁹",
+      "Exact 2",
+      "Aproximativ 10¹⁸"
+     ],
+     "a": 0,
+     "e": "Fiecare apel scoate cel mai semnificativ bit al lui k − 1."
+    }
+   ],
+   "3115": [
+    {
+     "q": "Ce îndoitură este în mijlocul fâșiei, pentru orice n?",
+     "o": [
+      "V",
+      "M",
+      "Depinde de n",
+      "Nu există mijloc"
+     ],
+     "a": 0,
+     "e": "Prima îndoitură făcută ajunge mereu la mijloc."
+    },
+    {
+     "q": "Câte îndoituri are fâșia după 4 îndoiri?",
+     "o": [
+      "15",
+      "16",
+      "8",
+      "4"
+     ],
+     "a": 0,
+     "e": "2⁴ − 1 = 15."
+    }
+   ],
+   "3116": [
+    {
+     "q": "Câte cifre de 1 au, împreună, numerele de la 0 la 7?",
+     "o": [
+      "12",
+      "8",
+      "7",
+      "16"
+     ],
+     "a": 0,
+     "e": "t = 3 biți, pe fiecare jumătate din cele 8 numere au 1: 3 · 4 = 12."
+    },
+    {
+     "q": "Câte apeluri face f, cel mult, pentru n ≤ 10¹⁷?",
+     "o": [
+      "Aproximativ 57, câți biți are n",
+      "Aproximativ 10⁸",
+      "Exact 2",
+      "Aproximativ n / 2"
+     ],
+     "a": 0,
+     "e": "Fiecare apel elimină cel mai semnificativ bit al lui n."
+    }
    ]
   },
   "11": {

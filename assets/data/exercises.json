@@ -1671,6 +1671,156 @@
           "id": "3046",
           "title": "Punctul fix: v[i] == i",
           "difficulty": "medie"
+        },
+        {
+          "id": "3087",
+          "title": "Primul zero, prin înjumătățire",
+          "difficulty": "ușoară"
+        },
+        {
+          "id": "3088",
+          "title": "Pașii căutării binare",
+          "difficulty": "ușoară"
+        },
+        {
+          "id": "3089",
+          "title": "Câte valori sunt în intervalul [a, b]",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3090",
+          "title": "Vârful muntelui",
+          "difficulty": "ușoară"
+        },
+        {
+          "id": "3091",
+          "title": "Minimul unui vector sortat și rotit",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3092",
+          "title": "Căutare într-un vector sortat și rotit",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3093",
+          "title": "Rădăcina de ordin k, prin înjumătățire",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3094",
+          "title": "Factorialul cu cel puțin k zerouri",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3095",
+          "title": "Transport cu un camion",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3096",
+          "title": "Al k-lea număr din tabla înmulțirii",
+          "difficulty": "grea"
+        },
+        {
+          "id": "3097",
+          "title": "Căutare într-o matrice sortată",
+          "difficulty": "ușoară"
+        },
+        {
+          "id": "3098",
+          "title": "Suma unei progresii geometrice, modulo m",
+          "difficulty": "grea"
+        },
+        {
+          "id": "3099",
+          "title": "Înmulțire modulară prin înjumătățire",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3100",
+          "title": "Exponențiere cu numere până la 10¹⁸",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3101",
+          "title": "Elementul majoritar, prin divide et impera",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3102",
+          "title": "Perechi inversate de două ori",
+          "difficulty": "grea"
+        },
+        {
+          "id": "3103",
+          "title": "Cele mai apropiate două puncte",
+          "difficulty": "grea"
+        },
+        {
+          "id": "3104",
+          "title": "Covorul lui Sierpinski",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3105",
+          "title": "Triunghiul lui Sierpinski",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3106",
+          "title": "Arbore echilibrat dintr-un vector sortat",
+          "difficulty": "ușoară"
+        },
+        {
+          "id": "3107",
+          "title": "Plierea vectorului",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3108",
+          "title": "Perechi cu suma cel mult x",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3109",
+          "title": "Interclasarea a k vectori",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3110",
+          "title": "Secvențe cu suma între L și R",
+          "difficulty": "grea"
+        },
+        {
+          "id": "3111",
+          "title": "Câte elemente mai mici sunt la dreapta",
+          "difficulty": "grea"
+        },
+        {
+          "id": "3112",
+          "title": "Secvența în care fiecare literă apare de cel puțin k ori",
+          "difficulty": "grea"
+        },
+        {
+          "id": "3113",
+          "title": "A k-a mutare din Turnurile din Hanoi",
+          "difficulty": "grea"
+        },
+        {
+          "id": "3114",
+          "title": "Al k-lea termen din șirul Thue–Morse",
+          "difficulty": "medie"
+        },
+        {
+          "id": "3115",
+          "title": "Îndoiturile hârtiei",
+          "difficulty": "grea"
+        },
+        {
+          "id": "3116",
+          "title": "Biții de 1 de la 1 la n",
+          "difficulty": "grea"
         }
       ],
       "5. Stivă și mulțimi (STL)": [

@@ -447,6 +447,10 @@ extension _Views on _ExerciseListScreenState {
               ],
             ],
           ),
+          if (_chapterGrile != null && _search.isEmpty) ...[
+            const SizedBox(height: 8),
+            _grileLink(_chapterGrile!),
+          ],
           if (!_search.isEmpty && selectedCategory != 'Toate' && _otherChapters > 0) ...[
             const SizedBox(height: 6),
             Align(
@@ -514,6 +518,29 @@ extension _Views on _ExerciseListScreenState {
       ),
     );
   }
+
+  /// Under a chapter's title: its grile, in the Grile tab.
+  Widget _grileLink(GrileSet g) => Material(
+        color: Pb.primary.withValues(alpha: 0.07),
+        borderRadius: BorderRadius.circular(10),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(10),
+          onTap: () => _openGrile(g.id),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+            child: Row(children: [
+              const Icon(Icons.checklist_rtl, size: 18, color: Pb.primary),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text('${g.all.length} de grile pentru acest capitol, cu explicații',
+                    style: TextStyle(fontSize: 13.5, color: Pb.text, fontWeight: FontWeight.w500)),
+              ),
+              Text('Deschide', style: const TextStyle(fontSize: 13.5, color: Pb.primary, fontWeight: FontWeight.w700)),
+              const Icon(Icons.chevron_right, size: 18, color: Pb.primary),
+            ]),
+          ),
+        ),
+      );
 
   Widget _empty() {
     final others = _otherGrades.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
