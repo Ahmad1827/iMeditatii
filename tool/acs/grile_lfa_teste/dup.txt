@@ -1,0 +1,38 @@
+61|28|$|\#_0 (u) - \#_1 (u)| < 1$ pentru orice prefix $u$|$L = {e}$, finit
+64|33|$S -> 0 S 1 | S S | S_1 | S_2$, $S_1 -> 0 | 1$, $S_2 -> e$|$cal(L)((0 union 1)^*)$
+66|22|$L = {0^n 1^n 0^m 1^m}$|LIC
+67|46|$L_1 = {a^p b^k a^l | p >= k >= l}$, $L_2 = a^*$|$L_1 in.not "LIC"$, $L_2 without L_1 in "LR"$
+68|59|ER pentru $cal(L)(a(a union b)^*) inter cal(L)(b(a union b)^*)$|$emptyset$
+69|17|$L = {w w | w in {0, 1}^*}$|nu e LIC
+73|44|câte AFD pentru $L = {e}$, $|Sigma| = 1$|o infinitate
+74|19|$L_1 = {0^n 1^n 0^n}$, $L_2 = 0^*$|$L_1 in.not "LIC"$, $L_1 without L_2 in.not "LIC"$
+77|17|$L = {w w | w in {0, 1}^*}$ (captură incompletă)|nu e LIC
+81|10|ER pentru $\#_(00)(w) <= 1$: 1. $(e union 0)(e union 1 union 1 0)^*(e union 1 union 0 1)^*(e union 0)$, 2. $(e union 1 union 0 1)^*(e union 0 0)(e union 1 union 1 0)^*$, 3. $((e union 0)1 1^*)^*(e union 0 union 0 0)(1 1^*(e union 0))^*$|prima și a treia
+82|46|$L_1 = {a^p b^k a^l | l >= k >= p}$, $L_2 = a^*$|$L_1 in.not "LIC"$, $L_1 without L_2 in.not "LIC"$
+85|80|$L_1 = {0^p 1^k 0^l | l >= k >= p}$, $L_2 = 1^*$|$L_1 in.not "LIC"$, $L_2 without L_1 in "LIC"$
+86|52|aceleași trei ER ca la nr. 52|prima și a doua
+87|11|AFN-uri cu $L_1 subset.eq L_2$|nu există o relație între $Delta_1$ și $Delta_2$
+130|97|APD cu cel mult $2^1000$ simboluri pe stivă|$L(M)$ regulat
+140|97|APD cu cel mult $2^1000$ simboluri pe stivă (alte variante)|$L(M)$ regulat
+154|142|numărul minim de stări finale ale unui AFD|0
+157|141|AFD: nu există algoritm pentru $cal(L)(M_1) subset cal(L)(M_2)$ / pentru $cal(L)(M_2) = (cal(L)(M_1)cal(L)(M_2))^*$|Fals, Fals
+163|148|„$L$ infinit $=>$ $overline(L)$ finit” / „AFN care acceptă $e$ are starea inițială finală”|Fals, Fals
+166|161|mulțimea limbajelor peste $Sigma = {a}$|nenumărabilă
+168|141|AFD: există algoritm pentru $cal(L)(M_1) = cal(L)(M_2)$ / pentru $cal(L)(M_2) subset.eq cal(L)(M_1)$|Adevărat, Adevărat
+172|97|APD cu cel mult $2^1000$ simboluri pe stivă|$L(M)$ regulat
+184|165|„$L subset.eq cal(L)(0^*) => L in "LIC"$” / „$overline(L union R) in.not "LIC"$”|Fals, Fals
+187|150|șirurile derivabile din $C$ (alte variante)|$cal(L)(c^*)$
+188|152|APD cu $|Gamma| = 1$: care e adevărată?|$exists L in Y, L in.not "LR"$ (de ex. $a^n b^n$)
+190|22|$L = {a^n b^n a^m b^m}$|LIC
+199|150|șirurile derivabile din $C$ (alte variante)|$cal(L)(c^*)$
+202|195|câte AFN pentru $L = Sigma^*$|o infinitate
+209|195|câte AFN pentru $L = {a}$|o infinitate
+220|7|$L = {u u | u in {a}^*}$, clasa cea mai strictă|LR
+230|8|câte AFD pentru $L = emptyset$|o infinitate
+231|196|$L = {a^p | p "prim"}$, clasa cea mai strictă|nicio variantă (nu e LIC)
+236|212|șirurile derivabile din $X$ (alte variante)|nicio variantă ($b^n c^n$)
+265|254|$L = {w | \#_a (w) = max(\#_b (w), \#_c (w))}$ (cheia: doar „nu este LIC”)|nu este LIC
+305|19|$L = {0^n 1^n 0^n}$, clasa cea mai strictă|nu este LIC
+306|282|$L_1, L_2 in "LIC"$: $L_1 L_3 = L_2 => L_3 in "LIC"$ / $L_1 L_2 = L_3 => L_3 in "LIC"$|Fals, Adevărat
+315|179|$L$ cu „$forall w in L$, $exists$ gramatică regulată $G_i$ cu $w in cal(L)(G_i)$”, clasa cea mai strictă|nicio variantă ($L$ poate fi orice)
+316|277|$L_1 inter L_2 in "LR"$ și $L_1 union L_2 in "LR"$: ce e sigur?|nicio variantă

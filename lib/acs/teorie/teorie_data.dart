@@ -163,6 +163,11 @@ const Map<String, List<AcsGhid>> acsGhiduri = {
       'Tot ce întreabă grila: definițiile exacte (AFD, AFN, ER, gramatici, APD), ∅ și e, cardinalități, tabelul de închidere pentru finite, LR și LIC, metoda pentru „în cel mai strict sens” cu limbajele-șablon, capcanele. Apoi grilele din curs una câte una: de ce e corect răspunsul și de ce e greșită fiecare altă variantă. Foaie de memorat la final. 26 de pagini.',
       '/materiale/lfa-grila-curs-12.pdf',
     ),
+    AcsGhid(
+      'Parțialul grilă · grilele din testele 2020–2022',
+      '182 de grile de LR, LIC și APD din testele grilă și examenele vechi, grupate pe teme (limbaje și cardinalități, ER, automate finite, „cum este L”, închidere, gramatici, APD), fiecare cu răspunsul și explicația; cheile greșite din teste sunt semnalate, iar ER-urile, gramaticile și lema de pompare sunt verificate cu un program. La final: capcanele care revin și tabelul grilelor repetate. 54 de pagini.',
+      '/materiale/lfa-grile-teste.pdf',
+    ),
   ],
 };
 
