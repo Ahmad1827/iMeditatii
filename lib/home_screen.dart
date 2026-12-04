@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 import 'dart:convert';
-import 'dart:ui' show ImageFilter;
 import 'package:flutter/services.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -1794,8 +1793,7 @@ class _HRevealState extends State<_HReveal> with SingleTickerProviderStateMixin 
   @override
   Widget build(BuildContext context) {
     if (MediaQuery.of(context).disableAnimations) return widget.child;
-    // the fade is done by the glass itself (_HGlass): a card faded from out
-    // here would have nothing behind it to blur until the fade ended
+    // the fade is done by the card itself (_HGlass), with its shadow
     return _HRevealScope(
       animation: _a,
       child: SlideTransition(
@@ -1825,9 +1823,8 @@ Color get _hGlassIn =>
 OutlineInputBorder _hPill(Color c) =>
     OutlineInputBorder(borderRadius: BorderRadius.circular(999), borderSide: BorderSide(color: c));
 
-/// A frosted pane over the home sky: see-through, the scene behind it blurred.
-/// Narrow screens (phones) get a denser pane and no blur, which is the costly
-/// part while the sky moves.
+/// A card over the home sky: solid, so the landscape shows around it, not
+/// through it; a thin edge and a soft shadow, the accent glowing on hover.
 class _HGlass extends StatelessWidget {
   final Widget child;
   final Color tint;
@@ -1839,14 +1836,11 @@ class _HGlass extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = AppColors.isDark;
-    final blur = MediaQuery.of(context).size.width >= 700;
     final reveal = _HRevealScope.maybeOf(context) ?? kAlwaysCompleteAnimation;
     final r = BorderRadius.circular(radius);
-    final fill = dark
-        ? const Color(0xFF202225).withOpacity(blur ? 0.62 : 0.9)
-        : Colors.white.withOpacity(blur ? 0.68 : 0.92);
-    final line = Colors.white.withOpacity(dark ? 0.11 : 0.75);
-    final shade = Colors.black.withOpacity(dark ? 0.5 : 0.2);
+    final fill = dark ? const Color(0xFF1E2023) : Colors.white;
+    final line = dark ? Colors.white.withOpacity(0.07) : Colors.black.withOpacity(0.07);
+    final shade = Colors.black.withOpacity(dark ? 0.45 : 0.14);
 
     return TweenAnimationBuilder<double>(
       tween: Tween(end: hover ? 1.0 : 0.0),
@@ -1856,28 +1850,22 @@ class _HGlass extends StatelessWidget {
         animation: reveal,
         builder: (context, _) {
           final a = reveal.value.clamp(0.0, 1.0);
-          final pane = Opacity(
-            opacity: a,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: fill,
-                borderRadius: r,
-                border: Border.all(color: Color.lerp(line, tint.withOpacity(0.5), h)!),
-              ),
-              child: child,
-            ),
-          );
           final shadow = Color.lerp(shade, tint.withOpacity(dark ? 0.34 : 0.3), h)!;
-          return CustomPaint(
-            painter: _HGlassShadow(radius, shadow.withOpacity(shadow.opacity * a)),
-            child: ClipRRect(
-              borderRadius: r,
-              child: blur
-                  ? BackdropFilter(
-                      filter: ImageFilter.blur(sigmaX: 0.01 + 16 * a, sigmaY: 0.01 + 16 * a),
-                      child: pane,
-                    )
-                  : pane,
+          return Opacity(
+            opacity: a,
+            child: CustomPaint(
+              painter: _HGlassShadow(radius, shadow),
+              child: ClipRRect(
+                borderRadius: r,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: fill,
+                    borderRadius: r,
+                    border: Border.all(color: Color.lerp(line, tint.withOpacity(0.5), h)!),
+                  ),
+                  child: child,
+                ),
+              ),
             ),
           );
         },
