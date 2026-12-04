@@ -109,3 +109,5 @@ Aceeași grilă (sau aceeași idee cu alte litere / alte variante); explicația 
 
 == Grilele sărite (Turing, decidabilitate, complexitate)
 Numerele din PDF-ul colegului: #lista-sarite.
+
+Nr. 78 (Test grilă 1 · dec. 2020) nu are enunț în captură, doar variantele (răspuns: „limbaj regulat, dar nu finit”), așa că nu poate fi explicată.

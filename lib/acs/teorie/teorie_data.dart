@@ -165,7 +165,7 @@ const Map<String, List<AcsGhid>> acsGhiduri = {
     ),
     AcsGhid(
       'Parțialul grilă · grilele din testele 2020–2022',
-      '182 de grile de LR, LIC și APD din testele grilă și examenele vechi, grupate pe teme (limbaje și cardinalități, ER, automate finite, „cum este L”, închidere, gramatici, APD), fiecare cu răspunsul și explicația; cheile greșite din teste sunt semnalate, iar ER-urile, gramaticile și lema de pompare sunt verificate cu un program. La final: capcanele care revin și tabelul grilelor repetate. 54 de pagini.',
+      '183 de grile de LR, LIC și APD din testele grilă și examenele vechi, grupate pe teme (limbaje și cardinalități, ER, automate finite, „cum este L”, închidere, gramatici, APD), fiecare cu răspunsul și explicația; cheile greșite din teste sunt semnalate, iar ER-urile, gramaticile și lema de pompare sunt verificate cu un program. La final: capcanele care revin și tabelul grilelor repetate. 55 de pagini.',
       '/materiale/lfa-grile-teste.pdf',
     ),
   ],

@@ -36,7 +36,8 @@ for line in (HERE / 'dup.txt').read_text().splitlines():
 for nr, ca, _, _ in dups:
     assert nr not in seen and ca in seen, (nr, ca)
 dupn = {d[0] for d in dups}
-skipped = [n for n in range(1, TOTAL + 1) if n not in seen and n not in dupn]
+NOENUNT = {78}  # captura are doar variantele, fără enunț
+skipped = [n for n in range(1, TOTAL + 1) if n not in seen and n not in dupn and n not in NOENUNT]
 
 rows = ''.join(f'  [{nr}], [{enunt}], [{rasp}], [nr. {ca}],\n' for nr, ca, enunt, rasp in sorted(dups))
 (HERE / 'gen.typ').write_text(f'''#import "tpl.typ": *

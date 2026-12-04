@@ -1,5 +1,11 @@
 #import "tpl.typ": *
 
+#g(27)[Alegeți valoarea de adevăr a următoarelor afirmații:
+  - $exists L_1 in "LR", L_2 in "LIC"$ a.î. $L_1 inter L_2 in "LIC" without "LR"$
+  - $exists L_1 in "LR", L_2 in "LIC"$ a.î. $L_1 inter L_2 in.not "LIC"$
+][#o4([Fals, Fals], [Adevărat, Fals], [Adevărat, Adevărat], [Fals, Adevărat])][b)][
+  *Prima adevărată:* $L_1 = Sigma^*$, $L_2 = {a^n b^n}$ dă intersecția ${a^n b^n}$, LIC dar nu LR. *A doua falsă:* LIC $inter$ LR e *mereu* LIC (produsul dintre APD și AFD: starea ține perechea, stiva rămâne a APD-ului). E singura intersecție la care LIC e închisă.
+]
 #g(57)[Fie $L_1 in "LIC"$, $L_2 in "LR"$, $L_3$ un limbaj finit. Cum este $L_4 = ((L_1 inter L_3) without L_2) inter L_1$?][#o4([$L_4 in "LIC" without "LR"$], [$L_4 in "LR"$], [nu se poate preciza cu exactitate tipul lui $L_4$], [$L_4 in.not "LIC"$])][b)][
   $L_4 subset.eq L_1 inter L_3 subset.eq L_3$, iar o submulțime a unui limbaj *finit* e finită, deci regulată. Nu trebuie să știi nimic despre $L_1$, $L_2$: intersecția cu un finit „taie” totul.
 ]
