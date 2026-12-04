@@ -24,6 +24,18 @@
         document.documentElement.setAttribute('data-theme', 'dark');
         document.querySelector('meta[name="theme-color"]').setAttribute('content', '#18191B');
       }
+      // One of four splashes, at random on every visit, never the same one
+      // twice in a row (?loader=minimal|skeleton|sunrise|code shows one).
+      var kinds = ['minimal', 'skeleton', 'sunrise', 'code'];
+      var kind = new URLSearchParams(location.search).get('loader');
+      if (kinds.indexOf(kind) < 0) {
+        var last = null;
+        try { last = localStorage.getItem('imeditatii.loader'); } catch (e) {}
+        var left = kinds.filter(function (k) { return k !== last; });
+        kind = left[Math.floor(Math.random() * left.length)];
+      }
+      try { localStorage.setItem('imeditatii.loader', kind); } catch (e) {}
+      document.documentElement.setAttribute('data-loader', kind);
     })();
   </script>
 
@@ -96,6 +108,11 @@
       --cloud: rgba(255, 255, 255, 0.85);
       --bird: #5B6B60;
       --shadow: 0 24px 60px rgba(21, 128, 61, 0.14), 0 6px 18px rgba(0, 0, 0, 0.06);
+      --veil: rgba(247, 248, 250, 0.15);
+      --panel: rgba(255, 255, 255, 0.92);
+      --sk-a: #E8EBEE;
+      --sk-b: #F4F6F8;
+      --sun: #FBBF24;
     }
 
     :root[data-theme="dark"] {
@@ -113,6 +130,11 @@
       --cloud: rgba(255, 255, 255, 0.10);
       --bird: #B8C4BA;
       --shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 6px 18px rgba(0, 0, 0, 0.3);
+      --veil: rgba(18, 20, 22, 0.58);
+      --panel: #1E2023;
+      --sk-a: #26292D;
+      --sk-b: #33373C;
+      --sun: #FDE68A;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -308,7 +330,109 @@
     .retry.show { display: inline-block; }
     .retry:hover { background: var(--track); }
 
+    /* ---------- four splashes: <html data-loader="…">, picked in the head ----------
+       Without the attribute (the script didn't run) the card above shows. */
+    .scene, .sun, .skel, .code, .ascii { display: none; }
+    [data-loader] .cloud, [data-loader] .bird, [data-loader] .hills { display: none; }
+
+    /* 1. minimal and 2. skeleton: on the home page's own landscape */
+    [data-loader="minimal"] .scene, [data-loader="skeleton"] .scene {
+      display: block;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(var(--veil), var(--veil)), url('assets/assets/images/background.jpg') center bottom / cover no-repeat, var(--page-bottom);
+    }
+    [data-loader="minimal"] .card {
+      background: none; border: 0; box-shadow: none; width: auto;
+    }
+    [data-loader="minimal"] .logo { margin-bottom: 18px; }
+    [data-loader="minimal"] .word { font-size: 32px; }
+    [data-loader="minimal"] .track { width: 200px; height: 3px; margin: 0 auto 12px; }
+    [data-loader="minimal"] .msg { margin: 0; font-size: 14px; color: var(--text); }
+    [data-loader="minimal"] .track { order: 1; }
+    [data-loader="minimal"] .msg { order: 2; }
+    [data-loader="minimal"] .retry { order: 3; }
+    [data-loader="minimal"] .card { display: flex; flex-direction: column; align-items: center; }
+
+    [data-loader="skeleton"] .skel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      position: absolute;
+      inset: 0;
+    }
+    .skel .nav { align-self: stretch; height: 60px; background: var(--panel); display: flex; align-items: center; gap: 22px; padding: 0 max(24px, 10vw); }
+    .skel .panel { background: var(--panel); border-radius: 16px; padding: 22px; display: flex; gap: 18px; }
+    .skel .hero { width: min(92vw, 700px); align-items: center; margin-top: 30px; }
+    .skel .cols { width: min(92vw, 1180px); display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 20px; }
+    .skel .cols .panel { flex-direction: column; }
+    .skel i {
+      display: block;
+      height: 14px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--sk-a) 0, var(--sk-b) 50%, var(--sk-a) 100%) 0 0 / 600px 100%;
+      animation: shimmer 1.4s linear infinite;
+    }
+    @keyframes shimmer { from { background-position: -600px 0; } to { background-position: 600px 0; } }
+    [data-loader="skeleton"] .card {
+      position: absolute; bottom: 28px; width: auto; padding: 12px 22px 14px; border-radius: 16px;
+    }
+    [data-loader="skeleton"] .logo { display: none; }
+    [data-loader="skeleton"] .msg { margin-bottom: 8px; font-size: 13.5px; }
+    [data-loader="skeleton"] .track { width: 220px; height: 4px; }
+    @media (max-width: 700px) { .skel .cols { grid-template-columns: 1fr; } .skel .cols .panel + .panel { display: none; } }
+
+    /* 3. sunrise: the hills, and a sun that climbs as the app arrives */
+    [data-loader="sunrise"] .cloud, [data-loader="sunrise"] .bird, [data-loader="sunrise"] .hills { display: block; }
+    [data-loader="sunrise"] .sun {
+      display: block;
+      position: absolute;
+      left: 50%;
+      bottom: 22vh;
+      width: 110px;
+      height: 110px;
+      margin-left: -55px;
+      border-radius: 50%;
+      background: var(--sun);
+      box-shadow: 0 0 80px 10px color-mix(in srgb, var(--sun) 45%, transparent);
+      transform: translateY(calc((1 - var(--p, .04)) * 220px));
+      transition: transform .6s cubic-bezier(.25, .7, .3, 1);
+    }
+    [data-loader="sunrise"] .card {
+      background: none; border: 0; box-shadow: none; align-self: flex-start; margin-top: 16vh;
+    }
+    [data-loader="sunrise"] .mark { display: none; }
+    [data-loader="sunrise"] .word { font-size: 34px; }
+    [data-loader="sunrise"] .logo { margin-bottom: 10px; }
+    [data-loader="sunrise"] .track { display: none; }
+
+    /* 4. code: a little program that "compiles" the app */
+    [data-loader="code"] .card {
+      width: min(92vw, 460px);
+      text-align: left;
+      background: #0E0F11;
+      border-color: rgba(255, 255, 255, .08);
+      font-family: ui-monospace, 'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace;
+      color: #E6E6E6;
+      padding: 28px 30px 24px;
+    }
+    [data-loader="code"] .logo, [data-loader="code"] .track { display: none; }
+    [data-loader="code"] .code { display: block; font: inherit; font-size: 15px; line-height: 1.8; white-space: pre; }
+    .code .c { color: #6B7280; } .code .k { color: #C084FC; } .code .s { color: #FBBF24; } .code .t { color: #60A5FA; }
+    .code .typed { display: inline-block; vertical-align: bottom; overflow: hidden; width: 0; animation: typing 1.6s steps(21) .3s forwards; }
+    .code .cursor { color: #4ADE80; animation: blink 1s step-end infinite; }
+    @keyframes typing { to { width: 21ch; } }
+    @keyframes blink { 50% { opacity: 0; } }
+    [data-loader="code"] .msg { font-size: 14px; color: #6B7280; margin: 14px 0 4px; }
+    [data-loader="code"] .msg::before { content: '// '; }
+    [data-loader="code"] .ascii { display: block; font-size: 14px; color: #4ADE80; white-space: pre; }
+    [data-loader="code"] .retry { color: #4ADE80; border-color: rgba(255, 255, 255, .15); }
+
     @media (prefers-reduced-motion: reduce) {
+      .skel i, .code .cursor { animation: none !important; }
+      .code .typed { animation: none !important; width: 21ch; }
+      .sun { transition: none !important; }
       .cloud, .bird, .mark, .mark .spark, .card { animation: none !important; }
       .bird { display: none; }
       #loader, .card, .hills, .bar { transition-duration: .01s !important; }
@@ -318,6 +442,16 @@
 </head>
 <body>
   <div id="loader" role="status" aria-live="polite" aria-label="Se încarcă iMeditații">
+    <div class="scene"></div>
+    <div class="sun"></div>
+    <div class="skel" aria-hidden="true">
+      <div class="nav"><i style="width:120px;height:20px"></i><i style="width:64px"></i><i style="width:64px"></i><i style="width:64px"></i></div>
+      <div class="panel hero"><i style="width:96px;height:96px;border-radius:50%;flex:none"></i><div style="flex:1;display:flex;flex-direction:column;gap:12px"><i style="width:40%"></i><i style="width:70%;height:22px"></i><i style="width:55%"></i></div></div>
+      <div class="cols">
+        <div class="panel"><i style="width:35%;height:18px"></i><i></i><i></i><i style="width:85%"></i><i></i><i style="width:70%"></i></div>
+        <div class="panel"><i style="width:45%;height:18px"></i><i style="height:48px"></i><i style="height:48px"></i></div>
+      </div>
+    </div>
     <div class="cloud c1"></div>
     <div class="cloud c2"></div>
     <div class="cloud c3"></div>
@@ -345,8 +479,14 @@
         </svg>
         <div class="word"><span>i</span>Meditații</div>
       </div>
+      <pre class="code" aria-hidden="true"><span class="c">// iMeditații</span>
+<span class="k">#include</span> <span class="s">&lt;lectii&gt;</span>
+<span class="t">int</span> main() {
+    <span class="typed">pregatesteLectiile();</span><span class="cursor">▌</span>
+}</pre>
       <div class="msg" id="msg">Pregătim lecțiile…</div>
       <div class="track"><div class="bar" id="bar"></div></div>
+      <div class="ascii" id="ascii" aria-hidden="true"></div>
       <button class="retry" id="retry" type="button" onclick="location.reload()">Reîncarcă pagina</button>
     </div>
   </div>
@@ -393,9 +533,13 @@
         [/gsi\/client|assets\/\.env/, 0.08]     // asked for by the app itself: it is running
       ];
       var reached = 0.04, shown = 0.04, seen = {};
+      var ascii = document.getElementById('ascii');
       function draw(v) {
         shown = Math.max(shown, Math.min(v, 1));
         bar.style.transform = 'scaleX(' + shown + ')';
+        loader.style.setProperty('--p', shown);
+        var full = Math.round(shown * 20);
+        ascii.textContent = '[' + '█'.repeat(full) + '░'.repeat(20 - full) + '] ' + Math.round(shown * 100) + '%';
       }
       function arrived(name) {
         for (var k = 0; k < shares.length; k++) {
@@ -408,6 +552,7 @@
           list.getEntries().forEach(function (e) { arrived(e.name); });
         }).observe({ type: 'resource', buffered: true });
       } catch (e) {}
+      draw(shown);
       var creep = setInterval(function () {
         // a part of the way to a little past what has arrived, never onto the end
         var limit = Math.min(reached + 0.1, 0.95);
