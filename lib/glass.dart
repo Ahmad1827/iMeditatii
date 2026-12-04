@@ -1,16 +1,11 @@
-import 'dart:ui' show ImageFilter;
-
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// A card as it is on its screen (same size, corners and content), its fill
-/// turned to frosted glass like the home panes: see-through, the sky behind it
-/// blurred, a light edge, the shadow only outside. Narrow screens (phones) get
-/// a denser pane and no blur, which is the costly part while the sky moves.
-/// [dense] is for cards read closely (code, long text over a busy sky).
-/// [frost] false is for a card its own content covers (the code editor): the
-/// blur behind it would be worked out on every frame and never seen.
+/// A card over the sky, the same as the home cards: solid (#1E2023 in dark,
+/// white in light), a thin edge and a soft shadow, so the landscape shows
+/// around it, not through it. [dense] and [frost] are kept so the screens
+/// that pass them still compile; they no longer change anything.
 class GlassBox extends StatelessWidget {
   final Widget child;
   final double radius;
@@ -23,22 +18,19 @@ class GlassBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = AppColors.isDark;
-    final blur = frost && MediaQuery.of(context).size.width >= 700;
     final r = BorderRadius.circular(radius);
-    final alpha = !blur ? (dark ? 0.9 : 0.92) : (dense ? (dark ? 0.8 : 0.84) : (dark ? 0.62 : 0.68));
-    final pane = DecoratedBox(
-      decoration: BoxDecoration(
-        color: (dark ? const Color(0xFF202225) : Colors.white).withOpacity(alpha),
-        borderRadius: r,
-        border: Border.all(color: Colors.white.withOpacity(dark ? 0.11 : 0.75)),
-      ),
-      child: padding == null ? child : Padding(padding: padding!, child: child),
-    );
     return CustomPaint(
-      painter: GlassShadow(radius, Colors.black.withOpacity(dark ? 0.45 : 0.16)),
+      painter: GlassShadow(radius, Colors.black.withOpacity(dark ? 0.45 : 0.14)),
       child: ClipRRect(
         borderRadius: r,
-        child: blur ? BackdropFilter(filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16), child: pane) : pane,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: dark ? const Color(0xFF1E2023) : Colors.white,
+            borderRadius: r,
+            border: Border.all(color: (dark ? Colors.white : Colors.black).withOpacity(0.07)),
+          ),
+          child: padding == null ? child : Padding(padding: padding!, child: child),
+        ),
       ),
     );
   }

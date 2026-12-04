@@ -411,7 +411,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Pb.muted;
   }
 
-  // Frosted glass card: the sky shows through. On hover the edge and the
+  // Solid card over the sky: the landscape shows around it. On hover the edge and the
   // shadow pick up the card's accent colour.
   Widget _hCard({required List<Color> accent, required Widget child}) =>
       _HHover(builder: (h) => _HGlass(hover: h, tint: accent.first, child: child));
