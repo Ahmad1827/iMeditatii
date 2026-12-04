@@ -27,7 +27,7 @@ class Grila {
   final List<String> options;
   final int answer; // index in [options]
   final String explanation;
-  final String level; // ușoară, medie, grea
+  final String level; // ușoară, medie, grea; or dificil, foarte dificil, extrem de dificil
   final String section;
 
   const Grila({
@@ -139,12 +139,22 @@ class GrileProgress {
   }
 }
 
-const _levels = ['ușoară', 'medie', 'grea'];
-const _levelNames = {'ușoară': 'Ușoare', 'medie': 'Medii', 'grea': 'Grele'};
+// the usual three, and the three steps above grea that the BAC set uses
+const _levels = ['ușoară', 'medie', 'grea', 'dificil', 'foarte dificil', 'extrem de dificil'];
+const _levelNames = {
+  'ușoară': 'Ușoare',
+  'medie': 'Medii',
+  'grea': 'Grele',
+  'dificil': 'Dificile',
+  'foarte dificil': 'Foarte dificile',
+  'extrem de dificil': 'Extrem de dificile',
+};
 
 Color _levelColor(String l) => switch (l) {
       'ușoară' => const Color(0xFF16A34A),
-      'grea' => const Color(0xFFDC2626),
+      'grea' || 'foarte dificil' => const Color(0xFFDC2626),
+      'dificil' => const Color(0xFFEA580C),
+      'extrem de dificil' => const Color(0xFF9333EA),
       _ => const Color(0xFFD97706),
     };
 

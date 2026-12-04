@@ -21,6 +21,13 @@ import p1, p2, p3  # noqa: E402
 CHAPTER = '6. Probleme grele · în stilul Subiectului III'
 SURSA = 'Exercițiu de antrenament (nu e dintr-o variantă BAC)'
 DONE = 'Funcția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.'
+# each problem's step above grea: dificil, foarte dificil, extrem de dificil
+D, F, E = 'dificil', 'foarte dificil', 'extrem de dificil'
+TREAPTA = {
+    '3050': F, '3051': E, '3052': D, '3053': D, '3054': F, '3055': F, '3056': E, '3057': F, '3058': E, '3059': E,
+    '3060': F, '3061': F, '3062': D, '3063': D, '3064': E, '3065': D, '3066': E, '3067': F, '3068': D, '3069': F,
+    '3070': F, '3071': F, '3072': F, '3073': D, '3074': E, '3075': D, '3076': E, '3077': E, '3078': F, '3079': F,
+}
 NORM = lambda s: '\n'.join(l.rstrip() for l in s.replace('\r', '').split('\n')).strip()
 
 out, quizzes, bad = {}, {}, []
@@ -56,7 +63,7 @@ for p in p1.P + p2.P + p3.P:
     rec = {
         'title': p['title'],
         'category': CHAPTER,
-        'difficulty': 'grea',
+        'difficulty': TREAPTA[pid],
         'description': cerinta + ('\n\n' + p3.NOTE if p['kind'] == 'eff' else ''),
         'input': p['input'],
         'output': p['output'],

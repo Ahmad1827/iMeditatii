@@ -9,6 +9,8 @@
 //   the longer words, and ranks the title above the statement.
 // =============================================================================
 
+import 'dart:ui' show Color;
+
 import 'ide_statement.dart' show ProblemRef;
 
 /// The views of the list, in the order they are offered.
@@ -81,6 +83,7 @@ class ExFacets {
 
   /// 0 easy, 1 medium, 2 hard, 3 not said.
   static int diffRank(String d) {
+    if (hardStep(d) != null) return 2;
     final l = fold(d);
     if (l.startsWith('u') || l.startsWith('e')) return 0;
     if (l.startsWith('m')) return 1;
@@ -88,6 +91,25 @@ class ExFacets {
     return 3;
   }
 }
+
+/// The three steps above grea, for problems and grile that are all hard
+/// (the BAC preparation): 1 dificil, 2 foarte dificil, 3 extrem de dificil;
+/// null for the usual ușoară, medie, grea. Counted as grea everywhere else.
+int? hardStep(String d) {
+  final l = ExFacets.fold(d.trim());
+  if (l.startsWith('extrem')) return 3;
+  if (l.startsWith('foarte')) return 2;
+  if (l.startsWith('dificil')) return 1;
+  return null;
+}
+
+/// The colour of a step: orange, red, purple.
+Color? hardStepColor(String d) => switch (hardStep(d)) {
+      1 => const Color(0xFFEA580C),
+      2 => const Color(0xFFDC2626),
+      3 => const Color(0xFF9333EA),
+      _ => null,
+    };
 
 /// A search typed in the list: every word must be found in the problem, the
 /// longer ones forgiving a letter (two in a long word); `#61` asks for the id.

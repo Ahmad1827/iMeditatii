@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:go_router/go_router.dart';
 
+import 'exercise_facets.dart' show hardStepColor;
 import 'exercise_details.dart';
 import 'app_link.dart';
 import 'app_colors.dart';
@@ -1965,8 +1966,10 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
   List<Widget> _cChipItems() {
     final diffRaw = _str(['dificultate', 'difficulty']);
     final diff = (diffRaw ?? '').toLowerCase();
-    Color? diffColor;
-    if (diff.startsWith('u') || diff.startsWith('e')) {
+    Color? diffColor = hardStepColor(diff);
+    if (diffColor != null) {
+      // dificil, foarte dificil, extrem de dificil
+    } else if (diff.startsWith('u') || diff.startsWith('e')) {
       diffColor = const Color(0xFF00A67E);
     } else if (diff.startsWith('m')) {
       diffColor = const Color(0xFFD99A00);

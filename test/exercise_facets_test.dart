@@ -58,4 +58,14 @@ void main() {
       expect(ExFacets.typeOrder, contains(t));
     }
   });
+
+  test('the three steps above grea count as grea, not as easy', () {
+    // „extrem” starts with e, like the English „easy” the list also reads
+    expect(ExFacets.diffRank('extrem de dificil'), 2);
+    expect(ExFacets.diffRank('foarte dificil'), 2);
+    expect(ExFacets.diffRank('dificil'), 2);
+    expect(ExFacets.diffRank('easy'), 0);
+    expect([for (final d in ['dificil', 'foarte dificil', 'extrem de dificil', 'grea']) hardStep(d)], [1, 2, 3, null]);
+    expect({for (final d in ['dificil', 'foarte dificil', 'extrem de dificil']) hardStepColor(d)}.length, 3);
+  });
 }

@@ -283,7 +283,7 @@ void main() {
       var subprograms = 0, files = 0;
       for (final e in hard.entries) {
         final p = e.value;
-        expect(p['difficulty'], 'grea', reason: e.key);
+        expect(['dificil', 'foarte dificil', 'extrem de dificil'], contains(p['difficulty']), reason: e.key);
         expect('${p['sursa']}', startsWith('Exercițiu de antrenament'), reason: e.key);
         expect('${p['dificultate_motiv'] ?? ''}'.trim(), isNotEmpty, reason: e.key);
         expect('${p['explicatie'] ?? ''}'.trim(), isNotEmpty, reason: e.key);
@@ -294,6 +294,12 @@ void main() {
       }
       expect(subprograms, 10);
       expect(files, 10);
+      // in three steps, so a good student starts with the dificil ones
+      final steps = <String, int>{};
+      for (final p in hard.values) {
+        steps['${p['difficulty']}'] = (steps['${p['difficulty']}'] ?? 0) + 1;
+      }
+      expect(steps, {'dificil': 8, 'foarte dificil': 13, 'extrem de dificil': 9});
     });
 
     final gpp = Process.runSync('which', ['g++']).exitCode == 0;

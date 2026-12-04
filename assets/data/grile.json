@@ -1891,6 +1891,970 @@
      ]
     }
    ]
+  },
+  {
+   "id": "bac",
+   "materie": "Informatică",
+   "clasa": "12",
+   "capitol": "6. Probleme grele · în stilul Subiectului III",
+   "titlu": "BAC · Subiectele I și II",
+   "descriere": "Grile în stilul Subiectelor I și II de la bacalaureat, mai grele decât varianta obișnuită, pe trei trepte: dificil, foarte dificil și extrem de dificil. Expresii C++, recursivitate, backtracking, grafuri și arbori, algoritmi în pseudocod, șiruri de caractere, tablouri și structuri.",
+   "sectiuni": [
+    {
+     "titlu": "Subiectul I · Expresii C++",
+     "descriere": "Valoarea unei expresii, împărțirea întreagă și restul, conversii, operatori logici evaluați scurtcircuitat.",
+     "intrebari": [
+      {
+       "id": "bac-1",
+       "q": "Ce se afișează în urma executării instrucțiunii de mai jos?",
+       "o": [
+        "13",
+        "12",
+        "14",
+        "16"
+       ],
+       "a": 0,
+       "e": "17 / 5 * 5 = 3 * 5 = 15, 17 % 5 * 2 = 2 * 2 = 4, 7 / 2 * 2 = 3 * 2 = 6. Totul cu împărțire întreagă: 15 + 4 − 6 = 13.",
+       "nivel": "dificil",
+       "cod": "cout << 17 / 5 * 5 + 17 % 5 * 2 - 7 / 2 * 2;",
+       "verificat": true
+      },
+      {
+       "id": "bac-2",
+       "q": "Variabila x memorează un număr natural. Care expresie are valoarea 1 dacă și numai dacă x are exact trei cifre și este divizibil cu 5, dar nu cu 10?",
+       "o": [
+        "x / 100 > 0 && x % 5 == 0 && x % 10 != 0",
+        "x >= 100 || x <= 999 && x % 10 == 5",
+        "x >= 100 && x <= 999 && x % 10 == 5",
+        "x > 99 && x < 1000 && x % 5 == 0"
+       ],
+       "a": 2,
+       "e": "Divizibil cu 5 și nu cu 10 înseamnă ultima cifră 5. A doua expresie acceptă și 1005 (x / 100 > 0 e adevărat pentru orice x ≥ 100), a treia acceptă și 120, iar a patra, din cauza lui ||, e adevărată pentru orice x ≥ 100.",
+       "nivel": "dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-3",
+       "q": "Ce se afișează?",
+       "o": [
+        "11",
+        "8",
+        "1",
+        "10"
+       ],
+       "a": 0,
+       "e": "a > b, deci se ia a % b = 7 % 3 = 1. a − 7 = 0, iar !0 = 1, deci se adună 1 · 10. Rezultat: 11.",
+       "nivel": "dificil",
+       "cod": "int a = 7, b = 3;\ncout << (a > b ? a % b : b % a) + !(a - 7) * 10;",
+       "verificat": true
+      },
+      {
+       "id": "bac-4",
+       "q": "Variabila x memorează un număr natural cu cel puțin două cifre. Care expresie NU are mereu valoarea cifrei zecilor lui x?",
+       "o": [
+        "x % 10 / 10",
+        "(x - x / 100 * 100) / 10",
+        "x % 100 / 10",
+        "x / 10 % 10"
+       ],
+       "a": 0,
+       "e": "x % 10 este o singură cifră, deci x % 10 / 10 este mereu 0. Celelalte trei izolează ultimele două cifre (sau taie ultima) și iau cifra zecilor.",
+       "nivel": "foarte dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-5",
+       "q": "Ce se afișează?",
+       "o": [
+        "0 2",
+        "1 2",
+        "Programul se oprește: împărțire la 0",
+        "1 3"
+       ],
+       "a": 1,
+       "e": "a != 0 este fals, deci b / a nu se mai evaluează (evaluare scurtcircuitată): nu există împărțire la 0. Pe ramura else, b = 5 % 3 + a++ = 2 + 0 = 2, apoi a devine 1.",
+       "nivel": "foarte dificil",
+       "cod": "int a = 0, b = 5;\nif (a != 0 && b / a > 1) b = 1;\nelse b = b % 3 + a++;\ncout << a << ' ' << b;",
+       "verificat": true
+      },
+      {
+       "id": "bac-6",
+       "q": "Variabilele x și y memorează numere întregi nenule. Care expresie are valoarea 1 dacă și numai dacă x și y au același semn?",
+       "o": [
+        "(x > 0) == (y > 0)",
+        "(x < 0) != (y < 0)",
+        "x + y > 0",
+        "x > 0 && y > 0"
+       ],
+       "a": 0,
+       "e": "x > 0 și y > 0 sunt fiecare 0 sau 1; sunt egale exact când ambele sunt pozitive sau ambele negative. A doua uită cazul ambelor negative, a treia e chiar opusul, a patra greșește pentru x = 5, y = −1.",
+       "nivel": "foarte dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-7",
+       "q": "Ce se afișează?",
+       "o": [
+        "5",
+        "6.75",
+        "6.5",
+        "5.5"
+       ],
+       "a": 3,
+       "e": "5 / 2 = 2 (întregi), 2 * 2.0 = 4.0. 5 % 3 = 2, 2 / 2 = 1, 1 * 1.5 = 1.5. Suma: 5.5. Tipul real apare doar când un operand e real, de la stânga la dreapta.",
+       "nivel": "extrem de dificil",
+       "cod": "cout << 5 / 2 * 2.0 + 5 % 3 / 2 * 1.5;",
+       "verificat": true
+      },
+      {
+       "id": "bac-8",
+       "q": "Variabila a memorează un an. Un an este bisect dacă se divide cu 4 și nu cu 100, sau dacă se divide cu 400. Care expresie NU are valoarea 1 exact pentru anii bisecți?",
+       "o": [
+        "a % 4 == 0 && (a % 100 != 0 || a % 400 == 0)",
+        "a % 4 == 0 || a % 100 != 0 && a % 400 == 0",
+        "a % 4 == 0 && a % 100 != 0 || a % 400 == 0",
+        "a % 400 == 0 || a % 100 != 0 && a % 4 == 0"
+       ],
+       "a": 1,
+       "e": "&& are prioritate mai mare decât ||. Prima expresie e adevărată pentru orice multiplu de 4, deci și pentru 1900, care nu e bisect. A treia e echivalentă cu definiția, pentru că orice multiplu de 400 e și multiplu de 4.",
+       "nivel": "extrem de dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-9",
+       "q": "Ce se afișează?",
+       "o": [
+        "Y10",
+        "z10",
+        "Z9",
+        "Z10"
+       ],
+       "a": 3,
+       "e": "c = 'a' + 25 = 'z'. c − 'a' + 'A' = 25 + 'A' = 'Z'. '9' − '0' = 9, plus 1 face 10, afișat ca număr din cauza conversiei la int.",
+       "nivel": "extrem de dificil",
+       "cod": "char c = 'a' + 25;\ncout << (char)(c - 'a' + 'A') << (int)('9' - '0' + 1);",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "Subiectul I · Recursivitate",
+     "descriere": "Ce întoarce sau ce afișează un subprogram recursiv și de câte ori se autoapelează.",
+     "intrebari": [
+      {
+       "id": "bac-10",
+       "q": "Subprogramul f este definit alăturat. Ce valoare are f(2024)?",
+       "o": [
+        "4202",
+        "8",
+        "6",
+        "10"
+       ],
+       "a": 1,
+       "e": "f adună cifrele: f(2024) = f(202) + 4 = f(20) + 2 + 4 = f(2) + 0 + 6 = 2 + 6 = 8.",
+       "nivel": "dificil",
+       "cod": "int f(int n) {\n    if (n < 10) return n;\n    return f(n / 10) + n % 10;\n}",
+       "verificat": true
+      },
+      {
+       "id": "bac-11",
+       "q": "Ce se afișează la apelul f(12345)?",
+       "o": [
+        "531135",
+        "53135",
+        "5315",
+        "135531"
+       ],
+       "a": 0,
+       "e": "Fiecare apel afișează ultima cifră, se autoapelează fără ultimele două cifre, apoi afișează din nou ultima cifră: 5, apoi f(123): 3, apoi f(1): 1, f(0) nu face nimic, apoi 1, 3, 5 la întoarcere.",
+       "nivel": "dificil",
+       "cod": "void f(int n) {\n    if (n > 0) {\n        cout << n % 10;\n        f(n / 100);\n        cout << n % 10;\n    }\n}",
+       "verificat": true
+      },
+      {
+       "id": "bac-12",
+       "q": "Câte apeluri ale lui f se fac (inclusiv primul) la calculul lui f(48, 18)?",
+       "o": [
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "a": 2,
+       "e": "f(48, 18) → f(18, 12) → f(12, 6) → f(6, 0), care întoarce 6. Patru apeluri: este algoritmul lui Euclid.",
+       "nivel": "dificil",
+       "cod": "int f(int a, int b) {\n    if (b == 0) return a;\n    return f(b, a % b);\n}",
+       "verificat": true
+      },
+      {
+       "id": "bac-13",
+       "q": "Ce valoare are f(13)?",
+       "o": [
+        "26",
+        "18",
+        "13",
+        "16"
+       ],
+       "a": 1,
+       "e": "f(1) = 1, f(2) = 2 · f(1) = 2, f(3) = f(2) + 2 = 4, f(6) = 2 · f(3) = 8, f(12) = 2 · f(6) = 16, f(13) = f(12) + 2 = 18.",
+       "nivel": "foarte dificil",
+       "cod": "int f(int n) {\n    if (n <= 1) return 1;\n    if (n % 2) return f(n - 1) + 2;\n    return 2 * f(n / 2);\n}",
+       "verificat": true
+      },
+      {
+       "id": "bac-14",
+       "q": "Câte apeluri ale lui f se fac în total (inclusiv primul) la calculul lui f(6)?",
+       "o": [
+        "25",
+        "15",
+        "8",
+        "9"
+       ],
+       "a": 1,
+       "e": "Fie c(n) numărul de apeluri: c(1) = c(2) = 1 și c(n) = 1 + c(n − 1) + c(n − 2). c(3) = 3, c(4) = 5, c(5) = 9, c(6) = 15. Rezultatul f(6) = 8 este o capcană.",
+       "nivel": "foarte dificil",
+       "cod": "int f(int n) {\n    if (n < 3) return 1;\n    return f(n - 1) + f(n - 2);\n}",
+       "verificat": true
+      },
+      {
+       "id": "bac-15",
+       "q": "Ce se afișează la apelul f(s, 0), unde s este șirul \"bacalaureat\"?",
+       "o": [
+        "taeruaalacab",
+        "bclute",
+        "aaaa",
+        "teulcb"
+       ],
+       "a": 3,
+       "e": "Afișarea se face după autoapel, deci de la sfârșit spre început, și doar pentru pozițiile pare: b(0) c(2) l(4) u(6) e(8) t(10), afișate invers: teulcb.",
+       "nivel": "foarte dificil",
+       "cod": "void f(char s[], int i) {\n    if (s[i]) {\n        f(s, i + 1);\n        if (i % 2 == 0) cout << s[i];\n    }\n}",
+       "verificat": true
+      },
+      {
+       "id": "bac-16",
+       "q": "Ce valoare are f(2, 2)?",
+       "o": [
+        "6",
+        "9",
+        "5",
+        "7"
+       ],
+       "a": 3,
+       "e": "f(1, y) = y + 2 (se verifică: f(1, 0) = f(0, 1) = 2 și f(1, y) = f(1, y − 1) + 1). Apoi f(2, 0) = f(1, 1) = 3, f(2, 1) = f(1, 3) = 5, f(2, 2) = f(1, 5) = 7. Este funcția lui Ackermann.",
+       "nivel": "extrem de dificil",
+       "cod": "int f(int x, int y) {\n    if (x == 0) return y + 1;\n    if (y == 0) return f(x - 1, 1);\n    return f(x - 1, f(x, y - 1));\n}",
+       "verificat": true
+      },
+      {
+       "id": "bac-17",
+       "q": "Câte caractere * afișează apelul f(4)?",
+       "o": [
+        "17",
+        "10",
+        "11",
+        "14"
+       ],
+       "a": 3,
+       "e": "Fie S(n) numărul de steluțe: S(0) = 0 și S(n) = n + S(n − 1) + S(max(n − 2, 0)). S(1) = 1, S(2) = 3, S(3) = 7, S(4) = 4 + 7 + 3 = 14.",
+       "nivel": "extrem de dificil",
+       "cod": "void f(int n) {\n    if (n == 0) return;\n    for (int i = 1; i <= n; i++) cout << '*';\n    f(n - 1);\n    f(n - 2 >= 0 ? n - 2 : 0);\n}",
+       "verificat": true
+      },
+      {
+       "id": "bac-18",
+       "q": "Pentru câte valori ale lui n din intervalul [1, 100] apelul f(n) întoarce 1?",
+       "o": [
+        "19",
+        "7",
+        "20",
+        "13"
+       ],
+       "a": 2,
+       "e": "f(n) = 1 exact când n se reduce la 1 împărțind doar la 2 și la 3, adică n = 2^a · 3^b: 1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 27, 32, 36, 48, 54, 64, 72, 81, 96, adică 20 de numere.",
+       "nivel": "extrem de dificil",
+       "cod": "int f(int n) {\n    if (n == 1) return 1;\n    if (n % 2 == 0) return f(n / 2);\n    if (n % 3 == 0) return f(n / 3);\n    return 0;\n}",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "Subiectul I · Backtracking",
+     "descriere": "Ordinea în care se generează soluțiile, a câta este o soluție și câte soluții există. Răspunsurile au fost verificate generând soluțiile.",
+     "intrebari": [
+      {
+       "id": "bac-19",
+       "q": "Se generează, în ordine lexicografică, toate permutările mulțimii {1, 2, 3, 4}. Primele trei soluții sunt 1234, 1243, 1324. Care este a 10-a soluție?",
+       "o": [
+        "2413",
+        "2314",
+        "2341",
+        "2143"
+       ],
+       "a": 2,
+       "e": "Primele 6 permutări încep cu 1. A 7-a e 2134, apoi 2143, 2314, 2341: a 10-a este 2341.",
+       "nivel": "dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-20",
+       "q": "Se generează, în ordine lexicografică, toate submulțimile cu 3 elemente ale mulțimii {1, 2, 3, 4, 5, 6} (fiecare cu elementele în ordine crescătoare). Câte soluții se generează înaintea soluției 2 4 5?",
+       "o": [
+        "10",
+        "14",
+        "13",
+        "15"
+       ],
+       "a": 2,
+       "e": "Înaintea lui 2 4 5 vin toate submulțimile care încep cu 1, adică C(5, 2) = 10, apoi 2 3 4, 2 3 5 și 2 3 6. În total 13; 2 4 5 este a 14-a soluție.",
+       "nivel": "dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-21",
+       "q": "Se generează, în ordine crescătoare, toate numerele de trei cifre distincte, cu cifre din mulțimea {1, 3, 5, 7}. Care număr se generează imediat după 375?",
+       "o": [
+        "531",
+        "517",
+        "377",
+        "513"
+       ],
+       "a": 3,
+       "e": "După 375 nu mai există niciun număr care începe cu 37 (cifrele trebuie să fie distincte), deci urmează cel mai mic număr care începe cu 5: 513.",
+       "nivel": "dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-22",
+       "q": "Se generează, în ordine lexicografică, submulțimile mulțimii {1, 2, 3, 4, 5, 6, 7} care au suma elementelor 10, fiecare cu elementele în ordine crescătoare. Primele soluții sunt 1 2 3 4, 1 2 7. Care este a patra soluție?",
+       "o": [
+        "2 3 5",
+        "1 4 5",
+        "1 3 6",
+        "1 2 3 4"
+       ],
+       "a": 1,
+       "e": "În ordine lexicografică, soluțiile care încep cu 1: 1 2 3 4, 1 2 7, 1 3 6, 1 4 5; apoi vin 2 3 5, 3 7, 4 6. A patra este 1 4 5.",
+       "nivel": "foarte dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-23",
+       "q": "Se generează, în ordine lexicografică, toate modurile de a scrie numărul 8 ca sumă de numere naturale nenule, cu termenii fiecărei sume în ordine crescătoare (prima soluție este 1+1+1+1+1+1+1+1). Ce soluție se generează imediat după 1+1+2+4?",
+       "o": [
+        "1+1+2+2+2",
+        "1+1+3+3",
+        "1+1+6",
+        "1+2+5"
+       ],
+       "a": 1,
+       "e": "După 1+1+2+4 nu mai există nicio sumă care începe cu 1+1+2 (următorul termen ar trebui să fie ≥ 4 și să facă restul 4 cu cel puțin doi termeni). Se mărește al treilea termen la 3: 1+1+3+3.",
+       "nivel": "foarte dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-24",
+       "q": "Se generează toate șirurile formate din 5 litere din mulțimea {a, b}, în care nu există două litere b alăturate. Câte șiruri se generează?",
+       "o": [
+        "21",
+        "13",
+        "16",
+        "8"
+       ],
+       "a": 1,
+       "e": "Fie s(n) numărul de șiruri bune de lungime n: s(1) = 2, s(2) = 3 și s(n) = s(n − 1) + s(n − 2) (șirul se termină cu a sau cu ab). s(3) = 5, s(4) = 8, s(5) = 13.",
+       "nivel": "foarte dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-25",
+       "q": "Se generează, în ordine lexicografică, toate permutările mulțimii {1, 2, 3, 4, 5}. Care este a 100-a soluție?",
+       "o": [
+        "52134",
+        "51234",
+        "45321",
+        "51342"
+       ],
+       "a": 3,
+       "e": "Câte 24 de permutări încep cu aceeași cifră: 1, 2, 3 și 4 acoperă primele 96. A 97-a este 51234, apoi 51243, 51324, 51342: a 100-a.",
+       "nivel": "extrem de dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-26",
+       "q": "Se generează, în ordine lexicografică, toate șirurile de 4 perechi de paranteze rotunde închise corect, considerând că ( este înaintea lui ). Prima soluție este (((()))). Care este a 8-a soluție?",
+       "o": [
+        "(()(()))",
+        "()((()))",
+        "(())(())",
+        "(()()())"
+       ],
+       "a": 2,
+       "e": "Sunt 14 șiruri în total. În ordine: (((()))), ((()())), ((())()), ((()))(), (()(())), (()()()), (()())(), (())(()). La fiecare pas se pune ( cât timp se mai poate, apoi se revine la ultima poziție unde ( se poate înlocui cu ).",
+       "nivel": "extrem de dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-27",
+       "q": "Se generează, în ordine crescătoare, toate numerele de patru cifre care au cifrele strict crescătoare de la stânga la dreapta și suma cifrelor 20. Câte numere se generează înaintea numărului 3458?",
+       "o": [
+        "12",
+        "10",
+        "11",
+        "9"
+       ],
+       "a": 1,
+       "e": "Cifrele sunt nenule (prima nu poate fi 0, iar următoarele sunt mai mari decât ea) și distincte. Încep cu 1: 1289, 1379, 1469, 1478, 1568. Încep cu 2: 2369, 2378, 2459, 2468, 2567. Care încep cu 3, cel mai mic este chiar 3458 (3 + 4 + 5 + 8 = 20). Deci înainte sunt 10 numere.",
+       "nivel": "extrem de dificil",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "Subiectul I · Grafuri neorientate",
+     "descriere": "Număr de muchii, componente conexe, cicluri, lanțuri, grafuri complete și conexe. Răspunsurile au fost verificate în Python.",
+     "intrebari": [
+      {
+       "id": "bac-28",
+       "q": "Câte grafuri neorientate distincte cu nodurile 1, 2, 3, 4 există (două grafuri sunt distincte dacă au mulțimi de muchii diferite)?",
+       "o": [
+        "4096",
+        "16",
+        "64",
+        "24"
+       ],
+       "a": 2,
+       "e": "Există C(4, 2) = 6 muchii posibile, iar fiecare poate fi prezentă sau nu: 2⁶ = 64 de grafuri (inclusiv cel fără muchii).",
+       "nivel": "dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-29",
+       "q": "Un graf neorientat cu 6 noduri are muchiile [1,2],[1,3],[2,3],[3,4],[4,5],[4,6],[5,6],[2,4]. Câte cicluri elementare distincte are graful?",
+       "o": [
+        "3",
+        "2",
+        "4",
+        "6"
+       ],
+       "a": 2,
+       "e": "Ciclurile: 1-2-3, 2-3-4, 1-2-4-3, 4-5-6. Al treilea folosește muchiile [1,2], [2,4], [4,3], [3,1]. Ciclurile prin 5 și 6 trec doar prin nodul 4, deci nu se pot uni cu celelalte.",
+       "nivel": "dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-30",
+       "q": "Un graf neorientat cu 10 noduri are exact 3 componente conexe. Care este numărul maxim de muchii pe care le poate avea?",
+       "o": [
+        "7",
+        "36",
+        "28",
+        "21"
+       ],
+       "a": 2,
+       "e": "Muchiile sunt cele mai multe când o componentă e cât mai mare și completă, iar celelalte două sunt noduri izolate: C(8, 2) = 28.",
+       "nivel": "dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-31",
+       "q": "Un graf neorientat cu 9 noduri nu are niciun nod izolat. Care este numărul minim de muchii?",
+       "o": [
+        "5",
+        "8",
+        "9",
+        "4"
+       ],
+       "a": 0,
+       "e": "O muchie acoperă cel mult două noduri, deci sunt necesare cel puțin ⌈9 / 2⌉ = 5 muchii; 5 ajung (patru muchii disjuncte și una care leagă al nouălea nod).",
+       "nivel": "foarte dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-32",
+       "q": "Un graf neorientat cu 9 noduri are muchiile [1,2],[1,3],[2,3],[2,4],[3,4],[4,5],[5,6],[6,7],[5,7],[8,9]. Care este numărul minim de muchii care trebuie eliminate pentru ca graful să nu mai conțină niciun ciclu?",
+       "o": [
+        "4",
+        "3",
+        "1",
+        "2"
+       ],
+       "a": 1,
+       "e": "Un graf fără cicluri cu n noduri și p componente conexe are n − p muchii. Aici n = 9, p = 2 (nodurile 8 și 9 sunt separate), deci rămân 7 muchii din 10: se elimină 3.",
+       "nivel": "foarte dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-33",
+       "q": "Un graf neorientat cu 6 noduri are muchiile [1,2],[1,5],[2,3],[2,5],[3,4],[3,6],[4,6],[5,6]. Care este lungimea (numărul de muchii) celui mai lung lanț elementar cu extremitățile 1 și 6?",
+       "o": [
+        "3",
+        "5",
+        "6",
+        "4"
+       ],
+       "a": 1,
+       "e": "Un lanț elementar nu repetă noduri. 1-5-2-3-4-6 folosește toate cele 6 noduri, deci are 5 muchii, cel mai mult posibil.",
+       "nivel": "foarte dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-34",
+       "q": "Câte grafuri neorientate cu nodurile 1, 2, 3, 4 sunt conexe?",
+       "o": [
+        "41",
+        "64",
+        "16",
+        "38"
+       ],
+       "a": 3,
+       "e": "Din cele 64 de grafuri se scad cele neconexe. Se poate număra după numărul de muchii: cu 3 muchii, 16 din cele 20 sunt arbori (conexe); cu 4, 5 și 6 muchii toate sunt conexe (15 + 6 + 1); cu mai puțin de 3 niciunul. 16 + 15 + 6 + 1 = 38.",
+       "nivel": "extrem de dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-35",
+       "q": "Care dintre afirmații este adevărată pentru un graf neorientat?",
+       "o": [
+        "Nu există un graf cu 9 noduri în care toate nodurile să aibă gradul 3",
+        "Orice graf conex cu n noduri are cel puțin n muchii",
+        "Un graf cu 9 noduri în care fiecare nod are gradul cel puțin 4 poate fi neconex",
+        "Orice graf cu 9 noduri și 8 muchii este arbore"
+       ],
+       "a": 0,
+       "e": "Suma gradelor este dublul numărului de muchii, deci pară; 9 · 3 = 27 e impar. A doua e falsă (poate avea un ciclu și un nod izolat), a treia e falsă (arborii au n − 1 muchii), a patra e falsă: două noduri neadiacente cu grad ≥ 4 au, între cele 7 noduri rămase, un vecin comun, deci graful e conex.",
+       "nivel": "extrem de dificil"
+      },
+      {
+       "id": "bac-36",
+       "q": "Câte cicluri hamiltoniene distincte are graful complet cu 5 noduri (două cicluri sunt distincte dacă au mulțimi de muchii diferite)?",
+       "o": [
+        "120",
+        "24",
+        "12",
+        "60"
+       ],
+       "a": 2,
+       "e": "Se fixează nodul de start: (5 − 1)! = 24 de ordini, dar fiecare ciclu e numărat de două ori (în cele două sensuri): 24 / 2 = 12.",
+       "nivel": "extrem de dificil",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "Subiectul I · Arbori și grafuri orientate",
+     "descriere": "Vectorul de tați, frunze, înălțime, ascendenți și frați; grade interne și externe, tare conexitate. Răspunsurile au fost verificate în Python.",
+     "intrebari": [
+      {
+       "id": "bac-37",
+       "q": "Un arbore cu 8 noduri, numerotate de la 1 la 8, are vectorul de tați (4, 4, 0, 3, 3, 1, 1, 2). Câte frunze are arborele?",
+       "o": [
+        "4",
+        "5",
+        "2",
+        "3"
+       ],
+       "a": 0,
+       "e": "Rădăcina este 3 (tatăl ei e 0). Frunzele sunt nodurile care nu apar ca tată nimănui: în vector apar 4, 3, 1, 2, deci frunzele sunt 5, 6, 7, 8.",
+       "nivel": "dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-38",
+       "q": "Pentru arborele cu vectorul de tați (4, 4, 0, 3, 3, 1, 1, 2), care este înălțimea arborelui (numărul de muchii al celui mai lung lanț de la rădăcină la o frunză)?",
+       "o": [
+        "2",
+        "3",
+        "8",
+        "4"
+       ],
+       "a": 1,
+       "e": "Rădăcina 3 are fiii 4 și 5; 4 are fiii 1 și 2; 1 are fiii 6 și 7, iar 2 are fiul 8. Lanțul 3-4-1-6 are 3 muchii.",
+       "nivel": "dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-39",
+       "q": "Un graf orientat cu 5 noduri are arcele (1,2), (2,3), (3,1), (3,4), (4,5), (5,4), (2,5). Câte noduri au gradul interior egal cu gradul exterior?",
+       "o": [
+        "3",
+        "2",
+        "0",
+        "1"
+       ],
+       "a": 3,
+       "e": "Gradele (interior, exterior): nodul 1 (1, 1), nodul 2 (1, 2), nodul 3 (1, 2), nodul 4 (2, 1), nodul 5 (2, 1). Doar nodul 1 are gradele egale.",
+       "nivel": "dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-40",
+       "q": "Un arbore cu 9 noduri are vectorul de tați (3, 5, 5, 2, 0, 4, 6, 3, 8). Care sunt ascendenții nodului 7, de la tatăl lui spre rădăcină?",
+       "o": [
+        "5, 2, 4, 6",
+        "6, 4, 2, 5",
+        "6, 3, 5",
+        "6, 4, 2"
+       ],
+       "a": 1,
+       "e": "Tatăl lui 7 este 6, al lui 6 este 4, al lui 4 este 2, al lui 2 este 5, iar 5 e rădăcina (tatăl lui e 0).",
+       "nivel": "foarte dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-41",
+       "q": "Un graf orientat cu 8 noduri are arcele (1,2), (2,3), (3,1), (3,4), (4,5), (5,6), (6,4), (7,6), (7,8), (8,7). Câte componente tare conexe are?",
+       "o": [
+        "3",
+        "4",
+        "2",
+        "1"
+       ],
+       "a": 0,
+       "e": "Componentele tare conexe sunt {1, 2, 3}, {4, 5, 6} și {7, 8}: în fiecare se poate ajunge de la oricare nod la oricare altul. Arcele (3,4) și (7,6) merg într-un singur sens.",
+       "nivel": "foarte dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-42",
+       "q": "Un arbore cu rădăcină are proprietatea că fiecare nod are fie 0, fie exact 3 fii. Arborele are 22 de noduri. Câte frunze are?",
+       "o": [
+        "14",
+        "16",
+        "15",
+        "7"
+       ],
+       "a": 2,
+       "e": "Fie k numărul de noduri cu 3 fii. Toate nodurile, în afară de rădăcină, sunt fiii cuiva: 22 − 1 = 3k, deci k = 7, iar frunzele sunt 22 − 7 = 15.",
+       "nivel": "foarte dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-43",
+       "q": "Câți vectori de tați distincți există pentru arborii cu 4 noduri, numerotate de la 1 la 4, care au rădăcina 1?",
+       "o": [
+        "16",
+        "24",
+        "27",
+        "6"
+       ],
+       "a": 0,
+       "e": "Fiecare arbore cu 4 noduri etichetate, cu rădăcina fixată în 1, are un singur vector de tați. Numărul arborilor cu n noduri etichetate este n^(n−2) = 4² = 16.",
+       "nivel": "extrem de dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-44",
+       "q": "Un graf orientat cu 6 noduri are arcele (1,2), (2,3), (3,1), (3,4), (4,5), (2,6), (6,5). Care este numărul minim de arce care trebuie adăugate pentru ca graful să devină tare conex?",
+       "o": [
+        "3",
+        "0",
+        "1",
+        "2"
+       ],
+       "a": 2,
+       "e": "Nodul 5 nu are arce care pleacă din el: e suficient arcul (5, 1). Din 5 se ajunge atunci în 1, deci în tot ciclul 1-2-3, iar din acesta se ajunge în 4, 6 și 5. Un singur arc ajunge.",
+       "nivel": "extrem de dificil",
+       "verificat": true
+      },
+      {
+       "id": "bac-45",
+       "q": "Un arbore cu 11 noduri are vectorul de tați (0, 1, 1, 1, 2, 2, 3, 4, 4, 4, 5). Câte noduri au exact un frate?",
+       "o": [
+        "2",
+        "3",
+        "6",
+        "4"
+       ],
+       "a": 0,
+       "e": "Frații sunt fiii aceluiași tată. 1 are fiii 2, 3, 4 (fiecare are doi frați); 2 are fiii 5 și 6 (câte un frate); 3 are doar fiul 7; 4 are fiii 8, 9, 10 (câte doi frați); 5 are doar fiul 11. Doar 5 și 6 au exact un frate.",
+       "nivel": "extrem de dificil",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "Subiectul II · Algoritmi în pseudocod",
+     "descriere": "Ce afișează un algoritm, ce date trebuie citite pentru un anumit rezultat, câte valori au o proprietate. Răspunsurile au fost verificate simulând algoritmul.",
+     "intrebari": [
+      {
+       "id": "bac-46",
+       "q": "Ce se afișează dacă se citește n = 67382? (x % y este restul împărțirii lui x la y, iar [x] este partea întreagă a lui x.)",
+       "o": [
+        "123",
+        "1238",
+        "213",
+        "23"
+       ],
+       "a": 0,
+       "e": "Cifrele se iau de la dreapta: 2 (sărită), 8 → m = 3, p = 10; 3 (sărită); 7 → m = 3 + 2 · 10 = 23, p = 100; 6 → m = 23 + 1 · 100 = 123.",
+       "nivel": "dificil",
+       "cod": "citește n (număr natural)\np ← 1; m ← 0\n┌cât timp n > 0 execută\n│  c ← n % 10\n│  ┌dacă c > 4 atunci\n│  │  m ← m + (c - 5) * p\n│  │  p ← p * 10\n│  └■\n│  n ← [n / 10]\n└■\nscrie m",
+       "verificat": true
+      },
+      {
+       "id": "bac-47",
+       "q": "Câte numere de trei cifre, citite pentru n, fac algoritmul să afișeze 0?",
+       "o": [
+        "180",
+        "216",
+        "125",
+        "150"
+       ],
+       "a": 0,
+       "e": "m = 0 când nicio cifră nu e mai mare decât 5 (cifrele 5 adaugă 0). Fiecare cifră e din {0, ..., 5}, prima nenulă: 5 · 6 · 6 = 180.",
+       "nivel": "dificil",
+       "cod": "citește n (număr natural)\np ← 1; m ← 0\n┌cât timp n > 0 execută\n│  c ← n % 10\n│  ┌dacă c > 4 atunci\n│  │  m ← m + (c - 5) * p\n│  │  p ← p * 10\n│  └■\n│  n ← [n / 10]\n└■\nscrie m",
+       "verificat": true
+      },
+      {
+       "id": "bac-48",
+       "q": "Care este cel mai mic număr care, citit pentru n, face algoritmul să afișeze 1234?",
+       "o": [
+        "9876",
+        "56789",
+        "6789",
+        "1234"
+       ],
+       "a": 2,
+       "e": "Fiecare cifră c > 4 a lui n devine cifra c − 5 a lui m, în aceeași ordine; cifrele mai mici decât 5 dispar. Pentru 1234 trebuie cifrele 6, 7, 8, 9, în ordine. Cel mai mic astfel de număr are doar aceste patru cifre: 6789. Și 56789 afișează 1234 (cifra 5 dă un 0 în față), dar e mai mare.",
+       "nivel": "dificil",
+       "cod": "citește n (număr natural)\np ← 1; m ← 0\n┌cât timp n > 0 execută\n│  c ← n % 10\n│  ┌dacă c > 4 atunci\n│  │  m ← m + (c - 5) * p\n│  │  p ← p * 10\n│  └■\n│  n ← [n / 10]\n└■\nscrie m",
+       "verificat": true
+      },
+      {
+       "id": "bac-49",
+       "q": "Ce se afișează dacă se citesc a = 50 și b = 12?",
+       "o": [
+        "4 9",
+        "2 4",
+        "2 8",
+        "2 9"
+       ],
+       "a": 3,
+       "e": "a scade de 4 ori câte 12 (38, 26, 14, 2), apoi b scade de 5 ori câte 2 (10, 8, 6, 4, 2): 9 pași. a = b = 2, cmmdc-ul.",
+       "nivel": "foarte dificil",
+       "cod": "citește a, b (numere naturale nenule)\nk ← 0\n┌cât timp a ≠ b execută\n│  ┌dacă a > b atunci a ← a - b\n│  │ altfel b ← b - a\n│  └■\n│  k ← k + 1\n└■\nscrie a, ' ', k",
+       "verificat": true
+      },
+      {
+       "id": "bac-50",
+       "q": "Pentru câte perechi (a, b), cu a și b din intervalul [1, 10], prima valoare afișată este 1?",
+       "o": [
+        "63",
+        "55",
+        "64",
+        "45"
+       ],
+       "a": 0,
+       "e": "Algoritmul calculează cmmdc(a, b) prin scăderi. Se numără perechile de numere prime între ele din [1, 10]: 63 (inclusiv perechea (1, 1)).",
+       "nivel": "foarte dificil",
+       "cod": "citește a, b (numere naturale nenule)\nk ← 0\n┌cât timp a ≠ b execută\n│  ┌dacă a > b atunci a ← a - b\n│  │ altfel b ← b - a\n│  └■\n│  k ← k + 1\n└■\nscrie a, ' ', k",
+       "verificat": true
+      },
+      {
+       "id": "bac-51",
+       "q": "Se citește a = 100. Care dintre valorile de mai jos, citită pentru b, face algoritmul să execute cei mai mulți pași (k cel mai mare)?",
+       "o": [
+        "50",
+        "51",
+        "3",
+        "1"
+       ],
+       "a": 3,
+       "e": "Cu b = 1, a scade de 99 de ori câte 1: k = 99. Cu b = 3: 33 de pași până la a = 1, apoi încă 2 (k = 35). Cu b = 51: 1 + 1 + 24 + 1 = 27. Cu b = 50: un singur pas.",
+       "nivel": "foarte dificil",
+       "cod": "citește a, b (numere naturale nenule)\nk ← 0\n┌cât timp a ≠ b execută\n│  ┌dacă a > b atunci a ← a - b\n│  │ altfel b ← b - a\n│  └■\n│  k ← k + 1\n└■\nscrie a, ' ', k",
+       "verificat": true
+      },
+      {
+       "id": "bac-52",
+       "q": "Ce se afișează dacă se citește n = 360?",
+       "o": [
+        "7",
+        "2",
+        "10",
+        "5"
+       ],
+       "a": 0,
+       "e": "360 = 2³ · 3² · 5. Se adună factorii primi cu exponent impar: 2 și 5, deci 7.",
+       "nivel": "extrem de dificil",
+       "cod": "citește n (număr natural, n > 1)\ns ← 0; d ← 2\n┌cât timp n > 1 execută\n│  p ← 0\n│  ┌cât timp n % d = 0 execută\n│  │  n ← [n / d]; p ← p + 1\n│  └■\n│  ┌dacă p % 2 = 1 atunci s ← s + d\n│  └■\n│  d ← d + 1\n└■\nscrie s",
+       "verificat": true
+      },
+      {
+       "id": "bac-53",
+       "q": "Câte numere din intervalul [2, 50], citite pentru n, fac algoritmul să afișeze 0?",
+       "o": [
+        "0",
+        "7",
+        "6",
+        "5"
+       ],
+       "a": 2,
+       "e": "s = 0 când toți exponenții din descompunere sunt pari, adică n este pătrat perfect: 4, 9, 16, 25, 36, 49.",
+       "nivel": "extrem de dificil",
+       "cod": "citește n (număr natural, n > 1)\ns ← 0; d ← 2\n┌cât timp n > 1 execută\n│  p ← 0\n│  ┌cât timp n % d = 0 execută\n│  │  n ← [n / d]; p ← p + 1\n│  └■\n│  ┌dacă p % 2 = 1 atunci s ← s + d\n│  └■\n│  d ← d + 1\n└■\nscrie s",
+       "verificat": true
+      },
+      {
+       "id": "bac-54",
+       "q": "Care este cel mai mic număr care, citit pentru n, face algoritmul să afișeze 10?",
+       "o": [
+        "10",
+        "21",
+        "30",
+        "42"
+       ],
+       "a": 1,
+       "e": "Trebuie ca suma factorilor primi cu exponent impar să fie 10: {3, 7} sau {2, 3, 5}. Cel mai mic n e 3 · 7 = 21 (30 = 2 · 3 · 5 e mai mare, iar înmulțirea cu un pătrat doar crește n).",
+       "nivel": "extrem de dificil",
+       "cod": "citește n (număr natural, n > 1)\ns ← 0; d ← 2\n┌cât timp n > 1 execută\n│  p ← 0\n│  ┌cât timp n % d = 0 execută\n│  │  n ← [n / d]; p ← p + 1\n│  └■\n│  ┌dacă p % 2 = 1 atunci s ← s + d\n│  └■\n│  d ← d + 1\n└■\nscrie s",
+       "verificat": true
+      }
+     ]
+    },
+    {
+     "titlu": "Subiectul II · Șiruri de caractere, tablouri și structuri",
+     "descriere": "Secvențe cu char[], strchr, strtok, strlen, tablouri bidimensionale și înregistrări. Codul a fost rulat.",
+     "intrebari": [
+      {
+       "id": "bac-55",
+       "q": "Ce se afișează?",
+       "o": [
+        "bAcAlAurEAt",
+        "bAcAlAUrEAt",
+        "bacalaureat",
+        "BACALAUREAT"
+       ],
+       "a": 1,
+       "e": "strchr(\"aeiou\", s[i]) e nenul exact pentru vocale, care devin majuscule: a → A, u → U, e → E.",
+       "nivel": "dificil",
+       "cod": "char s[20] = \"bacalaureat\";\nfor (int i = 0; s[i]; i++)\n    if (strchr(\"aeiou\", s[i])) s[i] = s[i] - 'a' + 'A';\ncout << s;",
+       "verificat": true
+      },
+      {
+       "id": "bac-56",
+       "q": "Ce se afișează?",
+       "o": [
+        "8 3",
+        "9 4",
+        "9 3",
+        "12 3"
+       ],
+       "a": 2,
+       "e": "p indică primul spațiu, aflat pe poziția 3. Șirul de la p este \" are mere\", de lungime 9 (cu spațiul de la început). p − s = 3.",
+       "nivel": "dificil",
+       "cod": "char s[30] = \"ana are mere\";\nchar *p = strchr(s, ' ');\ncout << strlen(p) << ' ' << p - s;",
+       "verificat": true
+      },
+      {
+       "id": "bac-57",
+       "q": "Câte elemente egale cu 0 are tabloul a după executarea secvenței?",
+       "o": [
+        "10",
+        "9",
+        "5",
+        "8"
+       ],
+       "a": 3,
+       "e": "a[i][j] = 0 când i + j se divide cu 3, adică i + j ∈ {0, 3, 6}. i + j = 0: (0,0); i + j = 3: (0,3), (1,2), (2,1), (3,0); i + j = 6: (2,4), (3,3), (4,2). În total 8.",
+       "nivel": "dificil",
+       "cod": "int a[5][5];\nfor (int i = 0; i < 5; i++)\n    for (int j = 0; j < 5; j++)\n        a[i][j] = (i + j) % 3;",
+       "verificat": true
+      },
+      {
+       "id": "bac-58",
+       "q": "Ce se afișează?",
+       "o": [
+        "4 Bac",
+        "11 Bac",
+        "11 Bac,la,informatica,2026",
+        "11 2026"
+       ],
+       "a": 1,
+       "e": "Cel mai lung cuvânt este \"informatica\" (11 litere). strtok înlocuiește separatorii din s cu '\\0', deci la final s se termină după primul cuvânt: se afișează \"Bac\".",
+       "nivel": "foarte dificil",
+       "cod": "char s[50] = \"Bac,la,informatica,2026\", *p = strtok(s, \",\");\nint k = 0;\nwhile (p) {\n    if (strlen(p) > k) k = strlen(p);\n    p = strtok(NULL, \",\");\n}\ncout << k << ' ' << s;",
+       "verificat": true
+      },
+      {
+       "id": "bac-59",
+       "q": "Ce valoare are suma elementelor de pe diagonala secundară a tabloului a, după executarea secvenței?",
+       "o": [
+        "9",
+        "10",
+        "6",
+        "8"
+       ],
+       "a": 0,
+       "e": "Diagonala secundară: a[i][4 − i]. Pentru i = 0, 1, 2 avem i ≤ j, deci se ia j − i: 4, 2, 0. Pentru i = 3, j = 1: 3 · 1 % 4 = 3. Pentru i = 4, j = 0: 0. Suma: 9.",
+       "nivel": "foarte dificil",
+       "cod": "int a[6][6], n = 5;\nfor (int i = 0; i < n; i++)\n    for (int j = 0; j < n; j++)\n        a[i][j] = (i <= j ? j - i : i * j % 4);",
+       "verificat": true
+      },
+      {
+       "id": "bac-60",
+       "q": "Se consideră declarările de mai jos. Care expresie are ca valoare prima literă a numelui celui de-al treilea elev din tablou?",
+       "o": [
+        "e[3].nume[1]",
+        "e[2][0].nume",
+        "e[2].nume[0]",
+        "e.nume[2][0]"
+       ],
+       "a": 2,
+       "e": "e este un tablou de înregistrări: e[2] este al treilea elev (indicii încep de la 0), e[2].nume este numele lui, iar [0] prima literă. e.nume nu are sens (e nu e o înregistrare), iar e[2][0] nu are sens (e[2] nu e tablou).",
+       "nivel": "foarte dificil",
+       "cod": "struct elev {\n    char nume[20];\n    float medii[3];\n} e[10];"
+      },
+      {
+       "id": "bac-61",
+       "q": "Ce se afișează?",
+       "o": [
+        "arbacadabra",
+        "abradacarba",
+        "arbadacarba",
+        "abracadabra"
+       ],
+       "a": 2,
+       "e": "Perechile de poziții simetrice care diferă se interschimbă, iar cele egale rămân (ar fi fost oricum la fel după interschimbare). Rezultatul e șirul inversat.",
+       "nivel": "extrem de dificil",
+       "cod": "char s[] = \"abracadabra\";\nint n = strlen(s);\nfor (int i = 0; i < n / 2; i++)\n    if (s[i] != s[n - 1 - i]) {\n        char c = s[i]; s[i] = s[n - 1 - i]; s[n - 1 - i] = c;\n    }\ncout << s;",
+       "verificat": true
+      },
+      {
+       "id": "bac-62",
+       "q": "Ce se afișează?",
+       "o": [
+        "13 11",
+        "14 13",
+        "12 10",
+        "14 12"
+       ],
+       "a": 1,
+       "e": "Tabloul se completează pe diagonalele i + j = d, fiecare de sus în jos. d = 0, 1, 2, 3 au 1, 2, 3, 4 elemente: numerele 1–10. d = 4: a[1][3] = 11, a[2][2] = 12, a[3][1] = 13. d = 5: a[2][3] = 14, a[3][2] = 15.",
+       "nivel": "extrem de dificil",
+       "cod": "int a[4][4], k = 0;\nfor (int d = 0; d < 7; d++)\n    for (int i = 0; i < 4; i++) {\n        int j = d - i;\n        if (j >= 0 && j < 4) a[i][j] = ++k;\n    }\ncout << a[2][3] << ' ' << a[3][1];",
+       "verificat": true
+      },
+      {
+       "id": "bac-63",
+       "q": "Câte litere apar de cel puțin două ori în șirul s?",
+       "o": [
+        "5",
+        "4",
+        "3",
+        "6"
+       ],
+       "a": 1,
+       "e": "f numără aparițiile fiecărei litere, iar k crește exact când o literă ajunge la a doua apariție, deci numără literele care apar de cel puțin două ori. În \"examenul de bacalaureat\": a (5 apariții), e (4), u (2), l (2). Celelalte (x, m, n, d, b, c, r, t) apar o singură dată.",
+       "nivel": "extrem de dificil",
+       "cod": "char s[] = \"examenul de bacalaureat\";\nint f[26] = {0}, k = 0;\nfor (int i = 0; s[i]; i++)\n    if (s[i] != ' ' && ++f[s[i] - 'a'] == 2) k++;\ncout << k;",
+       "verificat": true
+      }
+     ]
+    }
+   ]
   }
  ]
 }

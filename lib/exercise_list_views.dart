@@ -30,10 +30,17 @@ extension _Views on _ExerciseListScreenState {
     return 'nerezolvate';
   }
 
+  /// Whether a difficulty fits the one picked: grea takes in the three steps
+  /// above it, and a step (pas1–pas3) only itself.
+  bool _diffMatch(String d) {
+    if (_cDiff.startsWith('pas')) return 'pas${hardStep(d)}' == _cDiff;
+    return _diffKey(d) == _cDiff;
+  }
+
   /// Whether the problem is let through by the filters, [skip] left out (to
   /// count what choosing it would give).
   bool _passes(Map<String, dynamic> e, {String skip = ''}) {
-    if (skip != 'diff' && _cDiff != 'toate' && _diffKey('${e['difficulty']}') != _cDiff) return false;
+    if (skip != 'diff' && _cDiff != 'toate' && _diffMatch('${e['difficulty']}') != true) return false;
     if (skip != 'status' && _cStatus != 'toate' && _statusOf(e) != _cStatus) return false;
     if (skip != 'year' && _fYear != null && e['year'] != _fYear) return false;
     if (skip != 'type' && _fType != null && e['type'] != _fType) return false;
@@ -158,6 +165,7 @@ extension _Views on _ExerciseListScreenState {
     final types = count<String>((e) => '${e['type']}', 'type');
     final classes = count<String>((e) => e['classes'] as String?, 'classes');
     final diffs = count<String>((e) => _diffKey('${e['difficulty']}'), 'diff');
+    final steps = count<int>((e) => hardStep('${e['difficulty']}'), 'diff');
     final states = count<String>(_statusOf, 'status');
     int sum(Map<Object, int> m) => m.values.fold(0, (a, b) => a + b);
 
@@ -238,6 +246,11 @@ extension _Views on _ExerciseListScreenState {
         _fChip('Ușoară', diffs['usoara'] ?? 0, _cDiff == 'usoara', () => pick(() => _cDiff = _cDiff == 'usoara' ? 'toate' : 'usoara'), color: _cGreen),
         _fChip('Medie', diffs['medie'] ?? 0, _cDiff == 'medie', () => pick(() => _cDiff = _cDiff == 'medie' ? 'toate' : 'medie'), color: _cAmber),
         _fChip('Grea', diffs['grea'] ?? 0, _cDiff == 'grea', () => pick(() => _cDiff = _cDiff == 'grea' ? 'toate' : 'grea'), color: _cRose),
+        // the steps above grea, where the grade has them (the BAC hard chapter)
+        for (final (k, name) in const [(1, 'Dificil'), (2, 'Foarte dificil'), (3, 'Extrem de dificil')])
+          if (inGrade.any((e) => hardStep('${e['difficulty']}') != null))
+            _fChip(name, steps[k] ?? 0, _cDiff == 'pas$k', () => pick(() => _cDiff = _cDiff == 'pas$k' ? 'toate' : 'pas$k'),
+                color: hardStepColor(['dificil', 'foarte dificil', 'extrem de dificil'][k - 1])),
       ]),
       line('Progres', Icons.flag_outlined, [
         _fChip('Toate', sum(states), _cStatus == 'toate', () => pick(() => _cStatus = 'toate')),
@@ -600,7 +613,11 @@ extension _Views on _ExerciseListScreenState {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: small ? 8 : 10, vertical: small ? 2 : 4),
       decoration: BoxDecoration(color: dc.withOpacity(0.15), borderRadius: BorderRadius.circular(999)),
-      child: Text(AppStyle.sentence(diff), style: TextStyle(fontSize: small ? 12 : 13, fontWeight: FontWeight.w700, color: dc)),
+      // one line: extrem de dificil is written Extrem (its purple says the rest), foarte dificil shrinks a little
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(hardStep(diff) == 3 ? 'Extrem' : AppStyle.sentence(diff), maxLines: 1, style: TextStyle(fontSize: small ? 12 : 13, fontWeight: FontWeight.w700, color: dc)),
+      ),
     );
   }
 

@@ -505,6 +505,8 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
   }
 
   Color _diffColor(String d) {
+    final step = hardStepColor(d);
+    if (step != null) return step;
     final l = d.toLowerCase();
     if (l.startsWith('u') || l.startsWith('e')) return _cGreen;
     if (l.startsWith('m')) return _cAmber;
@@ -513,6 +515,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
   }
 
   String _diffKey(String d) {
+    if (hardStep(d) != null) return 'grea';
     final l = d.toLowerCase();
     if (l.startsWith('u') || l.startsWith('e')) return 'usoara';
     if (l.startsWith('m')) return 'medie';
@@ -1115,7 +1118,10 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
         : Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(color: dc.withOpacity(0.15), borderRadius: BorderRadius.circular(999)),
-            child: Text(AppStyle.sentence(diff), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: dc)),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(hardStep(diff) == 3 ? 'Extrem' : AppStyle.sentence(diff), maxLines: 1, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: dc)),
+            ),
           );
 
     // who made it: the name, and "Creată de Ahmad" in full on hover
@@ -1797,6 +1803,8 @@ class _SingleColumnQuestCardState extends State<SingleColumnQuestCard> {
   }
 
   Color _difficultyColor(String diff) {
+    final step = hardStepColor(diff);
+    if (step != null) return step;
     switch (diff.toLowerCase()) {
       case "ușoară":
         return AppColors.forest;

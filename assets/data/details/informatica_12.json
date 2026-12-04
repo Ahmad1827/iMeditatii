@@ -12896,7 +12896,7 @@
   "3050": {
     "title": "Cea mai mică bază a unei puteri",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "foarte dificil",
     "description": "Orice număr natural n > 1 se poate scrie ca o putere xᵏ, cu x și k numere naturale nenule (de exemplu, cu x = n și k = 1). Subprogramul baza are un singur parametru, n, prin care primește un număr natural din intervalul [2, 10⁹]. Subprogramul returnează cea mai mică valoare x pentru care există un număr natural nenul k astfel încât xᵏ = n.\n\nScrie definiția completă a subprogramului:\nint baza(int n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
     "input": "Numărul natural n.",
     "output": "Valoarea returnată de baza(n).",
@@ -12984,7 +12984,7 @@
   "3051": {
     "title": "Zerourile lui n! într-o bază oarecare",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "extrem de dificil",
     "description": "Subprogramul zerouri are doi parametri, n și b, prin care primește câte un număr natural, n din intervalul [1, 10⁹] și b din intervalul [2, 1000]. Subprogramul returnează numărul de cifre 0 cu care se termină scrierea în baza b a numărului n! = 1 · 2 · … · n.\n\nScrie definiția completă a subprogramului:\nint zerouri(int n, int b)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
     "input": "Numerele n și b.",
     "output": "Valoarea returnată de zerouri(n, b).",
@@ -13073,7 +13073,7 @@
   "3052": {
     "title": "Cel mai mic și cel mai mare număr cu suma cifrelor dată",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "dificil",
     "description": "Subprogramul extreme are patru parametri:\n• k și s, prin care primește câte un număr natural, k din intervalul [1, 18] și s din intervalul [1, 200];\n• mn și mx, prin care furnizează cel mai mic, respectiv cel mai mare număr natural care are exact k cifre și suma cifrelor egală cu s. Dacă nu există niciun astfel de număr, mn și mx primesc valoarea -1.\n\nScrie definiția completă a subprogramului:\nvoid extreme(int k, int s, long long &mn, long long &mx)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
     "input": "Numerele k și s.",
     "output": "Valorile mn și mx, separate printr-un spațiu.",
@@ -13162,7 +13162,7 @@
   "3053": {
     "title": "Următorul număr cu aceleași cifre",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "dificil",
     "description": "Subprogramul urmator are un singur parametru, n, prin care primește un număr natural din intervalul [1, 10¹⁸). Subprogramul returnează cel mai mic număr natural strict mai mare decât n, care are exact aceleași cifre ca n, fiecare de același număr de ori, sau -1 dacă nu există un astfel de număr.\n\nScrie definiția completă a subprogramului:\nlong long urmator(long long n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
     "input": "Numărul natural n.",
     "output": "Valoarea returnată de urmator(n).",
@@ -13250,7 +13250,7 @@
   "3054": {
     "title": "Descompunerea în termeni Fibonacci neconsecutivi",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "foarte dificil",
     "description": "Se consideră șirul lui Fibonacci 1, 2, 3, 5, 8, 13, …, în care fiecare termen, începând cu al treilea, este suma celor doi termeni dinaintea lui. Orice număr natural nenul se poate scrie, într-un singur mod, ca sumă de termeni distincți ai acestui șir, printre care nu există doi termeni aflați pe poziții consecutive în șir.\n\nSubprogramul zeckendorf are un singur parametru, n, prin care primește un număr natural din intervalul [1, 10¹⁸]. Subprogramul afișează pe ecran termenii acestei sume, în ordine strict descrescătoare, separați prin câte un spațiu.\n\nScrie definiția completă a subprogramului:\nvoid zeckendorf(long long n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
     "input": "Numărul natural n.",
     "output": "Termenii sumei, descrescător.",
@@ -13334,7 +13334,7 @@
   "3055": {
     "title": "Fracția zecimală periodică",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "foarte dificil",
     "description": "Subprogramul fractie are doi parametri, a și b, prin care primește câte un număr natural, a din intervalul [0, 10⁹] și b din intervalul [1, 10⁵]. Subprogramul afișează pe ecran valoarea fracției a / b scrisă ca număr zecimal: partea întreagă, apoi, dacă fracția nu este un număr natural, simbolul punct (.) urmat de zecimale. Dacă fracția este periodică, perioada se scrie o singură dată, între paranteze rotunde, imediat după partea neperiodică, ca în exemplu.\n\nScrie definiția completă a subprogramului:\nvoid fractie(int a, int b)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
     "input": "Numerele a și b.",
     "output": "Fracția a / b în scriere zecimală.",
@@ -13423,7 +13423,7 @@
   "3056": {
     "title": "Câte palindroame are un interval",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "extrem de dificil",
     "description": "Un număr natural este palindrom dacă se citește la fel de la stânga la dreapta și de la dreapta la stânga (de exemplu 7, 44, 121, 9339).\n\nSubprogramul nrPalindroame are doi parametri, a și b, prin care primește câte un număr natural din intervalul [1, 10⁹], a ≤ b. Subprogramul returnează numărul de palindroame din intervalul [a, b].\n\nSe va utiliza un algoritm eficient: intervalul poate avea un miliard de numere, prea multe ca să fie verificate pe rând.\n\nScrie definiția completă a subprogramului:\nint nrPalindroame(int a, int b)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
     "input": "Numerele a și b.",
     "output": "Valoarea returnată de nrPalindroame(a, b).",
@@ -13511,7 +13511,7 @@
   "3057": {
     "title": "A k-a cifră a șirului 123456789101112…",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "foarte dificil",
     "description": "Se scriu unul după altul, fără spații, toate numerele naturale nenule, în ordine crescătoare: 1234567891011121314… Subprogramul cifra are un singur parametru, k, prin care primește un număr natural din intervalul [1, 10¹⁵]. Subprogramul returnează cifra aflată pe poziția k în acest șir (pozițiile se numerotează de la 1).\n\nScrie definiția completă a subprogramului:\nint cifra(long long k)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
     "input": "Numărul natural k.",
     "output": "Valoarea returnată de cifra(k).",
@@ -13599,7 +13599,7 @@
   "3058": {
     "title": "Suma cmmdc-urilor cu n",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "extrem de dificil",
     "description": "Subprogramul sumaCmmdc are un singur parametru, n, prin care primește un număr natural din intervalul [1, 10⁹]. Subprogramul returnează suma cmmdc(1, n) + cmmdc(2, n) + … + cmmdc(n, n), unde cmmdc(x, y) este cel mai mare divizor comun al numerelor x și y.\n\nSe va utiliza un algoritm eficient din punctul de vedere al timpului de executare.\n\nScrie definiția completă a subprogramului:\nlong long sumaCmmdc(int n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
     "input": "Numărul natural n.",
     "output": "Valoarea returnată de sumaCmmdc(n).",
@@ -13687,7 +13687,7 @@
   "3059": {
     "title": "Ultima cifră nenulă a lui n!",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "extrem de dificil",
     "description": "Subprogramul ultimaCifra are un singur parametru, n, prin care primește un număr natural din intervalul [1, 10⁵]. Subprogramul returnează ultima cifră nenulă a numărului n! = 1 · 2 · … · n.\n\nScrie definiția completă a subprogramului:\nint ultimaCifra(int n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
     "input": "Numărul natural n.",
     "output": "Valoarea returnată de ultimaCifra(n).",
@@ -13775,7 +13775,7 @@
   "3060": {
     "title": "Rotirea chenarelor unei matrice",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "foarte dificil",
     "description": "Elementele unui tablou bidimensional cu n linii și m coloane sunt grupate în chenare concentrice: primul chenar este format din elementele de pe prima și ultima linie și de pe prima și ultima coloană, al doilea chenar din elementele de pe marginea tabloului rămas după îndepărtarea primului chenar, și așa mai departe.\n\nScrie un program care citește de la tastatură numerele naturale n și m (n, m ∈ [2, 20]) și elementele tabloului, numere naturale din intervalul [0, 10⁴]. Programul rotește fiecare chenar cu o poziție în sensul acelor de ceasornic: fiecare element al chenarului trece pe poziția următoare a chenarului, parcurs în sensul acelor de ceasornic. Un chenar format dintr-o singură linie sau dintr-o singură coloană rămâne neschimbat. Programul afișează pe ecran tabloul obținut, fiecare linie pe câte o linie a ecranului, cu elementele separate prin câte un spațiu.",
     "input": "n și m, apoi cele n linii ale tabloului.",
     "output": "Tabloul după rotire.",
@@ -13801,7 +13801,7 @@
   "3061": {
     "title": "Cel mai mare pătrat plin cu 1",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "foarte dificil",
     "description": "Scrie un program care citește de la tastatură numerele naturale n și m (n, m ∈ [1, 100]) și elementele unui tablou bidimensional cu n linii și m coloane, fiecare egal cu 0 sau cu 1. Programul afișează pe ecran latura L a celei mai mari zone pătratice din tablou (L linii consecutive și L coloane consecutive) care conține numai valori 1, urmată de linia și coloana colțului ei din stânga sus (liniile și coloanele se numerotează de la 1), separate prin câte un spațiu. Dacă există mai multe astfel de zone, se alege cea cu colțul pe linia cea mai mică, iar la aceeași linie, pe coloana cea mai mică. Dacă tabloul nu conține nicio valoare 1, se afișează doar 0.\n\nSe va utiliza un algoritm eficient din punctul de vedere al timpului de executare.",
     "input": "n și m, apoi cele n linii ale tabloului.",
     "output": "L, linia și coloana colțului din stânga sus, sau 0.",
@@ -13827,7 +13827,7 @@
   "3062": {
     "title": "Diagonalele sortate",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "dificil",
     "description": "Scrie un program care citește de la tastatură numerele naturale n și m (n, m ∈ [1, 50]) și elementele unui tablou bidimensional cu n linii și m coloane, numere întregi din intervalul [-10⁴, 10⁴]. Programul ordonează crescător, independent unul de altul, elementele de pe fiecare „diagonală” a tabloului paralelă cu diagonala principală (elementele a[i][j] cu aceeași diferență i − j), astfel încât pe fiecare astfel de diagonală elementele să fie în ordine crescătoare de la stânga sus spre dreapta jos. Programul afișează pe ecran tabloul obținut, fiecare linie pe câte o linie a ecranului, cu elementele separate prin câte un spațiu.",
     "input": "n și m, apoi cele n linii ale tabloului.",
     "output": "Tabloul cu diagonalele ordonate.",
@@ -13853,7 +13853,7 @@
   "3063": {
     "title": "Completarea în zigzag pe diagonale",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "dificil",
     "description": "Scrie un program care citește de la tastatură două numere naturale, n și m (n, m ∈ [1, 20]), și construiește în memorie un tablou bidimensional cu n linii și m coloane, completat cu numerele 1, 2, 3, …, n · m, în această ordine, parcurgând tabloul în zigzag pe diagonalele paralele cu diagonala secundară: se pornește din colțul din stânga sus, iar diagonalele se parcurg una după alta, alternativ de jos în sus și de sus în jos. Mai exact, liniile și coloanele fiind numerotate de la 1, elementele cu i + j par se parcurg de jos în sus (spre dreapta sus), iar cele cu i + j impar de sus în jos (spre stânga jos), ca în exemplu.\n\nProgramul afișează pe ecran tabloul obținut, fiecare linie pe câte o linie a ecranului, cu elementele separate prin câte un spațiu.",
     "input": "Numerele n și m.",
     "output": "Tabloul completat în zigzag.",
@@ -13927,7 +13927,7 @@
   "3064": {
     "title": "Zona dreptunghiulară de sumă maximă",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "extrem de dificil",
     "description": "Scrie un program care citește de la tastatură numerele naturale n și m (n, m ∈ [1, 50]) și elementele unui tablou bidimensional cu n linii și m coloane, numere întregi din intervalul [-100, 100]. Programul afișează pe ecran cea mai mare sumă a elementelor unei zone dreptunghiulare nevide a tabloului, formată din elementele aflate pe câteva linii consecutive și, totodată, pe câteva coloane consecutive.\n\nSe va utiliza un algoritm eficient din punctul de vedere al timpului de executare.",
     "input": "n și m, apoi cele n linii ale tabloului.",
     "output": "Suma maximă.",
@@ -13953,7 +13953,7 @@
   "3065": {
     "title": "Cuvintele care au anagrame în text",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "dificil",
     "description": "Două cuvinte diferite sunt anagrame dacă unul se obține din celălalt prin rearanjarea literelor (de exemplu rac și car). Un text are cel mult 255 de caractere, iar cuvintele lui sunt formate din litere mici ale alfabetului englez și sunt separate prin câte un spațiu.\n\nScrie un program care citește de la tastatură un text de tipul precizat și afișează pe ecran, separate prin câte un spațiu, în ordinea în care apar în text, cuvintele care sunt anagrame cu cel puțin un alt cuvânt al textului. Un cuvânt care apare de mai multe ori și îndeplinește condiția se afișează de fiecare dată. Dacă nu există niciun astfel de cuvânt, se afișează pe ecran mesajul nu exista.",
     "input": "Textul, pe o linie.",
     "output": "Cuvintele care au anagrame în text, sau nu exista.",
@@ -14028,7 +14028,7 @@
   "3066": {
     "title": "Valoarea unei expresii cu +, − și *",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "extrem de dificil",
     "description": "O expresie are cel mult 255 de caractere și este formată din numere naturale din intervalul [0, 1000] (scrise fără zerouri nesemnificative) și din operatorii +, - și *, fără spații și fără paranteze; expresia începe și se termină cu un număr, iar între oricare două numere se află exact un operator. Ca în matematică, înmulțirile se efectuează înaintea adunărilor și scăderilor, iar operațiile de același fel se efectuează de la stânga la dreapta.\n\nScrie un program care citește de la tastatură o expresie de tipul precizat și afișează pe ecran valoarea ei. Se garantează că valoarea expresiei și valoarea oricărui produs din ea sunt, în valoare absolută, cel mult 10¹⁸.",
     "input": "Expresia, pe o linie.",
     "output": "Valoarea expresiei.",
@@ -14107,7 +14107,7 @@
   "3067": {
     "title": "Cea mai lungă secvență palindrom dintr-un cuvânt",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "foarte dificil",
     "description": "Un șir de caractere este palindrom dacă se citește la fel de la stânga la dreapta și de la dreapta la stânga. Scrie un program care citește de la tastatură un cuvânt format din cel mult 255 de litere mici ale alfabetului englez și afișează pe ecran cea mai lungă secvență a lui (caractere aflate pe poziții consecutive) care este palindrom. Dacă există mai multe astfel de secvențe de lungime maximă, se afișează cea care începe cel mai la stânga.",
     "input": "Cuvântul.",
     "output": "Cea mai lungă secvență palindrom.",
@@ -14189,7 +14189,7 @@
   "3068": {
     "title": "Cea mai mică rotire a fiecărui cuvânt",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "dificil",
     "description": "Prin rotirea unui cuvânt se înțelege mutarea primei lui litere la sfârșit, de câte ori se dorește; de exemplu, rotirile cuvântului bca sunt bca, cab și abc. Un text are cel mult 255 de caractere, iar cuvintele lui sunt formate din litere mici ale alfabetului englez și sunt separate prin câte un spațiu.\n\nScrie un program care citește de la tastatură un text de tipul precizat și îl transformă în memorie, înlocuind fiecare cuvânt cu acea rotire a lui care este cea mai mică în ordine lexicografică (alfabetică). Programul afișează pe ecran textul obținut.",
     "input": "Textul, pe o linie.",
     "output": "Textul transformat.",
@@ -14268,7 +14268,7 @@
   "3069": {
     "title": "Pătratele magice dintr-o matrice",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "foarte dificil",
     "description": "O zonă pătratică a unui tablou bidimensional (k linii consecutive și k coloane consecutive, k ≥ 2) este magică dacă sumele elementelor de pe fiecare dintre cele k linii, de pe fiecare dintre cele k coloane și de pe cele două diagonale ale zonei sunt toate egale.\n\nScrie un program care citește de la tastatură numerele naturale n și m (n, m ∈ [2, 30]) și elementele unui tablou bidimensional cu n linii și m coloane, numere naturale din intervalul [0, 100], și afișează pe ecran numărul zonelor pătratice magice ale tabloului, de orice latură k ≥ 2.",
     "input": "n și m, apoi cele n linii ale tabloului.",
     "output": "Numărul zonelor pătratice magice.",
@@ -14294,7 +14294,7 @@
   "3070": {
     "title": "Cea mai lungă secvență cu cel mult două valori",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "foarte dificil",
     "description": "Se citește un șir de cel mult 10⁶ numere naturale din intervalul [0, 10⁹], separate prin câte un spațiu, până la sfârșitul datelor. Se cere să se afișeze pe ecran lungimea maximă a unei secvențe a șirului (termeni aflați pe poziții consecutive) în care apar cel mult două valori distincte.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare și al memoriei utilizate: șirul nu se păstrează în memorie.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
     "input": "Termenii șirului, până la sfârșitul datelor.",
     "output": "Lungimea maximă.",
@@ -14321,7 +14321,7 @@
   "3071": {
     "title": "Secvențele cu suma divizibilă cu k",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "foarte dificil",
     "description": "Se citește un număr natural k din intervalul [1, 10⁵], apoi un șir de cel mult 10⁶ numere naturale din intervalul [0, 10⁹], separate prin câte un spațiu, până la sfârșitul datelor. Se cere să se afișeze pe ecran numărul de secvențe ale șirului (termeni aflați pe poziții consecutive, cel puțin un termen) a căror sumă este divizibilă cu k.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
     "input": "k, apoi termenii șirului.",
     "output": "Numărul de secvențe.",
@@ -14349,7 +14349,7 @@
   "3072": {
     "title": "Cea mai lungă secvență echilibrată",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "foarte dificil",
     "description": "O secvență (termeni aflați pe poziții consecutive) a unui șir este echilibrată dacă are tot atâția termeni pari câți termeni impari. Se citește un șir de cel mult 10⁶ numere naturale din intervalul [0, 10⁹], separate prin câte un spațiu, până la sfârșitul datelor. Se cere să se afișeze pe ecran lungimea maximă a unei secvențe echilibrate a șirului, sau 0 dacă nu există nicio astfel de secvență.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
     "input": "Termenii șirului, până la sfârșitul datelor.",
     "output": "Lungimea maximă a unei secvențe echilibrate, sau 0.",
@@ -14376,7 +14376,7 @@
   "3073": {
     "title": "Perechile în ordine inversă",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "dificil",
     "description": "Se citește un șir de cel mult 10⁶ numere naturale din intervalul [0, 100], separate prin câte un spațiu, până la sfârșitul datelor. Se cere să se afișeze pe ecran numărul de perechi de termeni ai șirului în care termenul aflat mai la stânga este strict mai mare decât cel aflat mai la dreapta (oricât de depărtați ar fi).\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare și al memoriei utilizate.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
     "input": "Termenii șirului, până la sfârșitul datelor.",
     "output": "Numărul de perechi.",
@@ -14403,7 +14403,7 @@
   "3074": {
     "title": "Secvența de sumă maximă cu cel puțin k termeni",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "extrem de dificil",
     "description": "Se citește un număr natural k din intervalul [1, 10⁶], apoi un șir de cel puțin k și cel mult 10⁶ numere întregi din intervalul [-10⁴, 10⁴], separate prin câte un spațiu, până la sfârșitul datelor. Se cere să se afișeze pe ecran cea mai mare sumă a unei secvențe a șirului (termeni aflați pe poziții consecutive) care are cel puțin k termeni.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
     "input": "k, apoi termenii șirului.",
     "output": "Suma maximă.",
@@ -14430,7 +14430,7 @@
   "3075": {
     "title": "Cei mai apropiați doi termeni",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "dificil",
     "description": "Se citește un șir de cel puțin două și cel mult 10⁶ numere naturale din intervalul [0, 10⁶], separate prin câte un spațiu, până la sfârșitul datelor. Se cere să se afișeze pe ecran cea mai mică diferență, în valoare absolută, dintre doi termeni ai șirului aflați pe poziții diferite.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
     "input": "Termenii șirului, până la sfârșitul datelor.",
     "output": "Diferența minimă.",
@@ -14457,7 +14457,7 @@
   "3076": {
     "title": "Tripletele crescătoare",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "extrem de dificil",
     "description": "Se citește un șir de cel mult 10⁶ numere naturale din intervalul [1, 100], separate prin câte un spațiu, până la sfârșitul datelor. Se cere să se afișeze pe ecran numărul de triplete de termeni ai șirului, aflați pe poziții p < q < r (nu neapărat consecutive), pentru care termenul de pe poziția p este strict mai mic decât cel de pe poziția q, iar acesta este strict mai mic decât cel de pe poziția r.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare și al memoriei utilizate.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
     "input": "Termenii șirului, până la sfârșitul datelor.",
     "output": "Numărul de triplete.",
@@ -14484,7 +14484,7 @@
   "3077": {
     "title": "Cea mai mică sumă care nu se poate forma",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "extrem de dificil",
     "description": "Se citește un șir de cel mult 10⁶ numere naturale din intervalul [1, 10⁶], separate prin câte un spațiu, până la sfârșitul datelor; ele reprezintă valorile unor monede (pot exista mai multe monede cu aceeași valoare). Se cere să se afișeze pe ecran cea mai mică sumă, număr natural nenul, care nu poate fi plătită exact folosind o parte dintre aceste monede, fiecare monedă cel mult o dată.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
     "input": "Valorile monedelor, până la sfârșitul datelor.",
     "output": "Cea mai mică sumă imposibil de plătit.",
@@ -14511,7 +14511,7 @@
   "3078": {
     "title": "Secvențele cu exact k termeni pari",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "foarte dificil",
     "description": "Se citește un număr natural k din intervalul [0, 10⁶], apoi un șir de cel mult 10⁶ numere naturale din intervalul [0, 10⁹], separate prin câte un spațiu, până la sfârșitul datelor. Se cere să se afișeze pe ecran numărul de secvențe ale șirului (termeni aflați pe poziții consecutive, cel puțin un termen) care conțin exact k termeni pari.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
     "input": "k, apoi termenii șirului.",
     "output": "Numărul de secvențe.",
@@ -14539,7 +14539,7 @@
   "3079": {
     "title": "Cel mai lung subșir de valori consecutive",
     "category": "6. Probleme grele · în stilul Subiectului III",
-    "difficulty": "grea",
+    "difficulty": "foarte dificil",
     "description": "Se citește un șir de cel mult 10⁶ numere naturale din intervalul [1, 10⁶], separate prin câte un spațiu, până la sfârșitul datelor. Se cere să se determine cea mai mare lungime L a unui subșir al șirului (termeni aflați în ordinea din șir, nu neapărat pe poziții consecutive) de forma x, x + 1, x + 2, …, x + L − 1. Se afișează pe ecran L și cea mai mică valoare x cu care poate începe un astfel de subșir de lungime L, separate printr-un spațiu.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
     "input": "Termenii șirului, până la sfârșitul datelor.",
     "output": "L și x.",

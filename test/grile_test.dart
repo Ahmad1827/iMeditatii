@@ -40,7 +40,7 @@ void main() {
         expect(q.options.length, 4, reason: q.id);
         expect(q.options.toSet().length, 4, reason: q.id);
         expect(q.explanation, isNotEmpty, reason: q.id);
-        expect(['ușoară', 'medie', 'grea'], contains(q.level), reason: q.id);
+        expect(['ușoară', 'medie', 'grea', 'dificil', 'foarte dificil', 'extrem de dificil'], contains(q.level), reason: q.id);
       }
       // the right answer isn't always in the same place
       expect(s.all.map((q) => q.answer).toSet().length, 4, reason: s.id);
@@ -49,6 +49,15 @@ void main() {
     expect(dei.chapter, '4. Divide et Impera');
     expect(dei.all.length, 132);
     expect(dei.sections.length, 8);
+    // BAC, Subiectele I și II: three steps above grea, three of each in every section
+    final bac = sets.firstWhere((s) => s.id == 'bac');
+    expect(bac.grade, '12');
+    expect(bac.all.length, 63);
+    for (final sec in bac.sections) {
+      for (final l in ['dificil', 'foarte dificil', 'extrem de dificil']) {
+        expect(sec.questions.where((q) => q.level == l).length, 3, reason: '${sec.title}: $l');
+      }
+    }
   });
 
   testWidgets('a quick test: ten questions, the explanation after each, the score at the end, the answers kept', (t) async {
@@ -58,9 +67,14 @@ void main() {
     ));
     await t.pumpAndSettle();
     expect(find.text('Divide et Impera'), findsOneWidget);
-    expect(find.text('Încă n-ai răspuns la nicio grilă de aici.'), findsOneWidget);
+    // the BAC set under it, with its own three steps to pick from
+    expect(find.text('BAC · Subiectele I și II'), findsOneWidget);
+    for (final l in ['Dificile (21)', 'Foarte dificile (21)', 'Extrem de dificile (21)']) {
+      expect(find.text(l), findsOneWidget);
+    }
+    expect(find.text('Încă n-ai răspuns la nicio grilă de aici.'), findsNWidgets(2));
 
-    await t.tap(find.text('Test rapid · 10'));
+    await t.tap(find.text('Test rapid · 10').first);
     await t.pumpAndSettle();
     final all = sets.firstWhere((s) => s.id == 'dei').all;
     for (var k = 0; k < 10; k++) {
@@ -113,7 +127,7 @@ void main() {
     expect(find.textContaining('2 / '), findsOneWidget);
     await t.sendKeyEvent(LogicalKeyboardKey.escape);
     await t.pumpAndSettle();
-    expect(find.text('Pe secțiuni'), findsOneWidget);
+    expect(find.text('Pe secțiuni'), findsNWidgets(2));
   });
 
   testWidgets('on a phone nothing overflows, code included', (t) async {

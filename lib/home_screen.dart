@@ -9,6 +9,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import 'app_link.dart';
 import 'app_colors.dart';
+import 'exercise_facets.dart' show hardStepColor;
 import 'custom_navbar.dart';
 import 'home_ambient.dart';
 import 'math_sheet.dart' show isMathSubject;
@@ -404,6 +405,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Color _hSubjectColor(String s) => _hSubjColor(s);
 
   Color _hDiffColor(String d) {
+    final step = hardStepColor(d);
+    if (step != null) return step;
     final l = d.toLowerCase();
     if (l.startsWith('u') || l.startsWith('e')) return _cGreen;
     if (l.startsWith('m')) return _cAmber;
