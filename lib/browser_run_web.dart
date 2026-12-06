@@ -5,6 +5,7 @@ import 'judge0.dart' show RunResult;
 
 extension type _Runner._(JSObject _) implements JSObject {
   external void warm();
+  external void prepare(JSString code, JSString lang); // imCpp only
   external JSBoolean isReady();
   external JSPromise<_Result> run(JSString code, JSString stdin, JSNumber timeoutMs, JSString? file, JSString lang);
 }
@@ -24,6 +25,11 @@ extension type _Result._(JSObject _) implements JSObject {
 _Runner? _get(String name) => globalContext.has(name) ? globalContext.getProperty<JSObject>(name.toJS) as _Runner : null;
 
 void warm(String runner) => _get(runner)?.warm();
+
+void prepare(String runner, String code, String lang) {
+  final r = _get(runner);
+  if (r != null && r.has('prepare')) r.prepare(code.toJS, lang.toJS);
+}
 
 bool ready(String runner) => _get(runner)?.isReady().toDart ?? false;
 

@@ -12,10 +12,11 @@ const STACK = '-Wl,-z,stack-size=8388608'; // 8 MB, like a judge: big local arra
 const text = (path) => fetch(path).then((r) => r.text());
 const header = text('cpp/bits/stdc++.h');
 const iostreamHeader = text('cpp/pre/iostream.h');
+const fstreamHeader = text('cpp/pre/fstream.h');
 
 // Parsing the standard headers is nearly all of a compile, so they come
-// precompiled: <iostream> (fetched as soon as Clang is in, nearly every
-// program needs it) and <bits/stdc++.h> (the first time a program has it).
+// precompiled: <iostream> (fetched with Clang, nearly every program needs it),
+// then <bits/stdc++.h> and <fstream> (problems with files), in the background.
 const pch = {};
 function precompiled(name) {
   pch[name] ??= (async () => {
@@ -50,10 +51,11 @@ async function compile(code, usePch = true) {
   let log = '';
   const dec = new TextDecoder();
   const out = (b) => { if (b) log += dec.decode(b, { stream: true }); };
-  const files = { 'main.cpp': code, inc: { bits: { 'stdc++.h': await header } }, pre: { 'iostream.h': await iostreamHeader } };
+  const files = { 'main.cpp': code, inc: { bits: { 'stdc++.h': await header } }, pre: { 'iostream.h': await iostreamHeader, 'fstream.h': await fstreamHeader } };
   const args = ['clang++', ...FLAGS, '-I', 'inc'];
   // Only a header the program includes itself, so what compiles here is what compiles with g++.
-  const name = includes(code, 'bits/stdc\\+\\+\\.h') ? 'stdc' : includes(code, 'iostream') ? 'iostream' : null;
+  // <fstream>'s header has <istream> and <ostream> in it, so with <iostream> too it is the better one.
+  const name = includes(code, 'bits/stdc\\+\\+\\.h') ? 'stdc' : includes(code, 'fstream') ? 'fstream' : includes(code, 'iostream') ? 'iostream' : null;
   if (name && usePch) {
     try {
       files[`${name}.pch`] = await precompiled(name);
@@ -72,19 +74,34 @@ async function compile(code, usePch = true) {
   }
 }
 
+// One compile at a time: a compile asked for while another runs waits for it.
+let queue = Promise.resolve();
+const serial = (f) => (queue = queue.then(f, f));
+
 // Load Clang now: fetch it quietly (runClang would log every percent of the
-// download to the console), then compile the smallest program.
+// download to the console) while <iostream>'s precompiled header downloads
+// beside it, then compile a program with <iostream>, so the first real
+// compile finds Clang warmed up and the header unpacked.
 const quiet = { stdout: () => {}, stderr: () => {}, fetchProgress: () => {} };
-Promise.resolve(runLLVM(['size', '--version'], {}, quiet)).catch(() => {}).then(() => compile('int main() {}')).then(
-  (r) => {
-    postMessage(r.wasm ? { ready: true } : { loadError: r.error });
-    if (r.wasm) precompiled('iostream').catch(() => {});
-  },
-  (e) => postMessage({ loadError: String(e) }),
+precompiled('iostream').catch(() => {});
+serial(() =>
+  Promise.resolve(runLLVM(['size', '--version'], {}, quiet))
+    .catch(() => {})
+    .then(() => compile('#include <iostream>\nint main() { std::cout << 1; }'))
+    .then(
+      (r) => {
+        postMessage(r.wasm ? { ready: true } : { loadError: r.error });
+        // the other common ones, downloaded before a program needs them
+        if (r.wasm) precompiled('stdc').catch(() => {}).then(() => precompiled('fstream')).catch(() => {});
+      },
+      (e) => postMessage({ loadError: String(e) }),
+    ),
 );
 
-onmessage = async (e) => {
+onmessage = (e) => {
   const { id, code, lang } = e.data;
-  const r = lang === 'c' ? await compileC(code) : await compile(code);
-  postMessage({ id, ...r }, r.wasm ? [r.wasm.buffer] : []);
+  serial(async () => {
+    const r = lang === 'c' ? await compileC(code) : await compile(code);
+    postMessage({ id, ...r }, r.wasm ? [r.wasm.buffer] : []);
+  });
 };

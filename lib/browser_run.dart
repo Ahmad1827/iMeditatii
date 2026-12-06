@@ -12,6 +12,13 @@ class BrowserRun {
   /// Start loading [lang] now, so a run later doesn't wait for it.
   static void warm(String lang) => impl.warm(_runner(lang));
 
+  /// Compile [code] now, in the background, so that running it later starts
+  /// at once (C and C++; Python has nothing to compile). Called when the
+  /// student stops typing; only the latest code asked for is compiled.
+  static void prepare(String lang, String code) {
+    if (lang != 'python') impl.prepare(_runner(lang), code, lang == 'c' ? 'c' : 'cpp');
+  }
+
   /// [lang] is loaded and the next run starts right away.
   static bool ready(String lang) => impl.ready(_runner(lang));
 

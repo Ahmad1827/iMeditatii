@@ -843,6 +843,7 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
   List<StyleIssue> _style = const [];
   List<StyleIssue> _compile = const []; // the last run's errors, until the code changes
   Timer? _lint;
+  Timer? _prepare; // compiles the code ahead, once typing pauses
   CodeAssistant? _ai;
 
   @override
@@ -855,6 +856,7 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
     }
     _relint();
     BrowserRun.warm(_code.lang);
+    if (!widget.readOnly) BrowserRun.prepare(_code.lang, _code.text);
     SharedPreferences.getInstance().then((p) {
       final f = p.getDouble(_fontKey);
       if (f != null && mounted) setState(() => _font = f.clamp(11.0, 22.0).toDouble());
@@ -864,6 +866,7 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
   @override
   void dispose() {
     _lint?.cancel();
+    _prepare?.cancel();
     _ai?.dispose();
     _code.removeListener(_onCode);
     _code.dispose();
@@ -879,6 +882,9 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
       widget.onCodeChanged?.call(_code.text);
       _lint?.cancel();
       _lint = Timer(const Duration(milliseconds: 400), _relint);
+      // compile it while the student reads it over: Run then only runs it
+      _prepare?.cancel();
+      _prepare = Timer(const Duration(milliseconds: 500), () => BrowserRun.prepare(_code.lang, _code.text));
       // the compiler's marks are for the old text; only then is there anything
       // here to redraw: the editor and the status line follow the code themselves
       if (_compile.isNotEmpty && mounted) setState(() => _compile = const []);
@@ -943,6 +949,7 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
     setState(() => _code.lang = lang);
     _relint();
     BrowserRun.warm(lang);
+    BrowserRun.prepare(lang, _code.text);
     widget.onLangChanged?.call(lang);
   }
 

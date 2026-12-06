@@ -189,6 +189,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
   void dispose() {
     _sentSub?.cancel();
     _attemptsSub?.cancel();
+    _prepare?.cancel();
     _explain?.dispose();
     if (_cFocus) Future.microtask(() => ThemeManager.focusNotifier.value = false); // not while the tree is locked
     _codeController.removeListener(_onCodeChanged);
@@ -260,9 +261,22 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
   // ===========================================================================
   // EDITOR LOGIC
   // ===========================================================================
+  Timer? _prepare;
+  String? _preparedText;
+
   void _onCodeChanged() {
     if (!_isUndoingOrRedoing) _recordHistorySnapshot(_codeController.value);
     BrowserRun.warm('cpp'); // the student is writing code: load the compiler meanwhile
+    // and, once typing pauses, compile what they wrote: Run then only runs it
+    final text = _codeController.text;
+    if (text != _preparedText) {
+      _prepare?.cancel();
+      _prepare = Timer(const Duration(milliseconds: 500), () {
+        if (!mounted) return;
+        _preparedText = text;
+        BrowserRun.prepare('cpp', _program(text));
+      });
+    }
     HomeSky.noteTyping();
     // no setState: the line numbers listen to the code themselves (_buildEditor),
     // and nothing else on the page is drawn from it, so a key redraws the editor alone
