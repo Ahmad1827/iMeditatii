@@ -159,6 +159,11 @@ const Map<String, List<AcsGhid>> acsGhiduri = {
       '/materiale/lfa-testul-1-culegere.pdf',
     ),
     AcsGhid(
+      'Testul 2 · Limbaje independente de context',
+      'Tot ce intră la testul 2, pe itemi: derivări, arbori și ambiguitate, gramatici regulate, FNC și CYK, automate pushdown desenate, un catalog de gramatici, conversia GIC → APD și APD × AFD din seminarul 9, închidere și algoritmi (decidabil / nedecidabil), fișa de recapitulare rezolvată, un test simulat cu barem și o foaie de memorat. 34 de pagini.',
+      '/materiale/lfa-testul-2-lic.pdf',
+    ),
+    AcsGhid(
       'Parțialul grilă · cele 30 de grile din cursul 12',
       'Tot ce întreabă grila: definițiile exacte (AFD, AFN, ER, gramatici, APD), ∅ și e, cardinalități, tabelul de închidere pentru finite, LR și LIC, metoda pentru „în cel mai strict sens” cu limbajele-șablon, capcanele. Apoi grilele din curs una câte una: de ce e corect răspunsul și de ce e greșită fiecare altă variantă. Foaie de memorat la final. 26 de pagini.',
       '/materiale/lfa-grila-curs-12.pdf',
