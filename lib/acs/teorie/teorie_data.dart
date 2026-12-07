@@ -164,6 +164,11 @@ const Map<String, List<AcsGhid>> acsGhiduri = {
       '/materiale/lfa-testul-2-lic.pdf',
     ),
     AcsGhid(
+      'Testul 2 · trei teste rezolvate',
+      'Testul de antrenament al asistentului (fișa „Recapitulare LFA: Test 2”) cu enunțul exact și toate rezolvările, plus două subiecte complete de 12 puncte pe structura testului (gramatici, APD, GIC → APD, algoritmic, două bonusuri), cu barem și rezolvări pas cu pas. Împreună acoperă toate tipurile de cerințe: derivări stânga/dreapta, ambiguitate, gramatici regulate, APD ca tuplu și calcule, FNC și CYK, APD × AFD, închidere. La început, un tabel cu fiecare tip de cerință și unde apare. 18 pagini.',
+      '/materiale/lfa-testul-2-teste.pdf',
+    ),
+    AcsGhid(
       'Parțialul grilă · cele 30 de grile din cursul 12',
       'Tot ce întreabă grila: definițiile exacte (AFD, AFN, ER, gramatici, APD), ∅ și e, cardinalități, tabelul de închidere pentru finite, LR și LIC, metoda pentru „în cel mai strict sens” cu limbajele-șablon, capcanele. Apoi grilele din curs una câte una: de ce e corect răspunsul și de ce e greșită fiecare altă variantă. Foaie de memorat la final. 26 de pagini.',
       '/materiale/lfa-grila-curs-12.pdf',
