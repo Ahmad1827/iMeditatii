@@ -128,6 +128,13 @@ class AcsGhid {
 }
 
 const Map<String, List<AcsGhid>> acsGhiduri = {
+  'apd': [
+    AcsGhid(
+      'Testul de curs · Semafoare (Little Book of Semaphores)',
+      'Tot ce intră la testul de curs din 14 decembrie: formatul și regulile de punctaj (serializare = 0, busy-waiting −25%, produsul notelor), cum se scrie o rezolvare, semaforul, cele 13 tipare din cap. 3 (semnalizare, rendezvous, multiplex, bariere, turnichet, lightswitch, „ultimul anunță”…), problemele din capitolele 4–7 cu pseudocod comentat (producător–consumator, cititori–scriitori, filozofi, H₂O, râul, roller coaster, baia unisex, sushi, autobuzul…), cele două exemple de la curs pe larg, 17 probleme de antrenament, două teste simulate cu barem și o foaie de memorat. Fiecare soluție a fost rulată prin mii de întrețeseri. 49 de pagini.',
+      '/materiale/apd-test-curs-semafoare.pdf',
+    ),
+  ],
   'apm': [
     AcsGhid(
       'Lucrarea 2 · Front-end-ul RISC-V (IF + ID)',

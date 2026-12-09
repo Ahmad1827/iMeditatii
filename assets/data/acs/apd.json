@@ -10,7 +10,8 @@
   "7. Grile: fire, Java, pthreads",
   "8. Grile: algoritmi paraleli și complexitate",
   "9. Grile: MPI și algoritmi distribuiți",
-  "10. Tema 1: Black Friday (Java)"
+  "10. Tema 1: Black Friday (Java)",
+  "11. Test de curs: semafoare (Little Book of Semaphores)"
  ],
  "problems": [
   {
@@ -4139,6 +4140,1555 @@
      "sursele și fișierele de ieșire generate"
     ],
     "answer": 2
+   }
+  },
+  {
+   "id": "400",
+   "title": "Exemplul 1: arborele construit în paralel",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "Test de curs APD · Exemplul 1",
+   "statement": "N fire construiesc împreună un **arbore binar obișnuit** (nu de căutare) din noduri `TreeNode {left, right, id}`. Fiecare fir primește o listă de perechi `(id, părinte)`: nodul `id` se adaugă ca fiu al nodului `părinte`. Listele sunt ordonate astfel încât să nu apară blocaje din cauza așteptării creării unui nod de către alt fir. Toate firele cunosc N, M (numărul de noduri) și `root` (id 0, creat deja, fără fii). La final, un fir ales de voi afișează arborele cu `print_inorder(root)`. Aveți `find(root, id)` (întoarce nodul sau `NULL`).\n\nRezolvați cu **semafoare**. Bariera sau blocarea tuturor firelor până termină toate: -25%. Serializarea unor operații care nu ar genera condiții de cursă: 0 puncte. Fiecare busy-waiting: -25%. **Enumerați problemele de sincronizare înainte de cod.**\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme de sincronizare**\n- S1: adăugarea unui fiu pentru un nod care nu a fost încă creat;\n- S2: adăugarea simultană a doi fii la același nod (ambele fire văd `left == NULL`, unul îl suprascrie pe celălalt);\n- S3: firul care afișează trebuie să aștepte ca arborele să fie complet, fără să le blocheze pe celelalte.\n\n**Soluția**: S1, câte un semafor `creat[id]` pe nod (rădăcina pe 2, restul pe 0), cu `V` de două ori după creare (un nod binar are cel mult 2 fii); S2, un mutex `m` în fiecare nod; S3, `count` + `countMutex` + `done`, ultimul anunță, doar firul 1 așteaptă.\n\n```\nsem creat[M] = {2, 0, ..., 0};   // S1: rădăcina există deja\nsem countMutex = 1, done = 0;    // S3\nint count = 0;\n// în TreeNode: sem m = 1;        // S2\n\nprocess Fir[tid = 1 to N] {\n  for (Pereche p in listaMea) {\n    TreeNode *nou = new TreeNode(p.id);  // inițializat complet\n    P(creat[p.parinte]);                 // S1: aștept părintele\n    TreeNode *par = find(root, p.parinte);\n    P(par->m);                           // S2: mutex pe nod, nu global\n    if (par->left == NULL) par->left = nou;\n    else par->right = nou;\n    V(par->m);\n    V(creat[p.id]); V(creat[p.id]);      // S1: nodul meu poate primi 2 fii\n  }\n  P(countMutex);                         // S3\n  count++;\n  if (count == N) V(done);               // ultimul anunță\n  V(countMutex);\n  if (tid == 1) { P(done); print_inorder(root); }\n}\n```\n\nEchivalent pentru S1: turnichet (`creat[0] = 1`, un singur `V` după creare, iar cine așteaptă face `P(creat[p]); V(creat[p]);`). Un mutex global ar fi corect, dar ar serializa inserări care nu se încurcă: 0 puncte.",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme de sincronizare**\n- S1: adăugarea unui fiu pentru un nod care nu a fost încă creat;\n- S2: adăugarea simultană a doi fii la același nod (ambele fire văd `left == NULL`, unul îl suprascrie pe celălalt);\n- S3: firul care afișează trebuie să aștepte ca arborele să fie complet, fără să le blocheze pe celelalte.\n\n**Soluția**: S1, câte un semafor `creat[id]` pe nod (rădăcina pe 2, restul pe 0), cu `V` de două ori după creare (un nod binar are cel mult 2 fii); S2, un mutex `m` în fiecare nod; S3, `count` + `countMutex` + `done`, ultimul anunță, doar firul 1 așteaptă.\n\n```\nsem creat[M] = {2, 0, ..., 0};   // S1: rădăcina există deja\nsem countMutex = 1, done = 0;    // S3\nint count = 0;\n// în TreeNode: sem m = 1;        // S2\n\nprocess Fir[tid = 1 to N] {\n  for (Pereche p in listaMea) {\n    TreeNode *nou = new TreeNode(p.id);  // inițializat complet\n    P(creat[p.parinte]);                 // S1: aștept părintele\n    TreeNode *par = find(root, p.parinte);\n    P(par->m);                           // S2: mutex pe nod, nu global\n    if (par->left == NULL) par->left = nou;\n    else par->right = nou;\n    V(par->m);\n    V(creat[p.id]); V(creat[p.id]);      // S1: nodul meu poate primi 2 fii\n  }\n  P(countMutex);                         // S3\n  count++;\n  if (count == N) V(done);               // ultimul anunță\n  V(countMutex);\n  if (tid == 1) { P(done); print_inorder(root); }\n}\n```\n\nEchivalent pentru S1: turnichet (`creat[0] = 1`, un singur `V` după creare, iar cine așteaptă face `P(creat[p]); V(creat[p]);`). Un mutex global ar fi corect, dar ar serializa inserări care nu se încurcă: 0 puncte.",
+    "barem": [
+     {
+      "text": "problemele de sincronizare S1–S3, formulate clar",
+      "points": 2
+     },
+     {
+      "text": "S1: semafoare pe nod, inițializate corect, `V` după creare (2 sau turnichet)",
+      "points": 2.5
+     },
+     {
+      "text": "S2: excludere mutuală la nivel de nod (nu globală)",
+      "points": 2
+     },
+     {
+      "text": "S3: afișarea după toate, fără barieră, doar de un fir",
+      "points": 2
+     },
+     {
+      "text": "declarații, inițializări, comentarii",
+      "points": 1.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "401",
+   "title": "Exemplul 2, P1: foo de cel mult 3 fire",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "Test de curs APD · Exemplul 2",
+   "statement": "Completați pseudocodul astfel încât funcția `foo` să poată fi apelată de **maxim 3 fire de execuție simultan**. Pentru sincronizare se vor folosi semafoare. Soluția trebuie să maximizeze concurența și să nu impună alte restricții.\n\n```\nprocess Apelant[tid = 1 to N] {\n    foo();\n}\n```\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Problema de sincronizare**: mai mult de 3 fire în `foo` în același timp.\n\n```\nsem s = 3;                 // 3 locuri libere\n\nprocess Apelant[tid = 1 to N] {\n    P(s);                  // ocup un loc (aștept dacă sunt 3)\n    foo();\n    V(s);                  // eliberez locul\n}\n```\n\nMultiplexul. Greșit: `sem s = 1` (restricție în plus), `P(s)` de 3 ori, busy-waiting pe un contor, o barieră de 3 (un fir singur nu mai intră).",
+   "kind": "scris",
+   "spec": {
+    "model": "**Problema de sincronizare**: mai mult de 3 fire în `foo` în același timp.\n\n```\nsem s = 3;                 // 3 locuri libere\n\nprocess Apelant[tid = 1 to N] {\n    P(s);                  // ocup un loc (aștept dacă sunt 3)\n    foo();\n    V(s);                  // eliberez locul\n}\n```\n\nMultiplexul. Greșit: `sem s = 1` (restricție în plus), `P(s)` de 3 ori, busy-waiting pe un contor, o barieră de 3 (un fir singur nu mai intră).",
+    "barem": [
+     {
+      "text": "semafor inițializat cu 3",
+      "points": 4
+     },
+     {
+      "text": "`P` înainte de `foo`, `V` după",
+      "points": 4
+     },
+     {
+      "text": "nicio restricție în plus (nu mutex, nu barieră)",
+      "points": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "402",
+   "title": "Exemplul 2, P2: H₂O",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "Test de curs APD · Exemplul 2 (The Little Book of Semaphores, 5.6)",
+   "statement": "Două tipuri de fire: **Hidrogen** și **Oxigen**. O moleculă de apă se formează din 2 fire Hidrogen și 1 fir Oxigen; aderarea la moleculă se face apelând `bound()`. Fiecare fir așteaptă la o „barieră” ca numărul necesar de fire din fiecare tip să ajungă la ea înainte de a apela `bound()`. Formarea unei noi grupări de 3 fire se face abia după ce cele 3 din molecula curentă au executat `bound()`.\n- un oxigen care ajunge și nu găsește hidrogeni așteaptă 2 hidrogeni;\n- un hidrogen care ajunge singur așteaptă un hidrogen și un oxigen.\n\nScrieți pseudocodul pentru cele două tipuri de fire. Se vor folosi bariere și/sau semafoare.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme de sincronizare**\n- S1: contoarele de atomi care așteaptă (`oxigen`, `hidrogen`) sunt partajate;\n- S2: un atom așteaptă până există ceilalți doi ai moleculei;\n- S3: molecula următoare nu începe până nu au apelat toți 3 `bound()`.\n\n```\nint oxigen = 0, hidrogen = 0;\nsem mutex = 1, semO = 0, semH = 0;\nBariera bariera(3);\n\nprocess Oxigen[tid = 1 to N] {\n  P(mutex);\n  oxigen++;\n  if (hidrogen >= 2) {                     // completez molecula\n    V(semH); V(semH); hidrogen -= 2;       // trezesc 2 H\n    V(semO); oxigen -= 1;                  // și pe mine\n  } else V(mutex);                         // nu se formează: eliberez\n  P(semO);\n  bound();\n  bariera.wait();                          // toți 3 au terminat bound()\n  V(mutex);                                // oxigenul eliberează mutex-ul grupului\n}\n\nprocess Hidrogen[tid = 1 to 2N] {\n  P(mutex);\n  hidrogen++;\n  if (hidrogen >= 2 && oxigen >= 1) {\n    V(semH); V(semH); hidrogen -= 2;\n    V(semO); oxigen -= 1;\n  } else V(mutex);\n  P(semH);\n  bound();\n  bariera.wait();\n  // mutex-ul e eliberat de oxigen\n}\n```\n\nCine completează molecula **nu** eliberează mutex-ul: astfel nu se poate forma altă moleculă până nu termină cea curentă. Oxigenul (unul pe moleculă) îl eliberează după barieră. Dacă mutex-ul ar fi eliberat imediat, atomii a două molecule s-ar putea amesteca la `bound()`.",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme de sincronizare**\n- S1: contoarele de atomi care așteaptă (`oxigen`, `hidrogen`) sunt partajate;\n- S2: un atom așteaptă până există ceilalți doi ai moleculei;\n- S3: molecula următoare nu începe până nu au apelat toți 3 `bound()`.\n\n```\nint oxigen = 0, hidrogen = 0;\nsem mutex = 1, semO = 0, semH = 0;\nBariera bariera(3);\n\nprocess Oxigen[tid = 1 to N] {\n  P(mutex);\n  oxigen++;\n  if (hidrogen >= 2) {                     // completez molecula\n    V(semH); V(semH); hidrogen -= 2;       // trezesc 2 H\n    V(semO); oxigen -= 1;                  // și pe mine\n  } else V(mutex);                         // nu se formează: eliberez\n  P(semO);\n  bound();\n  bariera.wait();                          // toți 3 au terminat bound()\n  V(mutex);                                // oxigenul eliberează mutex-ul grupului\n}\n\nprocess Hidrogen[tid = 1 to 2N] {\n  P(mutex);\n  hidrogen++;\n  if (hidrogen >= 2 && oxigen >= 1) {\n    V(semH); V(semH); hidrogen -= 2;\n    V(semO); oxigen -= 1;\n  } else V(mutex);\n  P(semH);\n  bound();\n  bariera.wait();\n  // mutex-ul e eliberat de oxigen\n}\n```\n\nCine completează molecula **nu** eliberează mutex-ul: astfel nu se poate forma altă moleculă până nu termină cea curentă. Oxigenul (unul pe moleculă) îl eliberează după barieră. Dacă mutex-ul ar fi eliberat imediat, atomii a două molecule s-ar putea amesteca la `bound()`.",
+    "barem": [
+     {
+      "text": "problemele de sincronizare",
+      "points": 1.5
+     },
+     {
+      "text": "contoare protejate de mutex",
+      "points": 1.5
+     },
+     {
+      "text": "cozile `semH`, `semO`: se trezesc exact 2 H și 1 O",
+      "points": 3
+     },
+     {
+      "text": "mutex-ul ținut până după barieră și eliberat o dată pe moleculă",
+      "points": 2.5
+     },
+     {
+      "text": "bariera de 3 după `bound()`, comentarii",
+      "points": 1.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "403",
+   "title": "Ping-pong",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Două fire, `Ping` și `Pong`, afișează fiecare de N ori „ping”, respectiv „pong”. Ieșirea trebuie să fie exact `ping pong ping pong …`, începând cu „ping”. Folosiți semafoare.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: „pong” nu are voie înaintea „ping”-ului corespunzător; „ping”-ul următor nu are voie înaintea „pong”-ului anterior.\n\n```\nsem sPing = 1, sPong = 0;          // ping începe\n\nprocess Ping { for (i = 1; i <= N; i++) { P(sPing); print(\"ping\"); V(sPong); } }\nprocess Pong { for (i = 1; i <= N; i++) { P(sPong); print(\"pong\"); V(sPing); } }\n```",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: „pong” nu are voie înaintea „ping”-ului corespunzător; „ping”-ul următor nu are voie înaintea „pong”-ului anterior.\n\n```\nsem sPing = 1, sPong = 0;          // ping începe\n\nprocess Ping { for (i = 1; i <= N; i++) { P(sPing); print(\"ping\"); V(sPong); } }\nprocess Pong { for (i = 1; i <= N; i++) { P(sPong); print(\"pong\"); V(sPing); } }\n```",
+    "barem": [
+     {
+      "text": "două semafoare, valorile inițiale 1 și 0",
+      "points": 4
+     },
+     {
+      "text": "fiecare: `P` pe al lui, `V` pe al celuilalt",
+      "points": 5
+     },
+     {
+      "text": "comentarii",
+      "points": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "404",
+   "title": "init() o singură dată",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "N fire apelează `init()` și apoi `work()`. `init()` trebuie executat **o singură dată**, de primul fir care ajunge, iar niciun fir nu are voie să înceapă `work()` înainte ca `init()` să se fi terminat. Fără busy-waiting.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: doar primul fir execută `init()` (testul „am început?” e partajat); toate firele așteaptă terminarea lui `init()`.\n\n```\nbool inceput = false;\nsem mutex = 1, gata = 0;\n\nprocess T[tid = 1 to N] {\n  P(mutex);\n  if (!inceput) {\n    inceput = true;\n    V(mutex);\n    init();\n    V(gata);             // init s-a terminat\n  } else V(mutex);\n  P(gata); V(gata);      // turnichet: trec toți\n  work();\n}\n```\n\n`P(gata)` fără `V(gata)` ar lăsa să treacă un singur fir.",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: doar primul fir execută `init()` (testul „am început?” e partajat); toate firele așteaptă terminarea lui `init()`.\n\n```\nbool inceput = false;\nsem mutex = 1, gata = 0;\n\nprocess T[tid = 1 to N] {\n  P(mutex);\n  if (!inceput) {\n    inceput = true;\n    V(mutex);\n    init();\n    V(gata);             // init s-a terminat\n  } else V(mutex);\n  P(gata); V(gata);      // turnichet: trec toți\n  work();\n}\n```\n\n`P(gata)` fără `V(gata)` ar lăsa să treacă un singur fir.",
+    "barem": [
+     {
+      "text": "flag protejat de mutex, testat și setat atomic",
+      "points": 3
+     },
+     {
+      "text": "`init()` în afara mutex-ului",
+      "points": 1
+     },
+     {
+      "text": "semnalizare `gata` după `init()`",
+      "points": 3
+     },
+     {
+      "text": "turnichet (`P; V`) ca să treacă toți",
+      "points": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "405",
+   "title": "Ordine strictă după id",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "N fire: fiecare face o muncă lungă `calcul()`, apoi `scrie()`. Apelurile `scrie()` trebuie să fie în ordinea id-urilor (1, 2, …, N), dar calculele trebuie să ruleze în paralel.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Problema**: `scrie()` al firului i abia după `scrie()` al firului i - 1.\n\n```\nsem s[N + 1] = {1, 0, ..., 0};     // s[1] = 1\n\nprocess T[tid = 1 to N] {\n  calcul();             // în paralel\n  P(s[tid]);            // aștept rândul meu\n  scrie();\n  V(s[tid + 1]);        // îi dau rândul următorului\n}\n```\n\n`P(s[tid])` înainte de `calcul()` ar serializa și calculele: 0 puncte.",
+   "kind": "scris",
+   "spec": {
+    "model": "**Problema**: `scrie()` al firului i abia după `scrie()` al firului i - 1.\n\n```\nsem s[N + 1] = {1, 0, ..., 0};     // s[1] = 1\n\nprocess T[tid = 1 to N] {\n  calcul();             // în paralel\n  P(s[tid]);            // aștept rândul meu\n  scrie();\n  V(s[tid + 1]);        // îi dau rândul următorului\n}\n```\n\n`P(s[tid])` înainte de `calcul()` ar serializa și calculele: 0 puncte.",
+    "barem": [
+     {
+      "text": "vector de semafoare, primul pe 1, restul pe 0",
+      "points": 4
+     },
+     {
+      "text": "`P(s[tid])` / `V(s[tid + 1])` în jurul lui `scrie()`",
+      "points": 4
+     },
+     {
+      "text": "`calcul()` în afara sincronizării",
+      "points": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "406",
+   "title": "Afișare pe măsură ce termină",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "P fire. Firele 1 … P - 1 fac fiecare un job de durată necunoscută. Firul 0 trebuie să afișeze „Thread-ul X a terminat” **imediat** după ce termină fiecare, în ordinea terminării. Doar firul 0 are voie să afișeze. Fără busy-waiting.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: firul 0 trebuie să aștepte până termină cineva; firul 0 trebuie să afle cine (o coadă în care scriu mai multe fire).\n\n```\nint coada[P], ultim = 0;\nsem mutex = 1, gata = 0;           // gata = câte id-uri sunt în coadă\n\nprocess T[tid = 0 to P - 1] {\n  if (tid == 0) {\n    int prim = 0;\n    for (k = 1; k <= P - 1; k++) {\n      P(gata);\n      print(\"Thread-ul %d a terminat\", coada[prim]);\n      prim++;\n    }\n  } else {\n    job();\n    P(mutex);                      // mai mulți scriu în coadă\n    coada[ultim] = tid; ultim++;\n    V(mutex);\n    V(gata);                       // după ce am scris\n  }\n}\n```\n\nProducător–consumator cu P - 1 producători și un consumator; coada nu se umple, deci nu e nevoie de `gol`.",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: firul 0 trebuie să aștepte până termină cineva; firul 0 trebuie să afle cine (o coadă în care scriu mai multe fire).\n\n```\nint coada[P], ultim = 0;\nsem mutex = 1, gata = 0;           // gata = câte id-uri sunt în coadă\n\nprocess T[tid = 0 to P - 1] {\n  if (tid == 0) {\n    int prim = 0;\n    for (k = 1; k <= P - 1; k++) {\n      P(gata);\n      print(\"Thread-ul %d a terminat\", coada[prim]);\n      prim++;\n    }\n  } else {\n    job();\n    P(mutex);                      // mai mulți scriu în coadă\n    coada[ultim] = tid; ultim++;\n    V(mutex);\n    V(gata);                       // după ce am scris\n  }\n}\n```\n\nProducător–consumator cu P - 1 producători și un consumator; coada nu se umple, deci nu e nevoie de `gol`.",
+    "barem": [
+     {
+      "text": "semaforul `gata` (contor de evenimente)",
+      "points": 3
+     },
+     {
+      "text": "coada protejată de mutex la scriere",
+      "points": 3
+     },
+     {
+      "text": "`V(gata)` după scriere, firul 0 face `P(gata)` de P - 1 ori",
+      "points": 3
+     },
+     {
+      "text": "comentarii",
+      "points": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "407",
+   "title": "Sume parțiale citite de un singur fir",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "P fire calculează fiecare suma unei bucăți din vector în `partial[tid]`. Doar firul 0 citește sumele parțiale, după ce au fost toate calculate, și afișează totalul. **Firele nu au voie să incrementeze un contor partajat.**\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Problema**: firul 0 trebuie să aștepte cele P - 1 sume, fără contor partajat și fără busy-waiting.\n\n```\nint partial[P];\nsem gata = 0;\n\nprocess T[tid = 0 to P - 1] {\n  partial[tid] = suma(bucata mea);\n  if (tid != 0) V(gata);\n  else {\n    for (k = 1; k <= P - 1; k++) P(gata);   // nu wait(P - 1)!\n    total = 0;\n    for (k = 0; k < P; k++) total += partial[k];\n    print(total);\n  }\n}\n```\n\nVariantă: câte un semafor pe fir, `g[i]`, iar firul 0 face `P(g[i])` pentru fiecare.",
+   "kind": "scris",
+   "spec": {
+    "model": "**Problema**: firul 0 trebuie să aștepte cele P - 1 sume, fără contor partajat și fără busy-waiting.\n\n```\nint partial[P];\nsem gata = 0;\n\nprocess T[tid = 0 to P - 1] {\n  partial[tid] = suma(bucata mea);\n  if (tid != 0) V(gata);\n  else {\n    for (k = 1; k <= P - 1; k++) P(gata);   // nu wait(P - 1)!\n    total = 0;\n    for (k = 0; k < P; k++) total += partial[k];\n    print(total);\n  }\n}\n```\n\nVariantă: câte un semafor pe fir, `g[i]`, iar firul 0 face `P(g[i])` pentru fiecare.",
+    "barem": [
+     {
+      "text": "semafor pe 0 folosit ca numărător",
+      "points": 4
+     },
+     {
+      "text": "`V` după scrierea sumei parțiale",
+      "points": 3
+     },
+     {
+      "text": "`P` de P - 1 ori, într-un `for`",
+      "points": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "408",
+   "title": "foo (cel mult 3) și bar (singur)",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "`foo` poate fi apelată de cel mult 3 fire simultan. `bar` poate fi apelată de un singur fir odată și niciodată în timp ce cineva execută `foo`. Folosiți semafoare și maximizați concurența.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: cel mult 3 în `foo`; cel mult 1 în `bar`; `foo` și `bar` niciodată simultan.\n\n```\nsem gol = 1, locuri = 3, mutexFoo = 1;\nint inFoo = 0;\n\nprocess ApelantFoo {\n  P(mutexFoo); inFoo++; if (inFoo == 1) P(gol); V(mutexFoo);   // lightswitch\n  P(locuri); foo(); V(locuri);                                  // multiplex\n  P(mutexFoo); inFoo--; if (inFoo == 0) V(gol); V(mutexFoo);\n}\nprocess ApelantBar { P(gol); bar(); V(gol); }\n```",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: cel mult 3 în `foo`; cel mult 1 în `bar`; `foo` și `bar` niciodată simultan.\n\n```\nsem gol = 1, locuri = 3, mutexFoo = 1;\nint inFoo = 0;\n\nprocess ApelantFoo {\n  P(mutexFoo); inFoo++; if (inFoo == 1) P(gol); V(mutexFoo);   // lightswitch\n  P(locuri); foo(); V(locuri);                                  // multiplex\n  P(mutexFoo); inFoo--; if (inFoo == 0) V(gol); V(mutexFoo);\n}\nprocess ApelantBar { P(gol); bar(); V(gol); }\n```",
+    "barem": [
+     {
+      "text": "lightswitch pentru `foo` (contor, mutex, primul/ultimul)",
+      "points": 4
+     },
+     {
+      "text": "multiplex de 3 pentru `foo`",
+      "points": 3
+     },
+     {
+      "text": "`bar` cu `P(gol)` / `V(gol)`",
+      "points": 2
+     },
+     {
+      "text": "comentarii",
+      "points": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "409",
+   "title": "Bariera de N, din semafoare",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "N fire execută `faza1()` și apoi `faza2()`. Niciun fir nu începe `faza2()` până nu au terminat toate `faza1()`. Fără bariere: doar semafoare. (Fiecare fir trece o singură dată.)\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: numărarea firelor sosite; așteptarea fără busy-waiting; toate N trebuie să treacă, nu doar unul.\n\n```\nint count = 0;\nsem mutex = 1, turnichet = 0;\n\nprocess T[tid = 1 to N] {\n  faza1();\n  P(mutex);\n  count++;\n  if (count == N) V(turnichet);   // ultimul deschide\n  V(mutex);\n  P(turnichet); V(turnichet);     // trec pe rând\n  faza2();\n}\n```",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: numărarea firelor sosite; așteptarea fără busy-waiting; toate N trebuie să treacă, nu doar unul.\n\n```\nint count = 0;\nsem mutex = 1, turnichet = 0;\n\nprocess T[tid = 1 to N] {\n  faza1();\n  P(mutex);\n  count++;\n  if (count == N) V(turnichet);   // ultimul deschide\n  V(mutex);\n  P(turnichet); V(turnichet);     // trec pe rând\n  faza2();\n}\n```",
+    "barem": [
+     {
+      "text": "contor protejat de mutex, testul `count == N` sub mutex",
+      "points": 4
+     },
+     {
+      "text": "turnichetul `P; V` (altfel trece unul singur)",
+      "points": 4
+     },
+     {
+      "text": "`P(turnichet)` în afara mutex-ului",
+      "points": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "410",
+   "title": "Bariera reutilizabilă",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "The Little Book of Semaphores, 3.7",
+   "statement": "N fire lucrează în runde (`while`). La sfârșitul fiecărei runde, niciun fir nu începe runda următoare până nu au terminat toate runda curentă. Construiți bariera din semafoare, astfel încât să poată fi folosită în buclă.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: numărarea sosirilor; așteptarea; un fir rapid nu are voie să treacă de două ori prin barieră înainte ca ceilalți să fi trecut o dată.\n\n```\nint count = 0;\nsem mutex = 1, t1 = 0, t2 = 0;\n\nprocess T[i = 1 to N] {\n  while (...) {\n    runda();\n    P(mutex); count++;\n    if (count == N) for (k = 1; k <= N; k++) V(t1);   // faza 1\n    V(mutex);\n    P(t1);\n    P(mutex); count--;\n    if (count == 0) for (k = 1; k <= N; k++) V(t2);   // faza 2\n    V(mutex);\n    P(t2);\n  }\n}\n```\n\nCu un singur turnichet, un fir rapid trece, face încă o rundă și găsește turnichetul încă deschis.",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: numărarea sosirilor; așteptarea; un fir rapid nu are voie să treacă de două ori prin barieră înainte ca ceilalți să fi trecut o dată.\n\n```\nint count = 0;\nsem mutex = 1, t1 = 0, t2 = 0;\n\nprocess T[i = 1 to N] {\n  while (...) {\n    runda();\n    P(mutex); count++;\n    if (count == N) for (k = 1; k <= N; k++) V(t1);   // faza 1\n    V(mutex);\n    P(t1);\n    P(mutex); count--;\n    if (count == 0) for (k = 1; k <= N; k++) V(t2);   // faza 2\n    V(mutex);\n    P(t2);\n  }\n}\n```\n\nCu un singur turnichet, un fir rapid trece, face încă o rundă și găsește turnichetul încă deschis.",
+    "barem": [
+     {
+      "text": "faza 1 corectă",
+      "points": 3
+     },
+     {
+      "text": "faza 2 (al doilea turnichet, resetarea contorului)",
+      "points": 4
+     },
+     {
+      "text": "explicația: de ce două faze",
+      "points": 2
+     },
+     {
+      "text": "`V` de N ori cu `for`, nu `signal(N)`",
+      "points": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "411",
+   "title": "Producători și consumatori, buffer de k",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Curs APD · The Little Book of Semaphores, 4.1",
+   "statement": "M producători și N consumatori comunică printr-un buffer circular de k elemente. Producătorul așteaptă dacă bufferul e plin, consumatorul dacă e gol. Un producător și un consumator trebuie să poată lucra simultan.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: nu iei din gol; nu pui în plin; doi producători (consumatori) nu modifică simultan `ultim` (`prim`).\n\n```\nT buf[k]; int prim = 0, ultim = 0;\nsem gol = k, plin = 0, mutexP = 1, mutexC = 1;\n\nprocess Producator[i = 1 to M] {\n  while (true) {\n    v = produce();\n    P(gol); P(mutexP);\n    buf[ultim] = v; ultim = (ultim + 1) % k;\n    V(mutexP); V(plin);\n  }\n}\nprocess Consumator[i = 1 to N] {\n  while (true) {\n    P(plin); P(mutexC);\n    w = buf[prim]; prim = (prim + 1) % k;\n    V(mutexC); V(gol);\n    consuma(w);\n  }\n}\n```\n\nOrdinea `P(gol); P(mutexP)`: invers, un producător ar dormi ținând mutex-ul. Un singur mutex comun pentru ambele tipuri ar serializa capete care nu se încurcă.",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: nu iei din gol; nu pui în plin; doi producători (consumatori) nu modifică simultan `ultim` (`prim`).\n\n```\nT buf[k]; int prim = 0, ultim = 0;\nsem gol = k, plin = 0, mutexP = 1, mutexC = 1;\n\nprocess Producator[i = 1 to M] {\n  while (true) {\n    v = produce();\n    P(gol); P(mutexP);\n    buf[ultim] = v; ultim = (ultim + 1) % k;\n    V(mutexP); V(plin);\n  }\n}\nprocess Consumator[i = 1 to N] {\n  while (true) {\n    P(plin); P(mutexC);\n    w = buf[prim]; prim = (prim + 1) % k;\n    V(mutexC); V(gol);\n    consuma(w);\n  }\n}\n```\n\nOrdinea `P(gol); P(mutexP)`: invers, un producător ar dormi ținând mutex-ul. Un singur mutex comun pentru ambele tipuri ar serializa capete care nu se încurcă.",
+    "barem": [
+     {
+      "text": "`gol = k`, `plin = 0` folosite corect",
+      "points": 4
+     },
+     {
+      "text": "mutex separat pentru producători și consumatori",
+      "points": 3
+     },
+     {
+      "text": "ordinea `P(contor); P(mutex)`",
+      "points": 2
+     },
+     {
+      "text": "`produce`/`consuma` în afara SC",
+      "points": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "412",
+   "title": "Cititori și scriitori, fără înfometare",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "The Little Book of Semaphores, 4.2",
+   "statement": "Oricâți cititori pot citi simultan; un scriitor scrie singur (fără cititori, fără alt scriitor). Un șir continuu de cititori nu are voie să înfometeze scriitorii.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: scriitorul exclusiv; cititorii împreună; înfometarea scriitorilor.\n\n```\nint cititori = 0;\nsem mutexC = 1, cameraGoala = 1, turnichet = 1;\n\nprocess Cititor {\n  P(turnichet); V(turnichet);\n  P(mutexC); cititori++; if (cititori == 1) P(cameraGoala); V(mutexC);\n  citeste();\n  P(mutexC); cititori--; if (cititori == 0) V(cameraGoala); V(mutexC);\n}\nprocess Scriitor {\n  P(turnichet);          // opresc cititorii noi\n  P(cameraGoala);        // aștept să plece cei din cameră\n  V(turnichet);\n  scrie();\n  V(cameraGoala);\n}\n```",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: scriitorul exclusiv; cititorii împreună; înfometarea scriitorilor.\n\n```\nint cititori = 0;\nsem mutexC = 1, cameraGoala = 1, turnichet = 1;\n\nprocess Cititor {\n  P(turnichet); V(turnichet);\n  P(mutexC); cititori++; if (cititori == 1) P(cameraGoala); V(mutexC);\n  citeste();\n  P(mutexC); cititori--; if (cititori == 0) V(cameraGoala); V(mutexC);\n}\nprocess Scriitor {\n  P(turnichet);          // opresc cititorii noi\n  P(cameraGoala);        // aștept să plece cei din cameră\n  V(turnichet);\n  scrie();\n  V(cameraGoala);\n}\n```",
+    "barem": [
+     {
+      "text": "lightswitch corect (primul închide, ultimul deschide, sub mutex)",
+      "points": 4
+     },
+     {
+      "text": "scriitorul cu `cameraGoala`",
+      "points": 2
+     },
+     {
+      "text": "turnichetul și explicația anti-înfometare",
+      "points": 3
+     },
+     {
+      "text": "comentarii",
+      "points": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "413",
+   "title": "Sălbaticii la masă",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "The Little Book of Semaphores, 5.1",
+   "statement": "Un trib mănâncă dintr-o oală cu M porții. Un sălbatic care găsește oala goală îl trezește pe bucătar și așteaptă să fie umplută. Bucătarul umple oala doar când e goală.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: contorul de porții e partajat; bucătarul umple doar la cerere; sălbaticul așteaptă oala plină.\n\n```\nint portii = 0;\nsem mutex = 1, oalaGoala = 0, oalaPlina = 0;\n\nprocess Bucatar { while (true) { P(oalaGoala); umpleOala(M); V(oalaPlina); } }\n\nprocess Salbatic[i = 1 to N] {\n  while (true) {\n    P(mutex);\n    if (portii == 0) { V(oalaGoala); P(oalaPlina); portii = M; }\n    portii--;\n    iaPortie();\n    V(mutex);\n    mananca();\n  }\n}\n```",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: contorul de porții e partajat; bucătarul umple doar la cerere; sălbaticul așteaptă oala plină.\n\n```\nint portii = 0;\nsem mutex = 1, oalaGoala = 0, oalaPlina = 0;\n\nprocess Bucatar { while (true) { P(oalaGoala); umpleOala(M); V(oalaPlina); } }\n\nprocess Salbatic[i = 1 to N] {\n  while (true) {\n    P(mutex);\n    if (portii == 0) { V(oalaGoala); P(oalaPlina); portii = M; }\n    portii--;\n    iaPortie();\n    V(mutex);\n    mananca();\n  }\n}\n```",
+    "barem": [
+     {
+      "text": "contor sub mutex",
+      "points": 3
+     },
+     {
+      "text": "rendezvous cu bucătarul (`V(oalaGoala); P(oalaPlina)`)",
+      "points": 4
+     },
+     {
+      "text": "un singur sălbatic trezește bucătarul (ține mutex-ul cât așteaptă)",
+      "points": 2
+     },
+     {
+      "text": "`mananca()` în afara SC",
+      "points": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "414",
+   "title": "Traversarea râului",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "The Little Book of Semaphores, 5.7",
+   "statement": "Hackeri și serfi trec un râu cu o barcă de exact 4 locuri. Combinațiile permise: 4 hackeri, 4 serfi sau 2 + 2 (niciodată 3 + 1). Fiecare apelează `board()`. După ce s-au urcat toți 4, unul dintre ei (căpitanul) apelează `rowBoat()`. Următorul echipaj se formează după plecarea bărcii.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: contoarele celor care așteaptă; formarea unui echipaj valid; toți 4 urcați înainte de `rowBoat()`; echipajele nu se amestecă.\n\n```\nint hackeri = 0, serfi = 0;\nsem mutex = 1, coadaH = 0, coadaS = 0;\nBariera bariera(4);\n\nprocess Hacker {                         // Serf e simetric\n  bool capitan = false;\n  P(mutex);\n  hackeri++;\n  if (hackeri == 4) {\n    for (k = 1; k <= 4; k++) V(coadaH);\n    hackeri = 0; capitan = true;\n  } else if (hackeri == 2 && serfi >= 2) {\n    V(coadaH); V(coadaH); V(coadaS); V(coadaS);\n    serfi -= 2; hackeri = 0; capitan = true;\n  } else V(mutex);\n  P(coadaH);\n  board();\n  bariera.wait();\n  if (capitan) { rowBoat(); V(mutex); }  // abia acum alt echipaj\n}\n```",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: contoarele celor care așteaptă; formarea unui echipaj valid; toți 4 urcați înainte de `rowBoat()`; echipajele nu se amestecă.\n\n```\nint hackeri = 0, serfi = 0;\nsem mutex = 1, coadaH = 0, coadaS = 0;\nBariera bariera(4);\n\nprocess Hacker {                         // Serf e simetric\n  bool capitan = false;\n  P(mutex);\n  hackeri++;\n  if (hackeri == 4) {\n    for (k = 1; k <= 4; k++) V(coadaH);\n    hackeri = 0; capitan = true;\n  } else if (hackeri == 2 && serfi >= 2) {\n    V(coadaH); V(coadaH); V(coadaS); V(coadaS);\n    serfi -= 2; hackeri = 0; capitan = true;\n  } else V(mutex);\n  P(coadaH);\n  board();\n  bariera.wait();\n  if (capitan) { rowBoat(); V(mutex); }  // abia acum alt echipaj\n}\n```",
+    "barem": [
+     {
+      "text": "contoare sub mutex",
+      "points": 2
+     },
+     {
+      "text": "cele două cazuri de formare (4 și 2 + 2)",
+      "points": 3
+     },
+     {
+      "text": "căpitanul ține mutex-ul până după barieră",
+      "points": 3
+     },
+     {
+      "text": "bariera de 4 înainte de `rowBoat()`",
+      "points": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "415",
+   "title": "Autobuzul",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "The Little Book of Semaphores, 7.4",
+   "statement": "Călătorii așteaptă în stație. Când vine autobuzul urcă toți cei care așteptau, dar cel mult 50. Cei care sosesc în timpul îmbarcării așteaptă autobuzul următor. Dacă nu așteaptă nimeni, autobuzul pleacă imediat.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: contorul celor care așteaptă; cei sosiți în timpul îmbarcării nu urcă; cel mult 50; autobuzul pleacă după ce au urcat toți cei chemați.\n\n```\nint asteapta = 0;\nsem mutex = 1, autobuz = 0, urcat = 0;\n\nprocess Autobuz {\n  while (true) {\n    P(mutex);                            // nimeni nu mai intră în stație\n    n = min(asteapta, 50);\n    for (k = 1; k <= n; k++) { V(autobuz); P(urcat); }\n    asteapta = max(asteapta - 50, 0);    // „o fac eu pentru voi”\n    V(mutex);\n    pleaca();\n  }\n}\nprocess Calator {\n  P(mutex); asteapta++; V(mutex);\n  P(autobuz);\n  urca();\n  V(urcat);\n}\n```",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: contorul celor care așteaptă; cei sosiți în timpul îmbarcării nu urcă; cel mult 50; autobuzul pleacă după ce au urcat toți cei chemați.\n\n```\nint asteapta = 0;\nsem mutex = 1, autobuz = 0, urcat = 0;\n\nprocess Autobuz {\n  while (true) {\n    P(mutex);                            // nimeni nu mai intră în stație\n    n = min(asteapta, 50);\n    for (k = 1; k <= n; k++) { V(autobuz); P(urcat); }\n    asteapta = max(asteapta - 50, 0);    // „o fac eu pentru voi”\n    V(mutex);\n    pleaca();\n  }\n}\nprocess Calator {\n  P(mutex); asteapta++; V(mutex);\n  P(autobuz);\n  urca();\n  V(urcat);\n}\n```",
+    "barem": [
+     {
+      "text": "contor sub mutex",
+      "points": 2
+     },
+     {
+      "text": "autobuzul ține mutex-ul cât se urcă (cei noi așteaptă)",
+      "points": 3
+     },
+     {
+      "text": "`min(asteapta, 50)` și semnalizarea unul câte unul",
+      "points": 3
+     },
+     {
+      "text": "actualizarea contorului de către autobuz",
+      "points": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "416",
+   "title": "Baia unisex",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "The Little Book of Semaphores, 6.2",
+   "statement": "O baie folosită de femei și bărbați, niciodată de ambele sexe simultan. Cel mult 3 persoane odată. Fără înfometare: un șir de persoane de un sex nu are voie să blocheze la nesfârșit celălalt sex.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: sexe diferite simultan; mai mult de 3; înfometarea.\n\n```\nsem turnichet = 1, gol = 1, multiplexF = 3, multiplexB = 3;\nint femei = 0; sem mutexF = 1;          // la fel pentru bărbați\n\nprocess Femeie {\n  P(turnichet);\n  P(mutexF); femei++; if (femei == 1) P(gol); V(mutexF);   // prima ocupă baia\n  V(turnichet);\n  P(multiplexF);\n  foloseste();\n  V(multiplexF);\n  P(mutexF); femei--; if (femei == 0) V(gol); V(mutexF);   // ultima o eliberează\n}\n```\n\nUn bărbat blocat în `P(gol)` ține turnichetul: femeile noi așteaptă, cele dinăuntru ies, ultima eliberează baia.",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: sexe diferite simultan; mai mult de 3; înfometarea.\n\n```\nsem turnichet = 1, gol = 1, multiplexF = 3, multiplexB = 3;\nint femei = 0; sem mutexF = 1;          // la fel pentru bărbați\n\nprocess Femeie {\n  P(turnichet);\n  P(mutexF); femei++; if (femei == 1) P(gol); V(mutexF);   // prima ocupă baia\n  V(turnichet);\n  P(multiplexF);\n  foloseste();\n  V(multiplexF);\n  P(mutexF); femei--; if (femei == 0) V(gol); V(mutexF);   // ultima o eliberează\n}\n```\n\nUn bărbat blocat în `P(gol)` ține turnichetul: femeile noi așteaptă, cele dinăuntru ies, ultima eliberează baia.",
+    "barem": [
+     {
+      "text": "lightswitch pe sex",
+      "points": 4
+     },
+     {
+      "text": "multiplex de 3",
+      "points": 2
+     },
+     {
+      "text": "turnichet anti-înfometare, la locul potrivit",
+      "points": 3
+     },
+     {
+      "text": "comentarii",
+      "points": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "417",
+   "title": "Lista înlănțuită construită în paralel",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "N fire construiesc o listă simplu înlănțuită. Fiecare fir primește perechi `(id, dupa)`: nodul `id` se inserează **imediat după** nodul `dupa`. Capul (0) există. După același nod se pot insera oricâte noduri. Listele sunt ordonate astfel încât să nu apară blocaje. La final un fir afișează lista. Maximizați concurența; fără barieră, fără busy-waiting.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: S1 inserarea după un nod încă necreat; S2 două inserări simultane după același nod (se pierde una); S3 afișarea după toate.\n\n```\nsem creat[M] = {1, 0, ..., 0};          // S1\nsem countMutex = 1, done = 0; int count = 0;   // S3\n// în Nod: sem m = 1;                    // S2\n\nprocess Fir[tid = 1 to N] {\n  for (Pereche p in listaMea) {\n    Nod *nou = new Nod(p.id);\n    P(creat[p.dupa]); V(creat[p.dupa]);  // turnichet: oricâți după același nod\n    Nod *d = find(head, p.dupa);\n    P(d->m);\n    nou->next = d->next; d->next = nou;\n    V(d->m);\n    V(creat[p.id]);\n  }\n  P(countMutex); count++; if (count == N) V(done); V(countMutex);\n  if (tid == 1) { P(done); afiseaza(head); }\n}\n```",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: S1 inserarea după un nod încă necreat; S2 două inserări simultane după același nod (se pierde una); S3 afișarea după toate.\n\n```\nsem creat[M] = {1, 0, ..., 0};          // S1\nsem countMutex = 1, done = 0; int count = 0;   // S3\n// în Nod: sem m = 1;                    // S2\n\nprocess Fir[tid = 1 to N] {\n  for (Pereche p in listaMea) {\n    Nod *nou = new Nod(p.id);\n    P(creat[p.dupa]); V(creat[p.dupa]);  // turnichet: oricâți după același nod\n    Nod *d = find(head, p.dupa);\n    P(d->m);\n    nou->next = d->next; d->next = nou;\n    V(d->m);\n    V(creat[p.id]);\n  }\n  P(countMutex); count++; if (count == N) V(done); V(countMutex);\n  if (tid == 1) { P(done); afiseaza(head); }\n}\n```",
+    "barem": [
+     {
+      "text": "problemele S1–S3",
+      "points": 2
+     },
+     {
+      "text": "S1 cu turnichet (oricâți așteaptă același nod)",
+      "points": 3
+     },
+     {
+      "text": "S2 mutex pe nod",
+      "points": 2
+     },
+     {
+      "text": "S3 fără barieră",
+      "points": 2
+     },
+     {
+      "text": "comentarii",
+      "points": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "418",
+   "title": "Arbore binar de căutare construit în paralel",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "N fire inserează fiecare o listă de valori într-un arbore binar de căutare (rădăcina există). La final un fir afișează arborele în inordine. Două inserări în subarbori diferiți trebuie să poată rula simultan.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: două fire găsesc același fiu `NULL`; un nod parcurs în timp ce e modificat; afișarea după toate.\n\nBlocare „mână peste mână”: iei mutex-ul copilului **înainte** să-l eliberezi pe al părintelui; mereu de sus în jos (fără blocaj).\n\n```\n// în Nod: sem m = 1;\nprocess Fir[tid = 1 to N] {\n  for (x in valorileMele) {\n    Nod *nou = new Nod(x), *cur = root;\n    P(cur->m);\n    while (true) {\n      Nod **fiu = (x < cur->val) ? &cur->left : &cur->right;\n      if (*fiu == NULL) { *fiu = nou; V(cur->m); break; }\n      P((*fiu)->m);        // iau copilul...\n      V(cur->m);           // ...apoi eliberez părintele\n      cur = *fiu;\n    }\n  }\n  P(countMutex); count++; if (count == N) V(done); V(countMutex);\n  if (tid == 1) { P(done); print_inorder(root); }\n}\n```",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: două fire găsesc același fiu `NULL`; un nod parcurs în timp ce e modificat; afișarea după toate.\n\nBlocare „mână peste mână”: iei mutex-ul copilului **înainte** să-l eliberezi pe al părintelui; mereu de sus în jos (fără blocaj).\n\n```\n// în Nod: sem m = 1;\nprocess Fir[tid = 1 to N] {\n  for (x in valorileMele) {\n    Nod *nou = new Nod(x), *cur = root;\n    P(cur->m);\n    while (true) {\n      Nod **fiu = (x < cur->val) ? &cur->left : &cur->right;\n      if (*fiu == NULL) { *fiu = nou; V(cur->m); break; }\n      P((*fiu)->m);        // iau copilul...\n      V(cur->m);           // ...apoi eliberez părintele\n      cur = *fiu;\n    }\n  }\n  P(countMutex); count++; if (count == N) V(done); V(countMutex);\n  if (tid == 1) { P(done); print_inorder(root); }\n}\n```",
+    "barem": [
+     {
+      "text": "mutex pe nod",
+      "points": 2
+     },
+     {
+      "text": "lock coupling: copilul luat înainte de eliberarea părintelui",
+      "points": 4
+     },
+     {
+      "text": "argumentul fără blocaj (de sus în jos)",
+      "points": 2
+     },
+     {
+      "text": "afișarea la final fără barieră",
+      "points": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "419",
+   "title": "Task-uri cu dependențe",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "M task-uri; task-ul t poate porni doar după ce s-au terminat toți predecesorii lui (`pred[t]`). N fire primesc fiecare o listă de task-uri (ordonate astfel încât să nu apară blocaje). Un task poate fi predecesor pentru oricâte altele. La final firul 1 afișează „gata”.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: un task pornește înaintea unui predecesor; un task terminat poate fi așteptat de oricâte altele; afișarea finală.\n\n```\nsem terminat[M] = {0, ..., 0};\nsem countMutex = 1, done = 0; int count = 0;\n\nprocess Fir[tid = 1 to N] {\n  for (t in taskurileMele) {\n    for (p in pred[t]) { P(terminat[p]); V(terminat[p]); }   // turnichet\n    executa(t);\n    V(terminat[t]);\n  }\n  P(countMutex); count++; if (count == N) V(done); V(countMutex);\n  if (tid == 1) { P(done); print(\"gata\"); }\n}\n```",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: un task pornește înaintea unui predecesor; un task terminat poate fi așteptat de oricâte altele; afișarea finală.\n\n```\nsem terminat[M] = {0, ..., 0};\nsem countMutex = 1, done = 0; int count = 0;\n\nprocess Fir[tid = 1 to N] {\n  for (t in taskurileMele) {\n    for (p in pred[t]) { P(terminat[p]); V(terminat[p]); }   // turnichet\n    executa(t);\n    V(terminat[t]);\n  }\n  P(countMutex); count++; if (count == N) V(done); V(countMutex);\n  if (tid == 1) { P(done); print(\"gata\"); }\n}\n```",
+    "barem": [
+     {
+      "text": "semafor pe task",
+      "points": 3
+     },
+     {
+      "text": "turnichet (sau `V` de câte ori are succesori)",
+      "points": 3
+     },
+     {
+      "text": "`V(terminat[t])` după execuție",
+      "points": 2
+     },
+     {
+      "text": "afișarea la final fără barieră",
+      "points": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "420",
+   "title": "Podul cu sens unic",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Un pod îngust; mașini din Nord și din Sud. Pe pod pot fi simultan cel mult 3 mașini, toate în același sens. Un șir continuu de mașini dintr-un sens nu are voie să le blocheze la nesfârșit pe cele din sensul opus.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: sensuri opuse simultan; mai mult de 3; înfometarea unui sens. E baia unisex cu alte nume.\n\n```\nsem turnichet = 1, podLiber = 1, locuriN = 3, locuriS = 3;\nint peN = 0, peS = 0; sem mutexN = 1, mutexS = 1;\n\nprocess MasinaNord {                     // MasinaSud simetrică\n  P(turnichet);\n  P(mutexN); peN++; if (peN == 1) P(podLiber); V(mutexN);\n  V(turnichet);\n  P(locuriN);\n  traverseaza();\n  V(locuriN);\n  P(mutexN); peN--; if (peN == 0) V(podLiber); V(mutexN);\n}\n```",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: sensuri opuse simultan; mai mult de 3; înfometarea unui sens. E baia unisex cu alte nume.\n\n```\nsem turnichet = 1, podLiber = 1, locuriN = 3, locuriS = 3;\nint peN = 0, peS = 0; sem mutexN = 1, mutexS = 1;\n\nprocess MasinaNord {                     // MasinaSud simetrică\n  P(turnichet);\n  P(mutexN); peN++; if (peN == 1) P(podLiber); V(mutexN);\n  V(turnichet);\n  P(locuriN);\n  traverseaza();\n  V(locuriN);\n  P(mutexN); peN--; if (peN == 0) V(podLiber); V(mutexN);\n}\n```",
+    "barem": [
+     {
+      "text": "lightswitch pe sens",
+      "points": 4
+     },
+     {
+      "text": "multiplex de 3",
+      "points": 2
+     },
+     {
+      "text": "turnichet anti-înfometare",
+      "points": 3
+     },
+     {
+      "text": "comentarii",
+      "points": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "421",
+   "title": "Echipe: 1 senior + 2 juniori",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Fire Senior și Junior. O echipă = 1 senior + 2 juniori. Fiecare membru apelează `join()`. După ce toți 3 au apelat `join()`, seniorul (doar el) apelează `start()`. Echipa următoare începe să se formeze abia după `start()`-ul echipei curente. Semafoare și bariere.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: contoarele celor care așteaptă; așteptarea restului echipei; `start()` după toate `join()`; echipele nu se amestecă.\n\n```\nint seniori = 0, juniori = 0;\nsem mutex = 1, coadaS = 0, coadaJ = 0;\nBariera b(3);\n\nprocess Senior {\n  P(mutex); seniori++;\n  if (juniori >= 2) { V(coadaS); V(coadaJ); V(coadaJ); seniori--; juniori -= 2; }\n  else V(mutex);\n  P(coadaS); join(); b.wait();\n  start();\n  V(mutex);                              // următoarea echipă\n}\nprocess Junior {\n  P(mutex); juniori++;\n  if (juniori >= 2 && seniori >= 1) { V(coadaS); V(coadaJ); V(coadaJ); seniori--; juniori -= 2; }\n  else V(mutex);\n  P(coadaJ); join(); b.wait();\n}\n```\n\nStructura de la H₂O; seniorul joacă rolul oxigenului.",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: contoarele celor care așteaptă; așteptarea restului echipei; `start()` după toate `join()`; echipele nu se amestecă.\n\n```\nint seniori = 0, juniori = 0;\nsem mutex = 1, coadaS = 0, coadaJ = 0;\nBariera b(3);\n\nprocess Senior {\n  P(mutex); seniori++;\n  if (juniori >= 2) { V(coadaS); V(coadaJ); V(coadaJ); seniori--; juniori -= 2; }\n  else V(mutex);\n  P(coadaS); join(); b.wait();\n  start();\n  V(mutex);                              // următoarea echipă\n}\nprocess Junior {\n  P(mutex); juniori++;\n  if (juniori >= 2 && seniori >= 1) { V(coadaS); V(coadaJ); V(coadaJ); seniori--; juniori -= 2; }\n  else V(mutex);\n  P(coadaJ); join(); b.wait();\n}\n```\n\nStructura de la H₂O; seniorul joacă rolul oxigenului.",
+    "barem": [
+     {
+      "text": "contoare sub mutex",
+      "points": 2
+     },
+     {
+      "text": "trezirea exactă 1 S + 2 J de către cel care completează",
+      "points": 3
+     },
+     {
+      "text": "bariera înainte de `start()`",
+      "points": 2
+     },
+     {
+      "text": "mutex-ul eliberat de senior după `start()`",
+      "points": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "422",
+   "title": "Transferuri bancare",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "M conturi, N fire; fiecare fir are o listă de transferuri `(din, in, suma)`. Un transfer e atomic. Transferurile între conturi disjuncte rulează în paralel. La final firul 1 afișează soldurile.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: două transferuri pe același cont; blocajul la luarea a două mutex-uri; afișarea la final.\n\n```\nsem m[M] = {1, ..., 1};\nsem countMutex = 1, done = 0; int count = 0;\n\nprocess Fir[tid = 1 to N] {\n  for (Transfer t in listaMea) {\n    a = min(t.din, t.in); b = max(t.din, t.in);\n    P(m[a]); P(m[b]);                    // ordine globală: fără blocaj\n    sold[t.din] -= t.suma; sold[t.in] += t.suma;\n    V(m[b]); V(m[a]);\n  }\n  P(countMutex); count++; if (count == N) V(done); V(countMutex);\n  if (tid == 1) { P(done); afiseaza(sold); }\n}\n```",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: două transferuri pe același cont; blocajul la luarea a două mutex-uri; afișarea la final.\n\n```\nsem m[M] = {1, ..., 1};\nsem countMutex = 1, done = 0; int count = 0;\n\nprocess Fir[tid = 1 to N] {\n  for (Transfer t in listaMea) {\n    a = min(t.din, t.in); b = max(t.din, t.in);\n    P(m[a]); P(m[b]);                    // ordine globală: fără blocaj\n    sold[t.din] -= t.suma; sold[t.in] += t.suma;\n    V(m[b]); V(m[a]);\n  }\n  P(countMutex); count++; if (count == N) V(done); V(countMutex);\n  if (tid == 1) { P(done); afiseaza(sold); }\n}\n```",
+    "barem": [
+     {
+      "text": "mutex pe cont (nu global)",
+      "points": 3
+     },
+     {
+      "text": "ordinea globală a mutex-urilor, cu explicația",
+      "points": 4
+     },
+     {
+      "text": "afișarea la final fără barieră",
+      "points": 2
+     },
+     {
+      "text": "comentarii",
+      "points": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "423",
+   "title": "Test simulat: sistemul de fișiere",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "N fire construiesc un arbore oarecare de directoare și fișiere. Un nod: `id`, `tip` (DIR/FISIER), `parinte`, `copii` (listă, doar la directoare), `nrFisiere` (la directoare: fișierele din tot subarborele). Fiecare fir primește triplete `(id, părinte, tip)`: nodul se adaugă în lista `copii` a părintelui. La un fișier nou, `nrFisiere` crește pentru **fiecare** director de pe drumul până la rădăcină. Rădăcina (0) există. Listele sunt ordonate astfel încât să nu apară blocaje; un director poate avea oricâți copii. La final un fir afișează arborele.\n\nSemafoare; barieră: -25%; serializare: 0 puncte; busy-waiting: -25%. Enumerați problemele de sincronizare.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: S1 părintele încă necreat (oricâți copii îl așteaptă); S2 două `add` simultane în același director; S3 `nrFisiere++` simultan pe același director; S4 blocaj dacă ții două mutex-uri urcând; S5 afișarea la final.\n\n```\nsem creat[M] = {1, 0, ..., 0};                     // S1\nsem countMutex = 1, done = 0; int count = 0;       // S5\n// în fiecare director: sem mCopii = 1, mNr = 1;    // S2, S3\n\nprocess Fir[tid = 1 to N] {\n  for (Triplet t in listaMea) {\n    Nod *nou = new Nod(t.id, t.tip);\n    P(creat[t.parinte]); V(creat[t.parinte]);       // turnichet\n    Nod *p = find(t.parinte); nou->parinte = p;\n    P(p->mCopii); p->copii.add(nou); V(p->mCopii);\n    if (t.tip == DIR) V(creat[t.id]);\n    else\n      for (Nod *d = p; d != NULL; d = d->parinte) {\n        P(d->mNr); d->nrFisiere++; V(d->mNr);       // S4: câte un mutex odată\n      }\n  }\n  P(countMutex); count++; if (count == N) V(done); V(countMutex);\n  if (tid == 1) { P(done); print(root); }\n}\n```",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: S1 părintele încă necreat (oricâți copii îl așteaptă); S2 două `add` simultane în același director; S3 `nrFisiere++` simultan pe același director; S4 blocaj dacă ții două mutex-uri urcând; S5 afișarea la final.\n\n```\nsem creat[M] = {1, 0, ..., 0};                     // S1\nsem countMutex = 1, done = 0; int count = 0;       // S5\n// în fiecare director: sem mCopii = 1, mNr = 1;    // S2, S3\n\nprocess Fir[tid = 1 to N] {\n  for (Triplet t in listaMea) {\n    Nod *nou = new Nod(t.id, t.tip);\n    P(creat[t.parinte]); V(creat[t.parinte]);       // turnichet\n    Nod *p = find(t.parinte); nou->parinte = p;\n    P(p->mCopii); p->copii.add(nou); V(p->mCopii);\n    if (t.tip == DIR) V(creat[t.id]);\n    else\n      for (Nod *d = p; d != NULL; d = d->parinte) {\n        P(d->mNr); d->nrFisiere++; V(d->mNr);       // S4: câte un mutex odată\n      }\n  }\n  P(countMutex); count++; if (count == N) V(done); V(countMutex);\n  if (tid == 1) { P(done); print(root); }\n}\n```",
+    "barem": [
+     {
+      "text": "problemele S1–S5",
+      "points": 2
+     },
+     {
+      "text": "S1 cu turnichet",
+      "points": 2
+     },
+     {
+      "text": "S2 mutex pe director",
+      "points": 1.5
+     },
+     {
+      "text": "S3 + S4: urcarea cu un mutex odată, fără mutex global",
+      "points": 2.5
+     },
+     {
+      "text": "S5 fără barieră",
+      "points": 1
+     },
+     {
+      "text": "declarații, comentarii",
+      "points": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "424",
+   "title": "Test simulat: sala de lectură",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "O sală de lectură are 20 de locuri. Studenții vin să citească (intră dacă e loc). Un **supraveghetor** verifică sala doar când e goală, iar supraveghetorii verifică pe rând. Din momentul în care un supraveghetor a sosit, nu mai intră studenți noi până termină el (cei deja intrați termină). Semafoare; maximizați concurența.\n\n**Problemă scrisă** (10p): scrie întâi problemele de sincronizare, apoi pseudocodul comentat (`sem s = 1;`, `P(s)`, `V(s)`, `process X[i = 1 to N]`). Compară apoi cu rezolvarea și baremul.",
+   "hint": "",
+   "solution": "**Probleme**: cel mult 20 de studenți; supraveghetorul exclusiv (față de studenți și de alt supraveghetor); studenții împreună; după sosirea unui supraveghetor nu mai intră studenți (fără înfometare).\n\n```\nsem turnichet = 1, salaGoala = 1, locuri = 20, mutexS = 1;\nint studenti = 0;\n\nprocess Student {\n  P(turnichet); V(turnichet);\n  P(mutexS); studenti++; if (studenti == 1) P(salaGoala); V(mutexS);\n  P(locuri); citeste(); V(locuri);\n  P(mutexS); studenti--; if (studenti == 0) V(salaGoala); V(mutexS);\n}\nprocess Supraveghetor {\n  P(turnichet);      // opresc studenții noi\n  P(salaGoala);      // aștept să plece toți\n  verifica();\n  V(turnichet);\n  V(salaGoala);\n}\n```",
+   "kind": "scris",
+   "spec": {
+    "model": "**Probleme**: cel mult 20 de studenți; supraveghetorul exclusiv (față de studenți și de alt supraveghetor); studenții împreună; după sosirea unui supraveghetor nu mai intră studenți (fără înfometare).\n\n```\nsem turnichet = 1, salaGoala = 1, locuri = 20, mutexS = 1;\nint studenti = 0;\n\nprocess Student {\n  P(turnichet); V(turnichet);\n  P(mutexS); studenti++; if (studenti == 1) P(salaGoala); V(mutexS);\n  P(locuri); citeste(); V(locuri);\n  P(mutexS); studenti--; if (studenti == 0) V(salaGoala); V(mutexS);\n}\nprocess Supraveghetor {\n  P(turnichet);      // opresc studenții noi\n  P(salaGoala);      // aștept să plece toți\n  verifica();\n  V(turnichet);\n  V(salaGoala);\n}\n```",
+    "barem": [
+     {
+      "text": "problemele de sincronizare",
+      "points": 1.5
+     },
+     {
+      "text": "lightswitch pentru studenți",
+      "points": 3
+     },
+     {
+      "text": "supraveghetorul cu `salaGoala`",
+      "points": 1.5
+     },
+     {
+      "text": "turnichetul",
+      "points": 2.5
+     },
+     {
+      "text": "multiplexul de 20",
+      "points": 1.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "430",
+   "title": "Rendezvous",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "The Little Book of Semaphores, 3.3",
+   "statement": "Fiecare fir scrie valoarea lui, apoi o citește pe a celuilalt. Niciun fir nu are voie să citească înainte ca celălalt să fi scris (rendezvous).\n\n```\nshared x = 0, y = 0, ra = 0, rb = 0\nthread A:\n  x = 1\n  ra = y\nthread B:\n  y = 2\n  rb = x\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `ra = 2`, `rb = 1`. Instrucțiunile date rămân; adaugi doar sincronizare. Fără lock-uri: folosește semafoare.",
+   "hint": "Două semafoare pe 0. Fiecare fir întâi **anunță** că a ajuns (`V`), apoi **așteaptă** (`P`) anunțul celuilalt.",
+   "solution": "O rezolvare:\n```\nshared x = 0, y = 0, ra = 0, rb = 0\nsem aAjuns = 0, bAjuns = 0\nthread A:\n  x = 1\n  V(aAjuns)\n  P(bAjuns)\n  ra = y\nthread B:\n  y = 2\n  V(bAjuns)\n  P(aAjuns)\n  rb = x\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared x = 0, y = 0, ra = 0, rb = 0\nthread A:\n  x = 1\n  ra = y\nthread B:\n  y = 2\n  rb = x",
+    "expect": {
+     "ra": 2,
+     "rb": 1
+    },
+    "keep": {
+     "A": [
+      "x=1",
+      "ra=y"
+     ],
+     "B": [
+      "y=2",
+      "rb=x"
+     ]
+    },
+    "reference": "shared x = 0, y = 0, ra = 0, rb = 0\nsem aAjuns = 0, bAjuns = 0\nthread A:\n  x = 1\n  V(aAjuns)\n  P(bAjuns)\n  ra = y\nthread B:\n  y = 2\n  V(bAjuns)\n  P(aAjuns)\n  rb = x",
+    "forbid": [
+     "lock"
+    ]
+   }
+  },
+  {
+   "id": "431",
+   "title": "Ping-pong de două ori",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "",
+   "statement": "Fiecare fir adaugă cifra lui la `x` de două ori. Vrem ca rezultatul să fie `1212`: A, B, A, B.\n\n```\nshared x = 0\nthread A:\n  x = x * 10 + 1\n  x = x * 10 + 1\nthread B:\n  x = x * 10 + 2\n  x = x * 10 + 2\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `x = 1212`. Instrucțiunile date rămân; adaugi doar sincronizare. Fără lock-uri: folosește semafoare.",
+   "hint": "Două semafoare care își pasează rândul: `sA = 1` (A începe), `sB = 0`.",
+   "solution": "O rezolvare:\n```\nshared x = 0\nsem sA = 1, sB = 0\nthread A:\n  P(sA)\n  x = x * 10 + 1\n  V(sB)\n  P(sA)\n  x = x * 10 + 1\n  V(sB)\nthread B:\n  P(sB)\n  x = x * 10 + 2\n  V(sA)\n  P(sB)\n  x = x * 10 + 2\n  V(sA)\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared x = 0\nthread A:\n  x = x * 10 + 1\n  x = x * 10 + 1\nthread B:\n  x = x * 10 + 2\n  x = x * 10 + 2",
+    "expect": {
+     "x": 1212
+    },
+    "keep": {
+     "A": [
+      "x=x*10+1",
+      "x=x*10+1"
+     ],
+     "B": [
+      "x=x*10+2",
+      "x=x*10+2"
+     ]
+    },
+    "reference": "shared x = 0\nsem sA = 1, sB = 0\nthread A:\n  P(sA)\n  x = x * 10 + 1\n  V(sB)\n  P(sA)\n  x = x * 10 + 1\n  V(sB)\nthread B:\n  P(sB)\n  x = x * 10 + 2\n  V(sA)\n  P(sB)\n  x = x * 10 + 2\n  V(sA)",
+    "forbid": [
+     "lock"
+    ]
+   }
+  },
+  {
+   "id": "432",
+   "title": "ABC de două ori",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "",
+   "statement": "Trei fire adaugă fiecare cifra lui de două ori. Vrem `123123`: A, B, C, A, B, C.\n\n```\nshared x = 0\nthread A:\n  x = x * 10 + 1\n  x = x * 10 + 1\nthread B:\n  x = x * 10 + 2\n  x = x * 10 + 2\nthread C:\n  x = x * 10 + 3\n  x = x * 10 + 3\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `x = 123123`. Instrucțiunile date rămân; adaugi doar sincronizare. Fără lock-uri: folosește semafoare.",
+   "hint": "Un semafor pe fir; doar al lui A pornește de la 1. Fiecare face `P` pe al lui și `V` pe al următorului (C → A).",
+   "solution": "O rezolvare:\n```\nshared x = 0\nsem sA = 1, sB = 0, sC = 0\nthread A:\n  P(sA)\n  x = x * 10 + 1\n  V(sB)\n  P(sA)\n  x = x * 10 + 1\n  V(sB)\nthread B:\n  P(sB)\n  x = x * 10 + 2\n  V(sC)\n  P(sB)\n  x = x * 10 + 2\n  V(sC)\nthread C:\n  P(sC)\n  x = x * 10 + 3\n  V(sA)\n  P(sC)\n  x = x * 10 + 3\n  V(sA)\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared x = 0\nthread A:\n  x = x * 10 + 1\n  x = x * 10 + 1\nthread B:\n  x = x * 10 + 2\n  x = x * 10 + 2\nthread C:\n  x = x * 10 + 3\n  x = x * 10 + 3",
+    "expect": {
+     "x": 123123
+    },
+    "keep": {
+     "A": [
+      "x=x*10+1",
+      "x=x*10+1"
+     ],
+     "B": [
+      "x=x*10+2",
+      "x=x*10+2"
+     ],
+     "C": [
+      "x=x*10+3",
+      "x=x*10+3"
+     ]
+    },
+    "reference": "shared x = 0\nsem sA = 1, sB = 0, sC = 0\nthread A:\n  P(sA)\n  x = x * 10 + 1\n  V(sB)\n  P(sA)\n  x = x * 10 + 1\n  V(sB)\nthread B:\n  P(sB)\n  x = x * 10 + 2\n  V(sC)\n  P(sB)\n  x = x * 10 + 2\n  V(sC)\nthread C:\n  P(sC)\n  x = x * 10 + 3\n  V(sA)\n  P(sC)\n  x = x * 10 + 3\n  V(sA)",
+    "forbid": [
+     "lock"
+    ]
+   }
+  },
+  {
+   "id": "433",
+   "title": "În ordinea id-urilor",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "",
+   "statement": "Trei fire scriu fiecare cifra lui. Rezultatul trebuie să fie `123`, oricum ar porni firele.\n\n```\nshared x = 0\nthread T3:\n  x = x * 10 + 3\nthread T1:\n  x = x * 10 + 1\nthread T2:\n  x = x * 10 + 2\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `x = 123`. Instrucțiunile date rămân; adaugi doar sincronizare. Fără lock-uri: folosește semafoare.",
+   "hint": "Firul i așteaptă semnalul firului i - 1 și îl anunță pe i + 1. Primul nu așteaptă pe nimeni.",
+   "solution": "O rezolvare:\n```\nshared x = 0\nsem s2 = 0, s3 = 0\nthread T3:\n  P(s3)\n  x = x * 10 + 3\nthread T1:\n  x = x * 10 + 1\n  V(s2)\nthread T2:\n  P(s2)\n  x = x * 10 + 2\n  V(s3)\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared x = 0\nthread T3:\n  x = x * 10 + 3\nthread T1:\n  x = x * 10 + 1\nthread T2:\n  x = x * 10 + 2",
+    "expect": {
+     "x": 123
+    },
+    "keep": {
+     "T3": [
+      "x=x*10+3"
+     ],
+     "T1": [
+      "x=x*10+1"
+     ],
+     "T2": [
+      "x=x*10+2"
+     ]
+    },
+    "reference": "shared x = 0\nsem s2 = 0, s3 = 0\nthread T3:\n  P(s3)\n  x = x * 10 + 3\nthread T1:\n  x = x * 10 + 1\n  V(s2)\nthread T2:\n  P(s2)\n  x = x * 10 + 2\n  V(s3)",
+    "forbid": [
+     "lock"
+    ]
+   }
+  },
+  {
+   "id": "434",
+   "title": "Sume parțiale, citite de T0",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "",
+   "statement": "Două fire scriu câte o sumă parțială; `T0` le adună. `T0` nu are voie să citească înainte să fie gata amândouă. Fără contor partajat: folosește un semafor.\n\n```\nshared p1 = 0, p2 = 0, total = 0\nthread T1:\n  p1 = 5\nthread T2:\n  p2 = 7\nthread T0:\n  total = p1 + p2\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `total = 12`. Instrucțiunile date rămân; adaugi doar sincronizare. Fără lock-uri: folosește semafoare.",
+   "hint": "Un singur semafor pe 0: fiecare fir face `V` după ce a scris, iar `T0` face `P` de două ori.",
+   "solution": "O rezolvare:\n```\nshared p1 = 0, p2 = 0, total = 0\nsem gata = 0\nthread T1:\n  p1 = 5\n  V(gata)\nthread T2:\n  p2 = 7\n  V(gata)\nthread T0:\n  P(gata)\n  P(gata)\n  total = p1 + p2\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared p1 = 0, p2 = 0, total = 0\nthread T1:\n  p1 = 5\nthread T2:\n  p2 = 7\nthread T0:\n  total = p1 + p2",
+    "expect": {
+     "total": 12
+    },
+    "keep": {
+     "T1": [
+      "p1=5"
+     ],
+     "T2": [
+      "p2=7"
+     ],
+     "T0": [
+      "total=p1+p2"
+     ]
+    },
+    "reference": "shared p1 = 0, p2 = 0, total = 0\nsem gata = 0\nthread T1:\n  p1 = 5\n  V(gata)\nthread T2:\n  p2 = 7\n  V(gata)\nthread T0:\n  P(gata)\n  P(gata)\n  total = p1 + p2",
+    "forbid": [
+     "lock"
+    ]
+   }
+  },
+  {
+   "id": "435",
+   "title": "Bariera din semafoare (2 fire)",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "",
+   "statement": "Faza 2 (citirea valorii celuilalt) abia după ce ambele fire au terminat faza 1. Fără `barrier`: doar semafoare.\n\n```\nshared x = 0, y = 0, ra = 0, rb = 0\nthread A:\n  x = 3\n  ra = x + y\nthread B:\n  y = 4\n  rb = x * y\n```\n\nSincronizează firele astfel încât, **în orice întrețesere**, programul să se termine (fără blocaj) cu `ra = 7`, `rb = 12`. Instrucțiunile date rămân; adaugi doar sincronizare. Fără lock-uri: folosește semafoare.",
+   "hint": "Pentru două fire, bariera e un rendezvous.",
+   "solution": "O rezolvare:\n```\nshared x = 0, y = 0, ra = 0, rb = 0\nsem aGata = 0, bGata = 0\nthread A:\n  x = 3\n  V(aGata)\n  P(bGata)\n  ra = x + y\nthread B:\n  y = 4\n  V(bGata)\n  P(aGata)\n  rb = x * y\n```",
+   "kind": "threads",
+   "spec": {
+    "mode": "fix",
+    "program": "shared x = 0, y = 0, ra = 0, rb = 0\nthread A:\n  x = 3\n  ra = x + y\nthread B:\n  y = 4\n  rb = x * y",
+    "expect": {
+     "ra": 7,
+     "rb": 12
+    },
+    "keep": {
+     "A": [
+      "x=3",
+      "ra=x+y"
+     ],
+     "B": [
+      "y=4",
+      "rb=x*y"
+     ]
+    },
+    "reference": "shared x = 0, y = 0, ra = 0, rb = 0\nsem aGata = 0, bGata = 0\nthread A:\n  x = 3\n  V(aGata)\n  P(bGata)\n  ra = x + y\nthread B:\n  y = 4\n  V(bGata)\n  P(aGata)\n  rb = x * y",
+    "forbid": [
+     "lock"
+    ]
+   }
+  },
+  {
+   "id": "436",
+   "title": "Multiplexul nu protejează datele",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "",
+   "statement": "Trei fire incrementează `x`, dar zona e protejată de un multiplex de 2, nu de un mutex.\n\n```\nshared x = 0\nsem s = 2\nthread A:\n  P(s)\n  x = x + 1\n  V(s)\nthread B:\n  P(s)\n  x = x + 1\n  V(s)\nthread C:\n  P(s)\n  x = x + 1\n  V(s)\n```\n\nCare sunt **toate** valorile cu care se poate termina `x`?",
+   "hint": "Două fire pot fi simultan în zonă. Un fir care a citit `0` poate scrie după ce celelalte două au terminat.",
+   "solution": "`3` fără suprapuneri; `2` când două fire se suprapun. Chiar și `1`: B citește 0, A face `x = 1` și pleacă, C intră (e loc) și face `x = 2`, apoi B scrie `1`. Multiplexul limitează câți intră; pentru date partajate ai nevoie de un mutex.",
+   "kind": "threads",
+   "spec": {
+    "mode": "outcomes",
+    "program": "shared x = 0\nsem s = 2\nthread A:\n  P(s)\n  x = x + 1\n  V(s)\nthread B:\n  P(s)\n  x = x + 1\n  V(s)\nthread C:\n  P(s)\n  x = x + 1\n  V(s)",
+    "ask": "x",
+    "values": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "437",
+   "title": "wait(2) scris ca două P",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "",
+   "statement": "Un multiplex de 2 locuri. Fiecare fir are nevoie de **ambele** locuri și le ia unul câte unul (`P` de două ori), ca înlocuitor pentru `wait(2)`.\n\n```\nshared x = 0\nsem s = 2\nthread A:\n  P(s)\n  P(s)\n  x = x + 1\n  V(s)\n  V(s)\nthread B:\n  P(s)\n  P(s)\n  x = x + 1\n  V(s)\n  V(s)\n```\n\nRulează firele pas cu pas, în ordinea pe care o alegi, astfel încât toate firele rămase să fie blocate (deadlock).",
+   "hint": "Ce se întâmplă dacă fiecare fir apucă un singur loc?",
+   "solution": "Ordinea `A B`: fiecare ia un loc și așteaptă al doilea, pe care îl ține celălalt. De aceea testul nu permite `wait(n)`: scris ca `P` repetat, nu e atomic. Dacă un fir are nevoie de mai multe unități, le iei sub un mutex (`P(m); P(s); P(s); V(m);`) sau regândești semaforul.",
+   "kind": "threads",
+   "spec": {
+    "mode": "schedule",
+    "program": "shared x = 0\nsem s = 2\nthread A:\n  P(s)\n  P(s)\n  x = x + 1\n  V(s)\n  V(s)\nthread B:\n  P(s)\n  P(s)\n  x = x + 1\n  V(s)\n  V(s)",
+    "goalDeadlock": true
+   }
+  },
+  {
+   "id": "438",
+   "title": "Filozofii (3), toți iau stânga",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "",
+   "statement": "Trei filozofi, trei furculițe (semafoare pe 1). Fiecare ia furculița din stânga, apoi pe cea din dreapta.\n\n```\nshared mese = 0\nsem f0 = 1, f1 = 1, f2 = 1\nthread F0:\n  P(f0)\n  P(f1)\n  mese = mese + 1\n  V(f1)\n  V(f0)\nthread F1:\n  P(f1)\n  P(f2)\n  mese = mese + 1\n  V(f2)\n  V(f1)\nthread F2:\n  P(f2)\n  P(f0)\n  mese = mese + 1\n  V(f0)\n  V(f2)\n```\n\nRulează firele pas cu pas, în ordinea pe care o alegi, astfel încât toate firele rămase să fie blocate (deadlock).",
+   "hint": "Fiecare trebuie să apuce furculița din stânga înainte ca vreunul să o ia pe cea din dreapta.",
+   "solution": "Ordinea `F0 F1 F2`: fiecare ține furculița lui și așteaptă furculița vecinului: așteptare circulară. Remediul: ultimul ia furculițele în ordine inversă (`P(f0); P(f2)`) sau un „chelner” de 2.",
+   "kind": "threads",
+   "spec": {
+    "mode": "schedule",
+    "program": "shared mese = 0\nsem f0 = 1, f1 = 1, f2 = 1\nthread F0:\n  P(f0)\n  P(f1)\n  mese = mese + 1\n  V(f1)\n  V(f0)\nthread F1:\n  P(f1)\n  P(f2)\n  mese = mese + 1\n  V(f2)\n  V(f1)\nthread F2:\n  P(f2)\n  P(f0)\n  mese = mese + 1\n  V(f0)\n  V(f2)",
+    "goalDeadlock": true
+   }
+  },
+  {
+   "id": "439",
+   "title": "Producător și consumator cu un singur mutex",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "",
+   "statement": "Bufferul are un loc (`gol = 1`). Producătorul pune două valori, consumatorul le ia. Ambele fire iau **întâi mutex-ul comun**, apoi semaforul-contor.\n\n```\nshared buf = 0, got = 0\nsem m = 1, gol = 1, plin = 0\nthread Prod:\n  P(m)\n  P(gol)\n  buf = 1\n  V(m)\n  V(plin)\n  P(m)\n  P(gol)\n  buf = 2\n  V(m)\n  V(plin)\nthread Cons:\n  P(m)\n  P(plin)\n  got = got + buf\n  V(m)\n  V(gol)\n  P(m)\n  P(plin)\n  got = got + buf\n  V(m)\n  V(gol)\n```\n\nRulează firele pas cu pas, în ordinea pe care o alegi, astfel încât toate firele rămase să fie blocate (deadlock).",
+   "hint": "Un fir care se blochează la contor ținând mutex-ul îl oprește și pe cel care l-ar debloca.",
+   "solution": "De exemplu: Prod pune `1` și eliberează mutex-ul, apoi ia din nou mutex-ul și se blochează la `P(gol)` (bufferul e plin) ținând `m`; Cons se blochează la `P(m)`. Corect: `P(gol)` **înainte** de `P(m)`.",
+   "kind": "threads",
+   "spec": {
+    "mode": "schedule",
+    "program": "shared buf = 0, got = 0\nsem m = 1, gol = 1, plin = 0\nthread Prod:\n  P(m)\n  P(gol)\n  buf = 1\n  V(m)\n  V(plin)\n  P(m)\n  P(gol)\n  buf = 2\n  V(m)\n  V(plin)\nthread Cons:\n  P(m)\n  P(plin)\n  got = got + buf\n  V(m)\n  V(gol)\n  P(m)\n  P(plin)\n  got = got + buf\n  V(m)\n  V(gol)",
+    "goalDeadlock": true
+   }
+  },
+  {
+   "id": "440",
+   "title": "Turnichetul uitat",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "",
+   "statement": "Evenimentul `creat` e semnalat o singură dată. A îl așteaptă corect, cu turnichet (`P; V`). B uită `V`-ul de după `P`.\n\n```\nshared folosit = 0\nsem creat = 0\nthread Creator:\n  V(creat)\nthread A:\n  P(creat)\n  V(creat)\n  folosit = folosit + 1\nthread B:\n  P(creat)\n  folosit = folosit + 1\n```\n\nRulează firele pas cu pas, în ordinea pe care o alegi, astfel încât toate firele rămase să fie blocate (deadlock).",
+   "hint": "Contează cine trece primul.",
+   "solution": "Dacă B trece primul, consumă semnalul și nu-l mai dă mai departe: A rămâne blocat pentru totdeauna. Dacă trece A primul, merge. O greșeală care apare doar uneori. Corect: toți fac `P(creat); V(creat)`.",
+   "kind": "threads",
+   "spec": {
+    "mode": "schedule",
+    "program": "shared folosit = 0\nsem creat = 0\nthread Creator:\n  V(creat)\nthread A:\n  P(creat)\n  V(creat)\n  folosit = folosit + 1\nthread B:\n  P(creat)\n  folosit = folosit + 1",
+    "goalDeadlock": true
+   }
+  },
+  {
+   "id": "450",
+   "title": "Formatul cu două probleme",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "La formatul cu două probleme (Exemplul 2), iei 100% pe prima și 50% pe a doua. Ce notă primești (din punctajul testului)?",
+   "hint": "Nota finală este produsul celor două procente.",
+   "solution": "`100% × 50% = 50%`. Media ar da 75%, dar testul folosește produsul: o problemă slabă trage în jos tot testul.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "75%",
+     "100%",
+     "25%",
+     "50%"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "451",
+   "title": "Produsul și problema goală",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Rezolvi perfect problema medie (100%) și lași goală problema simplă. Ce primești?",
+   "hint": "Produsul.",
+   "solution": "`0% × 100% = 0`. Scrie întâi problema simplă.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "50%",
+     "100%",
+     "jumătate din punctajul problemei medii",
+     "0%"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "452",
+   "title": "Serializarea",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Ce se întâmplă, după enunțul Exemplului 1, cu o soluție care pune un singur mutex în jurul întregii inserări în arbore?",
+   "hint": "O soluție care serializează operații care nu ar genera condiții de cursă…",
+   "solution": "Inserările sub părinți diferiți nu se încurcă; un mutex global le serializează: 0 puncte, deși rezultatul e corect.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "primește 0 puncte",
+     "pierde 25%",
+     "e punctată integral, fiind corectă",
+     "pierde 50%"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "453",
+   "title": "Busy-waiting",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Câte puncte pierzi pentru fiecare `while (gata == 0);` din soluție (Exemplul 1)?",
+   "hint": "Enunțul o spune explicit.",
+   "solution": "„Fiecare utilizare a unui busy-waiting se va depuncta cu 25%”. Se scrie cu `P` pe un semafor.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "nimic, dacă e corect",
+     "25% o singură dată",
+     "tot punctajul",
+     "25% la fiecare utilizare"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "454",
+   "title": "wait(n)",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Ce spune Exemplul 2 despre `wait(n)` / `acquire(n)` cu n ≠ 1?",
+   "hint": "Observațiile de la finalul soluției.",
+   "solution": "Pentru `V` multiplu scrie `V` de mai multe ori (sau un `for`); pentru `P` multiplu, `P` într-un `for`, cu grijă: între două `P`-uri pot interveni alții.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "se pot folosi oricând",
+     "nu se folosesc decât dacă cerința o permite; `signal(2)` e tolerat fiindcă e echivalent cu două `signal()`",
+     "sunt interzise doar la bariere",
+     "sunt permise doar pentru semafoare binare"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "455",
+   "title": "Valoarea inițială a multiplexului",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Funcția `foo` poate fi apelată de cel mult 4 fire simultan, cu `P(s); foo(); V(s);`. Cu cât se inițializează `s`?",
+   "hint": "Valoarea inițială = câte `P`-uri trec înainte de primul `V`.",
+   "solution": "Patru fire trec; al cincilea se blochează până iese cineva.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "0",
+     "1",
+     "4",
+     "3"
+    ],
+    "answer": 2
+   }
+  },
+  {
+   "id": "456",
+   "title": "Semaforul de semnalizare",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Firul B trebuie să execute `b1` după ce A a executat `a1`. Cum se inițializează semaforul și cine face ce?",
+   "hint": "Semaforul pe 0 = evenimentul încă nu s-a produs.",
+   "solution": "Cu `s = 1`, B ar trece imediat, înainte de `a1`.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "`s = 0`; A: `a1; V(s);` · B: `P(s); b1;`",
+     "`s = 1`; A: `P(s); a1;` · B: `b1; V(s);`",
+     "`s = 0`; A: `P(s); a1;` · B: `V(s); b1;`",
+     "`s = 1`; A: `a1; V(s);` · B: `P(s); b1;`"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "457",
+   "title": "creat[0] = 2",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "În soluția Exemplului 1, de ce e inițializat `creat[0]` (rădăcina) cu 2, iar celelalte cu 0?",
+   "hint": "`creat[p]` = câte fire mai pot adăuga un fiu la p.",
+   "solution": "Un nod binar are cel mult 2 fii, deci după creare primește 2 `V`. Rădăcina e creată de la început.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "rădăcina are 2 fire care o creează",
+     "ca să nu apară blocaj la afișare",
+     "pentru că arborele are cel puțin 2 noduri",
+     "rădăcina există deja și poate primi cel mult 2 fii"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "458",
+   "title": "Mutex-ul pe nod",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Ce problemă rezolvă mutex-ul din fiecare nod, în Exemplul 1?",
+   "hint": "Testul `left == NULL` și atribuirea.",
+   "solution": "Fără el, ambele fire scriu în `left` și un fiu se pierde. Un mutex global ar rezolva tot asta, dar ar serializa.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "adăugarea unui fiu la un nod necreat",
+     "două fire care adaugă simultan un fiu la același nod (ambele văd `left == NULL`)",
+     "afișarea înainte de final",
+     "blocajul dintre fire"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "459",
+   "title": "Afișarea la final",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "În Exemplul 1, care e soluția bună pentru „un fir afișează după ce termină toate”?",
+   "hint": "Doar firul care afișează trebuie să aștepte.",
+   "solution": "Bariera (sau turnichetul pentru toți) blochează toate firele: -25%. Bucla e busy-waiting: -25%.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "o barieră la care așteaptă toate firele",
+     "firul ales face `while (count < N);`",
+     "un contor sub mutex; ultimul fir face `V(done)`; doar firul ales face `P(done)`",
+     "fiecare fir face `P(done); V(done)` la final"
+    ],
+    "answer": 2
+   }
+  },
+  {
+   "id": "460",
+   "title": "De ce două faze",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "De ce are bariera reutilizabilă două turnichete (două faze)?",
+   "hint": "Ce se întâmplă cu un singur turnichet, în buclă?",
+   "solution": "Cu un singur turnichet, un fir rapid face încă o rundă și găsește turnichetul deschis: ajunge cu o rundă înaintea celorlalți.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "ca să fie mai rapidă",
+     "pentru că un semafor nu poate depăși valoarea N",
+     "ca să evite busy-waiting-ul",
+     "ca un fir rapid să nu treacă de barieră a doua oară înainte ca ceilalți să fi plecat din prima"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "461",
+   "title": "Lightswitch",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "În lightswitch-ul cititorilor, de ce stă `if (cititori == 1) P(cameraGoala);` în interiorul mutex-ului?",
+   "hint": "Ce se întâmplă dacă primul cititor eliberează mutex-ul înainte de `P(cameraGoala)`?",
+   "solution": "Primul cititor se blochează ținând mutex-ul, deci ceilalți așteaptă după el: intră toți abia când camera e a cititorilor.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "ca să nu apară busy-waiting",
+     "ca scriitorul să nu fie înfometat",
+     "altfel al doilea cititor ar putea intra (văzând 2) cât timp primul încă așteaptă camera, peste un scriitor",
+     "pentru că `P` nu se poate apela în afara unui mutex"
+    ],
+    "answer": 2
+   }
+  },
+  {
+   "id": "462",
+   "title": "Turnichetul la cititori–scriitori",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Ce problemă rezolvă turnichetul adăugat la cititori–scriitori?",
+   "hint": "Un scriitor care sosește îl ține.",
+   "solution": "Cititorii noi rămân la turnichet, cei dinăuntru ies, iar scriitorul intră.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "blocajul cititorilor",
+     "condiția de cursă pe contorul de cititori",
+     "faptul că doi scriitori scriu simultan",
+     "înfometarea scriitorilor"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "463",
+   "title": "H₂O: cine eliberează mutex-ul",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "În soluția H₂O (Exemplul 2), cine face `V(mutex)` după ce s-a format o moleculă?",
+   "hint": "Mutex-ul e ținut cât timp molecula își termină `bound()`.",
+   "solution": "Cel care completează molecula nu eliberează mutex-ul; oxigenul (exact unul pe moleculă) îl eliberează după `bariera.wait()`. E legal: e un semafor.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "firul care a format molecula, imediat",
+     "fiecare hidrogen, după `bound()`",
+     "oxigenul din moleculă, după barieră",
+     "ultimul fir care trece de barieră"
+    ],
+    "answer": 2
+   }
+  },
+  {
+   "id": "464",
+   "title": "H₂O: de ce mutex-ul e ținut",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Ce s-ar întâmpla în H₂O dacă firul care formează molecula ar face `V(mutex)` imediat?",
+   "hint": "Ce garantează mutex-ul ținut?",
+   "solution": "Atomii moleculei următoare ar putea fi treziți și ar apela `bound()` printre cei ai moleculei curente.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "blocaj",
+     "nimic, ar fi doar mai rapid",
+     "un oxigen ar rămâne mereu în coadă",
+     "s-ar putea forma molecula următoare, iar atomii a două molecule s-ar amesteca la `bound()`"
+    ],
+    "answer": 3
+   }
+  },
+  {
+   "id": "465",
+   "title": "Filozofii",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Care dintre soluțiile următoare la problema filozofilor e corectă **și** lasă doi filozofi nevecini să mănânce simultan?",
+   "hint": "Ordinea resurselor.",
+   "solution": "Mutex-ul pe masă e corect, dar serializează. Toți-stânga se blochează. Nu există `P` atomic pe două semafoare.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "ultimul filozof ia furculițele în ordine inversă",
+     "un mutex în jurul mesei",
+     "toți iau întâi stânga, apoi dreapta",
+     "fiecare ia furculițele cu `P` pe ambele într-o singură operație"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "466",
+   "title": "Producător–consumator: ordinea",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Producătorul face `P(mutex); P(gol);` cu un mutex comun cu consumatorul. Ce se poate întâmpla?",
+   "hint": "Cine îl poate debloca pe producător?",
+   "solution": "Doar un consumator (cu `V(gol)`), care are nevoie de mutex. Corect: `P(gol); P(mutex);`.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "blocaj: producătorul doarme cu bufferul plin ținând mutex-ul, iar consumatorul nu mai poate lua",
+     "nimic, ordinea nu contează",
+     "se pierde un element",
+     "busy-waiting"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "467",
+   "title": "Turnichet sau V de K ori",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "medie",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Într-o listă construită în paralel, după același nod se pot insera oricâte noduri. Cum se semnalizează „nodul d a fost creat”?",
+   "hint": "Câți așteaptă evenimentul?",
+   "solution": "Nu știm câți: turnichetul lasă evenimentul „aprins” pentru toți.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "creatorul face `V(creat[d])` de 2 ori",
+     "creatorul face `V(creat[d])` o dată; fiecare care are nevoie face `P(creat[d]); V(creat[d])`",
+     "fiecare face doar `P(creat[d])`",
+     "o barieră după fiecare inserare"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "468",
+   "title": "Ordinea mutex-urilor",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Cum eviți blocajul la un transfer care ia mutex-urile a două conturi?",
+   "hint": "Așteptarea circulară.",
+   "solution": "Cu o ordine globală nu se poate forma un cerc de așteptare. Un mutex global e corect, dar serializează.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "iei mutex-urile mereu în ordinea crescătoare a id-urilor",
+     "iei întâi contul din care se scot banii",
+     "folosești un singur mutex pentru toate conturile",
+     "eliberezi mutex-urile în aceeași ordine în care le-ai luat"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "469",
+   "title": "Ce nu poți face cu un semafor",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Care dintre operațiile următoare **nu** există pentru un semafor?",
+   "hint": "Doar două operații, plus inițializarea.",
+   "solution": "Valoarea nu se poate citi. Pentru un număr ții un contor separat, sub mutex.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "citirea valorii (`if (s == 0)`)",
+     "`P(s)`",
+     "`V(s)`",
+     "inițializarea cu o valoare oarecare ≥ 0"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "470",
+   "title": "Moș Crăciun",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "The Little Book of Semaphores, 5.4",
+   "statement": "În soluția din carte la Moș Crăciun, spiridușii nu îl așteaptă pe Moș după ce îl trezesc (lipsește un `P` pe un semafor `spirSem`). Ce se poate întâmpla?",
+   "hint": "Urmărește valorile lui `spirTex`.",
+   "solution": "Spiridușul coboară `spiridusi` la 0 și face `V(spirTex)` deși a făcut deja un `V`: `spirTex` ajunge la 2. Remediul: spiridușii fac `P(spirSem)` și Moș face `V(spirSem)` de 3 ori.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "blocaj al renilor",
+     "un spiriduș trece singur prin tot codul și redeschide `spirTex` încă o dată: intră mai mult de 3 spiriduși",
+     "Moș nu mai e trezit niciodată",
+     "nimic, e doar mai lent"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "471",
+   "title": "Sushi: „o fac eu pentru tine”",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "grea",
+   "source": "The Little Book of Semaphores, 7.1",
+   "statement": "La barul de sushi, de ce actualizează ultimul client care pleacă contoarele (`asteapta -= n; mananca += n;`) în locul clienților pe care îi trezește?",
+   "hint": "Ce fereastră se închide?",
+   "solution": "Dacă fiecare client trezit și-ar actualiza singur contoarele, un nou-venit ar putea vedea `trebuieSaAstepte == false` și s-ar așeza înaintea lor, peste limită.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "ca să evite busy-waiting-ul",
+     "pentru că clienții treziți nu au acces la contoare",
+     "ca un client nou să nu se poată așeza între `V(bloc)` și momentul în care cel trezit reia mutex-ul",
+     "ca să nu fie nevoie de mutex"
+    ],
+    "answer": 2
+   }
+  },
+  {
+   "id": "472",
+   "title": "Lista problemelor de sincronizare",
+   "chapter": "11. Test de curs: semafoare (Little Book of Semaphores)",
+   "difficulty": "ușoară",
+   "source": "Test de curs APD (seria CD)",
+   "statement": "Ce trebuie să scrii, după enunțul Exemplului 1, **înainte** de cod?",
+   "hint": "„Enumerați … înainte de a scrie codul care le tratează!”",
+   "solution": "Fiecare semafor din cod trebuie să corespundă unei probleme din listă.",
+   "kind": "grila",
+   "spec": {
+    "options": [
+     "complexitatea soluției",
+     "lista problemelor de sincronizare care ar putea apărea",
+     "demonstrația că nu apare blocaj",
+     "numărul de semafoare folosite"
+    ],
+    "answer": 1
    }
   }
  ]
