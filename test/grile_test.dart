@@ -51,7 +51,7 @@ void main() {
     expect(dei.sections.length, 8);
     final rec = sets.firstWhere((s) => s.id == 'rec');
     expect((rec.grade, rec.chapter), ('10', '3. Recursivitate'));
-    expect(rec.all.length, 50);
+    expect(rec.all.length, 63);
     expect(rec.sections.length, 8);
     // BAC, Subiectele I și II: three steps above grea, three of each in every section
     final bac = sets.firstWhere((s) => s.id == 'bac');

@@ -238,7 +238,7 @@ g('La calculul lui f(6), care este numărul maxim de apeluri ale lui f aflate î
   run='int d = 0, dmax = 0;\nint f(int n) {\n    d++; if (d > dmax) dmax = d;\n    int r;\n    if (n <= 1) r = n;\n    else r = f(n - 1) + f(n - 2);\n    d--;\n    return r;\n}', main='f(6); cout << dmax;')
 
 # =============================================================================
-sec('Completează subprogramul', 'Ce trebuie scris în locul punctelor ca subprogramul să facă ce cere enunțul. Verificate încercând fiecare variantă.')
+sec('Completează subprogramul', 'Ce trebuie scris în locul punctelor ca subprogramul să facă ce cere enunțul: condiția de oprire, autoapelul sau valoarea întoarsă. Verificate încercând fiecare variantă.')
 
 _c = 'int f(int n) {\n    if (n == 0) return ___;\n    return n * f(n - 1);\n}'
 g('Subprogramul f trebuie să întoarcă n!. Ce se scrie în locul punctelor?',
@@ -281,6 +281,98 @@ g('Subprogramul f trebuie să întoarcă cmmdc(a, b) prin algoritmul lui Euclid.
   _o8, 0,
   'cmmdc(a, b) = cmmdc(b, a % b), iar cmmdc(a, 0) = a. Cu „a % b, b” al doilea parametru nu scade niciodată la 0 și recursia nu se oprește.', 'grea',
   cod=_c8.replace('___', '...'), py=lambda: pick(_c8, _o8, 'cout << f(48, 18) << " " << f(17, 5) << " " << f(12, 36) << " " << f(100, 75);', '6 1 12 25'))
+
+_c9 = 'int f(int n) {\n    if (n == 0) return 0;\n    return ___;\n}'
+_o9 = ['n % 10 + f(n / 10)', 'n / 10 + f(n % 10)', 'n % 10 + f(n % 10)', 'f(n / 10)']
+g('Subprogramul f trebuie să întoarcă suma cifrelor lui n. Ce se scrie în locul punctelor?',
+  _o9, 0,
+  'Ultima cifră, n % 10, plus suma cifrelor numărului fără ea, n / 10. Cu f(n % 10) parametrul nu mai scade la 0 și recursia nu se oprește.', 'ușoară',
+  cod=_c9.replace('___', '...'), py=lambda: pick(_c9, _o9, 'cout << f(1234) << " " << f(7) << " " << f(905);', '10 7 14'))
+
+_c10 = 'int f(int n) {\n    if (___) return 1;\n    return f(n - 1) + f(n - 2);\n}'
+_o10 = ['n <= 2', 'n == 1', 'n == 0', 'n < 2']
+g('Subprogramul f trebuie să întoarcă al n-lea termen al șirului 1, 1, 2, 3, 5, 8, … (n ≥ 1). Ce se scrie în locul punctelor?',
+  _o10, 0,
+  'Primii doi termeni sunt 1. Cu n == 1, f(2) ar apela f(0), apoi f(−1)… fără oprire. Cu n < 2, f(2) = f(1) + f(0) = 2, greșit.', 'ușoară',
+  cod=_c10.replace('___', '...'), py=lambda: pick(_c10, _o10, 'for (int i = 1; i <= 7; i++) cout << f(i) << " ";', '1 1 2 3 5 8 13'))
+
+_c11 = 'int f(int a, int b) {\n    if (___) return a;\n    if (a > b) return f(a - b, b);\n    return f(a, b - a);\n}'
+_o11 = ['a == b', 'a == 0', 'a < b', 'a > b']
+g('Subprogramul f trebuie să întoarcă cmmdc(a, b), pentru a, b > 0, prin scăderi repetate. Ce se scrie în locul punctelor?',
+  _o11, 0,
+  'Prin scăderi, numerele rămân pozitive și se opresc când devin egale; atunci acea valoare e cmmdc. a nu ajunge niciodată la 0, iar cu a < b sau a > b recursia s-ar opri prea devreme.', 'ușoară',
+  cod=_c11.replace('___', '...'), py=lambda: pick(_c11, _o11, 'cout << f(36, 24) << " " << f(7, 5) << " " << f(10, 10) << " " << f(9, 27);', '12 1 10 9'))
+
+_c12 = 'int f(int n) {\n    if (n == 0) return 0;\n    if (___) return 1 + f(n / 10);\n    return f(n / 10);\n}'
+_o12 = ['n % 2 == 0', 'n % 10 == 0', 'n / 10 % 2 == 0', 'n % 2 == 1']
+g('Subprogramul f trebuie să întoarcă numărul de cifre pare ale lui n (n > 0). Ce se scrie în locul punctelor?',
+  _o12, 0,
+  'Ultima cifră are aceeași paritate ca n, deci n % 2 == 0 e totuna cu n % 10 % 2 == 0. n % 10 == 0 ar număra doar zerourile.', 'ușoară',
+  cod=_c12.replace('___', '...'), py=lambda: pick(_c12, _o12, 'cout << f(2468) << f(1357) << f(1203) << f(5);', '4020'))
+
+_c13 = 'int f(int n, int r) {\n    if (n == 0) return r;\n    return f(n / 10, ___);\n}'
+_o13 = ['r * 10 + n % 10', 'r + n % 10', 'r * 10 + n / 10', 'n % 10 * 10 + r']
+g('Apelul f(n, 0) trebuie să întoarcă oglinditul lui n (de exemplu 4321 pentru 1234). Ce se scrie în locul punctelor?',
+  _o13, 0,
+  'r ține cifrele deja mutate; noua cifră n % 10 se adaugă la dreapta lui: r · 10 + n % 10.', 'medie',
+  cod=_c13.replace('___', '...'), py=lambda: pick(_c13, _o13, 'cout << f(1234, 0) << " " << f(560, 0) << " " << f(8, 0);', '4321 65 8'))
+
+_c14 = 'int m(int v[], int n) {\n    if (___) return v[0];\n    int x = m(v, n - 1);\n    if (x > v[n - 1]) return x;\n    return v[n - 1];\n}'
+_o14 = ['n == 1', 'n == 2', 'n > 1', 'v[0] > v[1]']
+g('Subprogramul m trebuie să întoarcă maximul primelor n elemente ale vectorului v (n ≥ 1, indexat de la 0). Ce se scrie în locul punctelor?',
+  _o14, 0,
+  'Un singur element este propriul maxim. Cu n == 2, v[1] nu ar fi comparat niciodată.', 'medie',
+  cod=_c14.replace('___', '...'), py=lambda: pick(_c14, _o14, 'int v[] = {3, 9, 4, 1, 7}; int w[] = {2, 5}; cout << m(v, 5) << " " << m(w, 2) << " " << m(v, 1);', '9 5 3'))
+
+_c15 = 'void f(int v[], int n) {\n    if (n > 0) {\n        ___\n    }\n}'
+_o15 = ['cout << v[n - 1] << " "; f(v, n - 1);', 'f(v, n - 1); cout << v[n - 1] << " ";',
+        'cout << v[n] << " "; f(v, n - 1);', 'f(v, n - 1); cout << v[n] << " ";']
+g('Apelul f(v, n) trebuie să afișeze elementele v[0], …, v[n − 1] în ordine inversă, de la ultimul la primul. Ce se scrie în locul punctelor?',
+  _o15, 0,
+  'Ultimul element este v[n − 1] și trebuie afișat primul, deci înaintea autoapelului. Afișat după autoapel, ordinea ar fi cea normală.', 'medie',
+  cod=_c15.replace('___', '...'), py=lambda: pick(_c15, _o15, 'int v[] = {1, 2, 3, 4}; f(v, 4);', '4 3 2 1'))
+
+_c16 = 'int f(char s[]) {\n    if (s[0] == 0) return 0;\n    return (strchr("aeiou", s[0]) != 0) + ___;\n}'
+_o16 = ['f(s + 1)', 'f(s)', 'f(s - 1)', 'f(s[1])']
+g('Subprogramul f trebuie să întoarcă numărul de vocale ale șirului s (litere mici). Ce se scrie în locul punctelor?',
+  _o16, 0,
+  's + 1 este adresa caracterului următor, deci șirul fără primul caracter. f(s) nu avansează, iar f(s[1]) nu se compilează: s[1] e un caracter, nu un șir.', 'medie',
+  cod=_c16.replace('___', '...'), py=lambda: pick(_c16, _o16, 'char a[] = "informatica", b[] = "xyz"; cout << f(a) << f(b);', '50'))
+
+_c17 = 'bool p(int n) {\n    if (n == 1) return true;\n    if (___) return false;\n    return p(n / 2);\n}'
+_o17 = ['n % 2 == 1', 'n % 2 == 0', 'n == 0', 'n > 2']
+g('Subprogramul p trebuie să verifice dacă n ≥ 1 este o putere a lui 2. Ce se scrie în locul punctelor?',
+  _o17, 0,
+  'O putere a lui 2 se împarte exact la 2 până la 1. Dacă pe drum apare un număr impar mai mare ca 1, nu este putere a lui 2.', 'medie',
+  cod=_c17.replace('___', '...'), py=lambda: pick(_c17, _o17, 'for (int n = 1; n <= 20; n++) cout << p(n);', '11010001000000010000'))
+
+_c18 = 'bool p(int n, int d) {\n    if (d * d > n) return true;\n    if (n % d == 0) return false;\n    return ___;\n}'
+_o18 = ['p(n, d + 1)', 'p(n, d + 2)', 'p(n + 1, d)', 'p(n / d, d)']
+g('Apelul p(n, 2), pentru n ≥ 2, trebuie să verifice dacă n este prim. Ce se scrie în locul punctelor?',
+  _o18, 0,
+  'Se încearcă pe rând divizorii 2, 3, 4, … până la √n. Cu d + 2 s-ar sări 3, 5, 7: 9 ar ieși prim.', 'medie',
+  cod=_c18.replace('___', '...'), py=lambda: pick(_c18, _o18, 'for (int n = 2; n <= 30; n++) if (p(n, 2)) cout << n << " ";', '2 3 5 7 11 13 17 19 23 29'))
+
+_c19 = 'void f(int n, int &k) {\n    if (n > 0) {\n        if (n % 10 == 0) ___;\n        f(n / 10, k);\n    }\n}'
+_o19 = ['k++', 'k = 1', 'n++', 'return']
+g('După int k = 0; f(n, k); variabila k trebuie să fie numărul de cifre 0 ale lui n > 0. Ce se scrie în locul punctelor?',
+  _o19, 0,
+  'k este prin referință, deci toate apelurile cresc aceeași variabilă. k = 1 ar spune doar dacă există un zero, iar return ar opri numărarea.', 'medie',
+  cod=_c19.replace('___', '...'), py=lambda: pick(_c19, _o19, 'int k = 0; f(1020300, k); int j = 0; f(5, j); cout << k << j;', '40'))
+
+_c20 = 'int c(int v[], int st, int dr, int x) {\n    if (st > dr) return 0;\n    int m = (st + dr) / 2;\n    if (v[m] == x) return 1;\n    if (x < v[m]) return c(v, st, m - 1, x);\n    return c(___, x);\n}'
+_o20 = ['v, m + 1, dr', 'v, m, dr', 'v, st, m - 1', 'v, m + 1, st']
+g('Apelul c(v, 0, n − 1, x) trebuie să caute binar x în vectorul crescător v și să întoarcă 1 dacă îl găsește, 0 altfel. Ce se scrie în locul punctelor?',
+  _o20, 0,
+  'x > v[m], deci x poate fi doar la dreapta lui m: în v[m + 1..dr]. Cu m în loc de m + 1, intervalul poate să nu mai scadă (st = dr = m) și recursia nu se oprește.', 'grea',
+  cod=_c20.replace('___', '...'), py=lambda: pick(_c20, _o20, 'int v[] = {2, 5, 8, 12, 16, 23, 38}; for (int x : {2, 23, 38, 7, 40, 1}) cout << c(v, 0, 6, x);', '111000'))
+
+_c21 = "void h(int n, char a, char b, char c) {\n    if (n > 0) {\n        h(n - 1, a, c, b);\n        cout << a << c << ' ';\n        h(___);\n    }\n}"
+_o21 = ['n - 1, b, a, c', 'n - 1, a, b, c', 'n - 1, c, a, b', 'n - 1, b, c, a']
+g("Apelul h(n, 'a', 'b', 'c') trebuie să afișeze mutările pentru Turnurile din Hanoi: n discuri de pe tija a pe tija c, folosind tija b. Ce se scrie în locul punctelor?",
+  _o21, 0,
+  'Cele n − 1 discuri mutate pe b trebuie duse acum de pe b pe c, folosind a ca tijă auxiliară: h(n − 1, b, a, c).', 'grea',
+  cod=_c21.replace('___', '...'), py=lambda: pick(_c21, _o21, "h(2, 'a', 'b', 'c'); cout << '|'; h(3, 'a', 'b', 'c');", 'ab ac bc |ac ab cb ac ba bc ac'))
 
 # =============================================================================
 sec('Referință, variabile globale și recursivitate indirectă',
