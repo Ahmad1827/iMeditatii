@@ -5011,6 +5011,188 @@
           "difficulty": "foarte dificil",
           "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
         }
+      ],
+      "7. Subiectul III · un pas peste BAC": [
+        {
+          "id": "3117",
+          "title": "Cifrele care apar o singură dată",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3118",
+          "title": "Numere cu exact trei divizori",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3119",
+          "title": "Cele mai apropiate numere prime",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3120",
+          "title": "Permutările circulare ale cifrelor",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3121",
+          "title": "Cel mai mare și cel mai mic număr cu aceleași cifre",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3122",
+          "title": "Sume de numere consecutive",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3123",
+          "title": "Elementele care separă vectorul",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3124",
+          "title": "Comprimarea cifrelor",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3125",
+          "title": "Baza în care numărul este palindrom",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3126",
+          "title": "Zile între două date",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3127",
+          "title": "Cuvintele care se repetă",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3128",
+          "title": "Prefixul care este și sufix",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3129",
+          "title": "Comprimarea literelor repetate",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3130",
+          "title": "Parcurgerea în spirală",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3131",
+          "title": "Zonele dintre diagonale",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3132",
+          "title": "Eliminarea liniilor și coloanelor maximului",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3133",
+          "title": "Punctele șa ale unei matrice",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3134",
+          "title": "Harta cu obstacole",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3135",
+          "title": "Cuvânt obținut prin ștergerea literelor",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3136",
+          "title": "Cuvintele ordonate după numărul de vocale",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3137",
+          "title": "Cele mai lungi secvențe crescătoare",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3138",
+          "title": "Perechi cu aceeași primă și ultimă cifră",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3139",
+          "title": "Valorile comune a două șiruri ordonate",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3140",
+          "title": "Valoarea și dublul ei",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3141",
+          "title": "Cea mai lungă secvență cu suma divizibilă cu 3",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3142",
+          "title": "Numerele lipsă cu oglinditul prezent",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3143",
+          "title": "Suma maximă a k termeni consecutivi",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3144",
+          "title": "Cel mai mic număr care lipsește",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3145",
+          "title": "Perechi cu diferența k",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3146",
+          "title": "Valoarea fără pereche",
+          "difficulty": "dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        }
       ]
     },
     "AcadNet": {
