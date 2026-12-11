@@ -69,13 +69,6 @@ g('Ce se întâmplă la executarea unui subprogram recursiv care nu are condiți
    'Întoarce automat valoarea 0'], 0,
   'Fiecare apel ocupă loc pe stivă. Fără oprire, apelurile nu se mai termină și stiva se umple (stack overflow). Compilatorul nu verifică asta.', 'ușoară')
 
-g('Ce două elemente trebuie să conțină un subprogram recursiv corect?',
-  ['O condiție de oprire și un autoapel cu parametri care se apropie de acea condiție',
-   'O instrucțiune for și o instrucțiune while',
-   'O variabilă globală și un parametru prin referință',
-   'Doar o instrucțiune return'], 0,
-  'Fără condiția de oprire recursia e infinită; dacă autoapelul nu se apropie de ea (de exemplu f(n) apelează f(n)), tot nu se oprește.', 'ușoară')
-
 g('Unde se memorează, la fiecare apel al unui subprogram recursiv, parametrii transmiși prin valoare și variabilele locale?',
   ['Pe stivă, fiecare apel având propriile copii',
    'În zona variabilelor globale, o singură dată pentru toate apelurile',
@@ -93,31 +86,6 @@ g('Instrucțiunile scrise într-un subprogram recursiv DUPĂ autoapel se execut�
    'O singură dată, la primul apel',
    'Niciodată'], 0,
   'Apelul curent așteaptă terminarea autoapelului și abia apoi continuă. Ultimul apel făcut este primul care termină, ca la o stivă.', 'medie')
-
-g('Care afirmație despre recursivitate și iterație este adevărată?',
-  ['Orice algoritm recursiv poate fi scris și iterativ',
-   'Varianta recursivă este întotdeauna mai rapidă',
-   'Varianta recursivă folosește întotdeauna mai puțină memorie',
-   'Unele probleme nu pot fi rezolvate decât iterativ'], 0,
-  'Recursivitatea se poate înlocui cu instrucțiuni repetitive (eventual cu o stivă construită de noi). Varianta recursivă folosește în plus memorie pe stivă.', 'medie')
-
-g('Subprogramul f(n) se autoapelează o singură dată, pentru n − 1, și se oprește la n = 0. Câte niveluri ocupă pe stivă, cel mult, apelul f(n)?',
-  ['n + 1', 'n', '1', '2ⁿ'], 0,
-  'Apelurile f(n), f(n − 1), …, f(0) sunt toate în curs în același timp, deci n + 1 niveluri.', 'medie')
-
-g('Un parametru transmis prin referință (int &x) într-un subprogram recursiv...',
-  ['Este aceeași variabilă în toate apelurile: o modificare se vede în toate',
-   'Are câte o copie separată în fiecare apel',
-   'Nu se poate folosi într-un subprogram recursiv',
-   'Își pierde valoarea la fiecare autoapel'], 0,
-  'Pe stivă se pune doar adresa variabilei, nu o copie. Toate apelurile lucrează cu aceeași variabilă.', 'medie')
-
-g('De ce, în C++, la recursivitatea indirectă dintre f și g se scrie prototipul unuia dintre ele înaintea definițiilor?',
-  ['Pentru că un subprogram trebuie declarat înainte de a fi apelat',
-   'Pentru ca recursivitatea să se oprească',
-   'Pentru ca subprogramele să fie mai rapide',
-   'Nu este necesar niciodată'], 0,
-  'Dacă f este definit primul și apelează g, compilatorul trebuie să știe deja de g: de aceea se scrie înainte int g(int n);', 'medie')
 
 # =============================================================================
 sec('Ce valoare întoarce', 'Valoarea întoarsă de un subprogram recursiv. Răspunsurile au fost verificate rulând codul.')
@@ -142,11 +110,6 @@ g('Ce valoare are f(7)?',
   'Șirul lui Fibonacci cu f(0) = 0, f(1) = 1: 0, 1, 1, 2, 3, 5, 8, 13. f(7) = 13.', 'ușoară',
   cod='int f(int n) {\n    if (n <= 1) return n;\n    return f(n - 1) + f(n - 2);\n}', main='cout << f(7);')
 
-g('Ce valoare are f(9)?',
-  ['25', '45', '24', '20'], 0,
-  'f(9) = 9 + f(7) = 9 + 7 + f(5) = … = 9 + 7 + 5 + 3 + 1 + f(−1), iar f(−1) = 0. Suma este 25.', 'ușoară',
-  cod='int f(int n) {\n    if (n <= 0) return 0;\n    return n + f(n - 2);\n}', main='cout << f(9);')
-
 g('Ce valoare are f(52918)?',
   ['9', '8', '5', '1'], 0,
   'f întoarce cea mai mare cifră: compară ultima cifră cu maximul cifrelor rămase.', 'ușoară',
@@ -166,11 +129,6 @@ g('Ce valoare are f(13)?',
   ['1101', '1011', '13', '111'], 0,
   'f scrie n în baza 2, ca număr zecimal: resturile împărțirii la 2 sunt 1, 0, 1, 1 (de la ultima cifră), iar înmulțirea cu 10 le pune la locul lor: 1101.', 'medie',
   cod='int f(int n) {\n    if (n == 0) return 0;\n    return n % 2 + 10 * f(n / 2);\n}', main='cout << f(13);')
-
-g('Ce valoare are f(23, 5)?',
-  ['4', '3', '5', '18'], 0,
-  'f numără de câte ori se poate scădea y din x: este câtul împărțirii, 23 / 5 = 4.', 'medie',
-  cod='int f(int x, int y) {\n    if (x < y) return 0;\n    return 1 + f(x - y, y);\n}', main='cout << f(23, 5);')
 
 g('Ce valoare are f(12, 1)?',
   ['6', '4', '5', '12'], 0,
@@ -192,11 +150,6 @@ g('Ce valoare are f(7, 13)?',
   'Este înmulțirea „a la russe”: a se dublează, b se înjumătățește, iar a se adună când b e impar. 13 = 8 + 4 + 1, deci 7 + 28 + 56 = 91 = 7 · 13.', 'grea',
   cod='int f(int a, int b) {\n    if (b == 0) return 0;\n    if (b % 2 == 0) return f(a + a, b / 2);\n    return a + f(a + a, b / 2);\n}', main='cout << f(7, 13);')
 
-g('Ce valoare are f(6)?',
-  ['64', '32', '36', '12'], 0,
-  'f(0) = 1, iar fiecare pas dublează: pentru n impar 2 · f(n − 1), pentru n par f(n/2)². Deci f(n) = 2ⁿ, f(6) = 64.', 'grea',
-  cod='int f(int n) {\n    if (n == 0) return 1;\n    if (n % 2 == 1) return 2 * f(n - 1);\n    return f(n / 2) * f(n / 2);\n}', main='cout << f(6);')
-
 # =============================================================================
 sec('Ce se afișează', 'Afișarea înainte sau după autoapel, pe numere, caractere, vectori și șiruri. Verificate rulând codul.')
 
@@ -214,11 +167,6 @@ g('Ce se afișează la apelul f(3)?',
   ['321123', '123321', '3213', '32123'], 0,
   'La coborâre se afișează 3, 2, 1, iar la revenire, în ordine inversă, 1, 2, 3.', 'medie',
   cod='void f(int n) {\n    if (n > 0) {\n        cout << n;\n        f(n - 1);\n        cout << n;\n    }\n}', main='f(3);')
-
-g("Ce se afișează la apelul f('a')?",
-  ['edcba', 'abcde', 'fedcba', 'edcb'], 0,
-  "Apelurile merg până la 'f', care nu mai afișează nimic; la revenire se afișează e, d, c, b, a.", 'ușoară',
-  cod="void f(char c) {\n    if (c <= 'e') {\n        f(c + 1);\n        cout << c;\n    }\n}", main="f('a');")
 
 g('Ce se afișează la apelul f(s), unde s este șirul "info"?',
   ['ofni', 'info', 'fni', 'nfoi'], 0,
@@ -239,11 +187,6 @@ g('Ce se afișează la apelul f(3)?',
   ['112123', '123121', '123112', '321211'], 0,
   'f(3) apelează întâi f(2), care apelează f(1). Apoi, la revenire: f(1) afișează 1, f(2) afișează 12, f(3) afișează 123.', 'medie',
   cod='void f(int n) {\n    if (n > 0) {\n        f(n - 1);\n        for (int i = 1; i <= n; i++) cout << i;\n    }\n}', main='f(3);')
-
-g('Ce se afișează la apelul f(6)?',
-  ['631110', '63110', '110', '6311'], 0,
-  'Se afișează 6, 3, 1 la coborâre (f(1) nu se mai autoapelează), apoi resturile la 2 la revenire: 1 % 2, 3 % 2, 6 % 2 adică 1, 1, 0.', 'medie',
-  cod='void f(int n) {\n    cout << n;\n    if (n > 1) f(n / 2);\n    cout << n % 2;\n}', main='f(6);')
 
 g('Ce se afișează la apelul f(5)?',
   ['1315131', '135', '531', '13531'], 0,
@@ -270,12 +213,6 @@ g('Câte apeluri ale lui f se fac, inclusiv primul, la calculul lui f(2026)?',
   cod='int f(int n) {\n    if (n < 10) return n;\n    return f(n / 10) + n % 10;\n}',
   run='int k = 0;\nint f(int n) {\n    k++;\n    if (n < 10) return n;\n    return f(n / 10) + n % 10;\n}', main='f(2026); cout << k;')
 
-g('Câte apeluri ale lui f se fac, inclusiv primul, la calculul lui f(100)?',
-  ['8', '7', '100', '50'], 0,
-  '100, 50, 25, 12, 6, 3, 1, 0: opt apeluri (ultimul, f(0), întoarce 0 fără autoapel).', 'medie',
-  cod='int f(int n) {\n    if (n == 0) return 0;\n    return f(n / 2) + 1;\n}',
-  run='int k = 0;\nint f(int n) {\n    k++;\n    if (n == 0) return 0;\n    return f(n / 2) + 1;\n}', main='f(100); cout << k;')
-
 g('Câte apeluri ale lui f se fac, inclusiv primul, la calculul lui f(5)?',
   ['15', '9', '5', '8'], 0,
   'Fie c(n) numărul de apeluri: c(0) = c(1) = 1, c(n) = 1 + c(n − 1) + c(n − 2). c(2) = 3, c(3) = 5, c(4) = 9, c(5) = 15.', 'medie',
@@ -299,12 +236,6 @@ g('La calculul lui f(6), care este numărul maxim de apeluri ale lui f aflate î
   'Cel mai lung lanț este f(6) → f(5) → f(4) → f(3) → f(2) → f(1): 6 niveluri. Numărul total de apeluri (25) e altceva, iar f(6) = 8 e capcana.', 'grea',
   cod='int f(int n) {\n    if (n <= 1) return n;\n    return f(n - 1) + f(n - 2);\n}',
   run='int d = 0, dmax = 0;\nint f(int n) {\n    d++; if (d > dmax) dmax = d;\n    int r;\n    if (n <= 1) r = n;\n    else r = f(n - 1) + f(n - 2);\n    d--;\n    return r;\n}', main='f(6); cout << dmax;')
-
-g('Câte apeluri ale lui f se fac, inclusiv primul, la apelul f(3)?',
-  ['15', '8', '7', '16'], 0,
-  'Fiecare apel cu n > 0 face încă două: 1 + 2 + 4 + 8 = 15 (f(3), două f(2), patru f(1), opt f(0)).', 'medie',
-  cod='void f(int n) {\n    if (n > 0) {\n        f(n - 1);\n        f(n - 1);\n    }\n}',
-  run='int k = 0;\nvoid f(int n) {\n    k++;\n    if (n > 0) {\n        f(n - 1);\n        f(n - 1);\n    }\n}', main='f(3); cout << k;')
 
 # =============================================================================
 sec('Completează subprogramul', 'Ce trebuie scris în locul punctelor ca subprogramul să facă ce cere enunțul. Verificate încercând fiecare variantă.')
@@ -337,26 +268,12 @@ g('Apelul p(s, 0, strlen(s) − 1) trebuie să verifice dacă șirul s este pali
   cod=_c4.replace('___', '...'),
   py=lambda: pick(_c4, _o4, 'const char *t[] = {"aba", "abca", "abba", "abcda", "aab", "x"}; for (auto w : t) { char s[20]; strcpy(s, w); cout << p(s, 0, strlen(s) - 1); }', '101001'))
 
-_c5 = 'int p(int a, int n) {\n    if (n == 0) return 1;\n    int x = p(a, n / 2);\n    if (n % 2 == 0) return ___;\n    return x * x * a;\n}'
-_o5 = ['x * x', 'x * a', '2 * x', 'x']
-g('Subprogramul p trebuie să calculeze a la puterea n prin exponențiere rapidă. Ce se scrie în locul punctelor?',
-  _o5, 0,
-  'Pentru n par, aⁿ = (a^(n/2))², iar x = a^(n/2). Pentru n impar se mai înmulțește o dată cu a.', 'medie',
-  cod=_c5.replace('___', '...'), py=lambda: pick(_c5, _o5, 'cout << p(2, 10) << " " << p(3, 4) << " " << p(5, 3);', '1024 81 125'))
-
 _c6 = 'void f(int n) {\n    if (___) {\n        f(n / 10);\n        cout << n % 10;\n    }\n}'
 _o6 = ['n > 0', 'n > 9', 'n == 0', 'n % 10 > 0']
 g('Apelul f(n), pentru n > 0, trebuie să afișeze cifrele lui n, în ordine, de la prima la ultima. Ce se scrie în locul punctelor?',
   _o6, 0,
   'Se continuă cât timp mai sunt cifre. Cu n > 9 s-ar pierde prima cifră, iar n % 10 > 0 s-ar opri la prima cifră 0 (de exemplu la 105).', 'medie',
   cod=_c6.replace('___', '...'), py=lambda: pick(_c6, _o6, 'f(105); cout << " "; f(7); cout << " "; f(2468);', '105 7 2468'))
-
-_c7 = 'int f(int n, int c) {\n    if (n == 0) return 0;\n    return ___ + f(n / 10, c);\n}'
-_o7 = ['(n % 10 == c)', 'n % 10', '(n / 10 == c)', '1']
-g('Subprogramul f trebuie să întoarcă de câte ori apare cifra c în numărul n. Ce se scrie în locul punctelor?',
-  _o7, 0,
-  'Comparația n % 10 == c valorează 1 dacă ultima cifră este c și 0 altfel, deci se poate aduna direct.', 'medie',
-  cod=_c7.replace('___', '...'), py=lambda: pick(_c7, _o7, 'cout << f(737172, 7) << f(1234, 5) << f(55, 5);', '302'))
 
 _c8 = 'int f(int a, int b) {\n    if (b == 0) return a;\n    return f(___);\n}'
 _o8 = ['b, a % b', 'a, a % b', 'a % b, b', 'a - b, a']
@@ -399,11 +316,6 @@ g('Ce se afișează la apelul a(10)?',
   'a(10) afișează 10 și apelează b(9) → a(4) afișează 4 și apelează b(3) → a(1) afișează 1, b(0) nu face nimic. La revenire b(3) afișează 3, apoi b(9) afișează 9.', 'grea',
   cod='void b(int n);\nvoid a(int n) {\n    if (n > 0) {\n        cout << n;\n        b(n - 1);\n    }\n}\nvoid b(int n) {\n    if (n > 0) {\n        a(n / 2);\n        cout << n;\n    }\n}', main='a(10);')
 
-g('Pentru v = {1, 2, 3, 4, 3, 2, 5}, ce valoare are f(v, 0, 6)?',
-  ['3', '2', '4', '7'], 0,
-  'Se compară perechile simetrice (1, 5), (2, 2), (3, 3) și, la mijloc, v[3] cu el însuși. Sunt egale ultimele trei.', 'medie',
-  cod='int f(int v[], int st, int dr) {\n    if (st > dr) return 0;\n    return (v[st] == v[dr]) + f(v, st + 1, dr - 1);\n}', main='int v[] = {1, 2, 3, 4, 3, 2, 5}; cout << f(v, 0, 6);')
-
 # =============================================================================
 sec('Funcții definite printr-o formulă', 'Funcții date matematic, ca în enunțurile de grilă, calculate de jos în sus. Verificate rulând codul.')
 
@@ -421,11 +333,6 @@ g('Se consideră f(n) = n − 10 dacă n > 100, iar altfel f(n) = f(f(n + 11)). 
   ['91', '85', '106', '95'], 0,
   'Este funcția 91 a lui McCarthy: pentru orice n ≤ 100, f(n) = 91. De exemplu f(100) = f(f(111)) = f(101) = 91.', 'grea',
   cod='int f(int n) {\n    if (n > 100) return n - 10;\n    return f(f(n + 11));\n}', main='cout << f(95);')
-
-g('Se consideră f(x, y) = x dacă y = 0, altfel f(x, y) = f(x + 1, y − 1). Ce valoare are f(4, 6)?',
-  ['10', '4', '24', '2'], 0,
-  'La fiecare pas x crește cu 1 și y scade cu 1, deci suma x + y rămâne 10. Când y = 0, x = 10.', 'ușoară',
-  cod='int f(int x, int y) {\n    if (y == 0) return x;\n    return f(x + 1, y - 1);\n}', main='cout << f(4, 6);')
 
 # =============================================================================
 sec('Greșeli frecvente', 'Recursii care nu se opresc, autoapeluri greșite, return uitat și recursii prea lente.')
@@ -451,26 +358,3 @@ g('Ce se întâmplă la apelul f(3)?',
   'f(n--) transmite valoarea lui n de dinainte de decrementare, deci fiecare autoapel primește tot 3. Corect este f(n − 1).', 'medie',
   cod='void f(int n) {\n    if (n > 0) {\n        cout << n;\n        f(n--);\n    }\n}')
 
-g('Subprogramul f ar trebui să întoarcă suma 1 + 2 + … + n. Care este greșeala?',
-  ['Ultima instrucțiune calculează f(n − 1) + n, dar nu îl întoarce (lipsește return)',
-   'Condiția de oprire trebuie să fie n == 1',
-   'Autoapelul trebuie să fie f(n + 1)',
-   'Nu există nicio greșeală'], 0,
-  'Fără return, valoarea calculată se pierde, iar valoarea întoarsă este nedeterminată. Condiția n == 0 cu return 0 e corectă.', 'medie',
-  cod='int f(int n) {\n    if (n == 0) return 0;\n    f(n - 1) + n;\n}')
-
-g('De ce apelul f(45) al subprogramului de mai jos durează foarte mult?',
-  ['Aceleași valori se calculează de foarte multe ori, iar numărul de apeluri crește exponențial',
-   'Pentru că rezultatul depășește tipul int',
-   'Pentru că lipsește condiția de oprire',
-   'Pentru că recursivitatea e întotdeauna lentă'], 0,
-  'f(45) calculează f(43) și în f(44), și separat; f(42) de și mai multe ori. Apelurile sunt peste un miliard. Varianta iterativă sau memorarea valorilor rezolvă problema.', 'medie',
-  cod='int f(int n) {\n    if (n <= 1) return n;\n    return f(n - 1) + f(n - 2);\n}')
-
-g('Subprogramul s(n) = n + s(n − 1), cu s(0) = 0, este corect. De ce poate să se oprească cu eroare la apelul s(10000000)?',
-  ['Cele 10 milioane de apeluri în curs în același timp depășesc memoria stivei',
-   'Pentru că s nu are condiție de oprire',
-   'Pentru că n este prea mare pentru tipul int',
-   'Pentru că s se autoapelează de două ori'], 0,
-  'Fiecare apel ocupă un nivel pe stivă până la terminarea celor de după el. Stiva are de obicei câțiva megaocteți, deci o adâncime de ordinul milioanelor o depășește.', 'grea',
-  cod='long long s(int n) {\n    if (n == 0) return 0;\n    return n + s(n - 1);\n}')
