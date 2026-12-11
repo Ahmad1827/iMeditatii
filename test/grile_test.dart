@@ -49,6 +49,10 @@ void main() {
     expect(dei.chapter, '4. Divide et Impera');
     expect(dei.all.length, 132);
     expect(dei.sections.length, 8);
+    final rec = sets.firstWhere((s) => s.id == 'rec');
+    expect((rec.grade, rec.chapter), ('10', '3. Recursivitate'));
+    expect(rec.all.length, 69);
+    expect(rec.sections.length, 8);
     // BAC, Subiectele I și II: three steps above grea, three of each in every section
     final bac = sets.firstWhere((s) => s.id == 'bac');
     expect(bac.grade, '12');
@@ -66,17 +70,18 @@ void main() {
       home: Scaffold(body: SingleChildScrollView(child: GrileView(subject: 'Informatică', isMobile: false, random: Random(7)))),
     ));
     await t.pumpAndSettle();
+    expect(find.text('Recursivitate'), findsOneWidget);
     expect(find.text('Divide et Impera'), findsOneWidget);
     // the BAC set under it, with its own three steps to pick from
     expect(find.text('BAC · Subiectele I și II'), findsOneWidget);
     for (final l in ['Dificile (21)', 'Foarte dificile (21)', 'Extrem de dificile (21)']) {
       expect(find.text(l), findsOneWidget);
     }
-    expect(find.text('Încă n-ai răspuns la nicio grilă de aici.'), findsNWidgets(2));
+    expect(find.text('Încă n-ai răspuns la nicio grilă de aici.'), findsNWidgets(3));
 
     await t.tap(find.text('Test rapid · 10').first);
     await t.pumpAndSettle();
-    final all = sets.firstWhere((s) => s.id == 'dei').all;
+    final all = sets.first.all; // Recursivitate, the first set
     for (var k = 0; k < 10; k++) {
       expect(find.text('${k + 1} / 10'), findsOneWidget);
       // the question on screen, and its right option; the first two answered wrong
@@ -127,7 +132,7 @@ void main() {
     expect(find.textContaining('2 / '), findsOneWidget);
     await t.sendKeyEvent(LogicalKeyboardKey.escape);
     await t.pumpAndSettle();
-    expect(find.text('Pe secțiuni'), findsNWidgets(2));
+    expect(find.text('Pe secțiuni'), findsNWidgets(3)); // one per set
   });
 
   testWidgets('on a phone nothing overflows, code included', (t) async {
@@ -137,8 +142,8 @@ void main() {
     ));
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);
-    // the section of code-tracing questions: every question has code
-    final i = sets.first.sections.indexWhere((s) => s.title == 'Urmărește codul');
+    // the section of what code prints: every question has code
+    final i = sets.first.sections.indexWhere((s) => s.title == 'Ce se afișează');
     await t.tap(find.text('Exersează').at(i));
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);

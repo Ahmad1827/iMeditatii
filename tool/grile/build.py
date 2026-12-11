@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """The Grile zone's questions: assets/data/grile.json, one set per module here
-(dei.py, Divide et Impera; bac.py, BAC Subiectele I și II).
+(dei.py, Divide et Impera; rec.py, Recursivitate; bac.py, BAC Subiectele I și II).
 
 Checks every grilă (four distinct options, an explanation, a level) and, for
 one with a main, compiles its code and runs it: the output must be exactly the
 right option; one with py (bac.py) works its answer out in Python, which must
 be the right option too. A grilă marked frag shows statements that its main
-repeats, so its cod isn't compiled on its own. A module may name its own
+repeats, so its cod isn't compiled on its own; one with run compiles run
+(cod with a call counter, say) in its place. A module may name its own
 levels (NIVELURI). The right option's place is then spread over A–D (seeded,
 so a rerun gives the same file); the app shuffles them again anyway.
 
@@ -16,9 +17,10 @@ import json, os, random, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, HERE)
-import bac, dei  # noqa: E402
+import bac, dei, rec  # noqa: E402
 
-SETS = [dict(id='dei', materie='Informatică', clasa='10', capitol='4. Divide et Impera', mod=dei),
+SETS = [dict(id='rec', materie='Informatică', clasa='10', capitol='3. Recursivitate', mod=rec),
+        dict(id='dei', materie='Informatică', clasa='10', capitol='4. Divide et Impera', mod=dei),
         dict(id='bac', materie='Informatică', clasa='12', capitol='6. Probleme grele · în stilul Subiectului III', mod=bac)]
 LEVELS = ('ușoară', 'medie', 'grea')
 
@@ -53,7 +55,7 @@ def main():
                 if not g['e'].strip() or g['n'] not in levels:
                     bad.append(f'{qid}: explanation or level')
                 if g['main']:
-                    got, err = run(None if g.get('frag') else g['cod'], g['main'], tmp, qid.replace('-', '_'))
+                    got, err = run(g.get('run') or (None if g.get('frag') else g['cod']), g['main'], tmp, qid.replace('-', '_'))
                     if got != o[g['a']]:
                         bad.append(f'{qid}: {g["q"][:50]!r} runs to {got!r}, the key says {o[g["a"]]!r} {err[:300]}')
                     elif got in [x for i, x in enumerate(o) if i != g['a']]:
