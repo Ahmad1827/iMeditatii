@@ -226,6 +226,7 @@ void main() {
     final g12 = (details['Informatică']['12'] as Map<String, dynamic>);
     final bac = {for (final e in g12.entries) if ('${e.value['sursa'] ?? ''}'.startsWith('BAC ')) e.key: e.value as Map<String, dynamic>};
     final hard = {for (final e in g12.entries) if ('${e.value['category']}'.startsWith('6. ')) e.key: e.value as Map<String, dynamic>};
+    final peste = {for (final e in g12.entries) if ('${e.value['category']}'.startsWith('7. ')) e.key: e.value as Map<String, dynamic>};
 
     test('each paper with its three problems, each problem with its source, difficulty and why', () {
       expect(bac.length, 219);
@@ -278,7 +279,7 @@ void main() {
 
     test('the hard chapter: 30 problems harder than the papers, ten for each of III.1, III.2 and III.3', () {
       final names = (list['Informatică']['12'] as Map<String, dynamic>).keys.toList();
-      expect(names.last, '6. Probleme grele · în stilul Subiectului III');
+      expect(names[names.length - 2], '6. Probleme grele · în stilul Subiectului III');
       expect(hard.length, 30);
       var subprograms = 0, files = 0;
       for (final e in hard.entries) {
@@ -302,13 +303,34 @@ void main() {
       expect(steps, {'dificil': 8, 'foarte dificil': 13, 'extrem de dificil': 9});
     });
 
+    test('one step above the papers: 30 BAC-format problems, ten for each of III.1, III.2 and III.3, all dificil', () {
+      final names = (list['Informatică']['12'] as Map<String, dynamic>).keys.toList();
+      expect(names.last, '7. Subiectul III · un pas peste BAC');
+      expect(peste.length, 30);
+      expect(peste.keys.map(int.parse).toSet(), {for (var i = 3117; i <= 3146; i++) i});
+      var subprograms = 0, files = 0;
+      for (final e in peste.entries) {
+        final p = e.value;
+        expect(p['difficulty'], 'dificil', reason: e.key);
+        expect('${p['sursa']}', startsWith('Exercițiu de antrenament'), reason: e.key);
+        expect('${p['dificultate_motiv'] ?? ''}'.trim(), isNotEmpty, reason: e.key);
+        expect('${p['explicatie'] ?? ''}'.trim(), isNotEmpty, reason: e.key);
+        expect((p['tests'] as List).length, greaterThanOrEqualTo(11), reason: e.key);
+        expect(p['examples']['output'], (p['tests'] as List).first['output'], reason: '${e.key}: the example is the first test');
+        if (p['main_verificare'] != null) subprograms++;
+        if (p['nota_examen'] != null) files++;
+      }
+      expect(subprograms, 10);
+      expect(files, 10);
+    });
+
     final gpp = Process.runSync('which', ['g++']).exitCode == 0;
     test('every official solution passes all its tests', () async {
       String norm(String s) => s.replaceAll(RegExp(r'\s+'), '').toLowerCase();
       final tmp = Directory.systemTemp.createTempSync('bac');
       addTearDown(() => tmp.deleteSync(recursive: true));
       final failures = <String>[];
-      final all = {...bac, ...hard};
+      final all = {...bac, ...hard, ...peste};
       final ids = all.keys.toList();
       final batch = Platform.numberOfProcessors.clamp(8, 32);
       for (var i = 0; i < ids.length; i += batch) {
