@@ -24763,6 +24763,726 @@
      "a": 0,
      "e": "Un vector cu 10⁹ elemente ar ocupa cel puțin 1 GB."
     }
+   ],
+   "3147": [
+    {
+     "q": "Câte numere cu cifre strict crescătoare există în total?",
+     "o": [
+      "511",
+      "512",
+      "9",
+      "1023"
+     ],
+     "a": 0,
+     "e": "Câte unul pentru fiecare submulțime nevidă a lui {1, …, 9}: 2⁹ − 1 = 511. Cel mai mare este 123456789."
+    },
+    {
+     "q": "Ce număr corespunde lui m = 37 (în baza 2: 100101)?",
+     "o": [
+      "136",
+      "631",
+      "1036",
+      "245"
+     ],
+     "a": 0,
+     "e": "Biții 0, 2 și 5 sunt 1, deci cifrele 1, 3 și 6, în ordine crescătoare: 136."
+    }
+   ],
+   "3148": [
+    {
+     "q": "Care este suma divizorilor proprii ai lui 12?",
+     "o": [
+      "16",
+      "28",
+      "15",
+      "12"
+     ],
+     "a": 0,
+     "e": "1 + 2 + 3 + 4 + 6 = 16 (12 nu se adună)."
+    },
+    {
+     "q": "De ce se verifică m ≠ n?",
+     "o": [
+      "Pentru numerele perfecte, s(n) = n, dar un număr nu e prieten cu el însuși",
+      "Ca să nu se împartă la 0",
+      "Pentru că m e mereu mai mare",
+      "Nu e necesar"
+     ],
+     "a": 0,
+     "e": "Pentru n = 28, m = s(28) = 28 și s(m) = 28 = n, dar prietenele trebuie să fie distincte."
+    }
+   ],
+   "3149": [
+    {
+     "q": "Ce număr x construiește subprogramul pentru k = 6?",
+     "o": [
+      "110",
+      "6",
+      "011",
+      "111"
+     ],
+     "a": 0,
+     "e": "6 în baza 2 este 110, citit în baza 10: o sută zece."
+    },
+    {
+     "q": "Care e cel mai mic multiplu al lui 3 scris doar cu 0 și 1?",
+     "o": [
+      "111",
+      "1101",
+      "1011",
+      "30"
+     ],
+     "a": 0,
+     "e": "Suma cifrelor trebuie să se împartă la 3, deci sunt necesare trei cifre de 1; cel mai mic este 111."
+    }
+   ],
+   "3150": [
+    {
+     "q": "Care e ultima cifră a lui 3¹⁰⁰?",
+     "o": [
+      "1",
+      "3",
+      "9",
+      "7"
+     ],
+     "a": 0,
+     "e": "Ultimele cifre ale puterilor lui 3 se repetă din 4 în 4: 3, 9, 7, 1. 100 se împarte la 4, deci 1."
+    },
+    {
+     "q": "Câte înmulțiri face exponențierea rapidă pentru b = 10⁹, aproximativ?",
+     "o": [
+      "Cam 60",
+      "Un miliard",
+      "Cam 30000",
+      "1000"
+     ],
+     "a": 0,
+     "e": "b se înjumătățește la fiecare pas: log₂(10⁹) ≈ 30 de pași, cu cel mult două înmulțiri fiecare."
+    }
+   ],
+   "3151": [
+    {
+     "q": "Pentru n = 4721 și p = 10 (se șterge cifra zecilor), ce număr se obține?",
+     "o": [
+      "471",
+      "421",
+      "472",
+      "721"
+     ],
+     "a": 0,
+     "e": "n / 100 = 47, înmulțit cu 10 dă 470, plus n % 10 = 1: 471. Cifra 2 a dispărut."
+    },
+    {
+     "q": "Ce returnează sterge(40)?",
+     "o": [
+      "−1",
+      "4",
+      "0",
+      "2"
+     ],
+     "a": 0,
+     "e": "Se obțin 0 și 4, niciunul prim."
+    }
+   ],
+   "3152": [
+    {
+     "q": "Ce returnează palindrom(55441)?",
+     "o": [
+      "54145",
+      "45154",
+      "−1",
+      "55144"
+     ],
+     "a": 0,
+     "e": "Perechile 5 5 și 4 4, iar 1 la mijloc: jumătatea mare 54, apoi 1, apoi 45."
+    },
+    {
+     "q": "Câte cifre pot apărea de un număr impar de ori, ca palindromul să existe?",
+     "o": [
+      "Cel mult una",
+      "Niciuna",
+      "Exact două",
+      "Oricâte"
+     ],
+     "a": 0,
+     "e": "Cifrele se folosesc simetric, în perechi; doar cifra din mijloc (dacă lungimea e impară) poate rămâne fără pereche."
+    }
+   ],
+   "3153": [
+    {
+     "q": "Câte fracții ireductibile subunitare au numitorul 12?",
+     "o": [
+      "4",
+      "11",
+      "6",
+      "5"
+     ],
+     "a": 0,
+     "e": "Numărătorii primi cu 12: 1, 5, 7, 11. φ(12) = 12 · (1 − 1/2) · (1 − 1/3) = 4."
+    },
+    {
+     "q": "De ce rezultatul se ține în long long?",
+     "o": [
+      "Pentru n = 10⁵ sunt peste 3 miliarde de fracții",
+      "Pentru că φ e mare",
+      "Pentru că b e long long",
+      "Nu e necesar"
+     ],
+     "a": 0,
+     "e": "Suma crește cam ca 3n²/π² ≈ 3 · 10⁹ pentru n = 10⁵, peste limita lui int."
+    }
+   ],
+   "3154": [
+    {
+     "q": "În câte moduri se scrie 65 ca x² + y², x ≤ y?",
+     "o": [
+      "2",
+      "1",
+      "4",
+      "0"
+     ],
+     "a": 0,
+     "e": "1² + 8² = 4² + 7² = 65."
+    },
+    {
+     "q": "De ce y se corectează după sqrt?",
+     "o": [
+      "sqrt calculează cu numere reale și poate da cu o unitate mai puțin sau mai mult",
+      "Pentru că y poate fi negativ",
+      "Ca să fie mai rapid",
+      "Nu e necesar"
+     ],
+     "a": 0,
+     "e": "De exemplu, sqrt(25) poate da 4.9999999, iar conversia la întreg ar da 4."
+    }
+   ],
+   "3155": [
+    {
+     "q": "Ce dată urmează la 3 zile după 30 decembrie 2023?",
+     "o": [
+      "2 1 2024",
+      "33 12 2023",
+      "3 1 2024",
+      "1 1 2024"
+     ],
+     "a": 0,
+     "e": "31 decembrie, 1 ianuarie, 2 ianuarie 2024."
+    },
+    {
+     "q": "De ce zileLuna primește și anul?",
+     "o": [
+      "Februarie are 28 sau 29 de zile, după an",
+      "Pentru că lunile au nume",
+      "Ca să se poată schimba anul",
+      "Nu e necesar"
+     ],
+     "a": 0,
+     "e": "Fără an nu se poate ști dacă februarie are 29 de zile."
+    }
+   ],
+   "3156": [
+    {
+     "q": "Care este al 20-lea număr fără cifra 0?",
+     "o": [
+      "22",
+      "21",
+      "20",
+      "29"
+     ],
+     "a": 0,
+     "e": "Primele 9 sunt 1–9, apoi 11–19 (9 numere): al 18-lea e 19, al 19-lea 21, al 20-lea 22."
+    },
+    {
+     "q": "Câte numere de trei cifre nu conțin cifra 0?",
+     "o": [
+      "729",
+      "900",
+      "648",
+      "999"
+     ],
+     "a": 0,
+     "e": "Fiecare dintre cele trei cifre are 9 variante: 9³ = 729."
+    }
+   ],
+   "3157": [
+    {
+     "q": "Ce devine litera y cu litera de cheie d?",
+     "o": [
+      "b",
+      "c",
+      "z",
+      "a"
+     ],
+     "a": 0,
+     "e": "y are poziția 24, d are 3: (24 + 3) % 26 = 1, adică b."
+    },
+    {
+     "q": "De ce indicele în cheie nu este i % lungimea cheii?",
+     "o": [
+      "Spațiile nu consumă litere din cheie, deci j și i se decalează",
+      "Pentru că cheia e mai scurtă",
+      "Ca să nu iasă din șir",
+      "Ar fi același lucru"
+     ],
+     "a": 0,
+     "e": "După fiecare spațiu, i crește, dar j nu; de aceea e nevoie de un indice separat."
+    }
+   ],
+   "3158": [
+    {
+     "q": "Rândul curent are 7 caractere și L = 12. Încape cuvântul „mere”?",
+     "o": [
+      "Da: 7 + 1 + 4 = 12",
+      "Nu: 7 + 4 + 1 = 12 > 11",
+      "Nu: rândul e plin",
+      "Da, dar fără spațiu"
+     ],
+     "a": 0,
+     "e": "Rândul devine exact L = 12 caractere, ceea ce e permis."
+    },
+    {
+     "q": "Cu câte * se completează rândul „si pere” pentru L = 10?",
+     "o": [
+      "3",
+      "2",
+      "0",
+      "7"
+     ],
+     "a": 0,
+     "e": "„si pere” are 7 caractere, deci lipsesc 3."
+    }
+   ],
+   "3159": [
+    {
+     "q": "Pentru textul „cal car cap mac mal” ce se afișează?",
+     "o": [
+      "2 ca",
+      "2 ma",
+      "3 cal",
+      "nu exista"
+     ],
+     "a": 0,
+     "e": "Perechile cu prefix de lungime 2 sunt din ca… și din ma…; alfabetic, ca < ma."
+    },
+    {
+     "q": "De ce, după ce se copiază primele k caractere în p, se scrie p[k] = 0?",
+     "o": [
+      "Ca șirul p să se termine după cele k caractere",
+      "Ca să șteargă prefixul",
+      "Pentru că k e 0",
+      "Nu e necesar"
+     ],
+     "a": 0,
+     "e": "Fără terminator, p ar continua cu ce a rămas în memorie de la un prefix mai lung, copiat înainte."
+    }
+   ],
+   "3160": [
+    {
+     "q": "Unde ajunge a[0][0] după rotire, pentru un tablou cu n = 4 linii?",
+     "o": [
+      "b[0][3]",
+      "b[0][0]",
+      "b[3][0]",
+      "b[3][3]"
+     ],
+     "a": 0,
+     "e": "a[i][j] ajunge în b[j][n − 1 − i]: b[0][3], colțul din dreapta sus."
+    },
+    {
+     "q": "Câte linii are tabloul rotit al unui tablou cu 3 linii și 5 coloane?",
+     "o": [
+      "5",
+      "3",
+      "15",
+      "8"
+     ],
+     "a": 0,
+     "e": "Coloanele devin linii: 5 linii a câte 3 elemente."
+    }
+   ],
+   "3161": [
+    {
+     "q": "Pentru liniile 2 2 4 / 2 4 4 / 4 5 6, ce se afișează?",
+     "o": [
+      "4",
+      "2 4",
+      "2",
+      "nu exista"
+     ],
+     "a": 0,
+     "e": "2 lipsește de pe linia a treia; doar 4 apare pe toate."
+    },
+    {
+     "q": "Ce s-ar întâmpla fără vectorul ultim?",
+     "o": [
+      "O valoare repetată pe aceeași linie ar fi numărată de mai multe ori",
+      "Programul n-ar compila",
+      "Valorile n-ar fi în ordine",
+      "Nimic"
+     ],
+     "a": 0,
+     "e": "De exemplu, pe 2 linii, valoarea 5 de două ori pe prima linie ar ajunge la nr = 2 fără să apară pe a doua."
+    }
+   ],
+   "3162": [
+    {
+     "q": "Ce număr se află în colțul din dreapta jos pentru n = m = 2?",
+     "o": [
+      "5",
+      "7",
+      "3",
+      "11"
+     ],
+     "a": 0,
+     "e": "Ordinea e 2 (stânga sus), 3 (dreapta sus), 5 (dreapta jos), 7 (stânga jos)."
+    },
+    {
+     "q": "De ce variabila x a generatorului e globală?",
+     "o": [
+      "Ca următorul apel să continue de unde a rămas cel anterior",
+      "Ca să fie mai rapid",
+      "Pentru că main o citește",
+      "Nu e necesar"
+     ],
+     "a": 0,
+     "e": "O variabilă locală s-ar reinițializa la fiecare apel și ar da mereu 2."
+    }
+   ],
+   "3163": [
+    {
+     "q": "Au liniile 4 4 7 și 7 4 7 aceeași mulțime de valori?",
+     "o": [
+      "Da, {4, 7}",
+      "Nu, au alte frecvențe",
+      "Nu, ordinea diferă",
+      "Doar dacă sunt sortate"
+     ],
+     "a": 0,
+     "e": "Contează doar ce valori apar, nu de câte ori și în ce ordine."
+    },
+    {
+     "q": "Dacă 5 linii au aceeași mulțime și celelalte sunt toate diferite, câte perechi se numără?",
+     "o": [
+      "10",
+      "5",
+      "4",
+      "25"
+     ],
+     "a": 0,
+     "e": "Orice două dintre cele 5: 5 · 4 / 2 = 10."
+    }
+   ],
+   "3164": [
+    {
+     "q": "Pentru cuvântul „abba”, când i = 3 (a doua literă a), cât devine st?",
+     "o": [
+      "Rămâne 2",
+      "Devine 1",
+      "Devine 0",
+      "Devine 3"
+     ],
+     "a": 0,
+     "e": "După al doilea b, st = 2. Ultimul a e pe poziția 0 < st, deci e în afara ferestrei și st rămâne 2."
+    },
+    {
+     "q": "Ce se afișează pentru „abcabcbb”?",
+     "o": [
+      "abc",
+      "bca",
+      "cab",
+      "abcabc"
+     ],
+     "a": 0,
+     "e": "Lungimea maximă e 3; prima secvență de lungime 3 cu litere distincte este abc."
+    }
+   ],
+   "3165": [
+    {
+     "q": "Pentru textul „ana are mere”, a = „a”, b = „o”, ce se afișează?",
+     "o": [
+      "ana are mere",
+      "ono ore mere",
+      "ona ore mere",
+      "o"
+     ],
+     "a": 0,
+     "e": "„a” nu apare ca un cuvânt întreg, doar ca literă în alte cuvinte."
+    },
+    {
+     "q": "De ce rezultatul se construiește într-un șir mai mare decât 256?",
+     "o": [
+      "Înlocuind un cuvânt scurt cu unul lung, textul crește",
+      "Pentru că textul are 255 de cuvinte",
+      "Pentru spații",
+      "Nu e necesar"
+     ],
+     "a": 0,
+     "e": "De exemplu, 128 de cuvinte „a” înlocuite cu cuvinte de 20 de litere dau peste 2500 de caractere."
+    }
+   ],
+   "3166": [
+    {
+     "q": "Pozițiile (2, 5) și (4, 3) sunt pe aceeași diagonală?",
+     "o": [
+      "Da: au aceeași sumă i + j = 7",
+      "Da: au aceeași diferență",
+      "Nu",
+      "Doar dacă n = 7"
+     ],
+     "a": 0,
+     "e": "2 + 5 = 4 + 3 = 7, deci sunt pe aceeași diagonală paralelă cu diagonala secundară."
+    },
+    {
+     "q": "De ce la indicele d1 se adaugă n − 1?",
+     "o": [
+      "i − j poate fi negativ, până la −(n − 1)",
+      "Pentru că sunt n diagonale",
+      "Ca să fie diferit de d2",
+      "Nu e necesar"
+     ],
+     "a": 0,
+     "e": "i − j ia valori de la −(n − 1) la n − 1; adunând n − 1 devin 0, …, 2n − 2."
+    }
+   ],
+   "3167": [
+    {
+     "q": "S = 8, șirul 4 4 4 4. Câte perechi?",
+     "o": [
+      "6",
+      "4",
+      "12",
+      "2"
+     ],
+     "a": 0,
+     "e": "Oricare două dintre cei patru 4: 4 · 3 / 2 = 6. La citire se adună 0 + 1 + 2 + 3 = 6."
+    },
+    {
+     "q": "De ce se verifică y ≤ 1000000 înainte de f[y]?",
+     "o": [
+      "Pentru x mic și S mare, S − x poate depăși vectorul",
+      "Pentru că y poate fi zecimal",
+      "Ca să fie mai rapid",
+      "Nu e necesar"
+     ],
+     "a": 0,
+     "e": "Pentru S = 2 · 10⁶ și x = 5, y = 1999995, în afara vectorului f."
+    }
+   ],
+   "3168": [
+    {
+     "q": "Pentru șirul 2 2 3 3 3, care este candidatul final?",
+     "o": [
+      "3",
+      "2",
+      "0",
+      "Nu se poate ști"
+     ],
+     "a": 0,
+     "e": "Contorul: 1, 2, 1, 0, apoi 3 devine candidat cu contorul 1. Candidatul final este 3."
+    },
+    {
+     "q": "Funcționează metoda dacă nu există sigur o valoare majoritară?",
+     "o": [
+      "Nu: candidatul final ar trebui verificat cu o a doua parcurgere",
+      "Da, mereu",
+      "Da, dacă n e impar",
+      "Nu funcționează niciodată"
+     ],
+     "a": 0,
+     "e": "Pentru 1 2 3 candidatul final e 3, deși nu e majoritar. Aici enunțul garantează existența, deci nu e nevoie de verificare."
+    }
+   ],
+   "3169": [
+    {
+     "q": "S = 4, șirul 1 3 1 3. Câte secvențe au suma 4?",
+     "o": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "a": 0,
+     "e": "1 3, 3 1 și 1 3 (pozițiile 3–4)."
+    },
+    {
+     "q": "De ce metoda nu ar merge dacă șirul ar conține și 0 sau numere negative?",
+     "o": [
+      "Suma n-ar mai crește sigur la prelungire, deci scoaterea de la stânga ar putea rata secvențe",
+      "Pentru că 0 nu se poate citi",
+      "Ar merge la fel",
+      "Pentru că S e pozitiv"
+     ],
+     "a": 0,
+     "e": "Cu termeni 0, de exemplu, mai multe secvențe cu același dr au aceeași sumă, iar bucla le-ar număra doar pe una."
+    }
+   ],
+   "3170": [
+    {
+     "q": "Pentru șirul 1 2 1 1 2 1 2, ce se afișează?",
+     "o": [
+      "4",
+      "3",
+      "7",
+      "5"
+     ],
+     "a": 0,
+     "e": "1 2 1 se oprește la 1 1; apoi 1 2 1 2 are lungimea 4."
+    },
+    {
+     "q": "Ultimii doi termeni sunt 4 și 9, iar L = 5. Vine 6. Cât devine L?",
+     "o": [
+      "2",
+      "1",
+      "6",
+      "3"
+     ],
+     "a": 0,
+     "e": "6 ≠ 9, dar 6 ≠ 4, deci alternanța 4 9 4 9 … se rupe; începe una nouă cu 9 6."
+    }
+   ],
+   "3171": [
+    {
+     "q": "Pentru k = 2, după termenii 8 3 6, vectorul v este 3 6. Vine 1. Ce devine v?",
+     "o": [
+      "1 3",
+      "1 6",
+      "3 6",
+      "1 3 6"
+     ],
+     "a": 0,
+     "e": "1 < 6, deci intră: 6 iese, 3 se mută la dreapta, 1 se pune primul."
+    },
+    {
+     "q": "De ce nu se păstrează tot șirul și nu se sortează?",
+     "o": [
+      "Ar cere 10⁶ termeni în memorie, iar enunțul cere memorie puțină",
+      "Sortarea nu dă răspunsul",
+      "Pentru că k e mic",
+      "Pentru că șirul e deja sortat"
+     ],
+     "a": 0,
+     "e": "Cu k ≤ 100, ajung 100 de valori; restul nu pot fi niciodată printre cele mai mici k."
+    }
+   ],
+   "3172": [
+    {
+     "q": "Pentru intervalul [3, 7], ce se modifică în vectorul d?",
+     "o": [
+      "d[3] crește, d[8] scade",
+      "d[3] crește, d[7] scade",
+      "d[3..7] cresc toate",
+      "d[4] crește, d[7] scade"
+     ],
+     "a": 0,
+     "e": "Punctul 7 face parte din interval, deci scăderea vine abia la 8."
+    },
+    {
+     "q": "Au intervalele [1, 3] și [3, 5] un punct comun?",
+     "o": [
+      "Da, punctul 3",
+      "Nu",
+      "Doar dacă sunt deschise",
+      "Nu se poate ști"
+     ],
+     "a": 0,
+     "e": "Intervalele sunt închise, deci 3 aparține ambelor; d[4] scade abia după."
+    }
+   ],
+   "3173": [
+    {
+     "q": "k = 2, șirul 1 2 3 6 7. Câți termeni se elimină, minim?",
+     "o": [
+      "2",
+      "3",
+      "1",
+      "0"
+     ],
+     "a": 0,
+     "e": "Se pot păstra 1 2 3 (diferența 2); se elimină 6 și 7."
+    },
+    {
+     "q": "Ce dă sp[8] − sp[4]?",
+     "o": [
+      "Numărul de termeni cu valori între 5 și 8",
+      "Numărul de termeni între pozițiile 4 și 8",
+      "Numărul de termeni egali cu 8",
+      "Suma termenilor"
+     ],
+     "a": 0,
+     "e": "sp e calculat pe valori, nu pe poziții: sp[8] numără valorile ≤ 8, sp[4] pe cele ≤ 4."
+    }
+   ],
+   "3174": [
+    {
+     "q": "c = 0, 1, 1, 2, 3, 3, 4 (pentru i = 0, …, 6). Câți termeni divizibili sunt între pozițiile 3 și 5?",
+     "o": [
+      "2",
+      "3",
+      "1",
+      "4"
+     ],
+     "a": 0,
+     "e": "c[5] − c[2] = 3 − 1 = 2."
+    },
+    {
+     "q": "De ce răspunsul folosește c[st − 1], nu c[st]?",
+     "o": [
+      "Termenul de pe poziția st face parte din zonă și trebuie numărat",
+      "Ca să nu iasă din vector",
+      "Pentru că pozițiile încep de la 0",
+      "E indiferent"
+     ],
+     "a": 0,
+     "e": "c[dr] − c[st] ar număra doar pozițiile st + 1, …, dr."
+    }
+   ],
+   "3175": [
+    {
+     "q": "Ce cod are numărul 305?",
+     "o": [
+      "41 (biții 0, 3 și 5)",
+      "305",
+      "8",
+      "35"
+     ],
+     "a": 0,
+     "e": "1 + 8 + 32 = 41: bitul 0 pentru cifra 0, bitul 3 pentru 3, bitul 5 pentru 5."
+    },
+    {
+     "q": "De ce se folosește do … while și nu while (x > 0)?",
+     "o": [
+      "Pentru x = 0, while n-ar executa nimic și codul ar rămâne 0, ca pentru niciun număr",
+      "Ca să fie mai rapid",
+      "Pentru numere negative",
+      "E indiferent"
+     ],
+     "a": 0,
+     "e": "Numărul 0 are cifra 0, deci codul lui trebuie să fie 1, nu 0."
+    }
+   ],
+   "3176": [
+    {
+     "q": "Pentru șirul 4 8 2 5, ce se afișează?",
+     "o": [
+      "4",
+      "6",
+      "3",
+      "−6"
+     ],
+     "a": 0,
+     "e": "8 − 4 = 4; 5 − 2 = 3; 8 − 2 nu e permis, pentru că 2 vine după 8."
+    },
+    {
+     "q": "De ce minimul se actualizează după comparație?",
+     "o": [
+      "Ziua curentă nu poate fi și ziua de cumpărare, și cea de vânzare",
+      "Ca să fie mai rapid",
+      "Pentru că minimul e mereu primul",
+      "E indiferent"
+     ],
+     "a": 0,
+     "e": "Dacă ai actualiza întâi, x − mn ar putea fi x − x = 0, o diferență între aceeași zi."
+    }
    ]
   },
   "AcadNet": {

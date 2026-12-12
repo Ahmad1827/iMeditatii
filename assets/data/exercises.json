@@ -5193,6 +5193,188 @@
           "difficulty": "dificil",
           "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
         }
+      ],
+      "8. Subiectul III · doi pași peste BAC": [
+        {
+          "id": "3147",
+          "title": "Numerele cu cifre strict crescătoare dintr-un interval",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3148",
+          "title": "Numerele prietene",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3149",
+          "title": "Cel mai mic multiplu scris doar cu 0 și 1",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3150",
+          "title": "Ultimele cifre ale unei puteri",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3151",
+          "title": "Cel mai mare prim obținut prin ștergerea unei cifre",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3152",
+          "title": "Cel mai mare palindrom din cifrele unui număr",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3153",
+          "title": "Fracțiile ireductibile subunitare",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3154",
+          "title": "Scrierea ca sumă de două pătrate",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3155",
+          "title": "Data de peste k zile",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3156",
+          "title": "Al k-lea număr fără cifra 0",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3157",
+          "title": "Cifrul cu cheie",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3158",
+          "title": "Textul aliniat la dreapta",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3159",
+          "title": "Cel mai lung prefix comun a două cuvinte",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3160",
+          "title": "Rotirea unei matrice cu 90°",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3161",
+          "title": "Valorile comune tuturor liniilor",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3162",
+          "title": "Spirala numerelor prime",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3163",
+          "title": "Liniile cu aceeași mulțime de valori",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3164",
+          "title": "Cea mai lungă secvență de litere distincte",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3165",
+          "title": "Înlocuirea unui cuvânt",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3166",
+          "title": "Pozițiile neatacate de regine",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3167",
+          "title": "Perechile cu suma dată",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3168",
+          "title": "Valoarea majoritară",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3169",
+          "title": "Secvențele cu suma dată",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3170",
+          "title": "Cea mai lungă secvență alternantă",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3171",
+          "title": "Al k-lea cel mai mic termen",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3172",
+          "title": "Cea mai mare suprapunere de intervale",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3173",
+          "title": "Cele mai puține eliminări pentru o diferență mică",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3174",
+          "title": "Întrebări despre termenii divizibili cu k",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3175",
+          "title": "Perechi cu aceleași cifre",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        },
+        {
+          "id": "3176",
+          "title": "Cea mai mare creștere între două zile",
+          "difficulty": "foarte dificil",
+          "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)"
+        }
       ]
     },
     "AcadNet": {

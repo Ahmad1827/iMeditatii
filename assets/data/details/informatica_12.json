@@ -16246,5 +16246,1822 @@
     "cerinta": "Fișierul bac.txt conține un șir de cel mult 10⁶ numere naturale din intervalul [1, 10⁹], separate prin câte un spațiu. Fiecare valoare din șir apare de exact două ori, cu excepția uneia singure, care apare o singură dată. Se cere să se afișeze pe ecran această valoare.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare și al memoriei utilizate: șirul nu se păstrează în memorie, iar valorile sunt prea mari pentru un vector de apariții.",
     "explicatie": "Pentru șirul 7 3 1000 7 5 1000 3 se afișează 5.",
     "nota_examen": "La examen datele sunt în fișierul bac.txt; aici le citești de la tastatură."
+  },
+  "3147": {
+    "title": "Numerele cu cifre strict crescătoare dintr-un interval",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Subprogramul crescatoare are doi parametri, a și b, prin care primește câte un număr natural din intervalul [1, 10⁹], a ≤ b. Subprogramul returnează câte numere din intervalul [a, b] au cifrele în ordine strict crescătoare (de exemplu 1, 37, 2589).\n\nProiectează un subprogram eficient: intervalul poate avea un miliard de numere.\n\nScrie definiția completă a subprogramului:\nint crescatoare(int a, int b)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "input": "Numerele a și b.",
+    "output": "Valoarea returnată de crescatoare(a, b).",
+    "hint": "Un număr cu cifre strict crescătoare nu poate conține 0 (ar trebui să fie prima cifră) și nu repetă cifre: este determinat complet de mulțimea cifrelor lui, o submulțime nevidă a lui {1, …, 9}. Sunt doar 2⁹ − 1 = 511 astfel de numere. Parcurge m = 1, …, 511: bitul i al lui m spune dacă cifra i + 1 face parte din număr; construiește numărul punând cifrele în ordine crescătoare și numără-l dacă e în [a, b].",
+    "constraints": [
+      "1 ≤ a ≤ b ≤ 10⁹"
+    ],
+    "examples": {
+      "input": "10 30",
+      "output": "15"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint crescatoare(int a, int b) {\n    int nr = 0;\n    for (int m = 1; m < 512; m++) {\n        int x = 0;\n        for (int c = 1; c <= 9; c++)\n            if ((m >> (c - 1)) & 1) x = x * 10 + c;\n        if (x >= a && x <= b) nr++;\n    }\n    return nr;\n}\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << crescatoare(a, b);\n    return 0;\n}"
+    },
+    "tests": [
+      {
+        "input": "10 30",
+        "output": "15"
+      },
+      {
+        "input": "1 9",
+        "output": "9"
+      },
+      {
+        "input": "1 1000000000",
+        "output": "511"
+      },
+      {
+        "input": "123456789 123456789",
+        "output": "1"
+      },
+      {
+        "input": "123456790 1000000000",
+        "output": "0"
+      },
+      {
+        "input": "100 199",
+        "output": "28"
+      },
+      {
+        "input": "1 100",
+        "output": "45"
+      },
+      {
+        "input": "5000 6000",
+        "output": "4"
+      },
+      {
+        "input": "45 45",
+        "output": "1"
+      },
+      {
+        "input": "46 46",
+        "output": "1"
+      },
+      {
+        "input": "13579 24680",
+        "output": "49"
+      },
+      {
+        "input": "645551 689595",
+        "output": "0"
+      },
+      {
+        "input": "180396 221458",
+        "output": "0"
+      },
+      {
+        "input": "197377 227807",
+        "output": "0"
+      },
+      {
+        "input": "39075829 673304182",
+        "output": "1"
+      },
+      {
+        "input": "820968629 941950928",
+        "output": "0"
+      }
+    ],
+    "dificultate_motiv": "Parcurgerea intervalului e imposibilă; trebuie văzut că astfel de numere corespund submulțimilor lui {1, …, 9}, apoi generate cu biții unui număr.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Subprogramul crescatoare are doi parametri, a și b, prin care primește câte un număr natural din intervalul [1, 10⁹], a ≤ b. Subprogramul returnează câte numere din intervalul [a, b] au cifrele în ordine strict crescătoare (de exemplu 1, 37, 2589).\n\nProiectează un subprogram eficient: intervalul poate avea un miliard de numere.\n\nScrie definiția completă a subprogramului:\nint crescatoare(int a, int b)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "explicatie": "Pentru a = 10 și b = 30 subprogramul returnează 15: 12, 13, …, 19 (opt numere), 23, 24, …, 29 (șapte numere). 10, 11, 20, 21, 22 și 30 nu au cifrele strict crescătoare.",
+    "antet": "int crescatoare(int a, int b)",
+    "main_verificare": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << crescatoare(a, b);\n    return 0;\n}"
+  },
+  "3148": {
+    "title": "Numerele prietene",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Două numere naturale distincte sunt prietene dacă fiecare este egal cu suma divizorilor celuilalt, mai mici decât el (divizorii proprii, inclusiv 1). De exemplu, 220 și 284: divizorii lui 220 mai mici decât el au suma 284, iar cei ai lui 284 au suma 220. Subprogramul prieten are un singur parametru, n, prin care primește un număr natural din intervalul [2, 10⁷]. Subprogramul returnează numărul prieten cu n, dacă există, sau −1 în caz contrar.\n\nProiectează un subprogram eficient din punctul de vedere al timpului de executare.\n\nScrie definiția completă a subprogramului:\nint prieten(int n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "input": "Numărul natural n.",
+    "output": "Valoarea returnată de prieten(n).",
+    "hint": "Scrie o funcție auxiliară s(x) care calculează suma divizorilor proprii în √x pași: pentru fiecare d ≤ √x care divide x adaugi d și x/d (o singură dată dacă d = x/d), plus 1, fără x însuși. Candidatul este m = s(n); n are un prieten exact când m ≠ n și s(m) = n. Atenție: m poate fi mai mare decât n.",
+    "constraints": [
+      "2 ≤ n ≤ 10⁷"
+    ],
+    "examples": {
+      "input": "284",
+      "output": "220"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint s(int x) {\n    if (x < 2) return 0;\n    int suma = 1;\n    for (int d = 2; d <= x / d; d++)\n        if (x % d == 0) {\n            suma = suma + d;\n            if (d != x / d) suma = suma + x / d;\n        }\n    return suma;\n}\nint prieten(int n) {\n    int m = s(n);\n    if (m != n && s(m) == n) return m;\n    return -1;\n}\nint main() {\n    int n;\n    cin >> n;\n    cout << prieten(n);\n    return 0;\n}"
+    },
+    "tests": [
+      {
+        "input": "284",
+        "output": "220"
+      },
+      {
+        "input": "220",
+        "output": "284"
+      },
+      {
+        "input": "6",
+        "output": "-1"
+      },
+      {
+        "input": "10",
+        "output": "-1"
+      },
+      {
+        "input": "1184",
+        "output": "1210"
+      },
+      {
+        "input": "1210",
+        "output": "1184"
+      },
+      {
+        "input": "2620",
+        "output": "2924"
+      },
+      {
+        "input": "5020",
+        "output": "5564"
+      },
+      {
+        "input": "28",
+        "output": "-1"
+      },
+      {
+        "input": "2",
+        "output": "-1"
+      },
+      {
+        "input": "6232",
+        "output": "6368"
+      },
+      {
+        "input": "10744",
+        "output": "10856"
+      },
+      {
+        "input": "17296",
+        "output": "18416"
+      },
+      {
+        "input": "1000000",
+        "output": "-1"
+      },
+      {
+        "input": "9363584",
+        "output": "9437056"
+      },
+      {
+        "input": "9437056",
+        "output": "9363584"
+      },
+      {
+        "input": "8128",
+        "output": "-1"
+      },
+      {
+        "input": "4818271",
+        "output": "-1"
+      },
+      {
+        "input": "6249629",
+        "output": "-1"
+      },
+      {
+        "input": "5431663",
+        "output": "-1"
+      }
+    ],
+    "dificultate_motiv": "Două apeluri ale unei funcții de sumă a divizorilor scrise eficient, divizorul √x numărat o singură dată și capcana numerelor perfecte.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Două numere naturale distincte sunt prietene dacă fiecare este egal cu suma divizorilor celuilalt, mai mici decât el (divizorii proprii, inclusiv 1). De exemplu, 220 și 284: divizorii lui 220 mai mici decât el au suma 284, iar cei ai lui 284 au suma 220. Subprogramul prieten are un singur parametru, n, prin care primește un număr natural din intervalul [2, 10⁷]. Subprogramul returnează numărul prieten cu n, dacă există, sau −1 în caz contrar.\n\nProiectează un subprogram eficient din punctul de vedere al timpului de executare.\n\nScrie definiția completă a subprogramului:\nint prieten(int n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "explicatie": "Pentru n = 284 se returnează 220. Pentru n = 6 se returnează −1: suma divizorilor proprii ai lui 6 este 6 (6 e un număr perfect), dar un număr nu poate fi prieten cu el însuși. Pentru n = 10 se returnează −1: s(10) = 8, iar s(8) = 7 ≠ 10.",
+    "antet": "int prieten(int n)",
+    "main_verificare": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    cout << prieten(n);\n    return 0;\n}"
+  },
+  "3149": {
+    "title": "Cel mai mic multiplu scris doar cu 0 și 1",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Subprogramul multiplu are un singur parametru, n, prin care primește un număr natural din intervalul [1, 100]. Subprogramul returnează cel mai mic număr natural nenul, multiplu al lui n, care se scrie în baza 10 doar cu cifrele 0 și 1.\n\nScrie definiția completă a subprogramului:\nlong long multiplu(int n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "input": "Numărul natural n.",
+    "output": "Valoarea returnată de multiplu(n).",
+    "hint": "Numerele scrise cu 0 și 1, în ordine crescătoare, sunt chiar numerele 1, 2, 3, … scrise în baza 2 și citite apoi ca numere în baza 10. Deci, pentru k = 1, 2, 3, …, construiește x = scrierea binară a lui k citită zecimal și oprește-te la primul x divizibil cu n. Rezultatul poate avea 18 cifre: long long.",
+    "constraints": [
+      "1 ≤ n ≤ 100"
+    ],
+    "examples": {
+      "input": "6",
+      "output": "1110"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nlong long multiplu(int n) {\n    for (int k = 1; ; k++) {\n        long long x = 0, p = 1;\n        int y = k;\n        while (y > 0) {\n            x = x + (y % 2) * p;\n            p = p * 10;\n            y = y / 2;\n        }\n        if (x % n == 0) return x;\n    }\n}\nint main() {\n    int n;\n    cin >> n;\n    cout << multiplu(n);\n    return 0;\n}"
+    },
+    "tests": [
+      {
+        "input": "6",
+        "output": "1110"
+      },
+      {
+        "input": "1",
+        "output": "1"
+      },
+      {
+        "input": "2",
+        "output": "10"
+      },
+      {
+        "input": "3",
+        "output": "111"
+      },
+      {
+        "input": "7",
+        "output": "1001"
+      },
+      {
+        "input": "9",
+        "output": "111111111"
+      },
+      {
+        "input": "99",
+        "output": "111111111111111111"
+      },
+      {
+        "input": "98",
+        "output": "11000010"
+      },
+      {
+        "input": "81",
+        "output": "1111111101"
+      },
+      {
+        "input": "100",
+        "output": "100"
+      },
+      {
+        "input": "63",
+        "output": "1111011111"
+      },
+      {
+        "input": "27",
+        "output": "1101111111"
+      },
+      {
+        "input": "49",
+        "output": "1100001"
+      },
+      {
+        "input": "72",
+        "output": "111111111000"
+      },
+      {
+        "input": "45",
+        "output": "1111111110"
+      },
+      {
+        "input": "89",
+        "output": "11010101"
+      }
+    ],
+    "dificultate_motiv": "Legătura dintre numerele scrise cu 0 și 1 și scrierea în baza 2, care dă o enumerare în ordine crescătoare; depășirea lui int.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Subprogramul multiplu are un singur parametru, n, prin care primește un număr natural din intervalul [1, 100]. Subprogramul returnează cel mai mic număr natural nenul, multiplu al lui n, care se scrie în baza 10 doar cu cifrele 0 și 1.\n\nScrie definiția completă a subprogramului:\nlong long multiplu(int n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "explicatie": "Pentru n = 6 se returnează 1110: numerele scrise cu 0 și 1, în ordine crescătoare, sunt 1, 10, 11, 100, 101, 110, 111, 1000, 1001, 1010, 1011, 1100, 1101, 1110, iar primul care se împarte la 6 este 1110. Pentru n = 99 rezultatul are 18 cifre de 1.",
+    "antet": "long long multiplu(int n)",
+    "main_verificare": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    cout << multiplu(n);\n    return 0;\n}"
+  },
+  "3150": {
+    "title": "Ultimele cifre ale unei puteri",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Subprogramul ultimele are trei parametri, a, b și k, prin care primește numere naturale: a ∈ [1, 10⁹], b ∈ [0, 10⁹] și k ∈ [1, 4]. Subprogramul returnează numărul format din ultimele k cifre ale lui aᵇ (fără zerourile de la început, dacă acestea există).\n\nProiectează un subprogram eficient: b poate fi un miliard.\n\nScrie definiția completă a subprogramului:\nint ultimele(int a, int b, int k)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "input": "Numerele a, b și k.",
+    "output": "Valoarea returnată de ultimele(a, b, k).",
+    "hint": "Ultimele k cifre sunt restul împărțirii la m = 10ᵏ, iar restul unui produs se poate calcula din resturile factorilor. Folosește exponențierea rapidă: dacă b e par, aᵇ = (a²)^(b/2); dacă e impar, aᵇ = a · aᵇ⁻¹, și reduci modulo m după fiecare înmulțire. Sunt cel mult vreo 60 de pași. Produsele încap în long long.",
+    "constraints": [
+      "1 ≤ a ≤ 10⁹",
+      "0 ≤ b ≤ 10⁹",
+      "1 ≤ k ≤ 4"
+    ],
+    "examples": {
+      "input": "2 10 2",
+      "output": "24"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint ultimele(int a, int b, int k) {\n    long long m = 1, r = 1, x;\n    for (int i = 0; i < k; i++) m = m * 10;\n    x = a % m;\n    r = r % m;\n    while (b > 0) {\n        if (b % 2 == 1) r = r * x % m;\n        x = x * x % m;\n        b = b / 2;\n    }\n    return r;\n}\nint main() {\n    int a, b, k;\n    cin >> a >> b >> k;\n    cout << ultimele(a, b, k);\n    return 0;\n}"
+    },
+    "tests": [
+      {
+        "input": "2 10 2",
+        "output": "24"
+      },
+      {
+        "input": "7 4 4",
+        "output": "2401"
+      },
+      {
+        "input": "10 3 3",
+        "output": "0"
+      },
+      {
+        "input": "5 0 1",
+        "output": "1"
+      },
+      {
+        "input": "1 1000000000 4",
+        "output": "1"
+      },
+      {
+        "input": "999999999 1000000000 4",
+        "output": "1"
+      },
+      {
+        "input": "2 1000000000 4",
+        "output": "9376"
+      },
+      {
+        "input": "123456789 987654321 3",
+        "output": "589"
+      },
+      {
+        "input": "3 1 1",
+        "output": "3"
+      },
+      {
+        "input": "10 1 1",
+        "output": "0"
+      },
+      {
+        "input": "9999 2 4",
+        "output": "1"
+      },
+      {
+        "input": "625 5 4",
+        "output": "625"
+      },
+      {
+        "input": "41720978 182860690 2",
+        "output": "24"
+      },
+      {
+        "input": "638215847 119199047 4",
+        "output": "8263"
+      },
+      {
+        "input": "694003654 467267551 2",
+        "output": "4"
+      },
+      {
+        "input": "237755224 83903696 4",
+        "output": "7776"
+      }
+    ],
+    "dificultate_motiv": "Calculul modulo pe parcurs (fără a calcula aᵇ) și exponențierea rapidă, cu b de până la un miliard.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Subprogramul ultimele are trei parametri, a, b și k, prin care primește numere naturale: a ∈ [1, 10⁹], b ∈ [0, 10⁹] și k ∈ [1, 4]. Subprogramul returnează numărul format din ultimele k cifre ale lui aᵇ (fără zerourile de la început, dacă acestea există).\n\nProiectează un subprogram eficient: b poate fi un miliard.\n\nScrie definiția completă a subprogramului:\nint ultimele(int a, int b, int k)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "explicatie": "Pentru a = 2, b = 10 și k = 2 se returnează 24 (2¹⁰ = 1024). Pentru a = 7, b = 4, k = 4 se returnează 2401, iar pentru a = 10, b = 3, k = 3 se returnează 0 (1000 se termină cu 000).",
+    "antet": "int ultimele(int a, int b, int k)",
+    "main_verificare": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b, k;\n    cin >> a >> b >> k;\n    cout << ultimele(a, b, k);\n    return 0;\n}"
+  },
+  "3151": {
+    "title": "Cel mai mare prim obținut prin ștergerea unei cifre",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Subprogramul sterge are un singur parametru, n, prin care primește un număr natural din intervalul [10, 10⁹]. Subprogramul returnează cel mai mare număr prim care se poate obține ștergând exact o cifră din scrierea lui n (dacă după ștergere numărul începe cu 0, zerourile de la început se ignoră). Dacă niciun număr obținut astfel nu este prim, subprogramul returnează −1.\n\nScrie definiția completă a subprogramului:\nint sterge(int n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "input": "Numărul natural n.",
+    "output": "Valoarea returnată de sterge(n).",
+    "hint": "Ștergerea cifrei de pe poziția cu valoarea p (p = 1, 10, 100, …) dă (n / (p · 10)) · p + n % p: partea din stânga cifrei, „lipită” de partea din dreapta. Încearcă toate pozițiile, verifică primalitatea în √x pași și reține maximul. Atenție la p · 10, care pentru n de 10 cifre trece de int.",
+    "constraints": [
+      "10 ≤ n ≤ 10⁹"
+    ],
+    "examples": {
+      "input": "2371",
+      "output": "271"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint prim(int x) {\n    if (x < 2) return 0;\n    for (int d = 2; d <= x / d; d++)\n        if (x % d == 0) return 0;\n    return 1;\n}\nint sterge(int n) {\n    int best = -1;\n    for (long long p = 1; p <= n; p = p * 10) {\n        int x = n / (p * 10) * p + n % p;\n        if (prim(x) && x > best) best = x;\n    }\n    return best;\n}\nint main() {\n    int n;\n    cin >> n;\n    cout << sterge(n);\n    return 0;\n}"
+    },
+    "tests": [
+      {
+        "input": "2371",
+        "output": "271"
+      },
+      {
+        "input": "103",
+        "output": "13"
+      },
+      {
+        "input": "10",
+        "output": "-1"
+      },
+      {
+        "input": "22",
+        "output": "2"
+      },
+      {
+        "input": "1000000000",
+        "output": "-1"
+      },
+      {
+        "input": "999999999",
+        "output": "-1"
+      },
+      {
+        "input": "113",
+        "output": "13"
+      },
+      {
+        "input": "200",
+        "output": "-1"
+      },
+      {
+        "input": "987654321",
+        "output": "98765431"
+      },
+      {
+        "input": "777777773",
+        "output": "-1"
+      },
+      {
+        "input": "11",
+        "output": "-1"
+      },
+      {
+        "input": "307",
+        "output": "37"
+      },
+      {
+        "input": "910583440",
+        "output": "-1"
+      },
+      {
+        "input": "754805401",
+        "output": "75480401"
+      },
+      {
+        "input": "976010301",
+        "output": "-1"
+      },
+      {
+        "input": "276822503",
+        "output": "26822503"
+      },
+      {
+        "input": "818659493",
+        "output": "-1"
+      }
+    ],
+    "dificultate_motiv": "Formula ștergerii unei cifre cu puteri ale lui 10, combinată cu un test de primalitate eficient și cu cazurile cu zerouri.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Subprogramul sterge are un singur parametru, n, prin care primește un număr natural din intervalul [10, 10⁹]. Subprogramul returnează cel mai mare număr prim care se poate obține ștergând exact o cifră din scrierea lui n (dacă după ștergere numărul începe cu 0, zerourile de la început se ignoră). Dacă niciun număr obținut astfel nu este prim, subprogramul returnează −1.\n\nScrie definiția completă a subprogramului:\nint sterge(int n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "explicatie": "Pentru n = 2371 se obțin 371, 271, 231 și 237; dintre ele, doar 271 este prim (371 = 7 · 53, 231 = 3 · 7 · 11, 237 = 3 · 79), deci se returnează 271. Pentru n = 103 se obțin 3 (din 03), 13 și 10, iar cel mai mare prim este 13.",
+    "antet": "int sterge(int n)",
+    "main_verificare": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    cout << sterge(n);\n    return 0;\n}"
+  },
+  "3152": {
+    "title": "Cel mai mare palindrom din cifrele unui număr",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Subprogramul palindrom are un singur parametru, n, prin care primește un număr natural din intervalul [1, 10⁹]. Subprogramul returnează cel mai mare număr palindrom care se poate scrie folosind toate cifrele lui n, fiecare de câte ori apare în n, fără ca scrierea să înceapă cu 0. Dacă nu se poate scrie niciun astfel de palindrom, subprogramul returnează −1.\n\nScrie definiția completă a subprogramului:\nlong long palindrom(int n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "input": "Numărul natural n.",
+    "output": "Valoarea returnată de palindrom(n).",
+    "hint": "Un palindrom folosește cifrele în perechi, simetric, plus cel mult o cifră la mijloc: deci cel mult o cifră poate apărea de un număr impar de ori. Ca palindromul să fie cât mai mare, prima jumătate conține cifrele de la 9 spre 0 (fiecare de f[c] / 2 ori), urmează cifra impară (dacă există), apoi prima jumătate în oglindă. Dacă prima jumătate începe cu 0, nu există soluție (doar zerourile sunt în perechi).",
+    "constraints": [
+      "1 ≤ n ≤ 10⁹"
+    ],
+    "examples": {
+      "input": "1322113",
+      "output": "3211123"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nlong long palindrom(int n) {\n    int f[10] = {0}, impar = -1, nimp = 0;\n    while (n > 0) {\n        f[n % 10]++;\n        n = n / 10;\n    }\n    for (int c = 0; c <= 9; c++)\n        if (f[c] % 2 == 1) {\n            impar = c;\n            nimp++;\n        }\n    if (nimp > 1) return -1;\n    int h[10], k = 0;\n    for (int c = 9; c >= 0; c--)\n        for (int i = 0; i < f[c] / 2; i++) {\n            h[k] = c;\n            k++;\n        }\n    if (k > 0 && h[0] == 0) return -1;\n    long long r = 0;\n    for (int i = 0; i < k; i++) r = r * 10 + h[i];\n    if (impar != -1) r = r * 10 + impar;\n    for (int i = k - 1; i >= 0; i--) r = r * 10 + h[i];\n    return r;\n}\nint main() {\n    int n;\n    cin >> n;\n    cout << palindrom(n);\n    return 0;\n}"
+    },
+    "tests": [
+      {
+        "input": "1322113",
+        "output": "3211123"
+      },
+      {
+        "input": "123",
+        "output": "-1"
+      },
+      {
+        "input": "100",
+        "output": "-1"
+      },
+      {
+        "input": "1",
+        "output": "1"
+      },
+      {
+        "input": "1000000000",
+        "output": "-1"
+      },
+      {
+        "input": "10",
+        "output": "-1"
+      },
+      {
+        "input": "1001",
+        "output": "1001"
+      },
+      {
+        "input": "900009",
+        "output": "900009"
+      },
+      {
+        "input": "112233445",
+        "output": "432151234"
+      },
+      {
+        "input": "555555555",
+        "output": "555555555"
+      },
+      {
+        "input": "987789",
+        "output": "987789"
+      },
+      {
+        "input": "200",
+        "output": "-1"
+      },
+      {
+        "input": "2002",
+        "output": "2002"
+      },
+      {
+        "input": "100100",
+        "output": "100001"
+      },
+      {
+        "input": "7700",
+        "output": "7007"
+      },
+      {
+        "input": "9898989",
+        "output": "9988899"
+      },
+      {
+        "input": "3287948",
+        "output": "-1"
+      },
+      {
+        "input": "3033768",
+        "output": "-1"
+      },
+      {
+        "input": "6739678",
+        "output": "-1"
+      }
+    ],
+    "dificultate_motiv": "Condiția de existență prin paritatea frecvențelor, construcția simetrică cu cifrele mari în exterior și cazul în care palindromul ar începe cu 0.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Subprogramul palindrom are un singur parametru, n, prin care primește un număr natural din intervalul [1, 10⁹]. Subprogramul returnează cel mai mare număr palindrom care se poate scrie folosind toate cifrele lui n, fiecare de câte ori apare în n, fără ca scrierea să înceapă cu 0. Dacă nu se poate scrie niciun astfel de palindrom, subprogramul returnează −1.\n\nScrie definiția completă a subprogramului:\nlong long palindrom(int n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "explicatie": "Pentru n = 1322113 se returnează 3211123. Pentru n = 123 se returnează −1 (trei cifre apar de un număr impar de ori). Pentru n = 100 se returnează −1: singurul palindrom ar fi 010, care începe cu 0.",
+    "antet": "long long palindrom(int n)",
+    "main_verificare": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    cout << palindrom(n);\n    return 0;\n}"
+  },
+  "3153": {
+    "title": "Fracțiile ireductibile subunitare",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Subprogramul fractii are un singur parametru, n, prin care primește un număr natural din intervalul [2, 10⁵]. Subprogramul returnează câte fracții a/b, cu 1 ≤ a < b ≤ n, sunt ireductibile (cmmdc(a, b) = 1).\n\nProiectează un subprogram eficient: verificarea cmmdc-ului pentru fiecare pereche (a, b) este prea lentă pentru n = 10⁵.\n\nScrie definiția completă a subprogramului:\nlong long fractii(int n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "input": "Numărul natural n.",
+    "output": "Valoarea returnată de fractii(n).",
+    "hint": "Pentru un numitor b fixat, numărătorii buni sunt numerele mai mici decât b și prime cu b. Numărul lor, φ(b), se calculează din descompunerea lui b în factori primi: pornești de la φ = b și, pentru fiecare prim p care divide b, faci φ = φ / p · (p − 1). Rezultatul este φ(2) + φ(3) + … + φ(n), care poate depăși int.",
+    "constraints": [
+      "2 ≤ n ≤ 10⁵"
+    ],
+    "examples": {
+      "input": "5",
+      "output": "9"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nlong long fractii(int n) {\n    long long total = 0;\n    for (int b = 2; b <= n; b++) {\n        int x = b, phi = b;\n        for (int d = 2; d * d <= x; d++)\n            if (x % d == 0) {\n                phi = phi / d * (d - 1);\n                while (x % d == 0) x = x / d;\n            }\n        if (x > 1) phi = phi / x * (x - 1);\n        total = total + phi;\n    }\n    return total;\n}\nint main() {\n    int n;\n    cin >> n;\n    cout << fractii(n);\n    return 0;\n}"
+    },
+    "tests": [
+      {
+        "input": "5",
+        "output": "9"
+      },
+      {
+        "input": "2",
+        "output": "1"
+      },
+      {
+        "input": "3",
+        "output": "3"
+      },
+      {
+        "input": "10",
+        "output": "31"
+      },
+      {
+        "input": "30",
+        "output": "277"
+      },
+      {
+        "input": "60",
+        "output": "1101"
+      },
+      {
+        "input": "100",
+        "output": "3043"
+      },
+      {
+        "input": "1000",
+        "output": "304191"
+      },
+      {
+        "input": "12345",
+        "output": "46326397"
+      },
+      {
+        "input": "99991",
+        "output": "3039140695"
+      },
+      {
+        "input": "100000",
+        "output": "3039650753"
+      },
+      {
+        "input": "65536",
+        "output": "1305514925"
+      },
+      {
+        "input": "50000",
+        "output": "759924263"
+      },
+      {
+        "input": "10409",
+        "output": "32938515"
+      },
+      {
+        "input": "10520",
+        "output": "33643017"
+      },
+      {
+        "input": "98076",
+        "output": "2923811135"
+      }
+    ],
+    "dificultate_motiv": "Trecerea de la perechi la „câți numărători are fiecare numitor” și calculul lui φ(b) din factorii primi, în loc de n² calcule de cmmdc.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Subprogramul fractii are un singur parametru, n, prin care primește un număr natural din intervalul [2, 10⁵]. Subprogramul returnează câte fracții a/b, cu 1 ≤ a < b ≤ n, sunt ireductibile (cmmdc(a, b) = 1).\n\nProiectează un subprogram eficient: verificarea cmmdc-ului pentru fiecare pereche (a, b) este prea lentă pentru n = 10⁵.\n\nScrie definiția completă a subprogramului:\nlong long fractii(int n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "explicatie": "Pentru n = 5 se returnează 9: 1/2, 1/3, 2/3, 1/4, 3/4, 1/5, 2/5, 3/5, 4/5.",
+    "antet": "long long fractii(int n)",
+    "main_verificare": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    cout << fractii(n);\n    return 0;\n}"
+  },
+  "3154": {
+    "title": "Scrierea ca sumă de două pătrate",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Subprogramul patrate are un singur parametru, n, prin care primește un număr natural din intervalul [1, 10⁹]. Subprogramul returnează numărul de perechi de numere naturale (x, y), cu x ≤ y, pentru care x² + y² = n.\n\nProiectează un subprogram eficient din punctul de vedere al timpului de executare.\n\nScrie definiția completă a subprogramului:\nint patrate(int n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "input": "Numărul natural n.",
+    "output": "Valoarea returnată de patrate(n).",
+    "hint": "Pentru x ≤ y avem 2x² ≤ n, deci x merge doar până la √(n / 2). Pentru fiecare x, y trebuie să fie rădăcina pătrată exactă a lui n − x². Calculează y = (int) sqrt(n − x²), apoi corectează-l (cât timp y · y > n − x², y scade; cât timp (y + 1)² ≤ n − x², y crește), pentru că sqrt lucrează cu numere reale și poate greși cu o unitate. Folosește long long pentru pătrate.",
+    "constraints": [
+      "1 ≤ n ≤ 10⁹"
+    ],
+    "examples": {
+      "input": "50",
+      "output": "2"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\n#include <cmath>\nusing namespace std;\nint patrate(int n) {\n    int nr = 0;\n    for (long long x = 0; 2 * x * x <= n; x++) {\n        long long r = n - x * x;\n        long long y = (long long) sqrt((double) r);\n        while (y * y > r) y--;\n        while ((y + 1) * (y + 1) <= r) y++;\n        if (y * y == r) nr++;\n    }\n    return nr;\n}\nint main() {\n    int n;\n    cin >> n;\n    cout << patrate(n);\n    return 0;\n}"
+    },
+    "tests": [
+      {
+        "input": "50",
+        "output": "2"
+      },
+      {
+        "input": "25",
+        "output": "2"
+      },
+      {
+        "input": "3",
+        "output": "0"
+      },
+      {
+        "input": "1",
+        "output": "1"
+      },
+      {
+        "input": "2",
+        "output": "1"
+      },
+      {
+        "input": "1000000000",
+        "output": "5"
+      },
+      {
+        "input": "999999999",
+        "output": "0"
+      },
+      {
+        "input": "5525",
+        "output": "6"
+      },
+      {
+        "input": "1105",
+        "output": "4"
+      },
+      {
+        "input": "65",
+        "output": "2"
+      },
+      {
+        "input": "325",
+        "output": "3"
+      },
+      {
+        "input": "999950884",
+        "output": "2"
+      },
+      {
+        "input": "4",
+        "output": "1"
+      },
+      {
+        "input": "8",
+        "output": "1"
+      },
+      {
+        "input": "442225",
+        "output": "2"
+      },
+      {
+        "input": "612243125",
+        "output": "10"
+      },
+      {
+        "input": "638935911",
+        "output": "0"
+      },
+      {
+        "input": "570942845",
+        "output": "0"
+      },
+      {
+        "input": "5596960",
+        "output": "2"
+      }
+    ],
+    "dificultate_motiv": "Reducerea la o singură buclă până la √(n/2), verificarea de pătrat perfect sigură (sqrt cu corecție) și perechile cu x = y sau x = 0.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Subprogramul patrate are un singur parametru, n, prin care primește un număr natural din intervalul [1, 10⁹]. Subprogramul returnează numărul de perechi de numere naturale (x, y), cu x ≤ y, pentru care x² + y² = n.\n\nProiectează un subprogram eficient din punctul de vedere al timpului de executare.\n\nScrie definiția completă a subprogramului:\nint patrate(int n)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "explicatie": "Pentru n = 50 se returnează 2: 1² + 7² = 5² + 5² = 50. Pentru n = 25 se returnează 2: 0² + 5² și 3² + 4². Pentru n = 3 se returnează 0.",
+    "antet": "int patrate(int n)",
+    "main_verificare": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    cout << patrate(n);\n    return 0;\n}"
+  },
+  "3155": {
+    "title": "Data de peste k zile",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Subprogramul dupa are patru parametri:\n• z, l și a, prin care primește o dată calendaristică corectă (ziua, luna, anul, cu a ∈ [1900, 2100]) și prin care furnizează data care urmează după k zile;\n• k, un număr natural din intervalul [0, 10⁵].\nUn an este bisect dacă se împarte exact la 4 și nu la 100, sau dacă se împarte exact la 400.\n\nScrie definiția completă a subprogramului:\nvoid dupa(int &z, int &l, int &a, int k)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "input": "Numerele z, l, a, k.",
+    "output": "Data obținută: ziua, luna și anul, separate prin câte un spațiu.",
+    "hint": "Mergi zi cu zi nu e greșit (10⁵ pași), dar e mai curat să sari luni întregi: cât timp k depășește zilele rămase din luna curentă (zilele lunii − z), treci la ziua 1 a lunii următoare, scăzând zilele sărite, și treci și la anul următor după decembrie. Recalculează februarie pentru fiecare an nou. La final z = z + k.",
+    "constraints": [
+      "data este corectă, a ∈ [1900, 2100]",
+      "0 ≤ k ≤ 10⁵"
+    ],
+    "examples": {
+      "input": "28 2 2024 2",
+      "output": "1 3 2024"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint zileLuna(int l, int a) {\n    if (l == 2) {\n        if ((a % 4 == 0 && a % 100 != 0) || a % 400 == 0) return 29;\n        return 28;\n    }\n    if (l == 4 || l == 6 || l == 9 || l == 11) return 30;\n    return 31;\n}\nvoid dupa(int &z, int &l, int &a, int k) {\n    while (k > zileLuna(l, a) - z) {\n        k = k - (zileLuna(l, a) - z + 1);\n        z = 1;\n        l++;\n        if (l == 13) {\n            l = 1;\n            a++;\n        }\n    }\n    z = z + k;\n}\nint main() {\n    int z, l, a, k;\n    cin >> z >> l >> a >> k;\n    dupa(z, l, a, k);\n    cout << z << \" \" << l << \" \" << a;\n    return 0;\n}"
+    },
+    "tests": [
+      {
+        "input": "28 2 2024 2",
+        "output": "1 3 2024"
+      },
+      {
+        "input": "31 12 2099 60",
+        "output": "1 3 2100"
+      },
+      {
+        "input": "1 1 2000 0",
+        "output": "1 1 2000"
+      },
+      {
+        "input": "1 1 2000 365",
+        "output": "31 12 2000"
+      },
+      {
+        "input": "1 1 2001 365",
+        "output": "1 1 2002"
+      },
+      {
+        "input": "28 2 1900 1",
+        "output": "1 3 1900"
+      },
+      {
+        "input": "28 2 2000 1",
+        "output": "29 2 2000"
+      },
+      {
+        "input": "31 1 2023 29",
+        "output": "1 3 2023"
+      },
+      {
+        "input": "15 8 1999 100000",
+        "output": "30 5 2273"
+      },
+      {
+        "input": "1 3 2100 100000",
+        "output": "15 12 2373"
+      },
+      {
+        "input": "31 12 2100 1",
+        "output": "1 1 2101"
+      },
+      {
+        "input": "16 8 1986 272",
+        "output": "15 5 1987"
+      },
+      {
+        "input": "27 4 2038 150",
+        "output": "24 9 2038"
+      },
+      {
+        "input": "17 5 1902 75",
+        "output": "31 7 1902"
+      },
+      {
+        "input": "25 4 1927 304",
+        "output": "23 2 1928"
+      },
+      {
+        "input": "20 12 1980 13",
+        "output": "2 1 1981"
+      }
+    ],
+    "dificultate_motiv": "Trei parametri prin referință actualizați împreună, trecerea peste luni și ani și regula completă a anilor bisecți, recalculată la fiecare an.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Subprogramul dupa are patru parametri:\n• z, l și a, prin care primește o dată calendaristică corectă (ziua, luna, anul, cu a ∈ [1900, 2100]) și prin care furnizează data care urmează după k zile;\n• k, un număr natural din intervalul [0, 10⁵].\nUn an este bisect dacă se împarte exact la 4 și nu la 100, sau dacă se împarte exact la 400.\n\nScrie definiția completă a subprogramului:\nvoid dupa(int &z, int &l, int &a, int k)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "explicatie": "Pentru 28 2 2024 și k = 2 se obține 1 3 2024 (2024 e bisect: 29 februarie, apoi 1 martie). Pentru 31 12 2099 și k = 60 se obține 1 3 2100: anul 2100 nu e bisect.",
+    "antet": "void dupa(int &z, int &l, int &a, int k)",
+    "main_verificare": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int z, l, a, k;\n    cin >> z >> l >> a >> k;\n    dupa(z, l, a, k);\n    cout << z << \" \" << l << \" \" << a;\n    return 0;\n}"
+  },
+  "3156": {
+    "title": "Al k-lea număr fără cifra 0",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Se consideră șirul numerelor naturale nenule care nu conțin cifra 0, în ordine crescătoare: 1, 2, …, 9, 11, 12, …, 19, 21, … Subprogramul fara0 are un singur parametru, k, prin care primește un număr natural din intervalul [1, 10⁹]. Subprogramul returnează al k-lea termen al acestui șir.\n\nProiectează un subprogram eficient: parcurgerea numerelor unul câte unul este prea lentă pentru k mare.\n\nScrie definiția completă a subprogramului:\nlong long fara0(int k)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "input": "Numărul natural k.",
+    "output": "Valoarea returnată de fara0(k).",
+    "hint": "Este o scriere „în baza 9” cu cifrele 1, …, 9 în loc de 0, …, 8. Ultima cifră a termenului k este (k − 1) % 9 + 1, iar restul cifrelor sunt cele ale termenului (k − 1) / 9 (dacă acesta e nenul). Construiește numărul de la ultima cifră spre prima, cu un multiplicator p = 1, 10, 100, … Rezultatul are cel mult 10 cifre: long long.",
+    "constraints": [
+      "1 ≤ k ≤ 10⁹"
+    ],
+    "examples": {
+      "input": "10",
+      "output": "11"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nlong long fara0(int k) {\n    long long r = 0, p = 1;\n    while (k > 0) {\n        r = r + ((k - 1) % 9 + 1) * p;\n        p = p * 10;\n        k = (k - 1) / 9;\n    }\n    return r;\n}\nint main() {\n    int k;\n    cin >> k;\n    cout << fara0(k);\n    return 0;\n}"
+    },
+    "tests": [
+      {
+        "input": "10",
+        "output": "11"
+      },
+      {
+        "input": "18",
+        "output": "19"
+      },
+      {
+        "input": "82",
+        "output": "91"
+      },
+      {
+        "input": "1",
+        "output": "1"
+      },
+      {
+        "input": "9",
+        "output": "9"
+      },
+      {
+        "input": "90",
+        "output": "99"
+      },
+      {
+        "input": "91",
+        "output": "111"
+      },
+      {
+        "input": "2000",
+        "output": "2662"
+      },
+      {
+        "input": "820",
+        "output": "1111"
+      },
+      {
+        "input": "1000000000",
+        "output": "2519596991"
+      },
+      {
+        "input": "387420489",
+        "output": "888888889"
+      },
+      {
+        "input": "43046721",
+        "output": "88888889"
+      },
+      {
+        "input": "999999999",
+        "output": "2519596989"
+      },
+      {
+        "input": "2999",
+        "output": "3992"
+      },
+      {
+        "input": "512464202",
+        "output": "1281255648"
+      },
+      {
+        "input": "916317004",
+        "output": "2325181554"
+      },
+      {
+        "input": "707250039",
+        "output": "1737729586"
+      },
+      {
+        "input": "149143617",
+        "output": "341567519"
+      }
+    ],
+    "dificultate_motiv": "Recunoașterea unei numerații în baza 9 cu cifre de la 1 la 9 și corecția k − 1 la fiecare pas, fără de care rezultatul ar conține 0.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Se consideră șirul numerelor naturale nenule care nu conțin cifra 0, în ordine crescătoare: 1, 2, …, 9, 11, 12, …, 19, 21, … Subprogramul fara0 are un singur parametru, k, prin care primește un număr natural din intervalul [1, 10⁹]. Subprogramul returnează al k-lea termen al acestui șir.\n\nProiectează un subprogram eficient: parcurgerea numerelor unul câte unul este prea lentă pentru k mare.\n\nScrie definiția completă a subprogramului:\nlong long fara0(int k)\n\nFuncția `main`, care citește datele de intrare, apelează subprogramul și afișează rezultatul, este scrisă deja: tu scrii doar subprogramul.",
+    "explicatie": "Pentru k = 10 se returnează 11, pentru k = 18 se returnează 19, iar pentru k = 91 se returnează 111: înaintea lui sunt 9 numere de o cifră și 81 de două cifre.",
+    "antet": "long long fara0(int k)",
+    "main_verificare": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int k;\n    cin >> k;\n    cout << fara0(k);\n    return 0;\n}"
+  },
+  "3157": {
+    "title": "Cifrul cu cheie",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Un text are cel mult 255 de caractere, iar cuvintele lui sunt formate din litere mici ale alfabetului englez și sunt separate prin câte un spațiu. O cheie este un cuvânt de cel mult 20 de litere mici. Textul se criptează astfel: literele textului, luate în ordine și sărind peste spații, se pun în corespondență cu literele cheii, reluate de la început ori de câte ori e nevoie; fiecare literă a textului se înlocuiește cu litera aflată cu atâtea poziții mai departe în alfabet cât este poziția literei corespunzătoare din cheie (a = 0, b = 1, …, z = 25), alfabetul fiind considerat circular (după z urmează a). Spațiile rămân pe loc.\n\nScrie un program C/C++ care citește de la tastatură textul, apoi, pe rândul următor, cheia, și afișează pe ecran textul criptat.",
+    "input": "Textul, pe o linie, apoi cheia, pe linia următoare.",
+    "output": "Textul criptat.",
+    "hint": "Ține un indice j în cheie, separat de indicele din text, care crește doar când caracterul din text este literă; folosește j % lungimea cheii. Noua literă este 'a' + (s[i] − 'a' + cheie[j] − 'a') % 26.",
+    "constraints": [
+      "textul are cel mult 255 de caractere",
+      "cheia are între 1 și 20 de litere mici"
+    ],
+    "examples": {
+      "input": "ana are mere\nbac",
+      "output": "bnc brg netf"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\n#include <cstring>\nusing namespace std;\nint main() {\n    char s[256], k[21];\n    cin.getline(s, 256);\n    cin >> k;\n    int lk = strlen(k), j = 0;\n    for (int i = 0; s[i]; i++)\n        if (s[i] != ' ') {\n            s[i] = 'a' + (s[i] - 'a' + k[j % lk] - 'a') % 26;\n            j++;\n        }\n    cout << s;\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "ana are mere\nbac",
+        "output": "bnc brg netf"
+      },
+      {
+        "input": "z\nb",
+        "output": "a"
+      },
+      {
+        "input": "abc\na",
+        "output": "abc"
+      },
+      {
+        "input": "xyz xyz\nzz",
+        "output": "wxy wxy"
+      },
+      {
+        "input": "bacalaureat\nkey",
+        "output": "leakpyevckx"
+      },
+      {
+        "input": "a b c d e\nbc",
+        "output": "b d d f f"
+      },
+      {
+        "input": "tuxgv lxg tipijpwt dixah nvk czvqqkr nooqppbl va pecllcn hhoulzpw fqqxv vh pgvpuju wswrq gjle ew pfxnzv soldifzr cetccl dk uppvnj bxhljo dyjj kmiuyjkz k ovu r yyy dewlip ow d ufbfarx qviccjkp xgwwik oppq zowovrvw axe rxaztwg ekx kxu qocjtuj baaeecxb\nzcmdie",
+        "output": "swjjd pwi flxmiriw lmwct qdo bbhtyoq parytodx yi tdexokr gjaxtdoy rtybu xt sozowvx ewvtc jrpd gi snbmbh vwpckrcz gdvoft hj wbsdri djktnn fkmr olkgbroy m ayc v xak gmakkb re h thniivw shlkgimb aoavkw rxtp bazwzqxi dfi qzmcbaf gwa sbt safrxtl ndiideje"
+      },
+      {
+        "input": "oi rn euykpc bkd zydui yht facgtp lpzveje fwfouq ualqwz tk y orh inbif il jm zqrea ug jv cbcruin uagqbe nznyidyq kqhi jbfzljx xfvbkh bzmdobf gngpz zeymcwoj nczm ypmrx c ujng e bxfybvx lrsfx efm nagmg\nhergrfpqgqh",
+        "output": "vm it vznavs irh qeuzx onj mhgxzg qepbuql jnlfzf kgbxdd kq p tgx odipj zr ar ogxuh bk ab tgrhayu bexwsj cptopkch qhmx zhvgsno dwaqan rgthfhw lcwvp glcdinty dipt ftdxo h jztw l ibwesam bxime iws efvcm"
+      },
+      {
+        "input": "wmefb gzs msdxu jh xuu srgg sex dljaqtkt oyn jxxsi wkmlq bm och zcs zu d dz cgllwwx sfc l otip gg rhne g rtrspr pkm e aqlspr etdvq e ciuegu kqnmto fvpvk x wsxq ean qzs oewlkfm tcdrogfq lbfqyv y aifsyjd cghuhb taqssghv nft ysqdjii\nutblmjcvjtpruydgtchw",
+        "output": "qffqn pbn vlsoo hk dnw znaz tpj mnejjibn mbt czeoc plxxz dh xvw qwq ca w fg yaemhig ual e dkcn jm kjua a kuceyt ktf t rkjvvk gazpj f nudgbd dfegrr lorcg r ptic nci zsh fyuoqyo ayxkprrz nwojnm s ylllaqz wziftk vvzlhxbt qlm azmxcjt"
+      },
+      {
+        "input": "gsg jtfbfdod brzk orw gtxyp n nkvvdl rbiv maj a oenbyz gvqx hnvrtgp wnlge yshwld yhteko jzfelii kncn abru zbiacejl qjq ad fjxoko shubxoum ixmjqq kuqpgvy xk zudcmypo b blowysa evfxo wbdt\nhjdxgxksq",
+        "output": "nbj gzclxtvm eofh yjm ncavv k xclcmo ohff eqq j rbtyir wcza etsblww fqimb ikxdug vnqoce qiibrfs cdjw dyxr jtyhlhgr nti qk omuuhy kxbkalaj spcqzt hanzylf gn waameowx e yrlgqih nycdl gtta"
+      },
+      {
+        "input": "dry lfqv seyc vlhvdmf ciras qth dxqco zqhn trfya mziiv texe lhmoynn yddh sp lvahbix yymrxel tctsq m a ywqjrblw z prgp uw ls lajwa wjqfmfo zgys ofnvik dxghsa o mgqkmb\negqkzfrgvgmygghejng",
+        "output": "hxo vevm yzeo trnchvs imxqc pyy jswom fwor celcg cjhnm zzdq jnsvcwa ehjx co qmgchuv eetvgrr xijcp r r erwvphrd d yemt am vr qrprg ihwltjx mmcy epmazq ydsfyg v qpdqqh"
+      },
+      {
+        "input": "zjivmzm vjz zxx urfxod ixdk tr xgexrjra odhlsp grtgcoh bfl bqxj os pawyvxx pl mpskxxpq k qg lszm je djvcwyep ozvowzl wsfujiaq ma ayoy j rkk labd ugtqf hrx qnselpox gfojmph bevjc q zkgxcbun kcrou nbjtfe yilmygak m ucldnc xnbynqy ybku nd tk fo odyomh o\nvxyrojzidieifhcogz",
+        "output": "uggmail dmh dfc bttdny fvuy cq fjmbzoyc cjggpn xfcfkrp fnq islp nn mynmewf st qxxrzlvp f ne cgil rh lndhdasv nusmnnu vaicnqfx oo gxjv h iyt kiel yoyxh vxw lkqvzynf jnsrrwj pkuez o qypwkecr shyqi taeqdv mrkuboes r bezjmx ulsmwpg bjoc sk vy ln jawfaq n"
+      }
+    ],
+    "dificultate_motiv": "Doi indici independenți (în text și în cheie), unul circular, spațiile care nu consumă litere din cheie și aritmetica circulară pe alfabet.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Un text are cel mult 255 de caractere, iar cuvintele lui sunt formate din litere mici ale alfabetului englez și sunt separate prin câte un spațiu. O cheie este un cuvânt de cel mult 20 de litere mici. Textul se criptează astfel: literele textului, luate în ordine și sărind peste spații, se pun în corespondență cu literele cheii, reluate de la început ori de câte ori e nevoie; fiecare literă a textului se înlocuiește cu litera aflată cu atâtea poziții mai departe în alfabet cât este poziția literei corespunzătoare din cheie (a = 0, b = 1, …, z = 25), alfabetul fiind considerat circular (după z urmează a). Spațiile rămân pe loc.\n\nScrie un program C/C++ care citește de la tastatură textul, apoi, pe rândul următor, cheia, și afișează pe ecran textul criptat.",
+    "explicatie": "Pentru textul „ana are mere” și cheia „bac”, literele a n a a r e m e r e se potrivesc cu b a c b a c b a c b; a + b = b, n + a = n, a + c = c, a + b = b, r + a = r, e + c = g, m + b = n, e + a = e, r + c = t, e + b = f. Se afișează „bnc brg netf”."
+  },
+  "3158": {
+    "title": "Textul aliniat la dreapta",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Se citește de la tastatură un număr natural L, apoi, pe rândul următor, un text de cel mult 255 de caractere, cu cuvinte formate din litere mici ale alfabetului englez, separate prin câte un spațiu. Niciun cuvânt nu are mai mult de L litere, iar L ≤ 100. Textul se așază pe rânduri de câte cel mult L caractere: se pun pe primul rând cât mai multe cuvinte (în ordinea din text, separate prin câte un spațiu), apoi pe al doilea rând și așa mai departe. Fiecare rând se aliniază la dreapta, completându-l la stânga cu caractere * până la exact L caractere.\n\nScrie un program C/C++ care afișează pe ecran numărul de rânduri, apoi rândurile obținute, fiecare pe câte o linie.",
+    "input": "L, apoi textul.",
+    "output": "Numărul de rânduri, apoi rândurile.",
+    "hint": "Construiește rândul curent într-un șir. Un cuvânt nou încape dacă lungimea rândului + 1 (spațiul) + lungimea cuvântului ≤ L; altfel rândul se termină, se păstrează (sau se afișează) și cuvântul începe un rând nou. Numărul de rânduri trebuie afișat primul, deci fie păstrezi rândurile într-un tablou de șiruri, fie faci o primă trecere doar pentru numărare.",
+    "constraints": [
+      "1 ≤ L ≤ 100",
+      "niciun cuvânt nu are mai mult de L litere",
+      "textul are cel mult 255 de caractere"
+    ],
+    "examples": {
+      "input": "10\nana are mere si pere multe",
+      "output": "3\n***ana are\n***mere si\npere multe"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\n#include <cstring>\nusing namespace std;\nint main() {\n    int L, k = 0;\n    char s[256], r[130][101];\n    cin >> L;\n    cin.get();\n    cin.getline(s, 256);\n    r[0][0] = 0;\n    char *p = strtok(s, \" \");\n    while (p != NULL) {\n        int lr = strlen(r[k]);\n        if (lr == 0) strcpy(r[k], p);\n        else if (lr + 1 + (int) strlen(p) <= L) {\n            strcat(r[k], \" \");\n            strcat(r[k], p);\n        } else {\n            k++;\n            strcpy(r[k], p);\n        }\n        p = strtok(NULL, \" \");\n    }\n    cout << k + 1 << \"\\n\";\n    for (int i = 0; i <= k; i++) {\n        for (int j = strlen(r[i]); j < L; j++) cout << '*';\n        cout << r[i] << \"\\n\";\n    }\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "10\nana are mere si pere multe",
+        "output": "3\n***ana are\n***mere si\npere multe"
+      },
+      {
+        "input": "5\nabcde",
+        "output": "1\nabcde"
+      },
+      {
+        "input": "100\nun singur rand",
+        "output": "1\n**************************************************************************************un singur rand"
+      },
+      {
+        "input": "1\na b c",
+        "output": "3\na\nb\nc"
+      },
+      {
+        "input": "3\nab c d ef",
+        "output": "3\n*ab\nc d\n*ef"
+      },
+      {
+        "input": "7\nbac la info",
+        "output": "2\n*bac la\n***info"
+      },
+      {
+        "input": "25\ngd gdfbc chhbdhb fgdahh afhaha ee gcdd baec bbcfgba cbbfdffa fahcbdf aehcaech ff cchb eccdgdd d ee gfhch bgfgb fee gde hgfcba dcdgac cegfae efehdddhd f ccadaeagf agebaaeac aee bggehf efbgfedcb hgdfe egddhec ddfc accabbedd echaae aaa fcbd hffa debc ah gee",
+        "output": "11\n**gd gdfbc chhbdhb fgdahh\n******afhaha ee gcdd baec\n*bbcfgba cbbfdffa fahcbdf\n*aehcaech ff cchb eccdgdd\n*d ee gfhch bgfgb fee gde\n*****hgfcba dcdgac cegfae\n****efehdddhd f ccadaeagf\n*****agebaaeac aee bggehf\n**efbgfedcb hgdfe egddhec\nddfc accabbedd echaae aaa\n****fcbd hffa debc ah gee"
+      },
+      {
+        "input": "12\nahfacdd h b cgdhd a",
+        "output": "2\n*ahfacdd h b\n*****cgdhd a"
+      },
+      {
+        "input": "12\nhhacg ddhgfdb egggb afhbgg chceda affe eebd",
+        "output": "5\n*******hhacg\n*****ddhgfdb\negggb afhbgg\n*chceda affe\n********eebd"
+      },
+      {
+        "input": "33\nac gcg a faeabhgd caha ehbg cgad afa fegfec eaedee egacce hdbdgd fcdfbh eafdh ebfcbgcfe ehg bff fhge fbg fbeh cf fdhfge eahfefgfb fbf bcbbffbcc becc ehbdfba fhdhachec cch hcee fbgagdabb fcfcfb ehfa edabgh faaafgfgd eadgegb eefd db eeaadefbe ccefffe",
+        "output": "8\n*ac gcg a faeabhgd caha ehbg cgad\n**afa fegfec eaedee egacce hdbdgd\n***fcdfbh eafdh ebfcbgcfe ehg bff\nfhge fbg fbeh cf fdhfge eahfefgfb\n*******fbf bcbbffbcc becc ehbdfba\n*****fhdhachec cch hcee fbgagdabb\n*****fcfcfb ehfa edabgh faaafgfgd\neadgegb eefd db eeaadefbe ccefffe"
+      },
+      {
+        "input": "39\neg eeggdha ffafbh ff ffeb eecghfhf bahbcf agdd h aaecga dgd beagb a h hh hg fd b bfaaagb fdfed",
+        "output": "3\n*****eg eeggdha ffafbh ff ffeb eecghfhf\n**bahbcf agdd h aaecga dgd beagb a h hh\n******************hg fd b bfaaagb fdfed"
+      },
+      {
+        "input": "26\nfac af gb f fbbcebe bd fdgccbf feceh ddfh eeeafc gcgg cd ga bgach hdhe g fffhdbc bfchae gaghhgfec agegaghba gffc ag gccfaf bdhdedh heeh aghe c df ffdee efacdg gbhehg da cehb g hedaddhcf hga ggghechge cbahc hhcbf fdegd eaabh gfhgg dh gahghac",
+        "output": "11\n****fac af gb f fbbcebe bd\n*fdgccbf feceh ddfh eeeafc\n***gcgg cd ga bgach hdhe g\n**fffhdbc bfchae gaghhgfec\n**agegaghba gffc ag gccfaf\n****bdhdedh heeh aghe c df\n****ffdee efacdg gbhehg da\n******cehb g hedaddhcf hga\n*****ggghechge cbahc hhcbf\n******fdegd eaabh gfhgg dh\n*******************gahghac"
+      },
+      {
+        "input": "9\nabaaa acbca bccabca abbb bcbabab aaacc ccbaaab acaaca babaaa bbc bcab cabcab cbabcbcca ca cbb bcab bbbaccb aaaabb babacb bbccbcaab aaaacca aaaaba c caccbbbc ababbcb cbaabaa accabcc acbaccba ca b bbabbcba cbcabaaac bcabbb aabaccbab cbacbcb ccaaa bacca",
+        "output": "33\n****abaaa\n****acbca\n**bccabca\n*****abbb\n**bcbabab\n****aaacc\n**ccbaaab\n***acaaca\n***babaaa\n*bbc bcab\n***cabcab\ncbabcbcca\n***ca cbb\n*****bcab\n**bbbaccb\n***aaaabb\n***babacb\nbbccbcaab\n**aaaacca\n*aaaaba c\n*caccbbbc\n**ababbcb\n**cbaabaa\n**accabcc\n*acbaccba\n*****ca b\n*bbabbcba\ncbcabaaac\n***bcabbb\naabaccbab\n**cbacbcb\n****ccaaa\n****bacca"
+      }
+    ],
+    "dificultate_motiv": "Împărțirea greedy pe rânduri, condiția „încape” cu spațiul inclus, completarea la stânga și numărul de rânduri cerut înaintea rândurilor.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Se citește de la tastatură un număr natural L, apoi, pe rândul următor, un text de cel mult 255 de caractere, cu cuvinte formate din litere mici ale alfabetului englez, separate prin câte un spațiu. Niciun cuvânt nu are mai mult de L litere, iar L ≤ 100. Textul se așază pe rânduri de câte cel mult L caractere: se pun pe primul rând cât mai multe cuvinte (în ordinea din text, separate prin câte un spațiu), apoi pe al doilea rând și așa mai departe. Fiecare rând se aliniază la dreapta, completându-l la stânga cu caractere * până la exact L caractere.\n\nScrie un program C/C++ care afișează pe ecran numărul de rânduri, apoi rândurile obținute, fiecare pe câte o linie.",
+    "explicatie": "Pentru L = 10 și textul „ana are mere si pere multe” se afișează 3, apoi „***ana are”, „***mere si” și „pere multe”: „ana are mere” ar avea 12 caractere, la fel „mere si pere”, iar „pere multe” are exact 10."
+  },
+  "3159": {
+    "title": "Cel mai lung prefix comun a două cuvinte",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Un text are cel mult 255 de caractere, iar cuvintele lui sunt formate din litere mici ale alfabetului englez și sunt separate prin câte un spațiu. Scrie un program C/C++ care citește de la tastatură un text de tipul precizat și afișează pe ecran lungimea celui mai lung prefix comun a două cuvinte aflate pe poziții diferite în text și prefixul însuși, separate printr-un spațiu. Dacă există mai multe astfel de prefixe de lungime maximă, se afișează cel mai mic în ordine alfabetică. Dacă nicio pereche de cuvinte nu are un prefix comun nevid, se afișează mesajul nu exista.",
+    "input": "Textul, pe o linie.",
+    "output": "Lungimea și prefixul, sau mesajul nu exista.",
+    "hint": "Pune cuvintele într-un tablou. Pentru fiecare pereche (i, j), i < j, numără câte litere de la început coincid. Păstrează lungimea maximă și prefixul (copiezi primele k caractere și pui terminatorul); la egalitate de lungime compară prefixele cu strcmp.",
+    "constraints": [
+      "textul are cel mult 255 de caractere",
+      "cuvintele sunt separate prin câte un spațiu"
+    ],
+    "examples": {
+      "input": "informatica matematica info inform mate",
+      "output": "6 inform"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\n#include <cstring>\nusing namespace std;\nint main() {\n    char s[256], w[130][256], best[256] = \"\", p[256];\n    int n = 0, lmax = 0;\n    cin.getline(s, 256);\n    char *t = strtok(s, \" \");\n    while (t != NULL) {\n        strcpy(w[n], t);\n        n++;\n        t = strtok(NULL, \" \");\n    }\n    for (int i = 0; i < n; i++)\n        for (int j = i + 1; j < n; j++) {\n            int k = 0;\n            while (w[i][k] && w[i][k] == w[j][k]) k++;\n            for (int c = 0; c < k; c++) p[c] = w[i][c];\n            p[k] = 0;\n            if (k > 0 && (k > lmax || (k == lmax && strcmp(p, best) < 0))) {\n                lmax = k;\n                strcpy(best, p);\n            }\n        }\n    if (lmax == 0) cout << \"nu exista\";\n    else cout << lmax << \" \" << best;\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "informatica matematica info inform mate",
+        "output": "6 inform"
+      },
+      {
+        "input": "a",
+        "output": "nu exista"
+      },
+      {
+        "input": "abc def ghi",
+        "output": "nu exista"
+      },
+      {
+        "input": "ab ab",
+        "output": "2 ab"
+      },
+      {
+        "input": "ca cb ab ac",
+        "output": "1 a"
+      },
+      {
+        "input": "bac bacalaureat bacterie bacon",
+        "output": "3 bac"
+      },
+      {
+        "input": "x xy xyz xyzw",
+        "output": "3 xyz"
+      },
+      {
+        "input": "zz zy yz yy",
+        "output": "1 y"
+      },
+      {
+        "input": "aaba abbba ba abbbb aaaa aaa abbbbaaa aababa bba aabbbbaa bbbb abbbbab abbb baaaa ba bbb aabaaba b b aaababbb bbaabab bb b abbbbaaa ba bbabbba aaaaab abab bbaaa aaa baabab baabaa aaab b bb ba bbabab bbbaaa aabb bbbaa aab aabaab a baab bbbbaaaa aba",
+        "output": "8 abbbbaaa"
+      },
+      {
+        "input": "baba aa aa baaaba aaba abab bba aa abaaabb aba abaa ab bbabbb aaaaabab a babaa aba baaaa a b abaab ba ab aa baabbaaa aaba abbbab aaaabaa babbbbab baba ababaa a bbbbabb ababaaa abbb",
+        "output": "6 ababaa"
+      },
+      {
+        "input": "babbbaa b baaaabaa baab aaba baaba bbaaaab abab bbb a abab b abbb baa",
+        "output": "4 abab"
+      },
+      {
+        "input": "bbaa babbaab bbbbb babba aab a b babba baabaa aabbaaba baa bbaa babbbab abbbbab aba b bbb ba aabaabb baaa bbba aaabbbb bab aaab ababa aa bba bab abaabbba abbaabba aaaabbba b ba aaaab bbbabb babababa b bbba babaaa aaba aab bbbbab baabaab baa abbaaaa",
+        "output": "6 baabaa"
+      },
+      {
+        "input": "habhj jg fiec db jibdci hfca cgfeia cdgag ccg gbdg aahdbi dcgg ihec icie gghfd agjabd acdd ajjc ceag fhb hhhh hjbh adfaa cjj aja ceab jaadi cc bjae gge ijeb ihi ebdi ch fd hjgfh eda fd hjdgji adjh",
+        "output": "3 cea"
+      }
+    ],
+    "dificultate_motiv": "Toate perechile de cuvinte, prefixul comun calculat caracter cu caracter, copierea unui prefix cu terminator și departajarea alfabetică.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Un text are cel mult 255 de caractere, iar cuvintele lui sunt formate din litere mici ale alfabetului englez și sunt separate prin câte un spațiu. Scrie un program C/C++ care citește de la tastatură un text de tipul precizat și afișează pe ecran lungimea celui mai lung prefix comun a două cuvinte aflate pe poziții diferite în text și prefixul însuși, separate printr-un spațiu. Dacă există mai multe astfel de prefixe de lungime maximă, se afișează cel mai mic în ordine alfabetică. Dacă nicio pereche de cuvinte nu are un prefix comun nevid, se afișează mesajul nu exista.",
+    "explicatie": "Pentru textul „informatica matematica info inform mate” se afișează „6 inform”: informatica și inform au prefixul comun inform (6 litere); matematica și mate au doar 4, iar info și inform 4."
+  },
+  "3160": {
+    "title": "Rotirea unei matrice cu 90°",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Scrie un program C/C++ care citește de la tastatură două numere naturale n și m (n, m ∈ [1, 50]) și elementele unui tablou bidimensional cu n linii și m coloane, numere naturale din intervalul [0, 10⁴]. Programul construiește în memorie tabloul obținut prin rotirea celui inițial cu 90° în sensul acelor de ceasornic (acesta are m linii și n coloane) și îl afișează pe ecran, câte o linie a tabloului pe câte o linie a ecranului, cu elementele separate prin câte un spațiu.",
+    "input": "n și m, apoi elementele tabloului, linie cu linie.",
+    "output": "Tabloul rotit.",
+    "hint": "În tabloul rotit b, linia j este coloana j a lui a citită de jos în sus: b[j][i] = a[n − 1 − i][j], pentru j de la 0 la m − 1 și i de la 0 la n − 1. Echivalent, elementul a[i][j] ajunge în b[j][n − 1 − i]. Verifică formula pe un colț, de exemplu a[n − 1][0] trebuie să ajungă în b[0][0].",
+    "constraints": [
+      "1 ≤ n, m ≤ 50",
+      "elementele sunt din [0, 10⁴]"
+    ],
+    "examples": {
+      "input": "2 3\n1 2 3\n4 5 6",
+      "output": "4 1\n5 2\n6 3"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int n, m, a[50][50], b[50][50];\n    cin >> n >> m;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++) cin >> a[i][j];\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++) b[j][n - 1 - i] = a[i][j];\n    for (int i = 0; i < m; i++) {\n        for (int j = 0; j < n; j++) cout << b[i][j] << \" \";\n        cout << \"\\n\";\n    }\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_12_3160.json",
+    "dificultate_motiv": "Formula de transformare a indicilor pentru o rotire, cu dimensiunile schimbate (m linii, n coloane), unde o greșeală dă rotirea în sens invers sau o oglindire.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Scrie un program C/C++ care citește de la tastatură două numere naturale n și m (n, m ∈ [1, 50]) și elementele unui tablou bidimensional cu n linii și m coloane, numere naturale din intervalul [0, 10⁴]. Programul construiește în memorie tabloul obținut prin rotirea celui inițial cu 90° în sensul acelor de ceasornic (acesta are m linii și n coloane) și îl afișează pe ecran, câte o linie a tabloului pe câte o linie a ecranului, cu elementele separate prin câte un spațiu.",
+    "explicatie": "Pentru tabloul cu liniile 1 2 3 / 4 5 6 se afișează 4 1 / 5 2 / 6 3: prima coloană, citită de jos în sus, devine prima linie."
+  },
+  "3161": {
+    "title": "Valorile comune tuturor liniilor",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Scrie un program C/C++ care citește de la tastatură două numere naturale n și m (n, m ∈ [1, 100]) și elementele unui tablou bidimensional cu n linii și m coloane, numere naturale din intervalul [0, 10⁴]. Programul afișează pe ecran, în ordine strict crescătoare, separate prin câte un spațiu, valorile care apar pe fiecare linie a tabloului. Dacă nu există nicio astfel de valoare, se afișează mesajul nu exista.\n\nProiectează o soluție eficientă din punctul de vedere al timpului de executare.",
+    "input": "n și m, apoi elementele tabloului, linie cu linie.",
+    "output": "Valorile comune sau mesajul nu exista.",
+    "hint": "Ține un vector nr[0..10⁴]: nr[v] = pe câte linii a apărut v. Ca o valoare care apare de mai multe ori pe aceeași linie să nu fie numărată de mai multe ori, ține și ultim[v] = ultima linie pe care a fost numărată. La final, afișezi valorile v cu nr[v] = n, de la 0 la 10⁴, deci deja în ordine crescătoare.",
+    "constraints": [
+      "1 ≤ n, m ≤ 100",
+      "elementele sunt din [0, 10⁴]"
+    ],
+    "examples": {
+      "input": "3 4\n3 5 3 8\n8 3 1 1\n7 3 8 2",
+      "output": "3 8"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint nr[10001], ultim[10001];\nint main() {\n    int n, m, x, gasit = 0;\n    cin >> n >> m;\n    for (int v = 0; v <= 10000; v++) ultim[v] = -1;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++) {\n            cin >> x;\n            if (ultim[x] != i) {\n                ultim[x] = i;\n                nr[x]++;\n            }\n        }\n    for (int v = 0; v <= 10000; v++)\n        if (nr[v] == n) {\n            cout << v << \" \";\n            gasit = 1;\n        }\n    if (gasit == 0) cout << \"nu exista\";\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_12_3161.json",
+    "dificultate_motiv": "Un vector de frecvență pe linii, nu pe apariții, cu marcajul „ultima linie numărată” care evită dublurile de pe aceeași linie; ordinea crescătoare vine gratis.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Scrie un program C/C++ care citește de la tastatură două numere naturale n și m (n, m ∈ [1, 100]) și elementele unui tablou bidimensional cu n linii și m coloane, numere naturale din intervalul [0, 10⁴]. Programul afișează pe ecran, în ordine strict crescătoare, separate prin câte un spațiu, valorile care apar pe fiecare linie a tabloului. Dacă nu există nicio astfel de valoare, se afișează mesajul nu exista.\n\nProiectează o soluție eficientă din punctul de vedere al timpului de executare.",
+    "explicatie": "Pentru tabloul cu liniile 3 5 3 8 / 8 3 1 1 / 7 3 8 2 se afișează 3 8."
+  },
+  "3162": {
+    "title": "Spirala numerelor prime",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Scrie un program C/C++ care citește de la tastatură două numere naturale n și m (n, m ∈ [1, 20]) și construiește în memorie un tablou bidimensional cu n linii și m coloane, completat în spirală cu numerele prime, în ordine crescătoare: 2 în colțul din stânga sus, apoi spre dreapta pe prima linie, în jos pe ultima coloană, spre stânga pe ultima linie, în sus pe prima coloană, apoi la fel pe chenarul următor, până se completează tot tabloul. Programul afișează tabloul, câte o linie a tabloului pe câte o linie a ecranului, cu elementele separate prin câte un spațiu.",
+    "input": "n și m.",
+    "output": "Tabloul completat.",
+    "hint": "Combină două lucruri cunoscute: generarea numerelor prime pe rând (o funcție prim(x) și un x care crește până la următorul prim) și completarea în spirală cu patru margini (sus, jos, stânga, dreapta), cu verificările sus < jos și stânga < dreapta, ca o linie sau o coloană rămasă singură să nu fie completată de două ori.",
+    "constraints": [
+      "1 ≤ n, m ≤ 20"
+    ],
+    "examples": {
+      "input": "3 4",
+      "output": "2 3 5 7\n29 31 37 11\n23 19 17 13"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint prim(int x) {\n    if (x < 2) return 0;\n    for (int d = 2; d * d <= x; d++)\n        if (x % d == 0) return 0;\n    return 1;\n}\nint x = 1;\nint urmator() {\n    x++;\n    while (!prim(x)) x++;\n    return x;\n}\nint main() {\n    int n, m, a[20][20];\n    cin >> n >> m;\n    int sus = 0, jos = n - 1, st = 0, dr = m - 1;\n    while (sus <= jos && st <= dr) {\n        for (int j = st; j <= dr; j++) a[sus][j] = urmator();\n        for (int i = sus + 1; i <= jos; i++) a[i][dr] = urmator();\n        if (sus < jos)\n            for (int j = dr - 1; j >= st; j--) a[jos][j] = urmator();\n        if (st < dr)\n            for (int i = jos - 1; i > sus; i--) a[i][st] = urmator();\n        sus++;\n        jos--;\n        st++;\n        dr--;\n    }\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) cout << a[i][j] << \" \";\n        cout << \"\\n\";\n    }\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "3 4",
+        "output": "2 3 5 7\n29 31 37 11\n23 19 17 13"
+      },
+      {
+        "input": "1 1",
+        "output": "2"
+      },
+      {
+        "input": "1 5",
+        "output": "2 3 5 7 11"
+      },
+      {
+        "input": "5 1",
+        "output": "2\n3\n5\n7\n11"
+      },
+      {
+        "input": "2 2",
+        "output": "2 3\n7 5"
+      },
+      {
+        "input": "3 3",
+        "output": "2 3 5\n19 23 7\n17 13 11"
+      },
+      {
+        "input": "4 4",
+        "output": "2 3 5 7\n37 41 43 11\n31 53 47 13\n29 23 19 17"
+      },
+      {
+        "input": "20 20",
+        "output": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71\n383 389 397 401 409 419 421 431 433 439 443 449 457 461 463 467 479 487 491 73\n379 827 829 839 853 857 859 863 877 881 883 887 907 911 919 929 937 941 499 79\n373 823 1249 1259 1277 1279 1283 1289 1291 1297 1301 1303 1307 1319 1321 1327 1361 947 503 83\n367 821 1237 1619 1621 1627 1637 1657 1663 1667 1669 1693 1697 1699 1709 1721 1367 953 509 89\n359 811 1231 1613 1987 1993 1997 1999 2003 2011 2017 2027 2029 2039 2053 1723 1373 967 521 97\n353 809 1229 1609 1979 2267 2269 2273 2281 2287 2293 2297 2309 2311 2063 1733 1381 971 523 101\n349 797 1223 1607 1973 2251 2459 2467 2473 2477 2503 2521 2531 2333 2069 1741 1399 977 541 103\n347 787 1217 1601 1951 2243 2447 2657 2659 2663 2671 2677 2539 2339 2081 1747 1409 983 547 107\n337 773 1213 1597 1949 2239 2441 2647 2713 2719 2729 2683 2543 2341 2083 1753 1423 991 557 109\n331 769 1201 1583 1933 2237 2437 2633 2711 2741 2731 2687 2549 2347 2087 1759 1427 997 563 113\n317 761 1193 1579 1931 2221 2423 2621 2707 2699 2693 2689 2551 2351 2089 1777 1429 1009 569 127\n313 757 1187 1571 1913 2213 2417 2617 2609 2593 2591 2579 2557 2357 2099 1783 1433 1013 571 131\n311 751 1181 1567 1907 2207 2411 2399 2393 2389 2383 2381 2377 2371 2111 1787 1439 1019 577 137\n307 743 1171 1559 1901 2203 2179 2161 2153 2143 2141 2137 2131 2129 2113 1789 1447 1021 587 139\n293 739 1163 1553 1889 1879 1877 1873 1871 1867 1861 1847 1831 1823 1811 1801 1451 1031 593 149\n283 733 1153 1549 1543 1531 1523 1511 1499 1493 1489 1487 1483 1481 1471 1459 1453 1033 599 151\n281 727 1151 1129 1123 1117 1109 1103 1097 1093 1091 1087 1069 1063 1061 1051 1049 1039 601 157\n277 719 709 701 691 683 677 673 661 659 653 647 643 641 631 619 617 613 607 163\n271 269 263 257 251 241 239 233 229 227 223 211 199 197 193 191 181 179 173 167"
+      },
+      {
+        "input": "20 1",
+        "output": "2\n3\n5\n7\n11\n13\n17\n19\n23\n29\n31\n37\n41\n43\n47\n53\n59\n61\n67\n71"
+      },
+      {
+        "input": "1 20",
+        "output": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71"
+      },
+      {
+        "input": "7 13",
+        "output": "2 3 5 7 11 13 17 19 23 29 31 37 41\n151 157 163 167 173 179 181 191 193 197 199 211 43\n149 311 313 317 331 337 347 349 353 359 367 223 47\n139 307 433 439 443 449 457 461 463 467 373 227 53\n137 293 431 421 419 409 401 397 389 383 379 229 59\n131 283 281 277 271 269 263 257 251 241 239 233 61\n127 113 109 107 103 101 97 89 83 79 73 71 67"
+      },
+      {
+        "input": "13 7",
+        "output": "2 3 5 7 11 13 17\n151 157 163 167 173 179 19\n149 311 313 317 331 181 23\n139 307 433 439 337 191 29\n137 293 431 443 347 193 31\n131 283 421 449 349 197 37\n127 281 419 457 353 199 41\n113 277 409 461 359 211 43\n109 271 401 463 367 223 47\n107 269 397 467 373 227 53\n103 263 389 383 379 229 59\n101 257 251 241 239 233 61\n97 89 83 79 73 71 67"
+      },
+      {
+        "input": "5 6",
+        "output": "2 3 5 7 11 13\n61 67 71 73 79 17\n59 107 109 113 83 19\n53 103 101 97 89 23\n47 43 41 37 31 29"
+      }
+    ],
+    "dificultate_motiv": "Parcurgerea în spirală la scriere, nu la citire, cu toate cazurile de margine, combinată cu un generator de numere prime.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Scrie un program C/C++ care citește de la tastatură două numere naturale n și m (n, m ∈ [1, 20]) și construiește în memorie un tablou bidimensional cu n linii și m coloane, completat în spirală cu numerele prime, în ordine crescătoare: 2 în colțul din stânga sus, apoi spre dreapta pe prima linie, în jos pe ultima coloană, spre stânga pe ultima linie, în sus pe prima coloană, apoi la fel pe chenarul următor, până se completează tot tabloul. Programul afișează tabloul, câte o linie a tabloului pe câte o linie a ecranului, cu elementele separate prin câte un spațiu.",
+    "explicatie": "Pentru n = 3 și m = 4 se afișează 2 3 5 7 / 29 31 37 11 / 23 19 17 13: chenarul exterior primește 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, iar în mijloc rămân două poziții, pentru 31 și 37."
+  },
+  "3163": {
+    "title": "Liniile cu aceeași mulțime de valori",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Scrie un program C/C++ care citește de la tastatură două numere naturale n și m (n, m ∈ [1, 50]) și elementele unui tablou bidimensional cu n linii și m coloane, numere naturale din intervalul [0, 100]. Programul afișează pe ecran numărul de perechi de linii ale tabloului care conțin exact aceleași valori (fără a ține cont de ordine și de câte ori apare fiecare valoare).",
+    "input": "n și m, apoi elementele tabloului, linie cu linie.",
+    "output": "Numărul de perechi de linii.",
+    "hint": "Pentru fiecare linie construiește vectorul caracteristic al valorilor ei: ap[i][v] = 1 dacă v apare pe linia i (v de la 0 la 100). Două linii au aceeași mulțime exact când vectorii lor coincid pe toate cele 101 poziții. Compară apoi fiecare pereche de linii.",
+    "constraints": [
+      "1 ≤ n, m ≤ 50",
+      "elementele sunt din [0, 100]"
+    ],
+    "examples": {
+      "input": "4 3\n1 2 2\n2 1 1\n1 1 2\n1 3 2",
+      "output": "3"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int n, m, x, ap[50][101] = {{0}}, nr = 0;\n    cin >> n >> m;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++) {\n            cin >> x;\n            ap[i][x] = 1;\n        }\n    for (int i = 0; i < n; i++)\n        for (int k = i + 1; k < n; k++) {\n            int la_fel = 1;\n            for (int v = 0; v <= 100; v++)\n                if (ap[i][v] != ap[k][v]) la_fel = 0;\n            nr = nr + la_fel;\n        }\n    cout << nr;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_12_3163.json",
+    "dificultate_motiv": "Trecerea de la „aceleași valori, în orice ordine și repetate oricât” la vectori caracteristici, apoi compararea tuturor perechilor de linii.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Scrie un program C/C++ care citește de la tastatură două numere naturale n și m (n, m ∈ [1, 50]) și elementele unui tablou bidimensional cu n linii și m coloane, numere naturale din intervalul [0, 100]. Programul afișează pe ecran numărul de perechi de linii ale tabloului care conțin exact aceleași valori (fără a ține cont de ordine și de câte ori apare fiecare valoare).",
+    "explicatie": "Pentru tabloul cu liniile 1 2 2 / 2 1 1 / 1 1 2 / 1 3 2 se afișează 3: primele trei linii conțin toate valorile {1, 2}, deci formează 3 perechi; a patra conține {1, 2, 3}."
+  },
+  "3164": {
+    "title": "Cea mai lungă secvență de litere distincte",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Se citește de la tastatură un cuvânt format din cel mult 255 de litere mici ale alfabetului englez. Scrie un program C/C++ care afișează pe ecran cea mai lungă secvență a cuvântului (litere aflate pe poziții consecutive) în care toate literele sunt distincte. Dacă există mai multe secvențe de lungime maximă, se afișează prima dintre ele.\n\nProiectează o soluție eficientă: pentru fiecare poziție, ultima poziție pe care a apărut fiecare literă.",
+    "input": "Cuvântul.",
+    "output": "Secvența cerută.",
+    "hint": "Ține începutul st al secvenței curente și un vector ultim[26] cu ultima poziție a fiecărei litere. Când ajungi la poziția i cu litera c: dacă ultim[c] ≥ st, litera se repetă în secvență, deci st devine ultim[c] + 1. Apoi ultim[c] = i, iar secvența curentă este s[st..i]; păstrează-o dacă e strict mai lungă decât cea mai bună.",
+    "constraints": [
+      "cuvântul are între 1 și 255 de litere mici"
+    ],
+    "examples": {
+      "input": "bacalaureat",
+      "output": "laure"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\n#include <cstring>\nusing namespace std;\nint main() {\n    char s[256];\n    int ultim[26], st = 0, bst = 0, blung = 0;\n    cin >> s;\n    for (int c = 0; c < 26; c++) ultim[c] = -1;\n    int n = strlen(s);\n    for (int i = 0; i < n; i++) {\n        int c = s[i] - 'a';\n        if (ultim[c] >= st) st = ultim[c] + 1;\n        ultim[c] = i;\n        if (i - st + 1 > blung) {\n            blung = i - st + 1;\n            bst = st;\n        }\n    }\n    for (int i = bst; i < bst + blung; i++) cout << s[i];\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "bacalaureat",
+        "output": "laure"
+      },
+      {
+        "input": "a",
+        "output": "a"
+      },
+      {
+        "input": "aaaa",
+        "output": "a"
+      },
+      {
+        "input": "abcdefghijklmnopqrstuvwxyz",
+        "output": "abcdefghijklmnopqrstuvwxyz"
+      },
+      {
+        "input": "abcabcbb",
+        "output": "abc"
+      },
+      {
+        "input": "pwwkew",
+        "output": "wke"
+      },
+      {
+        "input": "abba",
+        "output": "ab"
+      },
+      {
+        "input": "dvdf",
+        "output": "vdf"
+      },
+      {
+        "input": "tmmzuxt",
+        "output": "mzuxt"
+      },
+      {
+        "input": "bbababbbbbbbaaaabbbabbabaabaabbb",
+        "output": "ba"
+      },
+      {
+        "input": "bcbcbcdededcbabdaccdaabbeaecbadccdaadbcaabcecbebacdbdabeacaeceeddbdedeccdbbcdacbebaedaceacbccbcbbbeccedadabbadcedbedebeeeabbdaeecbebdaeaedcadabdceccaacddceecdedccaaebdcbedeeacdecabbbbceeacaeadbdaadebaddaccaadccbdedebbceadeadcddceaeceaaa",
+        "output": "edcba"
+      },
+      {
+        "input": "jdadijgdgabgfhdjhdhgcabgda",
+        "output": "abgfhdj"
+      },
+      {
+        "input": "ljelhynahxedbrucpycskorrytbeauzietzfcvqnrbwuivedyjabgufvdhriwqodhrzxiuvcyguurggprzdg",
+        "output": "yjabgufvdhriwqo"
+      }
+    ],
+    "dificultate_motiv": "O „fereastră” care se mută doar înainte, cu poziția ultimei apariții a fiecărei litere, și condiția ultim[c] ≥ st, fără de care o literă din afara ferestrei o strică.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Se citește de la tastatură un cuvânt format din cel mult 255 de litere mici ale alfabetului englez. Scrie un program C/C++ care afișează pe ecran cea mai lungă secvență a cuvântului (litere aflate pe poziții consecutive) în care toate literele sunt distincte. Dacă există mai multe secvențe de lungime maximă, se afișează prima dintre ele.\n\nProiectează o soluție eficientă: pentru fiecare poziție, ultima poziție pe care a apărut fiecare literă.",
+    "explicatie": "Pentru cuvântul „bacalaureat” se afișează „laure”: are 5 litere distincte, iar „ureat” are tot 5, dar apare mai târziu."
+  },
+  "3165": {
+    "title": "Înlocuirea unui cuvânt",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Se citesc de la tastatură, pe rânduri separate: un text de cel mult 255 de caractere, cu cuvinte formate din litere mici ale alfabetului englez separate prin câte un spațiu, un cuvânt a și un cuvânt b, fiecare de cel mult 20 de litere mici. Scrie un program C/C++ care transformă textul în memorie, înlocuind fiecare apariție a cuvântului a ca un cuvânt întreg (nu ca parte a altui cuvânt) cu cuvântul b, apoi afișează textul obținut.",
+    "input": "Textul, cuvântul a și cuvântul b, pe trei linii.",
+    "output": "Textul obținut.",
+    "hint": "Cel mai sigur este să construiești textul nou într-un alt șir, suficient de mare (textul poate crește: b poate fi mai lung decât a). Desparte textul în cuvinte; la fiecare cuvânt adaugi la rezultat fie b (dacă strcmp(cuvânt, a) == 0), fie cuvântul însuși, cu un spațiu între ele.",
+    "constraints": [
+      "textul are cel mult 255 de caractere",
+      "a și b au între 1 și 20 de litere mici"
+    ],
+    "examples": {
+      "input": "mere si pere si prune\nsi\nsau",
+      "output": "mere sau pere sau prune"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\n#include <cstring>\nusing namespace std;\nint main() {\n    char s[256], a[21], b[21], r[3000] = \"\";\n    cin.getline(s, 256);\n    cin >> a >> b;\n    char *p = strtok(s, \" \");\n    while (p != NULL) {\n        if (r[0] != 0) strcat(r, \" \");\n        if (strcmp(p, a) == 0) strcat(r, b);\n        else strcat(r, p);\n        p = strtok(NULL, \" \");\n    }\n    cout << r;\n    return 0;\n}\n"
+    },
+    "tests": [
+      {
+        "input": "mere si pere si prune\nsi\nsau",
+        "output": "mere sau pere sau prune"
+      },
+      {
+        "input": "mere si pere si prune\nere\nx",
+        "output": "mere si pere si prune"
+      },
+      {
+        "input": "a\na\nbbbbbbbbbbbbbbbbbbbb",
+        "output": "bbbbbbbbbbbbbbbbbbbb"
+      },
+      {
+        "input": "a a a\na\nb",
+        "output": "b b b"
+      },
+      {
+        "input": "ab abc abcd\nabc\nz",
+        "output": "ab z abcd"
+      },
+      {
+        "input": "bac\nbacalaureat\nx",
+        "output": "bac"
+      },
+      {
+        "input": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a\na\nxxxxxxxxxxxxxxxxxxxx",
+        "output": "xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+        "input": "bab bba aaa bbb ba aa a ab aba b ab abb aa aa a ba ba aab ba bab b aba aaa\naa\nx",
+        "output": "bab bba aaa bbb ba x a ab aba b ab abb x x a ba ba aab ba bab b aba aaa"
+      },
+      {
+        "input": "a bb ab b ba a bb ba\na\nxzyz",
+        "output": "xzyz bb ab b ba xzyz bb ba"
+      },
+      {
+        "input": "bbb bab bb abb b a a aa b b aa abb ab aa b bba ba ba abb b a a b a b bbb b ab a aaa a\na\nxxyxzxyxyzxzzxyyyzz",
+        "output": "bbb bab bb abb b xxyxzxyxyzxzzxyyyzz xxyxzxyxyzxzzxyyyzz aa b b aa abb ab aa b bba ba ba abb b xxyxzxyxyzxzzxyyyzz xxyxzxyxyzxzzxyyyzz b xxyxzxyxyzxzzxyyyzz b bbb b ab xxyxzxyxyzxzzxyyyzz aaa xxyxzxyxyzxzzxyyyzz"
+      },
+      {
+        "input": "aa bb a abb b bb b ab a ba\nb\nzzz",
+        "output": "aa bb a abb zzz bb zzz ab a ba"
+      },
+      {
+        "input": "b a aaa b baa aa aa ab ab ba b bb bb a b\nb\nzzzxxzxyyxzyyxyzzx",
+        "output": "zzzxxzxyyxzyyxyzzx a aaa zzzxxzxyyxzyyxyzzx baa aa aa ab ab ba zzzxxzxyyxzyyxyzzx bb bb a zzzxxzxyyxzyyxyzzx"
+      },
+      {
+        "input": "aba a bb a aba ba ab bb b ba ab ab ba aa ab b bb bb ab bbb b ba ab ab aaa bab aaa ba b a bb aab bbb b bbb b aba bbb\naab\nxxzyzxyyyy",
+        "output": "aba a bb a aba ba ab bb b ba ab ab ba aa ab b bb bb ab bbb b ba ab ab aaa bab aaa ba b a bb xxzyzxyyyy bbb b bbb b aba bbb"
+      }
+    ],
+    "dificultate_motiv": "Diferența dintre o apariție ca subșir și una ca un cuvânt întreg, textul care poate depăși 255 de caractere după înlocuire și construcția într-un șir nou cu strcat.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Se citesc de la tastatură, pe rânduri separate: un text de cel mult 255 de caractere, cu cuvinte formate din litere mici ale alfabetului englez separate prin câte un spațiu, un cuvânt a și un cuvânt b, fiecare de cel mult 20 de litere mici. Scrie un program C/C++ care transformă textul în memorie, înlocuind fiecare apariție a cuvântului a ca un cuvânt întreg (nu ca parte a altui cuvânt) cu cuvântul b, apoi afișează textul obținut.",
+    "explicatie": "Pentru textul „mere si pere si prune”, a = „si” și b = „sau” se afișează „mere sau pere sau prune”. Pentru a = „ere” textul rămâne neschimbat: „ere” apare doar în interiorul cuvintelor."
+  },
+  "3166": {
+    "title": "Pozițiile neatacate de regine",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "O tablă pătrată cu n linii și n coloane este memorată ca tablou bidimensional: 1 înseamnă că pe poziție se află o regină, 0 că poziția e liberă. O regină atacă toate pozițiile de pe linia ei, de pe coloana ei și de pe cele două diagonale care trec prin ea (oricât de departe, chiar dacă între ele se află alte regine). Scrie un program C/C++ care citește de la tastatură n (n ∈ [1, 100]) și elementele tabloului și afișează pe ecran numărul de poziții libere care nu sunt atacate de nicio regină.\n\nProiectează o soluție eficientă: o parcurgere a celor patru direcții pentru fiecare regină sau pentru fiecare poziție este prea lentă când sunt multe regine.",
+    "input": "n, apoi elementele tabloului, linie cu linie.",
+    "output": "Numărul de poziții libere neatacate.",
+    "hint": "O poziție (i, j) e atacată dacă pe linia i, pe coloana j, pe diagonala cu i − j constant sau pe diagonala cu i + j constant se află o regină. Marchează, într-o primă parcurgere, liniile, coloanele și cele 2n − 1 diagonale de fiecare tip care au regine (pentru i − j adaugă n − 1, ca indicele să nu fie negativ). Apoi o poziție liberă e neatacată dacă niciuna dintre cele patru marcaje nu e pus.",
+    "constraints": [
+      "1 ≤ n ≤ 100",
+      "elementele sunt 0 sau 1"
+    ],
+    "examples": {
+      "input": "4\n0 0 0 0\n0 1 0 0\n0 0 0 0\n0 0 0 0",
+      "output": "4"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint a[100][100], lin[100], col[100], d1[199], d2[199];\nint main() {\n    int n, nr = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++) {\n            cin >> a[i][j];\n            if (a[i][j] == 1) {\n                lin[i] = 1;\n                col[j] = 1;\n                d1[i - j + n - 1] = 1;\n                d2[i + j] = 1;\n            }\n        }\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++)\n            if (a[i][j] == 0 && !lin[i] && !col[j] && !d1[i - j + n - 1] && !d2[i + j]) nr++;\n    cout << nr;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_12_3166.json",
+    "dificultate_motiv": "Descrierea diagonalelor prin i − j și i + j constante, cu deplasarea indicelui negativ, și marcarea în patru vectori în loc de parcurgeri pe direcții.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "O tablă pătrată cu n linii și n coloane este memorată ca tablou bidimensional: 1 înseamnă că pe poziție se află o regină, 0 că poziția e liberă. O regină atacă toate pozițiile de pe linia ei, de pe coloana ei și de pe cele două diagonale care trec prin ea (oricât de departe, chiar dacă între ele se află alte regine). Scrie un program C/C++ care citește de la tastatură n (n ∈ [1, 100]) și elementele tabloului și afișează pe ecran numărul de poziții libere care nu sunt atacate de nicio regină.\n\nProiectează o soluție eficientă: o parcurgere a celor patru direcții pentru fiecare regină sau pentru fiecare poziție este prea lentă când sunt multe regine.",
+    "explicatie": "Pentru n = 4 și tabla cu liniile 0 0 0 0 / 0 1 0 0 / 0 0 0 0 / 0 0 0 0 se afișează 4: regina de pe linia 2, coloana 2 atacă linia 2, coloana 2 și cele două diagonale ale ei; rămân neatacate pozițiile (1, 4), (3, 4), (4, 1) și (4, 3)."
+  },
+  "3167": {
+    "title": "Perechile cu suma dată",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Fișierul bac.txt conține pe prima linie un număr natural S din intervalul [0, 2 · 10⁶], iar pe a doua linie un șir de cel mult 10⁶ numere naturale din intervalul [0, 10⁶], separate prin câte un spațiu. Se cere să se afișeze pe ecran numărul de perechi de termeni ai șirului, aflați pe poziții diferite, a căror sumă este S.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare: verificarea tuturor perechilor este prea lentă.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
+    "input": "S, apoi termenii șirului.",
+    "output": "Numărul de perechi.",
+    "hint": "Citește termenii pe rând și ține un vector f[0..10⁶]: f[v] = câți termeni egali cu v au fost citiți înainte. Un termen x nou formează pereche cu fiecare termen anterior egal cu S − x, deci adaugi f[S − x] la rezultat (doar dacă 0 ≤ S − x ≤ 10⁶), apoi crești f[x]. Rezultatul poate depăși int.",
+    "constraints": [
+      "0 ≤ S ≤ 2 · 10⁶",
+      "cel mult 10⁶ termeni, din [0, 10⁶]"
+    ],
+    "examples": {
+      "input": "10\n3 7 5 5 7 5 2",
+      "output": "5"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint f[1000001];\nint main() {\n    int S, x;\n    long long nr = 0;\n    cin >> S;\n    while (cin >> x) {\n        int y = S - x;\n        if (y >= 0 && y <= 1000000) nr = nr + f[y];\n        f[x]++;\n    }\n    cout << nr;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_12_3167.json",
+    "dificultate_motiv": "Numărarea perechilor „la citire”, cu termenul complementar S − x, verificarea ca S − x să fie în domeniu, cazul x = S − x și depășirea lui int.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Fișierul bac.txt conține pe prima linie un număr natural S din intervalul [0, 2 · 10⁶], iar pe a doua linie un șir de cel mult 10⁶ numere naturale din intervalul [0, 10⁶], separate prin câte un spațiu. Se cere să se afișeze pe ecran numărul de perechi de termeni ai șirului, aflați pe poziții diferite, a căror sumă este S.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare: verificarea tuturor perechilor este prea lentă.",
+    "explicatie": "Pentru S = 10 și șirul 3 7 5 5 7 5 2 se afișează 5: 3 + 7 (de două ori, cu fiecare 7) și 5 + 5 (oricare două dintre cei trei 5: trei perechi).",
+    "nota_examen": "La examen datele sunt în fișierul bac.txt; aici le citești de la tastatură."
+  },
+  "3168": {
+    "title": "Valoarea majoritară",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Fișierul bac.txt conține un șir de cel mult 10⁶ numere naturale din intervalul [1, 10⁹], separate prin câte un spațiu. Se știe că o valoare apare în șir de mai mult de jumătate din numărul de termeni. Se cere să se afișeze pe ecran această valoare.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare și al memoriei utilizate: șirul nu se păstrează în memorie, iar valorile sunt prea mari pentru un vector de apariții.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
+    "input": "Termenii șirului, până la sfârșitul datelor.",
+    "output": "Valoarea majoritară.",
+    "hint": "Ține un „candidat” și un contor. La fiecare termen: dacă contorul e 0, termenul devine candidat cu contorul 1; altfel, dacă termenul e egal cu candidatul, contorul crește, iar dacă e diferit, scade. Gândește-te la el ca la perechi de termeni diferiți care se anulează: valoarea majoritară nu poate fi anulată de toate celelalte, deci rămâne candidat la final.",
+    "constraints": [
+      "cel mult 10⁶ termeni, din [1, 10⁹]",
+      "o valoare apare de mai mult de jumătate din ori"
+    ],
+    "examples": {
+      "input": "4 9 4 4 2 4 9 4",
+      "output": "4"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int x, cand = 0, cnt = 0;\n    while (cin >> x) {\n        if (cnt == 0) {\n            cand = x;\n            cnt = 1;\n        } else if (x == cand) cnt++;\n        else cnt--;\n    }\n    cout << cand;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_12_3168.json",
+    "dificultate_motiv": "Nici sortarea, nici frecvențele nu încap în limite; trebuie găsită ideea „anulării în perechi”, cu doar două variabile.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Fișierul bac.txt conține un șir de cel mult 10⁶ numere naturale din intervalul [1, 10⁹], separate prin câte un spațiu. Se știe că o valoare apare în șir de mai mult de jumătate din numărul de termeni. Se cere să se afișeze pe ecran această valoare.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare și al memoriei utilizate: șirul nu se păstrează în memorie, iar valorile sunt prea mari pentru un vector de apariții.",
+    "explicatie": "Pentru șirul 4 9 4 4 2 4 9 4 se afișează 4 (de 5 ori din 8).",
+    "nota_examen": "La examen datele sunt în fișierul bac.txt; aici le citești de la tastatură."
+  },
+  "3169": {
+    "title": "Secvențele cu suma dată",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Fișierul bac.txt conține pe prima linie un număr natural S din intervalul [1, 10⁹], iar pe a doua linie un șir de cel mult 10⁶ numere naturale nenule din intervalul [1, 10⁴], separate prin câte un spațiu. Se cere să se afișeze pe ecran numărul de secvențe ale șirului (termeni aflați pe poziții consecutive) a căror sumă este exact S.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
+    "input": "S, apoi termenii șirului.",
+    "output": "Numărul de secvențe.",
+    "hint": "Termenii sunt pozitivi, deci suma unei secvențe crește când o prelungești la dreapta și scade când o scurtezi la stânga. Folosește doi indici st și dr și suma curentă: adaugi a[dr]; cât timp suma depășește S, scoți a[st] și st crește; dacă suma e exact S, ai găsit o secvență. Fiecare indice doar crește. Ai nevoie de șir în memorie pentru a[st].",
+    "constraints": [
+      "1 ≤ S ≤ 10⁹",
+      "cel mult 10⁶ termeni, din [1, 10⁴]"
+    ],
+    "examples": {
+      "input": "6\n1 2 3 3 1 2 6",
+      "output": "4"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint a[1000000];\nint main() {\n    int S, n = 0, st = 0;\n    long long suma = 0, nr = 0;\n    cin >> S;\n    while (cin >> a[n]) n++;\n    for (int dr = 0; dr < n; dr++) {\n        suma = suma + a[dr];\n        while (suma > S) {\n            suma = suma - a[st];\n            st++;\n        }\n        if (suma == S) nr++;\n    }\n    cout << nr;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_12_3169.json",
+    "dificultate_motiv": "Tehnica celor doi indici, valabilă doar pentru termeni pozitivi, cu justificarea că niciun indice nu trebuie să revină.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Fișierul bac.txt conține pe prima linie un număr natural S din intervalul [1, 10⁹], iar pe a doua linie un șir de cel mult 10⁶ numere naturale nenule din intervalul [1, 10⁴], separate prin câte un spațiu. Se cere să se afișeze pe ecran numărul de secvențe ale șirului (termeni aflați pe poziții consecutive) a căror sumă este exact S.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare.",
+    "explicatie": "Pentru S = 6 și șirul 1 2 3 3 1 2 6 se afișează 4: secvențele 1 2 3 (pozițiile 1–3), 3 3 (3–4), 3 1 2 (4–6) și 6 (poziția 7).",
+    "nota_examen": "La examen datele sunt în fișierul bac.txt; aici le citești de la tastatură."
+  },
+  "3170": {
+    "title": "Cea mai lungă secvență alternantă",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "O secvență este alternantă dacă are forma x y x y x …, cu x ≠ y: termenii de pe pozițiile impare ale secvenței sunt egali între ei, cei de pe pozițiile pare sunt egali între ei, iar oricare doi termeni vecini sunt diferiți. Un singur termen formează și el o secvență alternantă. Fișierul bac.txt conține un șir de cel mult 10⁶ numere naturale din intervalul [0, 10⁹]. Se cere să se afișeze pe ecran lungimea maximă a unei secvențe alternante a șirului (termeni aflați pe poziții consecutive).\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare și al memoriei utilizate: șirul nu se păstrează în memorie.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
+    "input": "Termenii șirului, până la sfârșitul datelor.",
+    "output": "Lungimea maximă.",
+    "hint": "Ține ultimii doi termeni citiți (a, penultimul, și b, ultimul) și lungimea L a secvenței alternante care se termină cu b. Când vine x: dacă x = b, L devine 1; altfel, dacă L = 1 sau x = a, secvența continuă (L crește); altfel, o secvență nouă începe cu b, x (L = 2). Apoi a = b, b = x.",
+    "constraints": [
+      "1 ≤ numărul de termeni ≤ 10⁶",
+      "termenii sunt din [0, 10⁹]"
+    ],
+    "examples": {
+      "input": "5 3 5 3 3 7 3 7 3 2",
+      "output": "5"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint main() {\n    long long a = -1, b, x;\n    int L = 1, mx = 1;\n    cin >> b;\n    while (cin >> x) {\n        if (x == b) L = 1;\n        else if (L == 1 || x == a) L++;\n        else L = 2;\n        if (L > mx) mx = L;\n        a = b;\n        b = x;\n    }\n    cout << mx;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_12_3170.json",
+    "dificultate_motiv": "Starea minimă care trebuie ținută (ultimii doi termeni și lungimea curentă) și cele trei cazuri la sosirea unui termen nou, ușor de amestecat.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "O secvență este alternantă dacă are forma x y x y x …, cu x ≠ y: termenii de pe pozițiile impare ale secvenței sunt egali între ei, cei de pe pozițiile pare sunt egali între ei, iar oricare doi termeni vecini sunt diferiți. Un singur termen formează și el o secvență alternantă. Fișierul bac.txt conține un șir de cel mult 10⁶ numere naturale din intervalul [0, 10⁹]. Se cere să se afișeze pe ecran lungimea maximă a unei secvențe alternante a șirului (termeni aflați pe poziții consecutive).\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare și al memoriei utilizate: șirul nu se păstrează în memorie.",
+    "explicatie": "Pentru șirul 5 3 5 3 3 7 3 7 3 2 se afișează 5: secvența 3 7 3 7 3.",
+    "nota_examen": "La examen datele sunt în fișierul bac.txt; aici le citești de la tastatură."
+  },
+  "3171": {
+    "title": "Al k-lea cel mai mic termen",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Fișierul bac.txt conține pe prima linie un număr natural k din intervalul [1, 100], iar pe a doua linie un șir de cel puțin k și cel mult 10⁶ numere naturale din intervalul [0, 10⁹], separate prin câte un spațiu. Se cere să se afișeze pe ecran al k-lea cel mai mic termen al șirului (dacă șirul ar fi sortat crescător, termenul de pe poziția k; valorile egale se numără separat).\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare și al memoriei utilizate: șirul nu se păstrează în memorie.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
+    "input": "k, apoi termenii șirului.",
+    "output": "Al k-lea cel mai mic termen.",
+    "hint": "Nu e nevoie de tot șirul sortat: păstrează doar cei mai mici k termeni de până acum, într-un vector ordonat crescător v[0..k−1]. Un termen nou x intră doar dacă e mai mic decât v[k − 1] (cel mai mare dintre ei) sau dacă încă nu ai k termeni; îl inserezi la locul lui, mutând spre dreapta termenii mai mari, iar cel mai mare iese. La final răspunsul este v[k − 1]. Sunt cel mult 100 de mutări pe termen.",
+    "constraints": [
+      "1 ≤ k ≤ 100",
+      "între k și 10⁶ termeni, din [0, 10⁹]"
+    ],
+    "examples": {
+      "input": "3\n9 4 7 4 1 8",
+      "output": "4"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int k, x, v[101], m = 0;\n    cin >> k;\n    while (cin >> x) {\n        if (m < k || x < v[k - 1]) {\n            int i = (m < k) ? m : k - 1;\n            while (i > 0 && v[i - 1] > x) {\n                v[i] = v[i - 1];\n                i--;\n            }\n            v[i] = x;\n            if (m < k) m++;\n        }\n    }\n    cout << v[k - 1];\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_12_3171.json",
+    "dificultate_motiv": "Observația că doar k ≤ 100 termeni contează la orice moment și menținerea lor ordonată prin inserare, fără a păstra tot șirul.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Fișierul bac.txt conține pe prima linie un număr natural k din intervalul [1, 100], iar pe a doua linie un șir de cel puțin k și cel mult 10⁶ numere naturale din intervalul [0, 10⁹], separate prin câte un spațiu. Se cere să se afișeze pe ecran al k-lea cel mai mic termen al șirului (dacă șirul ar fi sortat crescător, termenul de pe poziția k; valorile egale se numără separat).\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare și al memoriei utilizate: șirul nu se păstrează în memorie.",
+    "explicatie": "Pentru k = 3 și șirul 9 4 7 4 1 8 se afișează 4: sortat, șirul este 1 4 4 7 8 9.",
+    "nota_examen": "La examen datele sunt în fișierul bac.txt; aici le citești de la tastatură."
+  },
+  "3172": {
+    "title": "Cea mai mare suprapunere de intervale",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Fișierul bac.txt conține pe prima linie un număr natural n (n ∈ [1, 10⁵]), apoi n linii, fiecare cu două numere naturale a și b (1 ≤ a ≤ b ≤ 10⁶), reprezentând un interval închis [a, b]. Se cere să se afișeze pe ecran numărul maxim de intervale care au un punct comun (cel mai mare număr de intervale care conțin același număr natural).\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
+    "input": "n, apoi cele n intervale.",
+    "output": "Numărul maxim de intervale cu un punct comun.",
+    "hint": "Ține un vector d[1..10⁶ + 1]: pentru fiecare interval [a, b], d[a] crește cu 1 (de aici intervalul începe să acopere) și d[b + 1] scade cu 1 (de aici nu mai acoperă). Suma d[1] + d[2] + … + d[x] este exact numărul de intervale care conțin punctul x. Parcurge x crescător, păstrând această sumă, și reține maximul.",
+    "constraints": [
+      "1 ≤ n ≤ 10⁵",
+      "1 ≤ a ≤ b ≤ 10⁶"
+    ],
+    "examples": {
+      "input": "4\n1 4\n2 6\n5 8\n4 5",
+      "output": "3"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint d[1000002];\nint main() {\n    int n, a, b, s = 0, mx = 0;\n    cin >> n;\n    for (int i = 0; i < n; i++) {\n        cin >> a >> b;\n        d[a]++;\n        d[b + 1]--;\n    }\n    for (int x = 1; x <= 1000000; x++) {\n        s = s + d[x];\n        if (s > mx) mx = s;\n    }\n    cout << mx;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_12_3172.json",
+    "dificultate_motiv": "Vectorul de diferențe („început +1, după sfârșit −1”) și suma parțială care dă acoperirea fiecărui punct, cu atenție la b + 1 pentru intervale închise.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Fișierul bac.txt conține pe prima linie un număr natural n (n ∈ [1, 10⁵]), apoi n linii, fiecare cu două numere naturale a și b (1 ≤ a ≤ b ≤ 10⁶), reprezentând un interval închis [a, b]. Se cere să se afișeze pe ecran numărul maxim de intervale care au un punct comun (cel mai mare număr de intervale care conțin același număr natural).\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare.",
+    "explicatie": "Pentru intervalele [1, 4], [2, 6], [5, 8], [4, 5] se afișează 3: punctul 4 se află în [1, 4], [2, 6] și [4, 5] (la fel punctul 5, în [2, 6], [5, 8], [4, 5]).",
+    "nota_examen": "La examen datele sunt în fișierul bac.txt; aici le citești de la tastatură."
+  },
+  "3173": {
+    "title": "Cele mai puține eliminări pentru o diferență mică",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Fișierul bac.txt conține pe prima linie un număr natural k din intervalul [0, 10⁶], iar pe a doua linie un șir de cel mult 10⁶ numere naturale din intervalul [0, 10⁶], separate prin câte un spațiu. Se cere să se afișeze pe ecran numărul minim de termeni care trebuie eliminați din șir astfel încât diferența dintre cel mai mare și cel mai mic dintre termenii rămași să fie cel mult k.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
+    "input": "k, apoi termenii șirului.",
+    "output": "Numărul minim de termeni eliminați.",
+    "hint": "Termenii păstrați au toate valorile într-un interval [v, v + k]. Deci trebuie găsit intervalul de valori de lungime k care conține cei mai mulți termeni. Numără aparițiile fiecărei valori în f[0..10⁶], calculează sumele parțiale sp[x] = f[0] + … + f[x], iar numărul de termeni din [v, v + k] este sp[min(v + k, 10⁶)] − sp[v − 1]. Răspunsul este n − maximul.",
+    "constraints": [
+      "0 ≤ k ≤ 10⁶",
+      "cel mult 10⁶ termeni, din [0, 10⁶]"
+    ],
+    "examples": {
+      "input": "3\n10 1 4 2 7 5 3 9",
+      "output": "4"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint sp[1000001];\nint main() {\n    int k, x, n = 0, mx = 0;\n    cin >> k;\n    while (cin >> x) {\n        sp[x]++;\n        n++;\n    }\n    for (int v = 1; v <= 1000000; v++) sp[v] = sp[v] + sp[v - 1];\n    for (int v = 0; v <= 1000000; v++) {\n        int dr = v + k;\n        if (dr > 1000000) dr = 1000000;\n        int cate = sp[dr] - (v > 0 ? sp[v - 1] : 0);\n        if (cate > mx) mx = cate;\n    }\n    cout << n - mx;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_12_3173.json",
+    "dificultate_motiv": "Reformularea „eliminări minime” ca „cel mai bogat interval de valori”, apoi frecvențe și sume parțiale pe domeniul valorilor.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Fișierul bac.txt conține pe prima linie un număr natural k din intervalul [0, 10⁶], iar pe a doua linie un șir de cel mult 10⁶ numere naturale din intervalul [0, 10⁶], separate prin câte un spațiu. Se cere să se afișeze pe ecran numărul minim de termeni care trebuie eliminați din șir astfel încât diferența dintre cel mai mare și cel mai mic dintre termenii rămași să fie cel mult k.\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare.",
+    "explicatie": "Pentru k = 3 și șirul 10 1 4 2 7 5 3 9 se afișează 4: se pot păstra 1, 4, 2, 3 (diferența 4 − 1 = 3) sau 4, 2, 5, 3; cel mult se pot păstra 4 termeni, deci se elimină 8 − 4 = 4.",
+    "nota_examen": "La examen datele sunt în fișierul bac.txt; aici le citești de la tastatură."
+  },
+  "3174": {
+    "title": "Întrebări despre termenii divizibili cu k",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Fișierul bac.txt conține pe prima linie trei numere naturale n, q și k (n, q ∈ [1, 10⁵], k ∈ [1, 10⁹]), pe a doua linie un șir de n numere naturale din intervalul [0, 10⁹], iar pe fiecare dintre următoarele q linii câte două numere naturale st și dr (1 ≤ st ≤ dr ≤ n). Pentru fiecare pereche (st, dr), se cere să se afișeze pe ecran, pe câte o linie, câți dintre termenii aflați pe pozițiile st, st + 1, …, dr ale șirului sunt divizibili cu k (pozițiile se numerotează de la 1).\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare: parcurgerea fiecărei zone, pentru fiecare întrebare, este prea lentă.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
+    "input": "n, q, k, apoi șirul, apoi cele q întrebări.",
+    "output": "Câte un răspuns pe linie.",
+    "hint": "Construiește, la citirea șirului, vectorul de sume parțiale c[i] = câți dintre primii i termeni sunt divizibili cu k (c[0] = 0, c[i] = c[i − 1] + 1 dacă al i-lea termen se împarte la k, altfel c[i − 1]). Răspunsul pentru (st, dr) este c[dr] − c[st − 1], calculat într-un singur pas.",
+    "constraints": [
+      "1 ≤ n, q ≤ 10⁵",
+      "1 ≤ k ≤ 10⁹",
+      "termenii sunt din [0, 10⁹]"
+    ],
+    "examples": {
+      "input": "6 3 3\n6 4 9 3 5 12\n1 3\n2 2\n3 6",
+      "output": "2\n0\n3"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint c[100001];\nint main() {\n    int n, q, k, x, st, dr;\n    cin >> n >> q >> k;\n    for (int i = 1; i <= n; i++) {\n        cin >> x;\n        c[i] = c[i - 1] + (x % k == 0);\n    }\n    for (int i = 0; i < q; i++) {\n        cin >> st >> dr;\n        cout << c[dr] - c[st - 1] << \"\\n\";\n    }\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_12_3174.json",
+    "dificultate_motiv": "Sumele parțiale aplicate unei proprietăți (divizibilitatea), răspunsul în O(1) la fiecare întrebare și indicele st − 1.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Fișierul bac.txt conține pe prima linie trei numere naturale n, q și k (n, q ∈ [1, 10⁵], k ∈ [1, 10⁹]), pe a doua linie un șir de n numere naturale din intervalul [0, 10⁹], iar pe fiecare dintre următoarele q linii câte două numere naturale st și dr (1 ≤ st ≤ dr ≤ n). Pentru fiecare pereche (st, dr), se cere să se afișeze pe ecran, pe câte o linie, câți dintre termenii aflați pe pozițiile st, st + 1, …, dr ale șirului sunt divizibili cu k (pozițiile se numerotează de la 1).\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare: parcurgerea fiecărei zone, pentru fiecare întrebare, este prea lentă.",
+    "explicatie": "Pentru k = 3, șirul 6 4 9 3 5 12 și întrebările (1, 3), (2, 2), (3, 6) se afișează 2, 0, 3.",
+    "nota_examen": "La examen datele sunt în fișierul bac.txt; aici le citești de la tastatură."
+  },
+  "3175": {
+    "title": "Perechi cu aceleași cifre",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Fișierul bac.txt conține un șir de cel mult 10⁶ numere naturale din intervalul [0, 10⁹], separate prin câte un spațiu. Se cere să se afișeze pe ecran numărul de perechi de termeni ai șirului, aflați pe poziții diferite, care sunt scriși cu exact aceleași cifre (fără a ține cont de ordinea cifrelor și de câte ori apare fiecare).\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare și al memoriei utilizate.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
+    "input": "Termenii șirului, până la sfârșitul datelor.",
+    "output": "Numărul de perechi.",
+    "hint": "Mulțimea cifrelor unui număr se poate coda ca un număr între 0 și 1023: bitul c este 1 dacă cifra c apare (cod = cod | (1 << c)). Doi termeni au aceleași cifre exact când au același cod. Ține f[0..1023] = câți termeni cu fiecare cod au fost citiți și adaugă f[cod] la rezultat înainte de a-l crește. Atenție la 0, care are cifra 0.",
+    "constraints": [
+      "cel mult 10⁶ termeni, din [0, 10⁹]"
+    ],
+    "examples": {
+      "input": "112 21 1221 30 3003 7",
+      "output": "4"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint main() {\n    long long f[1024] = {0}, nr = 0;\n    int x;\n    while (cin >> x) {\n        int cod = 0;\n        do {\n            cod = cod | (1 << (x % 10));\n            x = x / 10;\n        } while (x > 0);\n        nr = nr + f[cod];\n        f[cod]++;\n    }\n    cout << nr;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_12_3175.json",
+    "dificultate_motiv": "Codificarea unei mulțimi de cifre într-un număr pe 10 biți, numărarea perechilor la citire și cazul termenului 0.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Fișierul bac.txt conține un șir de cel mult 10⁶ numere naturale din intervalul [0, 10⁹], separate prin câte un spațiu. Se cere să se afișeze pe ecran numărul de perechi de termeni ai șirului, aflați pe poziții diferite, care sunt scriși cu exact aceleași cifre (fără a ține cont de ordinea cifrelor și de câte ori apare fiecare).\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare și al memoriei utilizate.",
+    "explicatie": "Pentru șirul 112 21 1221 30 3003 7 se afișează 4: 112, 21 și 1221 sunt scrise cu cifrele {1, 2} (trei perechi), iar 30 și 3003 cu {0, 3} (o pereche).",
+    "nota_examen": "La examen datele sunt în fișierul bac.txt; aici le citești de la tastatură."
+  },
+  "3176": {
+    "title": "Cea mai mare creștere între două zile",
+    "category": "8. Subiectul III · doi pași peste BAC",
+    "difficulty": "foarte dificil",
+    "description": "Fișierul bac.txt conține un șir de cel puțin 2 și cel mult 10⁶ numere naturale din intervalul [0, 10⁹], separate prin câte un spațiu, reprezentând prețul unui produs în zile consecutive. Se cere să se afișeze pe ecran cea mai mare valoare a diferenței dintre prețul dintr-o zi și prețul dintr-o zi anterioară ei (diferența poate fi și negativă, dacă prețul doar scade).\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare și al memoriei utilizate: șirul nu se păstrează în memorie.\n\nLa examen datele sunt în fișierul bac.txt; aici le citești de la tastatură.",
+    "input": "Prețurile, până la sfârșitul datelor.",
+    "output": "Cea mai mare diferență.",
+    "hint": "Pentru fiecare zi, cea mai bună zi anterioară este cea cu prețul minim de până atunci. Ține minimul prețurilor citite înainte și, la fiecare preț nou x, compară x − minim cu maximul de până acum; abia apoi actualizezi minimul. Răspunsul inițial nu poate fi 0 (poate fi negativ): pornește de la diferența primelor două zile.",
+    "constraints": [
+      "între 2 și 10⁶ termeni, din [0, 10⁹]"
+    ],
+    "examples": {
+      "input": "7 1 5 3 6 4",
+      "output": "5"
+    },
+    "official_solution": {
+      "language": "C++",
+      "code": "#include <iostream>\nusing namespace std;\nint main() {\n    long long x, mn, best;\n    cin >> mn >> x;\n    best = x - mn;\n    if (x < mn) mn = x;\n    while (cin >> x) {\n        if (x - mn > best) best = x - mn;\n        if (x < mn) mn = x;\n    }\n    cout << best;\n    return 0;\n}\n"
+    },
+    "tests_file": "tests/informatica_12_3176.json",
+    "dificultate_motiv": "Minimul prefixului ținut din mers, ordinea „întâi compar, apoi actualizez minimul” și răspunsul care poate fi negativ.",
+    "sursa": "Exercițiu de antrenament (nu e dintr-o variantă BAC)",
+    "cerinta": "Fișierul bac.txt conține un șir de cel puțin 2 și cel mult 10⁶ numere naturale din intervalul [0, 10⁹], separate prin câte un spațiu, reprezentând prețul unui produs în zile consecutive. Se cere să se afișeze pe ecran cea mai mare valoare a diferenței dintre prețul dintr-o zi și prețul dintr-o zi anterioară ei (diferența poate fi și negativă, dacă prețul doar scade).\n\nProiectează un algoritm eficient din punctul de vedere al timpului de executare și al memoriei utilizate: șirul nu se păstrează în memorie.",
+    "explicatie": "Pentru șirul 7 1 5 3 6 4 se afișează 5 (cumpărat la 1, vândut la 6). Pentru 9 7 4 1 se afișează −2 (7 − 9): prețul doar scade, iar cea mai mică scădere este de 2.",
+    "nota_examen": "La examen datele sunt în fișierul bac.txt; aici le citești de la tastatură."
   }
 }
