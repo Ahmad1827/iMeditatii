@@ -2218,5 +2218,414 @@ def reading_room(ns, np_, cap):
 
 chk('10.2 test simulat 2, P2 (sala de lectură)', reading_room(6, 2, 3))
 
+
+# =================================================================== 12. completări (cap. 12)
+def barbershop_fifo(n_places, customers):
+    """LBoS 5.3: like the barbershop, but every customer waits on its own semaphore and the
+    barber wakes the head of a queue, so customers are served in the order they came in."""
+    def build(w):
+        S = {'clienti': 0, 'coada': [], 'arrived': [], 'served': [], 'balked': 0, 'in_chair': 0, 'closing': False}
+        mutex, client, clientGata, frizerGata = Sem(1, 'mutex'), Sem(0, 'client'), Sem(0, 'clientGata'), Sem(0, 'frizerGata')
+        eu = [Sem(0, f'eu[{i}]') for i in range(customers)]
+        finished = Sem(0, 'finished')  # harness only
+
+        def cust(i):
+            yield P(mutex)
+            if S['clienti'] == n_places:
+                yield V(mutex)
+                S['balked'] += 1
+                yield V(finished)
+                return
+            yield from inc(S, 'clienti')
+            S['coada'].append(i); S['arrived'].append(i)
+            yield V(mutex)
+            yield V(client)
+            yield P(eu[i])
+            S['in_chair'] += 1
+            assert S['in_chair'] == 1, 'doi clienți tunși deodată'
+            S['served'].append(i)
+            yield
+            S['in_chair'] -= 1
+            yield V(clientGata); yield P(frizerGata)
+            yield P(mutex)
+            yield from inc(S, 'clienti', -1)
+            yield V(mutex)
+            yield V(finished)
+
+        def barb():
+            while True:
+                yield P(client)
+                if S['closing']:
+                    return
+                yield P(mutex)
+                j = S['coada'].pop(0)
+                yield V(mutex)
+                yield V(eu[j])
+                yield P(clientGata); yield V(frizerGata)
+
+        def closer():
+            for _ in range(customers):
+                yield P(finished)
+            S['closing'] = True
+            yield V(client)
+
+        w.spawn('Frizer', barb())
+        for i in range(customers):
+            w.spawn(f'C{i}', cust(i))
+        w.spawn('closer', closer())
+
+        def fin():
+            assert S['served'] == S['arrived'], ('ordinea nu e FIFO', S['arrived'], S['served'])
+            assert len(S['served']) + S['balked'] == customers
+        return fin
+    return build
+
+
+def barbershop_fifo_shared(n_places, customers):
+    """The wrong version: one shared semaphore instead of one per customer -> not FIFO."""
+    def build(w):
+        S = {'clienti': 0, 'arrived': [], 'served': [], 'balked': 0}
+        mutex, client, frizer, clientGata, frizerGata = Sem(1), Sem(0), Sem(0), Sem(0), Sem(0)
+        finished = Sem(0)
+
+        def cust(i):
+            yield P(mutex)
+            if S['clienti'] == n_places:
+                yield V(mutex); S['balked'] += 1; yield V(finished); return
+            S['clienti'] += 1; S['arrived'].append(i)
+            yield V(mutex)
+            yield V(client); yield P(frizer)
+            S['served'].append(i)
+            yield V(clientGata); yield P(frizerGata)
+            yield P(mutex); S['clienti'] -= 1; yield V(mutex)
+            yield V(finished)
+
+        def barb():
+            while True:
+                yield P(client)
+                if S.get('closing'):
+                    return
+                yield V(frizer); yield P(clientGata); yield V(frizerGata)
+
+        def closer():
+            for _ in range(customers):
+                yield P(finished)
+            S['closing'] = True
+            yield V(client)
+
+        w.spawn('Frizer', barb())
+        for i in range(customers):
+            w.spawn(f'C{i}', cust(i))
+        w.spawn('closer', closer())
+
+        def fin():
+            assert S['served'] == S['arrived'], 'nu e FIFO'
+        return fin
+    return build
+
+
+chk('12.1 frizeria FIFO (4 locuri, 7 clienți)', barbershop_fifo(4, 7))
+chk('12.1 frizeria FIFO, greșit: un singur semafor comun', barbershop_fifo_shared(4, 7), expect_fail=True)
+
+
+def hilzer(N, K, F, customers):
+    """LBoS 5.4: F barbers, a sofa with K seats, room for N; standing customers get the sofa in
+    arrival order (baton passing), sofa customers get a chair in arrival order; one cash register."""
+    def build(w):
+        S = {'clienti': 0, 'peCanapea': 0, 'asteaptaCanapea': [], 'asteaptaScaun': [],
+             'arrived': [], 'sofa_order': [], 'chair_order': [], 'sofa_now': 0, 'chairs_now': 0,
+             'register': 0, 'balked': 0, 'paid': 0, 'closing': False}
+        mutex, casa = Sem(1, 'mutex'), Sem(1, 'casa')
+        clientPeCanapea = Sem(0, 'clientPeCanapea')
+        canapea = [Sem(0, f'canapea[{i}]') for i in range(customers)]
+        scaun = [Sem(0, f'scaun[{i}]') for i in range(customers)]
+        tuns = [Sem(0, f'tuns[{i}]') for i in range(customers)]
+        plata = [Sem(0, f'plata[{i}]') for i in range(customers)]
+        chitanta = [Sem(0, f'chitanta[{i}]') for i in range(customers)]
+        finished = Sem(0, 'finished')  # harness only
+
+        def grant(i):  # under mutex: i gets a sofa seat and joins the chair queue
+            S['sofa_order'].append(i)
+            S['asteaptaScaun'].append(i)
+            S['sofa_now'] += 1
+            assert S['sofa_now'] <= K, ('canapea', S['sofa_now'])
+
+        def cust(i):
+            yield P(mutex)
+            if S['clienti'] == N:
+                yield V(mutex)
+                S['balked'] += 1
+                yield V(finished)
+                return
+            S['clienti'] += 1
+            assert S['clienti'] <= N
+            S['arrived'].append(i)
+            if S['peCanapea'] < K:
+                S['peCanapea'] += 1
+                grant(i)
+                yield V(mutex)
+            else:
+                S['asteaptaCanapea'].append(i)
+                yield V(mutex)
+                yield P(canapea[i])            # whoever gets up gives me the seat
+            yield V(clientPeCanapea)
+            yield P(scaun[i])                  # a barber called me
+            yield P(mutex)                     # I get up: pass the seat on
+            S['sofa_now'] -= 1
+            if S['asteaptaCanapea']:
+                j = S['asteaptaCanapea'].pop(0)
+                grant(j)
+                yield V(canapea[j])
+            else:
+                S['peCanapea'] -= 1
+            yield V(mutex)
+            S['chairs_now'] += 1
+            assert S['chairs_now'] <= F
+            yield
+            yield P(tuns[i])                   # haircut done
+            S['chairs_now'] -= 1
+            yield V(plata[i]); yield P(chitanta[i])
+            yield P(mutex)
+            S['clienti'] -= 1
+            yield V(mutex)
+            yield V(finished)
+
+        def barb():
+            while True:
+                yield P(clientPeCanapea)
+                if S['closing']:
+                    return
+                yield P(mutex)
+                j = S['asteaptaScaun'].pop(0)
+                S['chair_order'].append(j)
+                yield V(mutex)
+                yield V(scaun[j])
+                yield
+                yield V(tuns[j])
+                yield P(plata[j])
+                yield P(casa)
+                S['register'] += 1
+                assert S['register'] == 1, 'două încasări deodată'
+                yield
+                S['register'] -= 1
+                S['paid'] += 1
+                yield V(casa)
+                yield V(chitanta[j])
+
+        def closer():
+            for _ in range(customers):
+                yield P(finished)
+            S['closing'] = True
+            for _ in range(F):
+                yield V(clientPeCanapea)
+
+        for f in range(F):
+            w.spawn(f'Frizer{f}', barb())
+        for i in range(customers):
+            w.spawn(f'C{i}', cust(i))
+        w.spawn('closer', closer())
+
+        def fin():
+            assert S['sofa_order'] == S['arrived'], ('canapeaua nu e FIFO', S['arrived'], S['sofa_order'])
+            assert S['chair_order'] == S['arrived'], ('scaunele nu sunt FIFO', S['arrived'], S['chair_order'])
+            assert S['paid'] + S['balked'] == customers
+        return fin
+    return build
+
+
+chk('12.2 frizeria lui Hilzer (N=6, canapea 2, 2 frizeri, 9 clienți)', hilzer(6, 2, 2, 9))
+chk('12.2 frizeria lui Hilzer (N=20, canapea 4, 3 frizeri, 24 clienți)', hilzer(20, 4, 3, 24), runs=1000)
+
+
+def modus(nh, npr, rounds=1):
+    """LBoS 6.4 Modus Hall, rewritten as a state machine under one mutex: the field belongs to one
+    side; when the other side is more numerous, no new walker of the ruling side enters, and the
+    last one out lets the whole waiting side in."""
+    def build(w):
+        S = {'stare': 'NEUTRU', 'in': {'H': 0, 'P': 0}, 'wait': {'H': 0, 'P': 0}, 'field': {'H': 0, 'P': 0}}
+        mutex = Sem(1, 'mutex')
+        coada = {'H': Sem(0, 'coadaH'), 'P': Sem(0, 'coadaP')}
+
+        def other(k):
+            return 'P' if k == 'H' else 'H'
+
+        def release(k):  # under mutex: side k takes the field, all its waiters go in
+            S['stare'] = k
+            n = S['wait'][k]
+            S['in'][k] += n
+            S['wait'][k] = 0
+            for _ in range(n):
+                yield V(coada[k])
+            o = other(k)
+            if S['wait'][o] > S['in'][k]:
+                S['stare'] = 'SPRE_' + o
+
+        def walker(k):
+            o = other(k)
+            for _ in range(rounds):
+                yield P(mutex)
+                if S['stare'] in ('NEUTRU', k):
+                    S['stare'] = k
+                    S['in'][k] += 1
+                    yield V(mutex)
+                else:
+                    S['wait'][k] += 1
+                    if S['stare'] == o and S['wait'][k] > S['in'][o]:
+                        S['stare'] = 'SPRE_' + k      # we are more: they stop coming in
+                    yield V(mutex)
+                    yield P(coada[k])                 # the last of them lets us in
+                S['field'][k] += 1
+                assert S['field'][o] == 0, ('ambele tabere pe pajiște', S)
+                yield
+                S['field'][k] -= 1
+                yield P(mutex)
+                S['in'][k] -= 1
+                if S['in'][k] == 0:
+                    if S['wait'][o] > 0:
+                        yield from release(o)
+                    else:
+                        S['stare'] = 'NEUTRU'
+                elif S['stare'] == k and S['wait'][o] > S['in'][k]:
+                    S['stare'] = 'SPRE_' + o
+                yield V(mutex)
+
+        for i in range(nh):
+            w.spawn(f'H{i}', walker('H'))
+        for i in range(npr):
+            w.spawn(f'P{i}', walker('P'))
+
+        def fin():
+            assert S['stare'] == 'NEUTRU' and S['in'] == {'H': 0, 'P': 0} and S['wait'] == {'H': 0, 'P': 0}, S
+        return fin
+    return build
+
+
+chk('12.3 Modus Hall (4 heathens, 4 prudes, 2 traversări)', modus(4, 4, 2))
+chk('12.3 Modus Hall (2 heathens, 6 prudes, 3 traversări)', modus(2, 6, 3))
+
+
+def morris(n, rounds):
+    """LBoS 4.3: the no-starve mutex. Two waiting rooms; a wave in room 2 is served before
+    anyone new reaches room 2. Checks mutual exclusion, and that nobody who came after a
+    thread entered room 1 enters the critical section three times before it (bounded overtaking)."""
+    def build(w):
+        S = {'room1': 0, 'room2': 0, 'cs': 0, 'entries': [0] * n}
+        mutex, t1, t2 = Sem(1, 'mutex'), Sem(1, 't1'), Sem(0, 't2')
+
+        def thread(i):
+            for _ in range(rounds):
+                yield P(mutex)
+                yield from inc(S, 'room1')
+                yield V(mutex)
+                snap = list(S['entries'])        # what the others had done when I arrived
+                yield P(t1)
+                yield from inc(S, 'room2')
+                yield P(mutex)
+                yield from inc(S, 'room1', -1)
+                if S['room1'] == 0:
+                    yield V(mutex)
+                    yield V(t2)
+                else:
+                    yield V(mutex)
+                    yield V(t1)
+                yield P(t2)
+                yield from inc(S, 'room2', -1)
+                S['cs'] += 1
+                assert S['cs'] == 1, 'doi în secțiunea critică'
+                for j in range(n):
+                    assert S['entries'][j] - snap[j] <= 2, ('depășit de trei ori', j)
+                S['entries'][i] += 1
+                yield
+                S['cs'] -= 1
+                if S['room2'] == 0:
+                    yield V(t1)
+                else:
+                    yield V(t2)
+
+        for i in range(n):
+            w.spawn(f'T{i}', thread(i))
+        return None
+    return build
+
+
+chk('12.4 mutexul fără înfometare (Morris, 4 fire × 3)', morris(4, 3))
+
+
+def roller_multi(C, m, rides_total, shared_unboard=False):
+    """LBoS 5.8.4: m cars; they load in order 0, 1, ..., m-1, 0, ... and unload in the same order;
+    while one car loads, the others can be running."""
+    def build(w):
+        S = {'boarders': 0, 'unboarders': 0, 'loading': None, 'unloading': None,
+             'onboard': [0] * m, 'load_order': [], 'unload_order': [], 'running': 0}
+        mutex, mutex2 = Sem(1, 'mutex'), Sem(1, 'mutex2')
+        coadaUrcare = Sem(0, 'coadaUrcare')
+        coadaCoborare = [Sem(0, f'coadaCoborare[{i}]') for i in range(m)]
+        if shared_unboard:
+            coadaCoborare = [Sem(0, 'coadaCoborare')] * m
+        totiSus, totiJos = Sem(0, 'totiSus'), Sem(0, 'totiJos')
+        incarcare = [Sem(1 if i == 0 else 0, f'incarcare[{i}]') for i in range(m)]
+        descarcare = [Sem(1 if i == 0 else 0, f'descarcare[{i}]') for i in range(m)]
+        per_car = rides_total // m
+
+        def car(i):
+            for _ in range(per_car):
+                yield P(incarcare[i])
+                assert S['loading'] is None
+                S['loading'] = i; S['load_order'].append(i)
+                for _ in range(C):
+                    yield V(coadaUrcare)
+                yield P(totiSus)
+                assert S['onboard'][i] == C, S
+                S['loading'] = None
+                yield V(incarcare[(i + 1) % m])
+                S['running'] += 1; yield
+                S['running'] -= 1
+                yield P(descarcare[i])
+                assert S['unloading'] is None
+                S['unloading'] = i; S['unload_order'].append(i)
+                for _ in range(C):
+                    yield V(coadaCoborare[i])
+                yield P(totiJos)
+                assert S['onboard'][i] == 0
+                S['unloading'] = None
+                yield V(descarcare[(i + 1) % m])
+
+        def passenger():
+            yield P(coadaUrcare)
+            c = S['loading']
+            S['onboard'][c] += 1; yield
+            yield P(mutex)
+            yield from inc(S, 'boarders')
+            if S['boarders'] == C:
+                yield V(totiSus)
+                S['boarders'] = 0
+            yield V(mutex)
+            yield P(coadaCoborare[c])
+            c2 = S['unloading']
+            assert c2 == c, ('coborât din alt vagon', c, c2)
+            S['onboard'][c] -= 1; yield
+            yield P(mutex2)
+            yield from inc(S, 'unboarders')
+            if S['unboarders'] == C:
+                yield V(totiJos)
+                S['unboarders'] = 0
+            yield V(mutex2)
+
+        for i in range(m):
+            w.spawn(f'Vagon{i}', car(i))
+        for k in range(C * per_car * m):
+            w.spawn(f'Pas{k}', passenger())
+
+        def fin():
+            want = [k % m for k in range(per_car * m)]
+            assert S['load_order'] == want and S['unload_order'] == want, S
+        return fin
+    return build
+
+
+chk('12.5 roller coaster cu 3 vagoane (C=2, 6 ture)', roller_multi(2, 3, 6))
+chk('12.5 roller coaster cu 3 vagoane, greșit: o singură coadă de coborâre', roller_multi(2, 3, 6, shared_unboard=True), expect_fail=True)
+
+
 print('\nTOATE VERIFICĂRILE AU TRECUT' if ok else '\nUNELE VERIFICĂRI AU EȘUAT')
 sys.exit(0 if ok else 1)
