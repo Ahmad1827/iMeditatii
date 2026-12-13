@@ -134,6 +134,11 @@ const Map<String, List<AcsGhid>> acsGhiduri = {
       'Tot ce intră la testul de curs din 14 decembrie: formatul și regulile de punctaj (serializare = 0, busy-waiting −25%, produsul notelor), cum se scrie o rezolvare, semaforul, cele 13 tipare din cap. 3 (semnalizare, rendezvous, multiplex, bariere, turnichet, lightswitch, „ultimul anunță”…), problemele din capitolele 4–7 cu pseudocod comentat (producător–consumator, cititori–scriitori, filozofi, H₂O, râul, roller coaster, baia unisex, sushi, autobuzul…), cele două exemple de la curs pe larg, 17 probleme de antrenament, două teste simulate cu barem și o foaie de memorat. Fiecare soluție a fost rulată prin mii de întrețeseri. 49 de pagini.',
       '/materiale/apd-test-curs-semafoare.pdf',
     ),
+    AcsGhid(
+      'Testul de curs · Semafoare de la zero',
+      'Același ghid, rescris pentru cine învață materia acum: semafor, P, V și mutex explicate o dată, la început, apoi fiecare problemă (aceleași capitole și secțiuni) cu enunțul în 2–3 propoziții, codul complet fără prescurtări, cu rândurile numerotate, un tabel care explică fiecare rând și capcanele cu ce se punctează. Greșelile și ambiguitățile din ghidul vechi sunt corectate și marcate cu mov, iar ce era doar descris în cuvinte (cantina, frizeria din carte, cititori–scriitori de la curs, H₂O cu două bariere) are acum cod verificat. La final, o fițuică de o pagină: barieră, lightswitch, turnichet, producător–consumator. 101 pagini.',
+      '/materiale/apd-test-curs-de-la-zero.pdf',
+    ),
   ],
   'apm': [
     AcsGhid(
