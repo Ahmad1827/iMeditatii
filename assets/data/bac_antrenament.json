@@ -1,0 +1,32 @@
+[
+ {
+  "nume": "Testul 1",
+  "descriere": "Divizori primi · zone dreptunghiulare · indicele Hirsch",
+  "subiect": "/materiale/bac/antrenament-sub3-1-subiect.pdf",
+  "barem": "/materiale/bac/antrenament-sub3-1-barem.pdf"
+ },
+ {
+  "nume": "Testul 2",
+  "descriere": "Rearanjări de cifre · cuvinte compuse · perechi divizibile cu k",
+  "subiect": "/materiale/bac/antrenament-sub3-2-subiect.pdf",
+  "barem": "/materiale/bac/antrenament-sub3-2-barem.pdf"
+ },
+ {
+  "nume": "Testul 3",
+  "descriere": "Suma pătratelor cifrelor · trasee în tablou · cel mai mare multiplu de 3",
+  "subiect": "/materiale/bac/antrenament-sub3-3-subiect.pdf",
+  "barem": "/materiale/bac/antrenament-sub3-3-barem.pdf"
+ },
+ {
+  "nume": "Testul 4",
+  "descriere": "Completare la palindrom · ștergerea a k litere · cea mai scurtă perioadă",
+  "subiect": "/materiale/bac/antrenament-sub3-4-subiect.pdf",
+  "barem": "/materiale/bac/antrenament-sub3-4-barem.pdf"
+ },
+ {
+  "nume": "Testul 5",
+  "descriere": "Divizibil cu exact unul · câștigătorul pe tablă · media exactă",
+  "subiect": "/materiale/bac/antrenament-sub3-5-subiect.pdf",
+  "barem": "/materiale/bac/antrenament-sub3-5-barem.pdf"
+ }
+]
