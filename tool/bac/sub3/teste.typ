@@ -1,4 +1,4 @@
-// The five papers: statements (p1, p2, p3) and their bareme. Code: sol/t<k>_<item>.cpp.
+// The ten papers: statements (p1, p2, p3) and their bareme. Code: sol/t<k>_<item>.cpp.
 #let fis(s) = box(stroke: 0.5pt + luma(150), inset: 6pt, radius: 2pt, raw(s))
 #let mat(s) = box(inset: (x: 4pt), raw(s))
 #let ex(st, dr) = grid(columns: (1fr, auto), column-gutter: 12pt, align(top, st), align(top, dr))
@@ -207,5 +207,197 @@ bareme: (
   idee: [O secvență are media exact $M$ dacă suma valorilor $"nota" - M$ pe ea este $0$. Fie $s$ suma acestor valori pe primele note citite (suma „prefix”); o secvență are suma $0$ exact când sumele prefix de la capetele ei sunt egale. Pe măsura citirii, se numără câte sume prefix anterioare (inclusiv suma vidă, $0$) sunt egale cu cea curentă. Sumele sunt între $-9 dot 10^5$ și $9 dot 10^5$, deci se folosesc ca indici într-un vector de frecvențe deplasat cu $9 dot 10^5$. Timp liniar.],
   capcane: [rezultatul poate fi aproape $5 dot 10^9$ (toate notele egale cu $M$), deci `long long`; suma prefix poate fi negativă, de aceea se deplasează indicele; nu se compară medii cu `double`.],
   cod: ("t5_3",)),
+)),
+// ======================================================================= TESTUL 6
+(
+p1: [Subprogramul *putere* are trei parametri:
+- *n*, prin care primește un număr natural ($n in [2, 10^9]$);
+- *r* și *e*, prin care furnizează două numere naturale cu proprietatea că $n = r^e$, iar *e* este cel mai mare posibil.
+Scrieți definiția completă a subprogramului.
+
+*Exemplu:* dacă $n=64$, după apel $r=2$ și $e=6$; dacă $n=216000$, după apel $r=60$ și $e=3$ ($216 thin 000 = 2^6 dot 3^3 dot 5^3 = 60^3$); dacă $n=72$, după apel $r=72$ și $e=1$. #h(1fr) *(10p.)*],
+
+p2: [Scrieți un program C/C++ care citește de la tastatură două numere naturale *m* și *n* ($m, n in [2, 50]$) și elementele unui tablou bidimensional cu *m* linii și *n* coloane, numere naturale din intervalul $[0, 9]$. Liniile și coloanele se numerotează de la $1$. Programul afișează pe ecran, separate prin câte un spațiu, latura celui mai mare *pătrat* format din linii și coloane consecutive ale tabloului care are toate elementele egale, apoi linia și coloana colțului său stânga-sus. Dacă există mai multe astfel de pătrate, se afișează cel al cărui colț stânga-sus se întâlnește primul la parcurgerea tabloului linie cu linie, de sus în jos și de la stânga la dreapta.
+
+#ex[*Exemplu:* pentru $m=5$, $n=6$ și tabloul alăturat, se afișează pe ecran `3 1 3` (pătratul de latură $3$ cu colțul pe linia $2$ și coloana $4$ se întâlnește mai târziu, iar elementele egale cu $3$ nu formează un pătrat de latură $3$).][#mat("1 1 2 2 2 0\n1 1 2 2 2 2\n3 3 2 2 2 2\n3 3 3 2 2 2\n3 3 3 0 2 2")]
+#h(1fr) *(10p.)*],
+
+p3: [Fișierul `bac.txt` conține cel mult $10^6$ numere naturale din intervalul $[1, 10^9]$, separate prin câte un spațiu, reprezentând prețul unei acțiuni în zile consecutive. Un investitor cumpără o acțiune într-o zi și o vinde într-o zi ulterioară, câștigând diferența dintre cele două prețuri. Se cere să se afișeze pe ecran, separate printr-un spațiu, câștigul maxim care se poate obține și numărul de perechi de zile (ziua cumpărării, ziua vânzării) pentru care se obține acest câștig. Dacă nu se poate obține un câștig strict pozitiv, se afișează pe ecran mesajul `fara profit`. Proiectați un algoritm eficient din punctul de vedere al timpului de executare și al spațiului de memorie utilizat.
+
+*Exemplu:* dacă fișierul conține numerele #fis("7 3 9 3 12 5 3 12 8") \ se afișează pe ecran `9 5` (câștigul $12 - 3 = 9$, cu cumpărarea în ziua $2$, $4$ sau $7$ și vânzarea în ziua $5$ sau $8$, ziua cumpărării fiind înaintea celei a vânzării).
+#enum(numbering: "a.", [Descrieți în limbaj natural algoritmul proiectat, justificând eficiența acestuia. #h(1fr) *(2p.)*], [Scrieți programul C/C++ corespunzător algoritmului proiectat. #h(1fr) *(8p.)*])],
+
+bareme: (
+ (titlu: [Pentru subprogram corect #h(1fr) 10p.],
+  puncte: r1([antet], [valori determinate conform cerinței], retur: [atribuire a rezultatelor parametrilor de ieșire, conform cerinței]),
+  note: [(\*) Se acordă câte 1p. pentru fiecare aspect al antetului (structură, parametri de ieșire transmiși prin referință) conform cerinței. (\*\*) Se acordă câte 1p. pentru fiecare aspect (algoritm de bază de descompunere în factori primi, exponentul fiecărui factor prim, calcul al cmmdc, cmmdc al tuturor exponenților, calcul al bazei *r*, tratare a unui ultim factor prim mai mare decât $sqrt(n)$) conform cerinței.],
+  idee: [Dacă $n = p_1^(a_1) dot p_2^(a_2) dot dots dot p_k^(a_k)$, atunci $n = r^e$ exact când *e* divide fiecare exponent $a_i$, iar $r = p_1^(a_1 \/ e) dot dots dot p_k^(a_k \/ e)$. Cel mai mare *e* este deci cmmdc-ul exponenților.],
+  capcane: [$1000 thin 000 thin 000 = 10^9$, nu $1000^3$; pentru $n = 72 = 2^3 dot 3^2$ exponentul este $1$, deși $72$ conține un cub și un pătrat; încercarea tuturor bazelor și exponenților cu `pow` dă erori de rotunjire.],
+  cod: ("t6_1",)),
+ (titlu: [Pentru program corect #h(1fr) 10p.],
+  puncte: r2([variabilă care să permită memorarea unui tablou bidimensional], [pătrat determinat conform cerinței], [afișare a datelor conform cerinței]),
+  note: [(\*) Se acordă câte 1p. pentru fiecare aspect (algoritm de parcurgere a tabloului, candidați pentru colțul stânga-sus, verificare a egalității tuturor elementelor unui pătrat, rămânere în interiorul tabloului, latură maximă, alegere a primului pătrat la latură egală) conform cerinței.],
+  idee: [Fie $s[i][j]$ latura celui mai mare pătrat cu elemente egale care are colțul stânga-sus în $(i, j)$. Dacă elementul este egal cu vecinii din dreapta, de jos și de pe diagonală, atunci $s[i][j] = 1 + min(s[i+1][j], s[i][j+1], s[i+1][j+1])$, altfel $s[i][j] = 1$. Tabloul `s` se completează de jos în sus și de la dreapta la stânga, apoi se caută primul maxim strict, linie cu linie. (Pentru $m, n <= 50$ se punctează integral și verificarea directă a fiecărui pătrat.)],
+  capcane: [la latură egală contează ordinea de parcurgere, de aceea maximul se actualizează doar la o valoare strict mai mare; un tablou fără două elemente vecine egale are răspunsul `1 1 1`.],
+  cod: ("t6_2",)),
+ (titlu: [Pentru răspuns corect #h(1fr) 10p.],
+  puncte: r3,
+  note: n3[Se acordă punctajul numai pentru un algoritm liniar, care nu memorează șirul de prețuri.],
+  idee: [Pentru vânzarea dintr-o zi, cel mai bun preț de cumpărare este minimul prețurilor din zilele anterioare. Pe măsura citirii se păstrează acest minim și de câte ori a apărut (`cmn`). Pentru fiecare preț nou, diferența față de minim este o candidată la câștigul maxim: dacă îl depășește, câștigul devine ea și numărul de perechi devine `cmn`; dacă îl egalează, la numărul de perechi se adaugă `cmn`. Abia apoi prețul curent actualizează minimul. Timp liniar, memorie constantă.],
+  capcane: [numărul de perechi poate fi de ordinul $10^11$ (`long long`); o diferență nulă nu este câștig (`fara profit` pentru prețuri descrescătoare sau constante); actualizarea minimului *înainte* de calculul diferenței ar permite cumpărarea și vânzarea în aceeași zi.],
+  cod: ("t6_3",)),
+)),
+// ======================================================================= TESTUL 7
+(
+p1: [Subprogramul *palindroame* are doi parametri, *a* și *b*, prin care primește două numere naturale ($1 <= a <= b <= 10^9$). Subprogramul returnează numărul de valori din intervalul $[a, b]$ care sunt palindroame. Un număr este palindrom dacă este egal cu numărul obținut prin scrierea cifrelor sale în ordine inversă. Scrieți definiția completă a subprogramului.
+
+*Exemplu:* dacă $a=1$ și $b=150$, subprogramul returnează $23$ (numerele $1, 2, dots, 9$, $11, 22, dots, 99$, $101$, $111$, $121$, $131$, $141$). #h(1fr) *(10p.)*],
+
+p2: [Un cuvânt *x* este o *rotație* a unui cuvânt *y* dacă se poate obține mutând, de zero, una sau mai multe ori, prima literă a lui *y* la finalul său (de exemplu, `cab` este o rotație a lui `abc`).
+
+Scrieți un program C/C++ care citește de la tastatură un text de cel mult $255$ de caractere, format din cuvinte separate prin câte un spațiu; cuvintele sunt formate numai din litere mici ale alfabetului englez. Programul afișează pe ecran numărul maxim de cuvinte ale textului (numărate cu repetiții) care sunt, oricare două, rotații unul al celuilalt.
+
+*Exemplu:* pentru textul \ `abc bca ab ba cab bca acb ba` \ se afișează pe ecran `4` (cuvintele `abc`, `bca`, `cab`, `bca`; cuvântul `acb` nu este o rotație a lui `abc`). #h(1fr) *(10p.)*],
+
+p3: [Un magazin are *n* modele de tricouri și *m* modele de pantaloni. Fișierul `bac.txt` conține pe prima linie numerele naturale *n*, *m* ($n, m in [1, 10^5]$) și *S* ($S in [1, 10^9]$), pe a doua linie *n* numere naturale din intervalul $[1, 10^9]$, ordonate crescător, reprezentând prețurile tricourilor, iar pe a treia linie *m* numere naturale din intervalul $[1, 10^9]$, ordonate descrescător, reprezentând prețurile pantalonilor; numerele de pe aceeași linie sunt separate prin câte un spațiu. Se cere să se afișeze pe ecran în câte moduri se pot cumpăra un tricou și o pereche de pantaloni plătind în total cel mult *S*. Proiectați un algoritm eficient din punctul de vedere al timpului de executare.
+
+*Exemplu:* dacă fișierul conține numerele #fis("5 4 10\n2 3 3 6 9\n8 7 4 1") \ se afișează pe ecran `13` (cu pantalonii de preț $8$ se poate lua $1$ tricou, cu cei de preț $7$ se pot lua $3$, cu cei de preț $4$ se pot lua $4$, cu cei de preț $1$ se pot lua $5$).
+#enum(numbering: "a.", [Descrieți în limbaj natural algoritmul proiectat, justificând eficiența acestuia. #h(1fr) *(2p.)*], [Scrieți programul C/C++ corespunzător algoritmului proiectat. #h(1fr) *(8p.)*])],
+
+bareme: (
+ (titlu: [Pentru subprogram corect #h(1fr) 10p.],
+  puncte: r1([antet], [valoare determinată conform cerinței]),
+  note: [(\*) Se acordă câte 1p. pentru fiecare aspect al antetului (structură, parametri de intrare) conform cerinței. (\*\*) Se acordă câte 1p. pentru fiecare aspect (generare a palindroamelor, construire a palindromului dintr-o jumătate, palindroame cu număr par de cifre, palindroame cu număr impar de cifre, evitare a depășirii, numărare a celor din interval) conform cerinței.],
+  idee: [Un palindrom este determinat de prima lui jumătate *h* (cu cifra din mijloc, dacă are număr impar de cifre). Din fiecare $h in [1, 99 thin 999]$ se construiesc două palindroame: *h* urmat de oglinditul lui *h* și *h* urmat de oglinditul lui $[h \/ 10]$. Astfel se obțin, fiecare o singură dată, toate palindroamele de cel mult $10$ cifre (circa $2 dot 10^5$ valori), și se numără cele din $[a, b]$.],
+  capcane: [verificarea fiecărui număr din interval înseamnă până la $10^9$ pași; din $h = 99 thin 999$ se obține $9 thin 999 thin 999 thin 999$, care nu încape în `int` (`long long`); între $1$ și $10^9$ sunt $109 thin 998$ palindroame.],
+  cod: ("t7_1",)),
+ (titlu: [Pentru program corect #h(1fr) 10p.],
+  puncte: r2([variabilă care să permită memorarea unui șir de caractere], [număr determinat conform cerinței], [afișare a numărului conform cerinței]),
+  note: [(\*) Se acordă câte 1p. pentru fiecare aspect (separare a cuvintelor textului, verificare a lungimii, verificare a proprietății de rotație, numărare a rotațiilor unui cuvânt, numărare a cuvintelor repetate, determinare a maximului) conform cerinței.],
+  idee: [Cuvântul *x* este o rotație a lui *y* exact când au aceeași lungime și *x* apare în cuvântul obținut prin alipirea lui *y* cu el însuși (`strcat`, apoi `strstr`): de exemplu, `cab` apare în `abcabc`. Relația „este rotație a” grupează cuvintele, așa că pentru fiecare cuvânt se numără câte cuvinte ale textului sunt rotații ale lui și se reține maximul.],
+  capcane: [oglinditul unui cuvânt nu este, în general, o rotație (`acb` față de `abc`); fără verificarea lungimii, `bc` ar fi considerat rotație a lui `abc`; tabloul în care se alipește cuvântul cu el însuși trebuie să aibă dublul lungimii.],
+  cod: ("t7_2",)),
+ (titlu: [Pentru răspuns corect #h(1fr) 10p.],
+  puncte: r3,
+  note: n3[Se acordă punctajul numai pentru un algoritm liniar, în care un indice parcurge prețurile tricourilor o singură dată (memorarea prețurilor tricourilor este permisă).],
+  idee: [Se memorează prețurile tricourilor. Prețurile pantalonilor se citesc pe rând și, fiind descrescătoare, suma disponibilă pentru tricou, $S - y$, crește. De aceea numărul `p` de tricouri cu prețul cel mult $S - y$ doar crește: indicele `p` avansează cât timp tricoul de pe poziția `p` se încadrează, iar la total se adaugă `p`. Fiecare tricou este trecut o singură dată: timp $O(n + m)$.],
+  capcane: [numărul de moduri poate ajunge la $10^10$ (`long long`); $x + y$ poate depăși valoarea maximă pentru `int`, de aceea se compară $x <= S - y$; căutarea de la început a tricourilor pentru fiecare pereche de pantaloni ar face $10^10$ pași.],
+  cod: ("t7_3",)),
+)),
+// ======================================================================= TESTUL 8
+(
+p1: [Subprogramul *fractie* are patru parametri:
+- *a* și *b*, prin care primește două numere naturale ($1 <= a < b <= 10^6$);
+- *x* și *y*, prin care furnizează numărul de cifre ale părții neperiodice, respectiv ale perioadei fracției zecimale egale cu $a / b$ (dacă fracția este finită, $y = 0$).
+Scrieți definiția completă a subprogramului.
+
+*Exemplu:* dacă $a=3$ și $b=28$, după apel $x=2$ și $y=6$ ($3 / 28 = 0,10(714285)$); dacă $a=1$ și $b=6$, după apel $x=1$ și $y=1$ ($0,1(6)$); dacă $a=1$ și $b=4$, după apel $x=2$ și $y=0$ ($0,25$); dacă $a=1$ și $b=7$, după apel $x=0$ și $y=6$ ($0,(142857)$). #h(1fr) *(10p.)*],
+
+p2: [Scrieți un program C/C++ care citește de la tastatură un cuvânt format din cel mult $100$ de litere mici ale alfabetului englez și afișează pe ecran cea mai lungă secvență de litere consecutive ale cuvântului care este palindrom (se citește la fel de la stânga la dreapta și de la dreapta la stânga). Dacă există mai multe astfel de secvențe, se afișează cea care începe cel mai aproape de începutul cuvântului.
+
+*Exemplu:* pentru cuvântul `bacalaureat` se afișează pe ecran `aca` (și `ala` are trei litere, dar începe mai târziu), iar pentru cuvântul `capacitate` se afișează `capac`. #h(1fr) *(10p.)*],
+
+p3: [O secvență de numere consecutive dintr-un șir este *în formă de munte* dacă are cel puțin trei termeni și se poate împărți într-o parte strict crescătoare, urmată de o parte strict descrescătoare, fiecare cu cel puțin doi termeni, cele două părți având în comun termenul cel mai mare (vârful).
+
+Fișierul `bac.txt` conține un șir de cel mult $10^6$ numere naturale din intervalul $[1, 10^9]$, separate prin câte un spațiu. Se cere să se afișeze pe ecran numărul de termeni ai celei mai lungi secvențe în formă de munte, sau $0$ dacă șirul nu are nicio astfel de secvență. Proiectați un algoritm eficient din punctul de vedere al timpului de executare și al spațiului de memorie utilizat.
+
+*Exemplu:* dacă fișierul conține numerele #fis("5 2 4 7 7 9 8 3 1 6 4 3 5") \ se afișează pe ecran `5` (secvența `7 9 8 3 1`; secvența `2 4 7 7 9` nu este strict crescătoare).
+#enum(numbering: "a.", [Descrieți în limbaj natural algoritmul proiectat, justificând eficiența acestuia. #h(1fr) *(2p.)*], [Scrieți programul C/C++ corespunzător algoritmului proiectat. #h(1fr) *(8p.)*])],
+
+bareme: (
+ (titlu: [Pentru subprogram corect #h(1fr) 10p.],
+  puncte: r1([antet], [valori determinate conform cerinței], retur: [atribuire a rezultatelor parametrilor de ieșire, conform cerinței]),
+  note: [(\*) Se acordă câte 1p. pentru fiecare aspect al antetului (structură, parametri de ieșire transmiși prin referință) conform cerinței. (\*\*) Se acordă câte 1p. pentru fiecare aspect (aducere la fracție ireductibilă, exponentul lui $2$ în numitor, exponentul lui $5$ în numitor, lungime a părții neperiodice, lungime a perioadei, cazul fracției finite) conform cerinței; se punctează integral și simularea împărțirii cu memorarea pozițiilor resturilor.],
+  idee: [După simplificare cu $"cmmdc"(a, b)$, fie $b = 2^p dot 5^q dot c$, cu $c$ prim cu $10$. Partea neperiodică are $max(p, q)$ cifre. Dacă $c = 1$, fracția este finită; altfel lungimea perioadei este cel mai mic $y >= 1$ pentru care $10^y$ dă restul $1$ la împărțirea cu $c$, calculat din rest în rest: $10 mod c$, $100 mod c$, ... (fără a calcula $10^y$).],
+  capcane: [fără simplificare, $3 / 6$ ar părea periodică ($b = 6$ are factorul $3$), deși $3/6 = 0,5$; puterile lui $10$ nu se calculează direct, ci doar resturile lor; pentru $b = 999 thin 983$ perioada are $999 thin 982$ de cifre.],
+  cod: ("t8_1",)),
+ (titlu: [Pentru program corect #h(1fr) 10p.],
+  puncte: r2([variabilă care să permită memorarea unui șir de caractere], [secvență determinată conform cerinței], [afișare a secvenței conform cerinței]),
+  note: [(\*) Se acordă câte 1p. pentru fiecare aspect (parcurgere a tuturor secvențelor, verificare a proprietății de palindrom, comparare a literelor simetrice, lungime maximă, alegere a primei secvențe la lungime egală, extragere a secvenței din cuvânt) conform cerinței.],
+  idee: [Pentru fiecare început `i` se încearcă sfârșiturile `j`, de la cel mai îndepărtat, numai cât timp secvența ar fi mai lungă decât cea mai bună de până atunci; secvența este palindrom dacă literele simetrice sunt egale. Pentru $100$ de litere, numărul de operații este mic. Secvența se afișează punând terminatorul `'\0'` după ea și afișând de la `s + i`.],
+  capcane: [orice literă singură este palindrom, deci răspunsul există mereu; la lungime egală se păstrează secvența găsită prima (comparare strictă); secvențele de lungime pară, ca `abba`.],
+  cod: ("t8_2",)),
+ (titlu: [Pentru răspuns corect #h(1fr) 10p.],
+  puncte: r3,
+  note: n3[Se acordă punctajul numai pentru un algoritm liniar, care nu memorează șirul.],
+  idee: [Se citesc numerele pe rând, comparând fiecare cu cel anterior, și se păstrează doar două contoare: `urc`, numărul de termeni ai părții crescătoare care se termină în vârful curent, și `cob`, numărul de termeni de după vârf. La o creștere: dacă eram pe o coborâre, un munte nou începe din termenul anterior (`urc = 2`, `cob = 0`), altfel `urc` crește. La o scădere după cel puțin doi termeni crescători, `cob` crește și $"urc" + "cob"$ este o lungime candidată. La o egalitate sau la o scădere fără urcare, totul începe de la termenul curent. Timp liniar, memorie constantă.],
+  capcane: [doi termeni egali rup muntele; termenul de la baza unei coborâri este și începutul muntelui următor (`9 1 5 2` are muntele `1 5 2`); un șir doar crescător sau doar descrescător are răspunsul `0`.],
+  cod: ("t8_3",)),
+)),
+// ======================================================================= TESTUL 9
+(
+p1: [Se scriu, unul după altul, toate numerele naturale nenule, în ordine crescătoare, obținându-se șirul de cifre $123456789101112131415 dots$. Subprogramul *cifra* are un singur parametru, *k*, prin care primește un număr natural ($k in [1, 10^9]$). Subprogramul returnează cifra de pe poziția *k* a acestui șir (pozițiile se numerotează de la $1$). Scrieți definiția completă a subprogramului.
+
+*Exemplu:* dacă $k=11$, subprogramul returnează $0$ (cifra a doua a numărului $10$); dacă $k=15$, returnează $2$; dacă $k=190$, returnează $1$ (prima cifră a numărului $100$). #h(1fr) *(10p.)*],
+
+p2: [Scrieți un program C/C++ care citește de la tastatură două numere naturale *m* și *n* ($m, n in [2, 20]$) și construiește în memorie un tablou bidimensional cu *m* linii și *n* coloane, completat cu numerele $1, 2, dots, m dot n$, în această ordine, pe diagonalele paralele cu diagonala secundară, în *zig-zag*: se începe din colțul stânga-sus, apoi fiecare diagonală se parcurge în sens opus celei dinaintea ei. A doua diagonală se completează de sus în jos (întâi elementul de pe linia $1$ și coloana $2$), a treia de jos în sus ș.a.m.d. Tabloul este afișat pe ecran, câte o linie a tabloului pe câte o linie a ecranului, elementele fiecărei linii fiind separate prin câte un spațiu.
+
+#ex[*Exemplu:* pentru $m=3$ și $n=4$ se afișează pe ecran tabloul alăturat.][#mat("1 2 6 7\n3 5 8 11\n4 9 10 12")]
+#h(1fr) *(10p.)*],
+
+p3: [Fișierul `bac.txt` conține cel mult $10^6$ numere naturale din intervalul $[1, 10^3]$, separate prin câte un spațiu, reprezentând valorile monedelor dintr-o pușculiță. Se cere să se afișeze pe ecran cea mai mică sumă nenulă care *nu* se poate plăti exact cu monede din pușculiță, fiecare monedă putând fi folosită cel mult o dată. Proiectați un algoritm eficient din punctul de vedere al timpului de executare și al spațiului de memorie utilizat.
+
+*Exemplu:* dacă fișierul conține numerele #fis("5 1 2 1 12 2") \ se afișează pe ecran `24` (sumele $1, 2, dots, 23$ se pot plăti, de exemplu $23 = 12 + 5 + 2 + 2 + 1 + 1$), iar dacă fișierul conține numerele `2 5 3` se afișează `1`.
+#enum(numbering: "a.", [Descrieți în limbaj natural algoritmul proiectat, justificând eficiența acestuia. #h(1fr) *(2p.)*], [Scrieți programul C/C++ corespunzător algoritmului proiectat. #h(1fr) *(8p.)*])],
+
+bareme: (
+ (titlu: [Pentru subprogram corect #h(1fr) 10p.],
+  puncte: r1([antet], [valoare determinată conform cerinței]),
+  note: [(\*) Se acordă câte 1p. pentru fiecare aspect al antetului (structură, parametru de intrare) conform cerinței. (\*\*) Se acordă câte 1p. pentru fiecare aspect (număr de cifre ocupate de numerele cu același număr de cifre, determinare a numărului de cifre al numărului căutat, determinare a numărului care conține poziția *k*, determinare a poziției cifrei în acest număr, extragere a cifrei, evitare a depășirii) conform cerinței.],
+  idee: [Numerele de o cifră ocupă $9$ poziții, cele de două cifre $2 dot 90 = 180$, cele de trei cifre $3 dot 900$ ș.a.m.d. Se scad aceste blocuri din *k* cât timp *k* este mai mare decât blocul curent. Rămâne poziția *k* în blocul numerelor de *L* cifre, care începe cu $10^(L-1)$: cifra este în numărul $10^(L-1) + [(k-1) \/ L]$, pe poziția $(k-1) mod L$ de la stânga.],
+  capcane: [blocul numerelor de $9$ cifre are $8 thin 100 thin 000 thin 000$ de cifre (`long long`); scrierea efectivă a numerelor unul după altul face până la $10^8$ pași.],
+  cod: ("t9_1",)),
+ (titlu: [Pentru program corect #h(1fr) 10p.],
+  puncte: r2([variabilă care să permită memorarea unui tablou bidimensional], [tablou construit conform cerinței], [afișare a tabloului conform cerinței]),
+  note: [(\*) Se acordă câte 1p. pentru fiecare aspect (identificare a elementelor unei diagonale, parcurgere a diagonalelor în ordine, sens de parcurgere de sus în jos, sens de parcurgere de jos în sus, alternare a sensului, rămânere în interiorul tabloului) conform cerinței.],
+  idee: [Elementele unei diagonale paralele cu diagonala secundară au aceeași sumă $i + j$ a indicilor (de la $0$, sumele sunt $0, 1, dots, m + n - 2$). Pe diagonala $d$ pară se merge de jos în sus: $i$ scade de la $min(d, m - 1)$, cât timp $j = d - i < n$; pe diagonala $d$ impară se merge de sus în jos: $j$ scade de la $min(d, n - 1)$, cât timp $i = d - j < m$.],
+  capcane: [pentru $m != n$ diagonalele lungi sunt „tăiate” de ambele margini, de aceea punctul de plecare nu este mereu pe prima linie sau pe prima coloană; tabloul nu este simetric.],
+  cod: ("t9_2",)),
+ (titlu: [Pentru răspuns corect #h(1fr) 10p.],
+  puncte: r3,
+  note: n3[Se acordă punctajul numai pentru un algoritm liniar, care nu memorează monedele, ci doar frecvența fiecărei valori.],
+  idee: [Se construiește vectorul de frecvențe al valorilor. Se parcurg valorile crescător, păstrând suma *s* cu proprietatea că toate sumele $1, 2, dots, s$ se pot plăti cu monedele de până acum. O monedă de valoare $v <= s + 1$ face plătibile toate sumele până la $s + v$ (sumele vechi, plus $v$ adunat la ele), deci toate monedele de valoarea $v$ se adaugă la *s* deodată. Dacă $v > s + 1$, suma $s + 1$ nu se mai poate plăti nici cu monedele de valoare mai mare: răspunsul este $s + 1$. Timp liniar, memorie de $1000$ de contoare.],
+  capcane: [verificarea tuturor submulțimilor de monede este imposibilă; ordinea crescătoare a valorilor este esențială, iar frecvențele o dau fără sortare; dacă nu există moneda $1$, răspunsul este `1`.],
+  cod: ("t9_3",)),
+)),
+// ======================================================================= TESTUL 10
+(
+p1: [Subprogramul *interschimbare* are un singur parametru, *n*, prin care primește un număr natural ($n in [1, 10^9]$). Subprogramul returnează cel mai mare număr care se poate obține din *n* prin interschimbarea a cel mult două dintre cifrele sale (o singură interschimbare, sau niciuna). Scrieți definiția completă a subprogramului.
+
+*Exemplu:* dacă $n=2736$, subprogramul returnează $7236$; dacă $n=1993$, returnează $9913$; dacă $n=9973$, returnează $9973$. #h(1fr) *(10p.)*],
+
+p2: [Scrieți un program C/C++ care citește de la tastatură un text de cel mult $255$ de caractere, format din cuvinte separate prin câte un spațiu, cuvintele fiind formate numai din litere mici ale alfabetului englez, apoi un număr natural *k*, cel puțin egal cu numărul de litere ale celui mai lung cuvânt și cel mult $255$. Programul afișează textul *aliniat la ambele margini*, pe rânduri de lățime *k*:
+- cuvintele se așază în ordine, pe fiecare rând câte cuvinte încap, cu cel puțin un spațiu între ele, astfel încât rândul să aibă cel mult *k* caractere;
+- fiecare rând, cu excepția ultimului și a celor cu un singur cuvânt, are exact *k* caractere: spațiile se distribuie între cuvinte cât mai uniform, iar dacă nu se pot distribui în mod egal, intervalele din stânga au câte un spațiu în plus;
+- ultimul rând și rândurile cu un singur cuvânt au câte un singur spațiu între cuvinte și nu au spații la final.
+
+*Exemplu:* pentru textul `examenul de bacalaureat la informatica are loc in iunie` și $k=16$ se afișează rândurile de mai jos (punctele marchează spațiile). #h(1fr) *(10p.)*
+#v(2pt)
+#mat("examenul······de\nbacalaureat···la\ninformatica··are\nloc·in·iunie")],
+
+p3: [Fișierul `bac.txt` conține cel mult $10^6$ cifre, separate prin câte un spațiu. Se cere să se afișeze pe ecran numărul maxim de cifre ale unei secvențe de cifre consecutive din fișier care, citite în ordine, formează un număr divizibil cu $3$ scris *fără zerouri nesemnificative* (secvența nu începe cu cifra $0$, cu excepția secvenței formate doar din cifra $0$). Dacă nu există nicio astfel de secvență, se afișează pe ecran mesajul `nu exista`. Proiectați un algoritm eficient din punctul de vedere al timpului de executare și al spațiului de memorie utilizat.
+
+*Exemplu:* dacă fișierul conține cifrele #fis("0 0 2 0 5 1 1") \ se afișează pe ecran `5` (numărul $20511$; tot șirul are suma cifrelor $9$, dar începe cu $0$). Dacă fișierul conține cifrele `1 4 7`, se afișează `3`.
+#enum(numbering: "a.", [Descrieți în limbaj natural algoritmul proiectat, justificând eficiența acestuia. #h(1fr) *(2p.)*], [Scrieți programul C/C++ corespunzător algoritmului proiectat. #h(1fr) *(8p.)*])],
+
+bareme: (
+ (titlu: [Pentru subprogram corect #h(1fr) 10p.],
+  puncte: r1([antet], [valoare determinată conform cerinței]),
+  note: [(\*) Se acordă câte 1p. pentru fiecare aspect al antetului (structură, parametru de intrare) conform cerinței. (\*\*) Se acordă câte 1p. pentru fiecare aspect (memorare a cifrelor, prima poziție care poate fi îmbunătățită, cea mai mare cifră de după ea, alegere a ultimei apariții a acestei cifre, interschimbare, refacere a numărului) conform cerinței.],
+  idee: [Se caută, de la stânga, prima cifră care are după ea o cifră strict mai mare. Ea se interschimbă cu cea mai mare cifră de după ea; dacă această cifră apare de mai multe ori, se alege *ultima* apariție, ca cifra mică să ajungă cât mai la dreapta. Dacă nu există o astfel de cifră (cifrele sunt în ordine descrescătoare), numărul rămâne neschimbat.],
+  capcane: [pentru $1993$, interschimbarea cu primul $9$ dă $9193 < 9913$; interschimbarea cu prima cifră mai mare (nu cea mai mare) nu dă maximul ($2736 -> 7236$, nu $3726$).],
+  cod: ("t10_1",)),
+ (titlu: [Pentru program corect #h(1fr) 10p.],
+  puncte: r2([variabilă care să permită memorarea unui șir de caractere], [rânduri determinate conform cerinței], [afișare a rândurilor conform cerinței]),
+  note: [(\*) Se acordă câte 1p. pentru fiecare aspect (separare a cuvintelor, alegere a cuvintelor unui rând, lungime a rândului, număr de spații suplimentare, distribuire a spațiilor cu prioritate în stânga, tratare a ultimului rând și a rândurilor cu un cuvânt) conform cerinței.],
+  idee: [Cuvintele se memorează într-un tablou. Un rând începe cu cuvântul `i` și se adaugă cuvinte cât timp lungimea, cu câte un spațiu între ele, rămâne cel mult *k*. Dacă rândul are $g >= 1$ intervale și lungimea $L$, mai sunt $"extra" = k - L$ spații de împărțit: fiecare interval primește $1 + ["extra" \/ g]$ spații, iar primele $"extra" mod g$ intervale încă unul.],
+  capcane: [ultimul rând nu se aliniază; un rând cu un singur cuvânt nu are intervale (împărțire la $g = 0$); lungimea rândului se compară cu *k* înainte de adăugarea cuvântului următor, inclusiv spațiul dinaintea lui.],
+  cod: ("t10_2",)),
+ (titlu: [Pentru răspuns corect #h(1fr) 10p.],
+  puncte: r3,
+  note: n3[Se acordă punctajul numai pentru un algoritm liniar, care nu memorează cifrele.],
+  idee: [Un număr se divide cu $3$ exact când suma cifrelor lui se divide cu $3$. Fie $r_i$ restul la $3$ al sumei primelor $i$ cifre; secvența cu cifrele $i+1, dots, j$ are suma divizibilă cu $3$ exact când $r_i = r_j$. Pentru o secvență cât mai lungă care se termină pe poziția $j$, se alege cel mai mic $i$ cu $r_i = r_j$ pentru care cifra $i+1$ este nenulă: pentru fiecare dintre cele trei resturi se reține această primă poziție, pe măsura citirii. Cifra $0$ singură se tratează separat. Timp liniar, memorie constantă.],
+  capcane: [fără condiția de început nenul, răspunsul pentru exemplu ar fi $7$; prima poziție a unui rest se reține doar dacă după ea urmează o cifră nenulă; un fișier fără cifrele $0$, $3$, $6$, $9$ și fără secvențe potrivite are răspunsul `nu exista`.],
+  cod: ("t10_3",)),
 )),
 )
