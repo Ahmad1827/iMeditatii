@@ -28,5 +28,35 @@
   "descriere": "Divizibil cu exact unul · câștigătorul pe tablă · media exactă",
   "subiect": "/materiale/bac/antrenament-sub3-5-subiect.pdf",
   "barem": "/materiale/bac/antrenament-sub3-5-barem.pdf"
+ },
+ {
+  "nume": "Testul 6",
+  "descriere": "Puterea maximă · cel mai mare pătrat cu elemente egale · câștigul maxim și în câte moduri",
+  "subiect": "/materiale/bac/antrenament-sub3-6-subiect.pdf",
+  "barem": "/materiale/bac/antrenament-sub3-6-barem.pdf"
+ },
+ {
+  "nume": "Testul 7",
+  "descriere": "Palindroame dintr-un interval · rotații de cuvinte · tricouri și pantaloni sub buget",
+  "subiect": "/materiale/bac/antrenament-sub3-7-subiect.pdf",
+  "barem": "/materiale/bac/antrenament-sub3-7-barem.pdf"
+ },
+ {
+  "nume": "Testul 8",
+  "descriere": "Perioada unei fracții · cel mai lung palindrom · cea mai lungă secvență munte",
+  "subiect": "/materiale/bac/antrenament-sub3-8-subiect.pdf",
+  "barem": "/materiale/bac/antrenament-sub3-8-barem.pdf"
+ },
+ {
+  "nume": "Testul 9",
+  "descriere": "A k-a cifră din 123456789101112… · tablou în zig-zag · cea mai mică sumă neplătibilă",
+  "subiect": "/materiale/bac/antrenament-sub3-9-subiect.pdf",
+  "barem": "/materiale/bac/antrenament-sub3-9-barem.pdf"
+ },
+ {
+  "nume": "Testul 10",
+  "descriere": "Cea mai bună interschimbare · text aliniat la ambele margini · multiplu de 3 fără zerouri în față",
+  "subiect": "/materiale/bac/antrenament-sub3-10-subiect.pdf",
+  "barem": "/materiale/bac/antrenament-sub3-10-barem.pdf"
  }
 ]
