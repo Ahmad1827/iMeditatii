@@ -45,6 +45,33 @@ class BacPaper {
   bool isSourceOf(String problemSource) => problemSource.startsWith('$sursa · ');
 }
 
+/// A practice paper written for the site (only Subiectul al III-lea, harder than the exam),
+/// from assets/data/bac_antrenament.json, built by tool/bac/sub3/build.py.
+class BacPractice {
+  final String name; // "Testul 1"
+  final String about; // what its three problems are
+  final String subject;
+  final String barem;
+
+  const BacPractice({required this.name, required this.about, required this.subject, required this.barem});
+
+  static Future<List<BacPractice>>? _all;
+  static List<BacPractice>? _read;
+  static List<BacPractice>? get read => _read;
+  static Future<List<BacPractice>> all() => _all ??= rootBundle
+      .loadString('assets/data/bac_antrenament.json')
+      .then((s) => _read = [
+            for (final j in json.decode(s) as List)
+              BacPractice(
+                name: j['nume'] as String,
+                about: j['descriere'] as String,
+                subject: j['subiect'] as String,
+                barem: j['barem'] as String,
+              )
+          ])
+      .catchError((_) => <BacPractice>[]);
+}
+
 class BacPapersView extends StatefulWidget {
   /// Every problem of the subject (id, title, grade, sursa), to show the ones from each paper.
   final List<Map<String, dynamic>> problems;
@@ -59,7 +86,8 @@ class BacPapersView extends StatefulWidget {
 
 class _BacPapersViewState extends State<BacPapersView> {
   List<BacPaper>? _papers;
-  int? _year; // null: every year
+  int? _year; // null: every year; 0: only the practice papers
+  List<BacPractice> _practice = BacPractice.read ?? const [];
 
   @override
   void initState() {
@@ -67,6 +95,9 @@ class _BacPapersViewState extends State<BacPapersView> {
     _papers = BacPaper.read;
     if (_papers == null) BacPaper.all().then((p) {
       if (mounted) setState(() => _papers = p);
+    });
+    if (BacPractice.read == null) BacPractice.all().then((p) {
+      if (mounted) setState(() => _practice = p);
     });
   }
 
@@ -106,7 +137,7 @@ class _BacPapersViewState extends State<BacPapersView> {
               Text(
                 'Subiectele oficiale de la bacalaureat, proba E.d) Informatică, profilul matematică-informatică, limbajul C/C++, '
                 'fiecare cu baremul lui: modelele, simulările, testele de antrenament din 2020 și 2021 și toate sesiunile. '
-                'Se deschid ca PDF într-o filă nouă.',
+                'Sus, la Antrenament, sunt și subiecte III scrise pentru site, mai grele. Se deschid ca PDF într-o filă nouă.',
                 style: TextStyle(fontSize: 13.5, color: Pb.muted, height: 1.45),
               ),
               const SizedBox(height: 12),
@@ -115,12 +146,18 @@ class _BacPapersViewState extends State<BacPapersView> {
                 runSpacing: 6,
                 children: [
                   _Chip(label: 'Toți anii', selected: _year == null, onTap: () => setState(() => _year = null)),
+                  if (_practice.isNotEmpty)
+                    _Chip(label: 'Antrenament', selected: _year == 0, onTap: () => setState(() => _year = 0)),
                   for (final y in years) _Chip(label: '$y', selected: _year == y, onTap: () => setState(() => _year = y)),
                 ],
               ),
             ],
           ),
         ),
+        if (_practice.isNotEmpty && (_year == null || _year == 0)) ...[
+          const SizedBox(height: 14),
+          _practiceCard(),
+        ],
         for (final y in shown) ...[
           const SizedBox(height: 14),
           _yearCard(y, papers.where((p) => p.year == y).toList()),
@@ -149,31 +186,71 @@ class _BacPapersViewState extends State<BacPapersView> {
         ),
       );
 
-  Widget _row(BacPaper p) {
-    final problems = _from(p);
+  Widget _practiceCard() => GlassBox(
+        radius: 14,
+        padding: EdgeInsets.fromLTRB(widget.isMobile ? 14 : 18, 14, widget.isMobile ? 14 : 18, 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('Antrenament · Subiectul al III-lea',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Pb.text, letterSpacing: -0.3)),
+            const SizedBox(height: 4),
+            Text(
+              'Subiecte scrise pentru site, mai grele decât cele de la examen, dar în același tipar: subprogram, '
+              'șiruri de caractere sau tablouri, algoritm eficient cu bac.txt. Fiecare are barem cu punctaj și rezolvare.',
+              style: TextStyle(fontSize: 13, color: Pb.muted, height: 1.4),
+            ),
+            const SizedBox(height: 6),
+            for (final (i, p) in _practice.indexed) ...[
+              if (i > 0) Divider(height: 1, color: Pb.border),
+              _pdfRow(
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(p.name, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Pb.text)),
+                  const SizedBox(height: 2),
+                  Text(p.about, style: TextStyle(fontSize: 12.5, color: Pb.muted)),
+                ]),
+                p.subject,
+                p.barem,
+              ),
+            ],
+          ],
+        ),
+      );
+
+  Widget _pdfRow(Widget info, String subject, String barem) {
     final buttons = Row(mainAxisSize: MainAxisSize.min, children: [
       AppLink(
-        to: p.subject,
+        to: subject,
         child: PbButton(
           text: 'Subiect',
           icon: Icons.picture_as_pdf_outlined,
           variant: PbVariant.outlinePrimary,
           size: PbSize.sm,
-          onPressed: () => launchInNewTab(p.subject),
+          onPressed: () => launchInNewTab(subject),
         ),
       ),
       const SizedBox(width: 8),
       AppLink(
-        to: p.barem,
+        to: barem,
         child: PbButton(
           text: 'Barem',
           icon: Icons.fact_check_outlined,
           variant: PbVariant.outlineSecondary,
           size: PbSize.sm,
-          onPressed: () => launchInNewTab(p.barem),
+          onPressed: () => launchInNewTab(barem),
         ),
       ),
     ]);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: widget.isMobile
+          ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [info, const SizedBox(height: 8), buttons])
+          : Row(children: [Expanded(child: info), const SizedBox(width: 16), buttons]),
+    );
+  }
+
+  Widget _row(BacPaper p) {
+    final problems = _from(p);
     final info = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -192,12 +269,7 @@ class _BacPapersViewState extends State<BacPapersView> {
         ],
       ],
     );
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: widget.isMobile
-          ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [info, const SizedBox(height: 8), buttons])
-          : Row(children: [Expanded(child: info), const SizedBox(width: 16), buttons]),
-    );
+    return _pdfRow(info, p.subject, p.barem);
   }
 }
 
