@@ -229,4 +229,221 @@ for M, x in ((10, 10), (1, 1), (10, 1), (1, 10)):
     v = [x] * 100000; want = 100000 * 100001 // 2 if M == x else 0
     assert run(e, bac=f'{M}\n' + ' '.join(map(str, v))) == [str(want)]
 ok('III.3 T5', k + 4)
+def lines(exe, stdin='', bac=None):  # raw stdout lines, trailing spaces kept (for justified text)
+    d = tempfile.mkdtemp(dir=TMP)
+    if bac is not None: open(os.path.join(d, 'bac.txt'), 'w').write(bac)
+    return subprocess.run([exe], input=stdin, capture_output=True, text=True, cwd=d, timeout=20).stdout
+
+# ---------------- Testul 6
+def fact(n):
+    f, d = {}, 2
+    while d * d <= n:
+        while n % d == 0: f[d] = f.get(d, 0) + 1; n //= d
+        d += 1
+    if n > 1: f[n] = f.get(n, 0) + 1
+    return f
+def b61(s):
+    n = int(s)
+    for e in range(31, 0, -1):  # largest e with an integer e-th root
+        r = round(n ** (1 / e))
+        for c in (r - 1, r, r + 1):
+            if c >= 2 and c ** e == n: return f'{c} {e}'
+ins = ['2', '64', '72', '36', '1000000000', '216000', '536870912', '999950884', '4', '3', '1000000'] + [str(R.randint(2, 10**9)) for _ in range(300)] + [str(R.randint(2, 40) ** R.randint(2, 6)) for _ in range(300)]
+ins = [x for x in ins if 2 <= int(x) <= 10**9]
+out = run(build('t6_1'), '\n'.join(ins) + '\n')
+assert [' '.join(out[2 * i:2 * i + 2]) for i in range(len(ins))] == [b61(x) for x in ins]
+ok('III.1 T6', len(ins))
+
+e = build('t6_2'); k = 0
+for _ in range(500):
+    m, n = R.randint(2, 9), R.randint(2, 9); v = R.choice([2, 3, 5])
+    a = [[R.randrange(v) for _ in range(n)] for _ in range(m)]
+    for _ in range(R.randint(0, 2)):  # plant a square
+        L = R.randint(2, min(m, n)); i, j = R.randint(0, m - L), R.randint(0, n - L); c = R.randrange(v)
+        for x in range(i, i + L):
+            for y in range(j, j + L): a[x][y] = c
+    best = (0,)
+    for i in range(m):
+        for j in range(n):
+            for L in range(1, min(m - i, n - j) + 1):
+                if len({a[x][y] for x in range(i, i + L) for y in range(j, j + L)}) == 1 and L > best[0]: best = (L, i + 1, j + 1)
+    got = run(e, f'{m} {n}\n' + '\n'.join(' '.join(map(str, l)) for l in a))
+    assert got == list(map(str, best)), (a, got, best); k += 1
+ok('III.2 T6', k)
+
+e = build('t6_3'); k = 0
+for t in range(400):
+    v = [R.randint(1, R.choice([3, 10, 10**9])) for _ in range(R.randint(1, 50))]
+    if t == 0: v = [5, 4, 3, 3, 1]
+    if t == 1: v = [7]
+    d = [v[j] - v[i] for i in range(len(v)) for j in range(i + 1, len(v))]
+    b = max(d, default=0)
+    want = ['fara', 'profit'] if b <= 0 else [str(b), str(d.count(b))]
+    assert run(e, bac=' '.join(map(str, v))) == want, v; k += 1
+v = [1, 2] * 300000  # 3*10^5 * (3*10^5+1)/2 pairs with profit 1
+assert run(e, bac=' '.join(map(str, v))) == ['1', str(300000 * 300001 // 2)]
+ok('III.3 T6', k + 1)
+
+# ---------------- Testul 7
+PAL = sorted(int(str(h) + str(h)[::-1][c:]) for h in range(1, 100000) for c in (0, 1))
+from bisect import bisect_left, bisect_right
+def b71(s):
+    a, b = map(int, s.split())
+    if b - a <= 3000: return sum(str(x) == str(x)[::-1] for x in range(a, b + 1))
+    return bisect_right(PAL, b) - bisect_left(PAL, a)
+assert sum(str(x) == str(x)[::-1] for x in range(1, 200000)) == b71('1 199999')  # the list agrees with plain checking
+ins = ['1 150', '1 1000000000', '1000000000 1000000000', '999999999 1000000000', '1 9', '10 10', '11 11', '100 999'] + [f'{a} {a + R.randint(0, 3000)}' for a in (R.randint(1, 10**9 - 3000) for _ in range(150))] + [f'{a} {R.randint(a, 10**9)}' for a in (R.randint(1, 10**9) for _ in range(150))]
+batch(build('t7_1'), ins, b71); ok('III.1 T7', len(ins))
+
+def rot(x, y): return len(x) == len(y) and any(x[i:] + x[:i] == y for i in range(len(x)))
+e = build('t7_2'); k = 0
+for _ in range(500):
+    base = [''.join(R.choice('ab' if R.random() < .5 else 'abc') for _ in range(R.randint(1, 5))) for _ in range(R.randint(1, 5))]
+    words = []
+    while sum(len(w) + 1 for w in words) < R.randint(5, 250):
+        w = R.choice(base); i = R.randrange(len(w)); words.append(w[i:] + w[:i] if R.random() < .7 else w[::-1])
+    while sum(len(w) + 1 for w in words) - 1 > 255: words.pop()
+    if not words: continue
+    want = max(sum(rot(x, y) for y in words) for x in words)
+    assert run(e, ' '.join(words) + '\n') == [str(want)], words; k += 1
+ok('III.2 T7', k)
+
+e = build('t7_3'); k = 0
+for t in range(400):
+    hi = R.choice([10, 1000, 10**9])
+    a = sorted(R.randint(1, hi) for _ in range(R.randint(1, 40))); b = sorted((R.randint(1, hi) for _ in range(R.randint(1, 40))), reverse=True)
+    S = R.randint(1, min(10**9, 2 * hi))
+    want = sum(x + y <= S for x in a for y in b)
+    got = run(e, bac=f'{len(a)} {len(b)} {S}\n' + ' '.join(map(str, a)) + '\n' + ' '.join(map(str, b)))
+    assert got == [str(want)], (a, b, S); k += 1
+a = [1] * 100000
+assert run(e, bac=f'100000 100000 1000000000\n' + ' '.join(map(str, a)) + '\n' + ' '.join(map(str, a))) == [str(10**10)]
+ok('III.3 T7', k + 1)
+
+# ---------------- Testul 8
+def b81(s):
+    a, b = map(int, s.split()); seen = {}; r = a % b; i = 0
+    while r and r not in seen:  # long division: remainders until 0 or a repeat
+        seen[r] = i; r = r * 10 % b; i += 1
+    return f'{i} 0' if r == 0 else f'{seen[r]} {i - seen[r]}'
+ins = ['1 6', '1 7', '3 28', '1 4', '1 3', '999999 1000000', '1 999983', '1 2', '7 14', '6 7'] + [f'{a} {b}' for b in (R.randint(2, 10**R.randint(1, 6)) for _ in range(500)) for a in [R.randint(1, b - 1)]]
+out = run(build('t8_1'), '\n'.join(ins) + '\n')
+assert [' '.join(out[2 * i:2 * i + 2]) for i in range(len(ins))] == [b81(x) for x in ins]
+ok('III.1 T8', len(ins))
+
+e = build('t8_2'); k = 0
+for t in range(500):
+    s = ''.join(R.choice(R.choice(['ab', 'abc', 'a', 'abcdefghijklmnopqrstuvwxyz'])) for _ in range(R.randint(1, 30 if t else 100)))
+    best = ''
+    for i in range(len(s)):
+        for j in range(i + 1, len(s) + 1):
+            if s[i:j] == s[i:j][::-1] and j - i > len(best): best = s[i:j]
+    assert run(e, s + '\n') == [best], s; k += 1
+ok('III.2 T8', k)
+
+def b83(v):
+    best = 0
+    for i in range(len(v)):
+        for j in range(i + 2, len(v)):
+            w = v[i:j + 1]
+            for p in range(1, len(w) - 1):
+                if all(w[t] < w[t + 1] for t in range(p)) and all(w[t] > w[t + 1] for t in range(p, len(w) - 1)):
+                    best = max(best, len(w))
+    return best
+e = build('t8_3'); k = 0
+for t in range(500):
+    v = [R.randint(1, R.choice([3, 5, 10**9])) for _ in range(R.randint(1, 30))]
+    assert run(e, bac=' '.join(map(str, v))) == [str(b83(v))], v; k += 1
+ok('III.3 T8', k)
+
+# ---------------- Testul 9
+STR = ''.join(str(i) for i in range(1, 200000))
+def b91(s):
+    k = int(s)
+    if k <= len(STR): return STR[k - 1]
+    L, c, st = 1, 9, 1  # independent: binary search on the count of digits of 1..x
+    def digits(x):
+        t, l, p = 0, 1, 1
+        while p <= x: t += (min(x, 10 * p - 1) - p + 1) * l; l += 1; p *= 10
+        return t
+    lo, hi = 1, 10**9
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if digits(mid) >= k: hi = mid
+        else: lo = mid + 1
+    return str(lo)[k - digits(lo - 1) - 1]
+ins = ['1', '9', '10', '11', '15', '189', '190', '191', '1000000000', '999999999'] + [str(R.randint(1, 10**6)) for _ in range(400)] + [str(R.randint(1, 10**9)) for _ in range(300)]
+batch(build('t9_1'), ins, b91); ok('III.1 T9', len(ins))
+
+e = build('t9_2'); k = 0
+for m in range(2, 21):
+    for n in range(2, 21):
+        cells = sorted(((i, j) for i in range(m) for j in range(n)), key=lambda c: (c[0] + c[1], -c[0] if (c[0] + c[1]) % 2 == 0 else c[0]))
+        a = [[0] * n for _ in range(m)]
+        for v, (i, j) in enumerate(cells): a[i][j] = v + 1
+        assert run(e, f'{m} {n}\n') == [str(x) for l in a for x in l], (m, n); k += 1
+ok('III.2 T9', k)
+
+def b93(v):
+    ok_ = {0}
+    for x in v: ok_ |= {s + x for s in ok_}
+    s = 1
+    while s in ok_: s += 1
+    return s
+e = build('t9_3'); k = 0
+for t in range(400):
+    v = [R.randint(1, R.choice([3, 10, 40, 1000])) for _ in range(R.randint(1, 14))]
+    assert run(e, bac=' '.join(map(str, v))) == [str(b93(v))], v; k += 1
+assert run(e, bac=' '.join(['1000'] * 10**6)) == ['1']
+assert run(e, bac=' '.join(['1'] * 1000 + ['1000'] * 999000)) == [str(1000 + 999000 * 1000 + 1)]
+ok('III.3 T9', k + 2)
+
+# ---------------- Testul 10
+def b101(s):
+    d = list(s); best = int(s)
+    for i in range(len(d)):
+        for j in range(i + 1, len(d)):
+            t = d[:]; t[i], t[j] = t[j], t[i]
+            if t[0] != '0': best = max(best, int(''.join(t)))
+    return best
+ins = ['2736', '9973', '1993', '1000000000', '7', '10', '98368', '1099', '120', '999999999'] + [str(R.randint(1, 10**9)) for _ in range(400)] + [''.join(R.choice('109') for _ in range(R.randint(1, 9))).lstrip('0') or '1' for _ in range(300)]
+batch(build('t10_1'), ins, b101); ok('III.1 T10', len(ins))
+
+def b102(words, k):
+    rows, cur = [], []
+    for w in words:
+        if cur and len(' '.join(cur + [w])) > k: rows.append(cur); cur = []
+        cur.append(w)
+    rows.append(cur); out = []
+    for r, row in enumerate(rows):
+        if r == len(rows) - 1 or len(row) == 1: out.append(' '.join(row)); continue
+        g = len(row) - 1; extra = k - len(' '.join(row)); line = ''
+        for t, w in enumerate(row):
+            line += w
+            if t < g: line += ' ' * (1 + extra // g + (t < extra % g))
+        assert len(line) == k
+        out.append(line)
+    return ''.join(l + '\n' for l in out)
+e = build('t10_2'); k = 0
+for _ in range(500):
+    words = []
+    while sum(len(w) + 1 for w in words) < R.randint(1, 255):
+        words.append(''.join(R.choice('abcxyz') for _ in range(R.randint(1, R.choice([3, 12])))))
+    while sum(len(w) + 1 for w in words) - 1 > 255: words.pop()
+    if not words: continue
+    kk = R.randint(max(map(len, words)), max(map(len, words)) + R.choice([0, 5, 20, 80]))
+    assert lines(e, ' '.join(words) + f'\n{kk}\n') == b102(words, kk), (words, kk); k += 1
+ok('III.2 T10', k)
+
+def b103(d):
+    best = 0
+    for i in range(len(d)):
+        for j in range(i, len(d)):
+            if sum(d[i:j + 1]) % 3 == 0 and (d[i] != 0 or i == j): best = max(best, j - i + 1)
+    return [str(best)] if best else ['nu', 'exista']
+e = build('t10_3'); k = 0
+for t in range(500):
+    d = [int(R.choice(R.choice(['0123456789', '12', '0124578', '1', '01', '47']))) for _ in range(R.randint(1, 30))]
+    assert run(e, bac=' '.join(map(str, d))) == b103(d), d; k += 1
+ok('III.3 T10', k)
 print('toate soluțiile sunt corecte')
