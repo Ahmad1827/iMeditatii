@@ -122,6 +122,49 @@ void markupTests() {
 }
 
 void pictureTests() {
+  test('a figure is a line of its own, with its size; plain text leaves it out', () {
+    final b = Markup.blocks('Grilă:\n\n![362x362](assets/acadnet/2001_1.png)\n\nCelulele gri.');
+    expect(b.map((b) => b.kind), [BlockKind.prose, BlockKind.figure, BlockKind.prose]);
+    expect(b[1].text, 'assets/acadnet/2001_1.png');
+    expect(b[1].figureSize, (362.0, 362.0));
+    expect(Markup.blocks('![](a.png)').single.figureSize, isNull);
+    expect(Markup.blocks('Vezi ![](a.png) aici').single.kind, BlockKind.prose); // in a sentence it is text
+    expect(Markup.figures('a\n![1x2](x.png)\nb\n![3x4](y.png)'), ['x.png', 'y.png']);
+    expect(Markup.plain('Grilă:\n![362x362](assets/acadnet/2001_1.png)\nGata.').contains('!['), isFalse);
+  });
+
+  test('a statement shows each of its figures where it belongs, at its real size', () {
+    final details = readAllDetails();
+    var n = 0;
+    for (final subject in details.values) {
+      for (final grade in (subject as Map<String, dynamic>).values) {
+        for (final e in (grade as Map<String, dynamic>).values) {
+          final text = [for (final k in ['context', 'cerinta', 'description', 'input', 'output', 'explicatie']) '${e[k] ?? ''}'].join('\n');
+          // nothing sends the reader to a button the sheet doesn't have
+          expect(text.contains('butonul „Figurile”'), isFalse, reason: '${e['title']}');
+          final pics = e['imagine_originala'];
+          final shown = {for (final k in ['context', 'cerinta', 'input', 'output', 'explicatie']) ...Markup.figures('${e[k] ?? ''}')};
+          if (shown.isEmpty) continue;
+          n++;
+          // all of them, each once, and nothing that isn't one of its own
+          expect(shown, {...(pics as List)}, reason: '${e['title']}');
+          for (final k in ['context', 'cerinta', 'input', 'output', 'explicatie']) {
+            for (final b in Markup.blocks('${e[k] ?? ''}').where((b) => b.kind == BlockKind.figure)) {
+              final bytes = File(b.text).readAsBytesSync();
+              if (b.text.endsWith('.png')) {
+                final w = bytes.buffer.asByteData().getUint32(16), h = bytes.buffer.asByteData().getUint32(20);
+                expect(b.figureSize, (w.toDouble(), h.toDouble()), reason: '${e['title']}: ${b.text}');
+              } else {
+                expect(b.figureSize, isNotNull, reason: '${e['title']}: ${b.text}');
+              }
+            }
+          }
+        }
+      }
+    }
+    expect(n, greaterThanOrEqualTo(28)); // AcadNet 14, OJI 14 (Veri's figures still open from the button)
+  });
+
   test('every original picture a problem links to comes with the app', () {
     final details = readAllDetails();
     var n = 0;
