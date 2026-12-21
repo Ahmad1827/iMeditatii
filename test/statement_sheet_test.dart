@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:iMeditatii/statement_sheet.dart';
+import 'package:iMeditatii/statement_text.dart';
 
 Future<void> loadFont(String family, List<String> files) async {
   final loader = FontLoader(family);
@@ -46,6 +47,26 @@ void main() {
     final t = SheetText.of({'cerinta': r'Cât face $2+2$?', 'tip_exercitiu': 'grila', 'variante': ['3', '4'], 'fisier': 'suma'});
     expect(t.options, ['3', '4']);
     expect(t.file, 'suma');
+  });
+
+  testWidgets('the explanation sits under the first example; figures are drawn where the text puts them', (tester) async {
+    final t = SheetText.of({
+      'title': 'Fuel Wars',
+      'cerinta': 'Grilă:\n\n![362x362](assets/acadnet/2001_1.png)\n\nCelulele gri sunt gardul.',
+      'examples': [
+        {'input': '1 1 1 4 10', 'output': 'da'},
+        {'input': '1 1 1 4 6', 'output': 'nu'},
+      ],
+      'explicatie': 'Drumul este în albastru:\n\n![362x362](assets/acadnet/2001_2.png)',
+    });
+    expect(t.figures, ['assets/acadnet/2001_1.png', 'assets/acadnet/2001_2.png']);
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(child: StatementSheet(t)))));
+    expect(find.byType(StatementFigure), findsNWidgets(2));
+    final y = (Finder f) => tester.getTopLeft(f).dy;
+    expect(y(find.textContaining('Drumul este', findRichText: true)), lessThan(y(find.textContaining('Exemplul 2', findRichText: true))));
+    expect(y(find.textContaining('Exemplul 1', findRichText: true)), lessThan(y(find.textContaining('Drumul este', findRichText: true))));
+    // its place is kept before the picture has loaded
+    expect(tester.getSize(find.byType(StatementFigure).first).height, greaterThan(300));
   });
 
   testWidgets('every problem without a picture of its paper draws as a sheet', (tester) async {

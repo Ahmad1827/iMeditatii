@@ -126,11 +126,17 @@ def code_blocks(text):
     return [m.group(1).strip('\n') for m in re.finditer(r'```[^\n]*\n(.*?)```', text, re.S)]
 
 
-def to_app(text):
-    """Kilonova Markdown -> the app's markup: bullets as •, tables and file labels dropped."""
+def to_app(text, fig=None):
+    """Kilonova Markdown -> the app's markup: bullets as •, tables dropped, a
+    figure (~[file]) as a line of its own, ![WxH](asset), through [fig]."""
     out = []
     for line in text.split('\n'):
-        if re.match(r'^\s*\|', line) or re.match(r'^\s*~\[', line):
+        im = re.match(r'^\s*~\[([^|\]]+)', line)
+        if im:
+            if fig:
+                out += ['', fig(im.group(1)), '']
+            continue
+        if re.match(r'^\s*\|', line):
             continue
         line = re.sub(r'^(\s*)[-*]\s+', r'\1• ', line)
         out.append(line)
@@ -139,19 +145,29 @@ def to_app(text):
     return t.strip()
 
 
-def app_fields(md, pj):
+def figure_line(d, pid):
+    """A figure of problem [pid] (its files in [d]) in the app's markup."""
+    from PIL import Image
+
+    def line(name):
+        with Image.open(d / name) as im:
+            return f'![{im.width}x{im.height}](assets/olimpiade/{pid}_{name})'
+    return line
+
+
+def app_fields(md, pj, fig=None):
     secs = md_sections(md)
     f = {'context': '', 'cerinta': '', 'input': '', 'output': '', 'constraints': [], 'examples': [], 'explicatie': ''}
     for i, (h, lvl, t) in enumerate(secs):
         k = re.sub(r'[ăâ]', 'a', h.lower()).replace('ș', 's').replace('ț', 't').replace('î', 'i')
         if h == '':
-            f['context'] = to_app(t)
+            f['context'] = to_app(t, fig)
         elif k.startswith('cerint'):
-            f['cerinta'] = to_app(t)
+            f['cerinta'] = to_app(t, fig)
         elif k.startswith('date de intrare'):
-            f['input'] = to_app(t)
+            f['input'] = to_app(t, fig)
         elif k.startswith('date de iesire'):
-            f['output'] = to_app(t)
+            f['output'] = to_app(t, fig)
         elif k.startswith('restrict'):
             for line in t.split('\n'):
                 m = re.match(r'^\s*[-*]\s+(.*)$', line)
@@ -166,9 +182,9 @@ def app_fields(md, pj):
             if len(cb) >= 2:
                 f['examples'].append({'input': cb[0], 'output': cb[1]})
         elif k.startswith('explica') and len(f['examples']) == 1 and not f['explicatie']:
-            f['explicatie'] = to_app(t)
+            f['explicatie'] = to_app(t, fig)
         elif t:  # a section of its own (a note, a figure's text): with the task
-            f['cerinta'] += f'\n\n**{h}**\n\n{to_app(t)}'
+            f['cerinta'] += f'\n\n**{h}**\n\n{to_app(t, fig)}'
     return f
 
 
@@ -373,7 +389,7 @@ def build(name, pdf=True):
         shutil.copyfile(d / pic, dst)
         pics.append(f'assets/olimpiade/{pj["id"]}_{pic}')
 
-    f = app_fields(md, pj)
+    f = app_fields(md, pj, figure_line(d, pj['id']))
     desc = (f['context'] + '\n\n' + f['cerinta']).strip()
     entry = {
         'title': titlu, 'category': f'{pj["an"]}', 'difficulty': pj['dificultate'],

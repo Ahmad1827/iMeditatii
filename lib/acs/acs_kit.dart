@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 
 import '../app_link.dart';
 import '../statement.dart';
+import '../statement_text.dart' show StatementFigure;
 import '../theme_manager.dart';
 
 const String acsFont = 'Iosevka';
@@ -416,6 +417,8 @@ class AcsText extends StatelessWidget {
             child: Text(b.text, style: ink.mono(size - 1, color: ink.strong)),
           ),
         );
+      case BlockKind.figure:
+        return StatementFigure(b.text, size: b.figureSize);
       case BlockKind.bullets:
       case BlockKind.parts:
         final parts = b.kind == BlockKind.parts;

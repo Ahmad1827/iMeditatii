@@ -11,6 +11,8 @@
 //     $\frac{a}{b}$      a formula         $$ ... $$      a formula on its own line
 //     • item             a bullet          a) item        a lettered part
 //     ``` ... ```        a box in monospace (a matrix, a file's contents)
+//     ![362x362](assets/acadnet/2001_1.png)   a figure, on a line of its own;
+//                        its size in pixels first, so its place is kept while it loads
 // =============================================================================
 
 class StatementParts {
@@ -80,10 +82,11 @@ class StatementParts {
 }
 
 // ---------------------------------------------------------------- markup
-enum BlockKind { prose, bullets, parts, math, code }
+enum BlockKind { prose, bullets, parts, math, code, figure }
 
 /// A piece of a paragraph: prose (lines joined by '\n'), bullets or lettered
-/// parts (one item each), a formula on its own line, or a monospace box.
+/// parts (one item each), a formula on its own line, a monospace box, or a
+/// figure (its asset, and its size in pixels as the label when it has one).
 class StatementBlock {
   final BlockKind kind;
   final List<String> items; // prose/math/code: one; bullets: each; parts: each, after its label
@@ -91,6 +94,12 @@ class StatementBlock {
   const StatementBlock(this.kind, this.items, {this.labels = const []});
 
   String get text => items.join('\n');
+
+  /// A figure's size in pixels, from its label ("362x362"); null when unknown.
+  (double, double)? get figureSize {
+    final m = labels.isEmpty ? null : RegExp(r'^(\d+)x(\d+)$').firstMatch(labels.first);
+    return m == null ? null : (double.parse(m[1]!), double.parse(m[2]!));
+  }
 
   @override
   bool operator ==(Object other) => other is StatementBlock && other.kind == kind && other.text == text && other.labels.join() == labels.join();
@@ -118,6 +127,13 @@ class StatementSpan {
 class Markup {
   static final _bullet = RegExp(r'^\s*[•\-]\s+');
   static final _part = RegExp(r'^\s*(\(?[a-z1-9]\))\s+');
+  static final figure = RegExp(r'^!\[([^\]]*)\]\(([^)\s]+)\)$');
+
+  /// The figures [text] shows (their assets), in order.
+  static List<String> figures(String text) => [
+        for (final l in text.split('\n'))
+          if (figure.firstMatch(l.trim()) case final m?) m[2]!,
+      ];
 
   /// [text]'s paragraphs cut into blocks (see the top of the file).
   static List<StatementBlock> blocks(String text) {
@@ -166,6 +182,11 @@ class Markup {
         tex = tex.trimRight();
         if (tex.endsWith(r'$$')) tex = tex.substring(0, tex.length - 2);
         out.add(StatementBlock(BlockKind.math, [tex.trim()]));
+        continue;
+      }
+      final fig = figure.firstMatch(t);
+      if (fig != null) {
+        out.add(StatementBlock(BlockKind.figure, [fig[2]!], labels: [fig[1]!]));
         continue;
       }
       final b = _bullet.firstMatch(line);
@@ -256,6 +277,7 @@ class Markup {
   /// [text] without its markup, for where it's shown as plain text (a
   /// notification, a search result); formulas keep their TeX.
   static String plain(String text) => text
+      .replaceAll(RegExp(r'^!\[[^\]]*\]\([^)\s]+\)\s*$', multiLine: true), '')
       .replaceAll(RegExp(r'^```.*$', multiLine: true), '')
       .replaceAll(r'$$', '')
       .replaceAllMapped(RegExp(r'\*\*(.+?)\*\*'), (m) => m[1]!)

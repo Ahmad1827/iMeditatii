@@ -83,6 +83,7 @@ def statement(d, maths):
     text = d.get('description') or d.get('cerinta') or ''
     # the first paragraph that says something: not a quote, not a heading
     paras = [p.strip() for p in re.split(r'\n\s*\n', text) if p.strip()]
+    paras = [p for p in paras if not p.startswith('![')]  # a figure says nothing in a line of text
     para = next((p for p in paras if not p.startswith(('"', '„', '“', '>', '#'))), paras[0] if paras else '')
     para = para.replace('`', '').replace('**', '')
     if maths or '$' in para:  # informatică has a formula now and then too

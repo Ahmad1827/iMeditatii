@@ -73,6 +73,8 @@ class StatementText extends StatelessWidget {
             child: Text(b.text, style: Pb.mono(fontSize - 1.5, color: Pb.text)),
           ),
         );
+      case BlockKind.figure:
+        return StatementFigure(b.text, size: b.figureSize, paper: paper);
       case BlockKind.bullets:
       case BlockKind.parts:
         final parts = b.kind == BlockKind.parts;
@@ -133,6 +135,42 @@ class StatementText extends StatelessWidget {
         textStyle: style.copyWith(fontSize: (style.fontSize ?? 15.5) * 1.08, height: 1),
         onErrorFallback: (_) => Text(tex, style: Pb.mono((style.fontSize ?? 15.5) * 0.9, color: style.color)),
       );
+}
+
+/// A figure of the statement, where the text puts it: at its own size, made
+/// smaller when the column is narrower, never larger. With its size known its
+/// place is kept while it loads, so nothing below it jumps (or is measured
+/// short on a printed page). Figures are drawn on white: on the page they sit
+/// on a white card, in the dark theme too.
+class StatementFigure extends StatelessWidget {
+  final String asset;
+  final (double, double)? size;
+  final bool paper;
+
+  const StatementFigure(this.asset, {super.key, this.size, this.paper = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final image = Image.asset(asset, fit: BoxFit.contain, errorBuilder: (_, __, ___) => const SizedBox.shrink());
+    final s = size;
+    Widget fig = s == null
+        ? image
+        : ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: s.$1),
+            child: AspectRatio(aspectRatio: s.$1 / s.$2, child: image),
+          );
+    if (!paper) {
+      fig = Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8), border: Border.all(color: Pb.border)),
+        child: fig,
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Align(alignment: paper ? Alignment.center : Alignment.centerLeft, child: fig),
+    );
+  }
 }
 
 /// Lines that must be seen whole (an example's data, code on the sheet): at

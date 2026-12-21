@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'statement.dart';
 import 'statement_text.dart';
 import 'ui_components.dart';
+import 'zoom_view.dart';
 
 // =============================================================================
 // A STATEMENT AS ON THE EXAM SHEET
@@ -76,6 +77,11 @@ class SheetText {
   }
 
   bool get isEmpty => paragraphs.isEmpty;
+
+  /// The figures the sheet shows, to load before it is drawn on a page.
+  List<String> get figures => [
+        for (final t in [...paragraphs, ...options, if (input != null) input!, if (output != null) output!, ...explained]) ...Markup.figures(t),
+      ];
 }
 
 class StatementSheet extends StatelessWidget {
@@ -108,6 +114,8 @@ class StatementSheet extends StatelessWidget {
     );
   }
 
+  static List<Widget> _explained(SheetText text) => [for (final p in text.explained) _p(p.startsWith('Exemplu') ? p : '**Explicație:** $p')];
+
   /// The sheet's parts one by one, top to bottom: what a printed page is cut
   /// from (the homework sheet, lib/homework_export.dart). Without [title] it
   /// starts at the story.
@@ -123,8 +131,10 @@ class StatementSheet extends StatelessWidget {
         for (final (i, ex) in text.examples.indexed) ...[
           _p(text.examples.length == 1 ? '**Exemplu:**' : '**Exemplul ${i + 1}:**'),
           _example(text, ex),
+          // what explains the first example, under it (as on the problem's page)
+          if (i == 0) ..._explained(text),
         ],
-        for (final p in text.explained) _p(p.startsWith('Exemplu') ? p : '**Explicație:** $p'),
+        if (text.examples.isEmpty) ..._explained(text),
       ],
     ];
 
@@ -168,16 +178,11 @@ void showStatementSheet(BuildContext context, Map problem) => showDialog<void>(
                 ),
               ),
               Container(height: 1, color: Pb.border),
-              Flexible(
-                child: InteractiveViewer(
-                  maxScale: 4,
-                  child: SingleChildScrollView(child: StatementSheet(SheetText.of(problem))),
-                ),
-              ),
+              Flexible(child: ZoomView(child: StatementSheet(SheetText.of(problem)))),
+              Container(height: 1, color: Pb.border),
               Padding(
                 padding: const EdgeInsets.fromLTRB(18, 8, 18, 12),
-                child: Text('Enunțul problemei, așezat ca pe o foaie de examen. Mărește cu două degete sau cu rotița.',
-                    style: TextStyle(fontSize: 12.5, color: Pb.muted)),
+                child: Text(zoomHelp, style: TextStyle(fontSize: 12.5, color: Pb.muted)),
               ),
             ],
           ),
