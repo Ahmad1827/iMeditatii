@@ -6,6 +6,7 @@ import 'statement.dart';
 import 'statement_sheet.dart';
 import 'statement_text.dart';
 import 'ui_components.dart';
+import 'zoom_view.dart';
 
 // =============================================================================
 // A PROBLEM'S WHOLE STATEMENT, AS THE STUDENT READS IT
@@ -80,7 +81,9 @@ class _ProblemStatementState extends State<ProblemStatement> {
     // what explains the first example: its own field, then the statement's "Exemplu: ..." paragraphs
     final explained = [if (expl != null) expl, ...parts.examples];
     final source = parts.source.isNotEmpty ? parts.source : _str(['sursa']);
-    final pictures = _list(['imagine_originala']) ?? [if (_str(['imagine_originala']) != null) _str(['imagine_originala'])!];
+    var pictures = _list(['imagine_originala']) ?? [if (_str(['imagine_originala']) != null) _str(['imagine_originala'])!];
+    // figures the statement already shows where they belong: the sheet has them too
+    if (SheetText.of(widget.problem).figures.isNotEmpty) pictures = const [];
 
     return SelectionArea(
       child: Column(
@@ -245,20 +248,19 @@ class _ProblemStatementState extends State<ProblemStatement> {
                 ),
                 Container(height: 1, color: Pb.border),
                 Flexible(
-                  child: InteractiveViewer(
-                    maxScale: 4,
-                    child: SingleChildScrollView(
-                      child: Container(
-                        color: Colors.white, // the paper is white in the dark theme too
-                        padding: const EdgeInsets.all(8),
-                        child: Column(children: [for (final p in pictures) Image.asset(p, fit: BoxFit.fitWidth, width: double.infinity)]),
-                      ),
+                  child: ZoomView(
+                    child: Container(
+                      color: Colors.white, // the paper is white in the dark theme too
+                      padding: const EdgeInsets.all(8),
+                      child: Column(children: [for (final p in pictures) Image.asset(p, fit: BoxFit.fitWidth, width: double.infinity)]),
                     ),
                   ),
                 ),
+                Container(height: 1, color: Pb.border),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(18, 8, 18, 12),
-                  child: Text('Din varianta oficială a Ministerului Educației. Mărește cu două degete sau cu rotița.',
+                  child: Text(
+                      '${source != null && source.startsWith('BAC') ? 'Din varianta oficială a Ministerului Educației. ' : ''}$zoomHelp',
                       style: TextStyle(fontSize: 12.5, color: Pb.muted)),
                 ),
               ],

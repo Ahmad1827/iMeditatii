@@ -143,6 +143,14 @@ class _HomeworkExportState extends State<_HomeworkExport> {
       for (final p in _list)
         if (!_details.containsKey(p.progressKey)) _fetch(p).then((d) => _details[p.progressKey] = d),
     ]);
+    // a statement's figures loaded before its pages are drawn, or a page would be saved without them
+    if (mounted) {
+      await Future.wait([
+        for (final d in _details.values)
+          if (d != null)
+            for (final f in SheetText.of(d).figures) precacheImage(AssetImage(f), context, onError: (_, __) {}),
+      ]);
+    }
     if (mounted) setState(() => _loading = false);
   }
 
