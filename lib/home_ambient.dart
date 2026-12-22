@@ -1,13 +1,14 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
 import 'app_colors.dart';
+import 'sky_backdrop.dart';
 import 'theme_manager.dart';
 import 'ui_components.dart';
 
@@ -36,6 +37,9 @@ class HomeSky extends StatefulWidget {
   final HomeScene scene;
   final int cheerSignal;
 
+  /// The hide button as an icon, its label in a tooltip, where cards scroll under it.
+  final bool smallToggle;
+
   const HomeSky({
     super.key,
     required this.child,
@@ -47,6 +51,7 @@ class HomeSky extends StatefulWidget {
     this.showLabel = 'Arată panourile',
     this.scene = HomeScene.meadow,
     this.cheerSignal = 0,
+    this.smallToggle = false,
   });
 
   /// Called by a code editor on every change; for a moment after it the scene
@@ -186,7 +191,7 @@ class _Army {
   final double length;
 }
 
-class _HomeSkyState extends State<HomeSky> with SingleTickerProviderStateMixin {
+class _HomeSkyState extends State<HomeSky> {
   static const double g = 900;
 
   static const double _armySpeed = 50;
@@ -199,7 +204,8 @@ class _HomeSkyState extends State<HomeSky> with SingleTickerProviderStateMixin {
   final _rnd = math.Random();
   final ValueNotifier<int> _frame = ValueNotifier(0);
   final ValueNotifier<int> _fxFrame = ValueNotifier(0); // the weapon layer, only while it has something to draw
-  late final Ticker _ticker;
+  late final PacedTicker _ticker;
+  ValueListenable<bool>? _visible; // false while another page covers this one
   final GlobalKey _tabKey = GlobalKey();
   final GlobalKey _btnKey = GlobalKey();
 
@@ -208,10 +214,11 @@ class _HomeSkyState extends State<HomeSky> with SingleTickerProviderStateMixin {
   Size _size = Size.zero;
   bool _reduce = false;
 
-  // The scene redraws at most 30 times a second. If even that is too much for
-  // this computer, the animations turn off (ThemeManager.motionTooSlow).
-  static const double _paintEvery = 1 / 30;
-  static const double _paintEveryTyping = 1 / 12;
+  // The scene redraws about 30 times a second (PacedTicker), 12 while code is
+  // being typed over it. If even that is too much for this computer, the
+  // animations turn off (ThemeManager.motionTooSlow).
+  static const Duration _rest = Duration(milliseconds: 26);
+  static const Duration _restTyping = Duration(milliseconds: 80);
   double _t0 = 0; // time already run before the ticker last started
   double _lastPaint = -1;
   double _runSince = 0;
@@ -257,7 +264,7 @@ class _HomeSkyState extends State<HomeSky> with SingleTickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _ticker = createTicker(_tick);
+    _ticker = PacedTicker(_tick);
     ThemeManager.motionNotifier.addListener(_syncMotion);
     HardwareKeyboard.instance.addHandler(_onKey);
   }
@@ -298,6 +305,18 @@ class _HomeSkyState extends State<HomeSky> with SingleTickerProviderStateMixin {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final visible = TickerMode.getNotifier(context);
+    if (identical(visible, _visible)) return;
+    _visible?.removeListener(_onVisible);
+    _visible = visible..addListener(_onVisible);
+    _onVisible();
+  }
+
+  void _onVisible() => _ticker.muted = !_visible!.value;
+
+  @override
   void didUpdateWidget(covariant HomeSky old) {
     super.didUpdateWidget(old);
     if (widget.cheerSignal != old.cheerSignal) _celebrate();
@@ -307,6 +326,7 @@ class _HomeSkyState extends State<HomeSky> with SingleTickerProviderStateMixin {
   void dispose() {
     HardwareKeyboard.instance.removeHandler(_onKey);
     ThemeManager.motionNotifier.removeListener(_syncMotion);
+    _visible?.removeListener(_onVisible);
     _ticker.dispose();
     _frame.dispose();
     _fxFrame.dispose();
@@ -628,7 +648,7 @@ class _HomeSkyState extends State<HomeSky> with SingleTickerProviderStateMixin {
     // while code is being typed the keys come first: the scene keeps moving,
     // drawn fewer times a second, and is back to its pace when the typing stops
     final typing = HomeSky.typing;
-    if (gap < (typing ? _paintEveryTyping : _paintEvery) - 0.002) return;
+    _ticker.wait = typing ? _restTyping : _rest;
     _lastPaint = _now;
     _frame.value++;
     final fx = _weapon != null || _shots.isNotEmpty || _sparks.isNotEmpty;
@@ -875,56 +895,40 @@ class _HomeSkyState extends State<HomeSky> with SingleTickerProviderStateMixin {
   }
 
   // ------------------------------------------------------------------ UI
-  Widget _background() => Image.asset(
-        'assets/images/background.jpg',
-        fit: BoxFit.cover,
-        alignment: Alignment.bottomCenter,
-        filterQuality: FilterQuality.medium,
-        // arrives a moment after the page: fades in instead of popping in
-        frameBuilder: (_, child, frame, alreadyThere) => alreadyThere
-            ? child
-            : AnimatedOpacity(
-                opacity: frame == null ? 0 : 1,
-                duration: const Duration(milliseconds: 500),
-                curve: Curves.easeOut,
-                child: child,
-              ),
-        errorBuilder: (_, __, ___) {
-          debugPrint('iMeditatii: nu găsesc assets/images/background.jpg (verifică pubspec.yaml)');
-          return const SizedBox.shrink();
-        },
-      );
-
   Widget _cardsButton() {
     final hidden = widget.cardsHidden;
+    final small = widget.smallToggle && !hidden;
+    final label = hidden ? widget.showLabel : widget.hideLabel;
     return Positioned(
       top: 12,
       right: 16,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: widget.onToggleCards,
-          child: Container(
-            key: _btnKey,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: Pb.surface.withOpacity(0.94),
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: Pb.border),
-              boxShadow: [
-                BoxShadow(color: Colors.black.withOpacity(AppColors.isDark ? 0.3 : 0.08), blurRadius: 12, offset: const Offset(0, 4)),
-              ],
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined, size: 16, color: Pb.muted),
-                const SizedBox(width: 6),
-                Text(
-                  hidden ? widget.showLabel : widget.hideLabel,
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Pb.text),
-                ),
-              ],
+      child: Tooltip(
+        message: small ? label : '',
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: GestureDetector(
+            onTap: widget.onToggleCards,
+            child: Container(
+              key: _btnKey,
+              padding: small ? const EdgeInsets.all(10) : const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: Pb.surface.withOpacity(0.94),
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(color: Pb.border),
+                boxShadow: [
+                  BoxShadow(color: Colors.black.withOpacity(AppColors.isDark ? 0.3 : 0.08), blurRadius: 12, offset: const Offset(0, 4)),
+                ],
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined, size: small ? 18 : 16, color: Pb.muted, semanticLabel: small ? label : null),
+                  if (!small) ...[
+                    const SizedBox(width: 6),
+                    Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Pb.text)),
+                  ],
+                ],
+              ),
             ),
           ),
         ),
@@ -1054,8 +1058,7 @@ class _HomeSkyState extends State<HomeSky> with SingleTickerProviderStateMixin {
           onPointerHover: still ? null : _onHover,
           child: Stack(
             children: [
-              Positioned.fill(child: _background()),
-              if (dark) Positioned.fill(child: ColoredBox(color: Pb.page.withOpacity(0.62))),
+              const Positioned.fill(child: RepaintBoundary(child: SkyBackdrop())),
               Positioned.fill(
                 child: IgnorePointer(
                   child: RepaintBoundary(child: CustomPaint(painter: _SkyPainter(this, _frame, dark))),
@@ -1111,16 +1114,20 @@ class _SkyPainter extends CustomPainter {
 
     final cloud = _cloudImage(dark);
     final cloudPaint = Paint()..filterQuality = FilterQuality.low;
-    final rainBelly = Paint()
-      ..color = const Color(0xFF9FB4C4).withOpacity(0.28)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 16);
 
     for (final c in s._clouds) {
       final sc = c.scale * (1 + 0.15 * math.sin(c.puff * math.pi));
       final x = c.x;
       final y = c.y;
       if (now < c.rainUntil) {
-        canvas.drawOval(Rect.fromCenter(center: Offset(x, y + 6 * sc), width: 210 * sc, height: 44 * sc), rainBelly);
+        _softOval(
+          canvas,
+          Rect.fromCenter(center: Offset(x, y + 6 * sc), width: 210 * sc, height: 44 * sc),
+          const Color(0xFF9FB4C4).withOpacity(0.28),
+          refW: 210,
+          refH: 44,
+          sigma: 16,
+        );
       }
       canvas.drawImageRect(
         cloud,
@@ -1181,7 +1188,7 @@ class _SkyPainter extends CustomPainter {
         c.scale(_cloudRes);
         c.translate(_cloudW / 2, _cloudH / 2);
         final paint = Paint()
-          ..color = Colors.white.withOpacity(dark ? 0.12 : 0.62)
+          ..color = dark ? const Color(0x24A9B0EE) : Colors.white.withOpacity(0.62)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14);
         c.drawOval(Rect.fromCenter(center: Offset.zero, width: 220, height: 50), paint);
         c.drawOval(Rect.fromCenter(center: const Offset(-55, 6), width: 140, height: 40), paint);
