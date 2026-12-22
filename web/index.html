@@ -108,7 +108,8 @@
       --cloud: rgba(255, 255, 255, 0.85);
       --bird: #5B6B60;
       --shadow: 0 24px 60px rgba(21, 128, 61, 0.14), 0 6px 18px rgba(0, 0, 0, 0.06);
-      --veil: rgba(247, 248, 250, 0.15);
+      /* over the landscape, as lib/sky_backdrop.dart colours it, so the page takes over from the splash */
+      --veil: #BFDFF8 0%, #DDEFFB 33%, #FFF6E6 63%, #FFFFFF 73%, #E9F3E2 100%;
       --panel: rgba(255, 255, 255, 0.92);
       --sk-a: #E8EBEE;
       --sk-b: #F4F6F8;
@@ -130,7 +131,7 @@
       --cloud: rgba(255, 255, 255, 0.10);
       --bird: #B8C4BA;
       --shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 6px 18px rgba(0, 0, 0, 0.3);
-      --veil: rgba(18, 20, 22, 0.58);
+      --veil: #14142C 0%, #232450 33%, #3D3B73 65%, #39476F 72%, #1C2541 100%;
       --panel: #1E2023;
       --sk-a: #26292D;
       --sk-b: #33373C;
@@ -340,7 +341,8 @@
       display: block;
       position: absolute;
       inset: 0;
-      background: linear-gradient(var(--veil), var(--veil)), url('assets/assets/images/background.jpg') center bottom / cover no-repeat, var(--page-bottom);
+      background: linear-gradient(180deg, var(--veil)), url('assets/assets/images/background.jpg') center bottom / cover no-repeat, var(--page-bottom);
+      background-blend-mode: multiply, normal, normal;
     }
     [data-loader="minimal"] .card {
       background: none; border: 0; box-shadow: none; width: auto;
