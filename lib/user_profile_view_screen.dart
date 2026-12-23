@@ -9,7 +9,8 @@ import 'clean_kit.dart';
 import 'custom_navbar.dart';
 import 'home_ambient.dart' show HomeSky, HomeScene;
 import 'sticky_footer.dart';
-import 'ui_components.dart' show StyleBuilder, Pb, PbButton, PbVariant, PbSize;
+import 'ui_components.dart' show StyleBuilder, Pb;
+import 'home_kit.dart';
 
 class RetroBlock extends StatelessWidget {
   final Widget child;
@@ -264,7 +265,6 @@ class _UserProfileViewScreenState extends State<UserProfileViewScreen> {
   // CLEAN — public player card: cover banner, stats, badges and LEADERBOARD
   // RANK computed from the real standings. Dragon scene.
   // ===========================================================================
-  static const Color _cAmber = Color(0xFFF59E0B);
   static const Color _cBlue = Color(0xFF3B82F6);
 
   static final RegExp _progressKey = RegExp(r'^(.+?)_(\d+)_(.+)$');
@@ -304,24 +304,30 @@ class _UserProfileViewScreenState extends State<UserProfileViewScreen> {
               onToggleCards: () => setState(() => _hidden = !_hidden),
               hideLabel: 'Ascunde profilul',
               showLabel: 'Arată profilul',
+              smallToggle: true,
               child: FutureBuilder<Map<String, dynamic>?>(
                 future: _future,
                 builder: (context, snap) {
                   Widget body;
                   if (snap.connectionState == ConnectionState.waiting) {
-                    body = const Padding(padding: EdgeInsets.all(60), child: Center(child: CircularProgressIndicator(color: Pb.primary)));
+                    body = Padding(padding: EdgeInsets.all(60), child: Center(child: CircularProgressIndicator(color: Pb.link)));
                   } else if (!snap.hasData || snap.data == null) {
-                    body = Container(
-                      padding: const EdgeInsets.all(30),
-                      decoration: ckDeco(),
-                      child: Column(
-                        children: [
-                          Icon(Icons.person_off_outlined, size: 36, color: Pb.muted),
-                          const SizedBox(height: 10),
-                          Text('Profilul nu a fost găsit.', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: Pb.text)),
-                          const SizedBox(height: 16),
-                          PbButton(text: 'Înapoi', variant: PbVariant.outlineSecondary, size: PbSize.sm, onPressed: () => _back(context)),
-                        ],
+                    body = Center(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 60),
+                        child: HomeCard(
+                          padding: const EdgeInsets.fromLTRB(32, 26, 32, 28),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text('Profilul nu a fost găsit.', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: Pb.text)),
+                              const SizedBox(height: 6),
+                              Text('Poate contul a fost șters sau adresa e scrisă greșit.', textAlign: TextAlign.center, style: TextStyle(fontSize: 14.5, color: Pb.muted)),
+                              const SizedBox(height: 18),
+                              HomeButton(text: 'Înapoi', onTap: () => _back(context)),
+                            ],
+                          ),
+                        ),
                       ),
                     );
                   } else {
@@ -331,10 +337,10 @@ class _UserProfileViewScreenState extends State<UserProfileViewScreen> {
                     controller: _scroll,
                     body: Center(
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 780),
+                        constraints: const BoxConstraints(maxWidth: 1056),
                         child: Padding(
-                          padding: EdgeInsets.fromLTRB(isMobile ? 12 : 24, isMobile ? 20 : 40, isMobile ? 12 : 24, 0),
-                          child: KeyedSubtree(key: _mainKey, child: CkReveal(child: body)),
+                          padding: EdgeInsets.fromLTRB(isMobile ? 14 : 28, isMobile ? 56 : 40, isMobile ? 14 : 28, isMobile ? 20 : 32),
+                          child: KeyedSubtree(key: _mainKey, child: HomeReveal(child: body)),
                         ),
                       ),
                     ),
@@ -370,126 +376,60 @@ class _UserProfileViewScreenState extends State<UserProfileViewScreen> {
     final earned = badges.where((b) => b.earned).toList();
     final isMe = FirebaseAuth.instance.currentUser?.uid == userId;
 
-    Widget tile(IconData i, String label, String value, Color col, {Widget? trailing}) => Container(
-          padding: const EdgeInsets.all(16),
-          decoration: ckDeco(r: 16),
+    Widget line(String label, String value, {Widget? trailing}) => Padding(
+          padding: const EdgeInsets.only(top: 7),
           child: Row(
             children: [
-              Container(
-                width: 38,
-                height: 38,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(color: col.withOpacity(0.12), borderRadius: BorderRadius.circular(10)),
-                child: Icon(i, size: 19, color: col),
-              ),
+              Text(label, style: TextStyle(fontSize: 14, color: Pb.muted)),
               const SizedBox(width: 12),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(label, style: TextStyle(fontSize: 12.5, color: Pb.muted)),
-                    const SizedBox(height: 2),
-                    Text(value, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Pb.text)),
-                  ],
-                ),
+                child: Text(value, textAlign: TextAlign.right, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Pb.text)),
               ),
               if (trailing != null) trailing,
             ],
           ),
         );
 
-    Widget copyBtn(String v, String msg) => IconButton(
-          tooltip: 'Copiază',
-          splashRadius: 18,
-          icon: Icon(Icons.copy_rounded, size: 18, color: Pb.muted),
-          onPressed: () {
+    Widget copyBtn(String v, String msg) => HomeIcon(
+          Icons.copy_rounded,
+          tip: 'Copiază',
+          size: 28,
+          onTap: () {
             Clipboard.setData(ClipboardData(text: v));
             _toast(context, msg);
           },
         );
 
-    final cover = CkCover(
-      color: color,
-      name: name,
-      image: image,
-      isMobile: isMobile,
-      topRight: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: BoxDecoration(color: Colors.white.withOpacity(0.92), borderRadius: BorderRadius.circular(999)),
-        child: Text('Nivelul $level', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.grey.shade800)),
-      ),
+    // where they are in the ranking and how to reach them, on one small card
+    final hasPhone = contact.isNotEmpty && contact != 'N/A';
+    final stats = HomeCard(
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(name, style: TextStyle(fontSize: isMobile ? 24 : 30, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.4)),
-          const SizedBox(height: 6),
-          Wrap(
-            spacing: 8,
-            runSpacing: 6,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                decoration: BoxDecoration(color: color.withOpacity(0.12), borderRadius: BorderRadius.circular(999)),
-                child: Text(isTeacher ? 'Profesor' : 'Elev', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: color)),
-              ),
-              Text('$solved ${solved == 1 ? 'problemă rezolvată' : 'probleme rezolvate'}', style: TextStyle(fontSize: 13.5, color: Pb.muted)),
-            ],
+          Text.rich(
+            TextSpan(children: [
+              TextSpan(text: '$solved', style: TextStyle(fontSize: 34, fontWeight: FontWeight.w700, letterSpacing: -1, color: Pb.text)),
+              TextSpan(text: solved == 1 ? '  problemă rezolvată' : '  ${solved >= 20 ? 'de ' : ''}probleme rezolvate', style: TextStyle(fontSize: 14.5, color: Pb.muted)),
+            ]),
           ),
-          if (bio.isNotEmpty) ...[
-            const SizedBox(height: 14),
-            Text(bio, style: TextStyle(fontSize: 14.5, color: Pb.text, height: 1.6)),
-          ],
+          const SizedBox(height: 6),
+          HomeProgress((solved % 5) / 5),
+          const SizedBox(height: 4),
+          line('Nivelul $level', '${solved * 50} XP'),
+          FutureBuilder<int?>(
+            future: _rankOf(solved),
+            builder: (context, rs) => line('Clasament', solved <= 0 ? 'neîncadrat' : (rs.data == null ? '…' : 'locul ${rs.data}')),
+          ),
+          line('Realizări', '${earned.length} din ${badges.length}'),
+          if (email.isNotEmpty) line('Email', email, trailing: copyBtn(email, 'Emailul a fost copiat.')),
+          if (hasPhone) line('Telefon', contact, trailing: copyBtn(contact, 'Numărul a fost copiat.')),
         ],
       ),
     );
 
-    final stats = FutureBuilder<int?>(
-      future: _rankOf(solved),
-      builder: (context, rs) {
-        final rank = rs.data;
-        Widget t(IconData i, String l, String v, String s, Color c) => Expanded(
-              child: Container(
-                padding: EdgeInsets.all(isMobile ? 12 : 16),
-                decoration: ckDeco(r: 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          width: 30,
-                          height: 30,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(color: c.withOpacity(0.12), borderRadius: BorderRadius.circular(9)),
-                          child: Icon(i, size: 16, color: c),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(child: Text(l, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: Pb.muted))),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Text(v, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: isMobile ? 17 : 21, fontWeight: FontWeight.w700, color: Pb.text)),
-                    Text(s, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: Pb.muted)),
-                  ],
-                ),
-              ),
-            );
-        return Row(
-          children: [
-            t(Icons.leaderboard_outlined, 'Clasament', rank == null ? (solved <= 0 ? '–' : '...') : '#$rank', solved <= 0 ? 'încă neîncadrat' : 'în clasamentul general', Pb.primary),
-            SizedBox(width: isMobile ? 8 : 12),
-            t(Icons.bolt, 'Experiență', '${solved * 50} XP', 'nivelul $level', _cAmber),
-            SizedBox(width: isMobile ? 8 : 12),
-            t(Icons.emoji_events_outlined, 'Realizări', '${earned.length}/${badges.length}', 'obținute', _cBlue),
-          ],
-        );
-      },
-    );
-
-    final achievements = Container(
-      padding: const EdgeInsets.all(20),
-      decoration: ckDeco(),
+    final achievements = HomeCard(
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -497,7 +437,7 @@ class _UserProfileViewScreenState extends State<UserProfileViewScreen> {
           if (earned.isEmpty)
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: HomeInk.inset, borderRadius: BorderRadius.circular(16)),
               child: Text('Încă nicio realizare. Apar pe măsură ce rezolvă probleme.', style: TextStyle(fontSize: 14, color: Pb.muted)),
             )
           else
@@ -506,40 +446,31 @@ class _UserProfileViewScreenState extends State<UserProfileViewScreen> {
       ),
     );
 
-    final info = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        tile(Icons.mail_outline, 'Email', email.isEmpty ? 'Nespecificat' : email, Pb.primary, trailing: email.isEmpty ? null : copyBtn(email, 'Emailul a fost copiat.')),
-        const SizedBox(height: 10),
-        tile(Icons.phone_outlined, 'Telefon', (contact.isEmpty || contact == 'N/A') ? 'Nespecificat' : contact, _cAmber,
-            trailing: (contact.isEmpty || contact == 'N/A') ? null : copyBtn(contact, 'Numărul a fost copiat.')),
-      ],
-    );
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: PbButton(text: 'Înapoi', icon: Icons.arrow_back, variant: PbVariant.outlineSecondary, size: PbSize.sm, onPressed: () => _back(context)),
+        HomeWho(
+          above: HomeBack(text: 'Înapoi', onTap: () => _back(context)),
+          name: name,
+          image: image,
+          color: color,
+          narrow: isMobile,
+          text: bio,
+          tags: [HomeTag(isTeacher ? 'Profesor' : 'Elev', color, onSky: true)],
+          actions: [
+            if (!isMe)
+              HomeButton(
+                text: _busy ? 'Se deschide…' : 'Scrie un mesaj',
+                icon: Icons.chat_bubble_outline,
+                onTap: () {
+                  if (!_busy) _openChat(context, name);
+                },
+              ),
+          ],
+          side: stats,
         ),
-        const SizedBox(height: 14),
-        cover,
-        const SizedBox(height: 14),
-        stats,
-        const SizedBox(height: 14),
+        SizedBox(height: isMobile ? 20 : 30),
         achievements,
-        const SizedBox(height: 14),
-        info,
-        const SizedBox(height: 18),
-        if (!isMe)
-          PbButton(
-            text: 'Deschide conversația',
-            icon: Icons.chat_bubble_outline,
-            fullWidth: true,
-            loading: _busy,
-            onPressed: _busy ? null : () => _openChat(context, name),
-          ),
       ],
     );
   }
