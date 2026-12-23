@@ -13,7 +13,7 @@ import 'clean_kit.dart';
 import 'custom_navbar.dart';
 import 'home_ambient.dart' show HomeSky, HomeScene;
 import 'sticky_footer.dart';
-import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbLink, PbVariant, PbSize, PbAlert, PbAlertType;
+import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbLink, PbVariant, PbAlert, PbAlertType;
 import 'home_kit.dart';
 
 class RetroBlock extends StatelessWidget {
