@@ -12,6 +12,8 @@ import 'ide_statement.dart';
 import 'pane_split.dart';
 import 'theme_manager.dart';
 import 'ui_components.dart' show Pb, PbButton, PbVariant, PbSize, showPbModal;
+import 'home_kit.dart';
+import 'home_ambient.dart' show HomeSky;
 
 // =============================================================================
 // IDE — the editor alone, on the whole screen, at /ide. A link can carry a
@@ -68,6 +70,7 @@ class _IdeScreenState extends State<IdeScreen> {
   String _lang = 'cpp';
   String _input = '5';
   bool _fromLink = false;
+  final GlobalKey _content = GlobalKey();
   GlobalKey _workbench = GlobalKey(); // a new one for a new program; it keeps the workbench when the panel opens or closes
   final ValueNotifier<ProblemRef?> _problem = ValueNotifier(null);
   bool _panelOpen = true;
@@ -160,9 +163,9 @@ class _IdeScreenState extends State<IdeScreen> {
       builder: (ctx) => FractionallySizedBox(
         heightFactor: 0.9,
         child: ClipRRect(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(HomeCard.radius)),
           child: Material(
-            color: Pb.surface,
+            color: HomeInk.card,
             child: IdeStatementPanel(picked: _problem, onPick: _pick, onClose: () => Navigator.of(ctx).pop()),
           ),
         ),
@@ -280,69 +283,54 @@ class _IdeScreenState extends State<IdeScreen> {
     );
   }
 
-  Widget _iconBtn(IconData i, String tip, VoidCallback f) => IconButton(
-        icon: Icon(i, size: 19),
-        color: Pb.muted,
-        tooltip: tip,
-        splashRadius: 18,
-        visualDensity: VisualDensity.compact,
-        onPressed: f,
-      );
-
+  /// The bar, straight on the sky.
   Widget _bar(bool narrow) {
-    return Container(
-      height: 52,
-      padding: EdgeInsets.symmetric(horizontal: narrow ? 8 : 16),
-      decoration: BoxDecoration(color: Pb.surface, border: Border(bottom: BorderSide(color: Pb.border))),
-      child: Row(
-        children: [
-          Tooltip(
-            message: 'Pagina principală',
-            child: AppLink(to: '/', child: InkWell(
-              borderRadius: BorderRadius.circular(8),
-              onTap: () => context.go('/'),
-              child: Padding(
-                padding: const EdgeInsets.all(4),
-                child: narrow ? const BrandMark(size: 26) : BrandLogo(color: Pb.text, accent: Pb.link, markSize: 26, fontSize: 16),
+    final gap = SizedBox(width: narrow ? 6 : 8);
+    Widget icon(IconData i, String tip, VoidCallback f) => HomeIcon(i, tip: tip, onTap: f, onSky: true, size: narrow ? 38 : 40);
+    return SizedBox(
+      height: narrow ? 60 : 68,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: narrow ? 12 : 20),
+        child: Row(
+          children: [
+            Tooltip(
+              message: 'Pagina principală',
+              child: AppLink(
+                to: '/',
+                child: HomeTap(
+                  label: 'Pagina principală',
+                  onTap: () => context.go('/'),
+                  builder: (_) => narrow ? const BrandMark(size: 28) : BrandLogo(color: HomeInk.text, accent: Pb.link, markSize: 28, fontSize: 17),
+                ),
               ),
-            )),
-          ),
-          if (!narrow) ...[
-            const SizedBox(width: 12),
-            Container(width: 1, height: 22, color: Pb.border),
-            const SizedBox(width: 12),
-          ],
-          Icon(Icons.terminal, size: 18, color: Pb.primary),
-          const SizedBox(width: 6),
-          Text('IDE', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Pb.text)),
-          if (_fromLink && !narrow) ...[
-            const SizedBox(width: 10),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(color: Pb.primary.withOpacity(0.12), borderRadius: BorderRadius.circular(999)),
-              child: Text('deschis dintr-un link', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Pb.primary)),
             ),
-          ],
-          const Spacer(),
-          narrow
-              ? _iconBtn(Icons.description_outlined, 'Cerință', _togglePanel)
-              : PbButton(text: 'Cerință', icon: Icons.description_outlined, variant: PbVariant.outlineSecondary, size: PbSize.sm, onPressed: _togglePanel),
-          const SizedBox(width: 6),
-          _iconBtn(Icons.note_add_outlined, 'Program nou', _newProgram),
-          _iconBtn(Icons.keyboard_outlined, 'Scurtături', _keys),
-          ValueListenableBuilder<ThemeMode>(
-            valueListenable: ThemeManager.themeNotifier,
-            builder: (_, m, __) => _iconBtn(
-              m == ThemeMode.dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
-              m == ThemeMode.dark ? 'Temă luminoasă' : 'Temă întunecată',
-              ThemeManager.toggleTheme,
+            SizedBox(width: narrow ? 10 : 16),
+            Text('IDE', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: HomeInk.text, letterSpacing: -0.3)),
+            if (_fromLink && !narrow) ...[
+              const SizedBox(width: 12),
+              HomeTag('Deschis dintr-un link', HomeInk.green, onSky: true),
+            ],
+            const Spacer(),
+            icon(Icons.description_outlined, 'Cerința unei probleme', _togglePanel),
+            gap,
+            icon(Icons.note_add_outlined, 'Program nou', _newProgram),
+            gap,
+            icon(Icons.keyboard_outlined, 'Scurtături', _keys),
+            gap,
+            ValueListenableBuilder<ThemeMode>(
+              valueListenable: ThemeManager.themeNotifier,
+              builder: (_, m, __) => icon(
+                m == ThemeMode.dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+                m == ThemeMode.dark ? 'Temă luminoasă' : 'Temă întunecată',
+                ThemeManager.toggleTheme,
+              ),
             ),
-          ),
-          const SizedBox(width: 6),
-          narrow
-              ? _iconBtn(Icons.link, 'Distribuie (copiază linkul)', _share)
-              : PbButton(text: 'Distribuie', icon: Icons.link, variant: PbVariant.outlineSecondary, size: PbSize.sm, onPressed: _share),
-        ],
+            gap,
+            narrow
+                ? icon(Icons.link, 'Distribuie (copiază linkul)', _share)
+                : PbButton(text: 'Distribuie', icon: Icons.link, onPressed: _share),
+          ],
+        ),
       ),
     );
   }
@@ -352,7 +340,7 @@ class _IdeScreenState extends State<IdeScreen> {
     final width = MediaQuery.of(context).size.width;
     final narrow = width < 700;
     final Widget workbench = _code == null
-        ? const Center(child: CircularProgressIndicator(color: Pb.primary))
+        ? Center(child: CircularProgressIndicator(color: Pb.link))
         : CodeWorkbench(
             key: _workbench,
             initialCode: _code!,
@@ -366,30 +354,45 @@ class _IdeScreenState extends State<IdeScreen> {
             onLangChanged: _onLang,
             onStdinChanged: _onInput,
           );
+    // on a phone the card is as wide as the screen, only its top corners are round
+    final round = narrow ? const BorderRadius.vertical(top: Radius.circular(HomeCard.radius)) : BorderRadius.circular(HomeCard.radius);
+    Widget card(Widget child) => DecoratedBox(
+      decoration: narrow ? BoxDecoration(color: HomeInk.card, borderRadius: round) : HomeDeco(),
+      child: ClipRRect(borderRadius: round, child: child),
+    );
     return Scaffold(
-      backgroundColor: Pb.editorBg,
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _bar(narrow),
-            Expanded(
-              child: _panelOpen && width >= _panelBeside
-                  ? PaneSplit(
-                      axis: Axis.horizontal,
-                      ratio: _split,
-                      defaultRatio: _splitDefault,
-                      minFirst: 480,
-                      minSecond: 300,
-                      gap: 10,
-                      onChanged: (r) => setState(() => _split = r),
-                      onChangeEnd: () => SharedPreferences.getInstance().then((p) => p.setDouble(_kSplit, _split)).catchError((_) => false),
-                      first: workbench,
-                      second: IdeStatementPanel(picked: _problem, onPick: _pick, onClose: () => _setPanel(false)),
-                    )
-                  : workbench,
-            ),
-          ],
+      backgroundColor: Pb.page,
+      body: HomeSky(
+        armies: false,
+        blockers: [_content],
+        child: SafeArea(
+          key: _content,
+          bottom: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _bar(narrow),
+              Expanded(
+                child: Padding(
+                  padding: narrow ? EdgeInsets.zero : const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: _panelOpen && width >= _panelBeside
+                      ? PaneSplit(
+                          axis: Axis.horizontal,
+                          ratio: _split,
+                          defaultRatio: _splitDefault,
+                          minFirst: 480,
+                          minSecond: 300,
+                          gap: 16,
+                          onChanged: (r) => setState(() => _split = r),
+                          onChangeEnd: () => SharedPreferences.getInstance().then((p) => p.setDouble(_kSplit, _split)).catchError((_) => false),
+                          first: card(workbench),
+                          second: card(IdeStatementPanel(picked: _problem, onPick: _pick, onClose: () => _setPanel(false))),
+                        )
+                      : card(workbench),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

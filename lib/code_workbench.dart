@@ -14,6 +14,7 @@ import 'code_keys.dart';
 import 'code_style.dart';
 import 'judge0.dart';
 import 'ui_components.dart' show Pb, PbButton, PbVariant, PbSize, CodeHighlighter, showPbModal;
+import 'home_kit.dart';
 
 // =============================================================================
 // CODE EDITOR — line numbers, syntax colours, no soft wrap, IDE-style keys.
@@ -986,25 +987,25 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
 
   // ---------------------------------------------------------------- pieces
   Widget _icon(IconData i, String tip, VoidCallback? f) => IconButton(
-        icon: Icon(i, size: 18),
-        color: Pb.muted,
-        disabledColor: Pb.muted.withOpacity(0.35),
-        tooltip: tip,
-        splashRadius: 17,
-        visualDensity: VisualDensity.compact,
-        constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
-        padding: EdgeInsets.zero,
-        onPressed: f,
-      );
+    icon: Icon(i, size: 18),
+    color: Pb.muted,
+    disabledColor: Pb.muted.withOpacity(0.35),
+    tooltip: tip,
+    splashRadius: 17,
+    visualDensity: VisualDensity.compact,
+    constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
+    padding: EdgeInsets.zero,
+    onPressed: f,
+  );
 
   Widget _langPill() {
     final pill = Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(7), border: Border.all(color: Pb.border)),
+      decoration: BoxDecoration(color: HomeInk.inset, borderRadius: BorderRadius.circular(10)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.code, size: 15, color: Pb.primary),
+          Icon(Icons.code, size: 15, color: Pb.link),
           const SizedBox(width: 6),
           Text(_code.lang == 'python' ? 'Python 3' : 'C++', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Pb.text)),
           if (widget.onLangChanged != null && !widget.readOnly) ...[
@@ -1106,14 +1107,14 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
       child: Container(
         height: 36,
         padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: sel ? Pb.primary : Colors.transparent, width: 2))),
+        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: sel ? Pb.link : Colors.transparent, width: 2))),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Flexible(
               child: Text(label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? Pb.text : Pb.muted)),
             ),
             if (trailing != null) ...[const SizedBox(width: 6), trailing],
@@ -1137,7 +1138,7 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary)),
+            SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link)),
             const SizedBox(width: 10),
             Text(
               _code.lang == 'python' && !BrowserRun.ready('python') ? 'Se pregătește Python (doar prima dată)...' : 'Se compilează și se rulează...',
@@ -1162,11 +1163,7 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
           runSpacing: 6,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-              decoration: BoxDecoration(color: color.withOpacity(0.13), borderRadius: BorderRadius.circular(999)),
-              child: Text(label, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: color)),
-            ),
+            HomeTag(label, color, small: true),
             if (r.seconds != null) Text('${(r.seconds! * 1000).round()} ms', style: TextStyle(fontSize: 12.5, color: Pb.muted)),
             if (r.memoryKb != null) Text('${(r.memoryKb! / 1024).toStringAsFixed(1)} MB', style: TextStyle(fontSize: 12.5, color: Pb.muted)),
           ],
@@ -1186,7 +1183,7 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(color: _red.withOpacity(0.07), borderRadius: BorderRadius.circular(8), border: Border.all(color: _red.withOpacity(0.3))),
+            decoration: BoxDecoration(color: _red.withOpacity(0.09), borderRadius: BorderRadius.circular(12)),
             child: SelectableText(r.error, style: Pb.mono(12.5, color: Pb.dangerText)),
           ),
         ],
@@ -1228,7 +1225,7 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
                     visualDensity: VisualDensity.compact,
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     minimumSize: const Size(0, 28),
-                    foregroundColor: Pb.primary,
+                    foregroundColor: Pb.link,
                   ),
                   child: const Text('Repară', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600)),
                 ),
@@ -1248,11 +1245,7 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
       final n = count(l);
       if (n == 0) return const SizedBox.shrink();
       final c = CodeEditor.colorOf(l);
-      return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        decoration: BoxDecoration(color: c.withOpacity(0.12), borderRadius: BorderRadius.circular(999)),
-        child: Text('$n $label', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c)),
-      );
+      return HomeTag('$n $label', c, small: true);
     }
 
     return ListView(
@@ -1282,9 +1275,9 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
                   ),
                   const SizedBox(height: 4),
                   Wrap(spacing: 6, runSpacing: 4, children: [
-                    chip(IssueLevel.error, count(IssueLevel.error) == 1 ? 'eroare' : 'erori'),
-                    chip(IssueLevel.warning, count(IssueLevel.warning) == 1 ? 'avertisment' : 'avertismente'),
-                    chip(IssueLevel.hint, count(IssueLevel.hint) == 1 ? 'sugestie' : 'sugestii'),
+                      chip(IssueLevel.error, count(IssueLevel.error) == 1 ? 'eroare' : 'erori'),
+                      chip(IssueLevel.warning, count(IssueLevel.warning) == 1 ? 'avertisment' : 'avertismente'),
+                      chip(IssueLevel.hint, count(IssueLevel.hint) == 1 ? 'sugestie' : 'sugestii'),
                   ]),
                 ],
               ),
@@ -1334,8 +1327,8 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
                         ? const Icon(Icons.check, size: 14, color: _green)
                         : Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                            decoration: BoxDecoration(color: _worstColor.withOpacity(0.15), borderRadius: BorderRadius.circular(999)),
-                            child: Text('${_style.length}', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: _worstColor)),
+                            decoration: BoxDecoration(color: _worstColor.withOpacity(0.15), borderRadius: BorderRadius.circular(6)),
+                            child: Text('${_style.length}', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Pb.ink(_worstColor))),
                           ),
                   ),
                 ),
@@ -1387,7 +1380,7 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
   static Color _aiColor(CodeAssistant ai) {
     if (!ai.enabled) return Pb.muted;
     return switch (ai.link) {
-      ClaudeLink.ready => ai.problem != null ? _amber : Pb.primary,
+      ClaudeLink.ready => ai.problem != null ? _amber : Pb.link,
       ClaudeLink.unreachable => _amber,
       _ => Pb.muted,
     };
@@ -1478,7 +1471,7 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.fromLTRB(10, 4, 4, 4),
-                    decoration: BoxDecoration(color: Pb.editorBg, borderRadius: BorderRadius.circular(6), border: Border.all(color: Pb.border)),
+                    decoration: BoxDecoration(color: Pb.editorBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: Pb.border)),
                     child: Row(
                       children: [
                         Expanded(child: SelectableText(CodeAssistant.setupCommand, style: Pb.mono(12, color: Pb.text))),
@@ -1534,40 +1527,40 @@ class _CodeWorkbenchState extends State<CodeWorkbench> {
         final here = _issues.where((i) => i.line == ln).toList()..sort((a, b) => a.level.index - b.level.index);
         return Container(
       decoration: BoxDecoration(color: Pb.hoverBg, border: Border(top: BorderSide(color: Pb.border))),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      child: Row(
-        children: [
-          Text('Ln $ln, Col $col', style: TextStyle(fontSize: 12, color: Pb.muted)),
-          const SizedBox(width: 14),
-          Text('$lines ${lines == 1 ? 'linie' : 'linii'}', style: TextStyle(fontSize: 12, color: Pb.muted)),
-          const SizedBox(width: 14),
-          if (_ai != null) ...[_aiChip(_ai!), const SizedBox(width: 14)],
-          // the issue on the caret's line, so it is read without the mouse (on a phone too)
-          Expanded(
-            child: here.isEmpty
-                ? (widget.compact
-                    ? const SizedBox.shrink()
-                    : Align(
-                        alignment: Alignment.centerRight,
-                        child: Text('Tab: 4 spații  ·  Ctrl+/ comentează', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: Pb.muted)),
-                      ))
-                : InkWell(
-                    onTap: () => setState(() => _tab = here.first.fromCompiler ? 1 : 2),
-                    child: Row(
-                      children: [
-                        Icon(Icons.circle, size: 8, color: CodeEditor.colorOf(here.first.level)),
-                        const SizedBox(width: 6),
-                        Expanded(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          child: Row(
+            children: [
+              Text('Ln $ln, Col $col', style: TextStyle(fontSize: 12, color: Pb.muted)),
+              const SizedBox(width: 14),
+              Text('$lines ${lines == 1 ? 'linie' : 'linii'}', style: TextStyle(fontSize: 12, color: Pb.muted)),
+              const SizedBox(width: 14),
+              if (_ai != null) ...[_aiChip(_ai!), const SizedBox(width: 14)],
+              // the issue on the caret's line, so it is read without the mouse (on a phone too)
+              Expanded(
+                child: here.isEmpty
+                    ? (widget.compact
+                          ? const SizedBox.shrink()
+                          : Align(
+                              alignment: Alignment.centerRight,
+                        child: Text('Tab pune 4 spații, Ctrl+/ comentează', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: Pb.muted)),
+                            ))
+                    : InkWell(
+                        onTap: () => setState(() => _tab = here.first.fromCompiler ? 1 : 2),
+                        child: Row(
+                          children: [
+                            Icon(Icons.circle, size: 8, color: CodeEditor.colorOf(here.first.level)),
+                            const SizedBox(width: 6),
+                            Expanded(
                           child: Text(here.first.message.replaceAll('`', ''),
                               maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: Pb.text)),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                  ),
+                      ),
+              ),
+            ],
           ),
-        ],
-      ),
-    );
+        );
       },
     );
 
