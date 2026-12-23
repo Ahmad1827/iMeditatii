@@ -15,6 +15,7 @@ import 'home_ambient.dart' show HomeSky, HomeScene;
 import 'sticky_footer.dart';
 import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbLink, PbVariant, PbAlert, PbAlertType;
 import 'home_kit.dart';
+import 'workspace_screen.dart' show wsDialogShell;
 
 class RetroBlock extends StatelessWidget {
   final Widget child;
@@ -626,76 +627,46 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
     final contactCtrl = TextEditingController(text: _contact == 'N/A' ? '' : _contact);
 
     Widget field(TextEditingController c, String label, IconData icon, {int lines = 1, TextInputType? type}) => Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
               Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Pb.text)),
-              const SizedBox(height: 5),
-              TextField(
-                controller: c,
-                maxLines: lines,
-                keyboardType: type,
-                style: TextStyle(fontSize: 15, color: Pb.text),
-                cursorColor: Pb.primary,
-                decoration: Pb.input().copyWith(
-                  prefixIcon: lines == 1 ? Icon(icon, size: 18, color: Pb.muted) : null,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-                ),
-              ),
-            ],
+          const SizedBox(height: 5),
+          TextField(
+            controller: c,
+            maxLines: lines,
+            keyboardType: type,
+            style: TextStyle(fontSize: 15, color: Pb.text),
+            cursorColor: Pb.primary,
+            decoration: Pb.input().copyWith(
+              prefixIcon: lines == 1 ? Icon(icon, size: 18, color: Pb.muted) : null,
+              contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+            ),
           ),
-        );
+        ],
+      ),
+    );
 
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => Dialog(
-        backgroundColor: Pb.surface,
-        insetPadding: const EdgeInsets.all(16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: Pb.border)),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 480),
+      builder: (ctx) => wsDialogShell(
+        title: 'Editează profilul',
+        maxWidth: 480,
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 14, 8, 10),
-                child: Row(
-                  children: [
-                    Expanded(child: Text('Editează profilul', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: Pb.text))),
-                    IconButton(icon: Icon(Icons.close, color: Pb.muted), onPressed: () => Navigator.of(ctx).pop(false)),
-                  ],
-                ),
-              ),
-              Container(height: 1, color: Pb.border),
-              Flexible(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 6),
-                  child: Column(
-                    children: [
-                      field(nameCtrl, 'Nume complet', Icons.person_outline),
-                      field(contactCtrl, 'Telefon', Icons.phone_outlined, type: TextInputType.phone),
-                      field(bioCtrl, 'Despre tine', Icons.notes, lines: 4),
-                    ],
-                  ),
-                ),
-              ),
-              Container(height: 1, color: Pb.border),
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    PbButton(text: 'Renunță', variant: PbVariant.secondary, onPressed: () => Navigator.of(ctx).pop(false)),
-                    const SizedBox(width: 8),
-                    PbButton(text: 'Salvează', icon: Icons.check, onPressed: () => Navigator.of(ctx).pop(true)),
-                  ],
-                ),
-              ),
+              field(nameCtrl, 'Nume complet', Icons.person_outline),
+              field(contactCtrl, 'Telefon', Icons.phone_outlined, type: TextInputType.phone),
+              field(bioCtrl, 'Despre tine', Icons.notes, lines: 4),
             ],
           ),
         ),
+        actions: [
+          PbButton(text: 'Renunță', variant: PbVariant.outlineSecondary, onPressed: () => Navigator.of(ctx).pop(false)),
+          PbButton(text: 'Salvează', onPressed: () => Navigator.of(ctx).pop(true)),
+        ],
       ),
     );
 
@@ -714,116 +685,87 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
     await showDialog(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setLocal) => Dialog(
-          backgroundColor: Pb.surface,
-          insetPadding: const EdgeInsets.all(16),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: Pb.border)),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 440),
+        builder: (ctx, setLocal) => wsDialogShell(
+          title: 'Schimbă parola',
+          maxWidth: 440,
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
             child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 14, 8, 10),
-                  child: Row(
-                    children: [
-                      Expanded(child: Text('Schimbă parola', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: Pb.text))),
-                      IconButton(icon: Icon(Icons.close, color: Pb.muted), onPressed: () => Navigator.of(ctx).pop()),
-                    ],
-                  ),
-                ),
-                Container(height: 1, color: Pb.border),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
                       Text('Parola curentă', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Pb.text)),
-                      const SizedBox(height: 5),
-                      TextField(
-                        controller: currentCtrl,
-                        obscureText: !show,
-                        style: TextStyle(fontSize: 15, color: Pb.text),
-                        cursorColor: Pb.primary,
-                        decoration: Pb.input().copyWith(contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12)),
-                      ),
-                      const SizedBox(height: 12),
+                const SizedBox(height: 5),
+                TextField(
+                  controller: currentCtrl,
+                  obscureText: !show,
+                  style: TextStyle(fontSize: 15, color: Pb.text),
+                  cursorColor: Pb.primary,
+                  decoration: Pb.input().copyWith(contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12)),
+                ),
+                const SizedBox(height: 12),
                       Text('Parola nouă', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Pb.text)),
-                      const SizedBox(height: 5),
-                      TextField(
-                        controller: newCtrl,
-                        obscureText: !show,
-                        style: TextStyle(fontSize: 15, color: Pb.text),
-                        cursorColor: Pb.primary,
-                        decoration: Pb.input(hint: 'Cel puțin 6 caractere').copyWith(
-                          contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-                          suffixIcon: IconButton(
-                            splashRadius: 18,
-                            icon: Icon(show ? Icons.visibility_off_outlined : Icons.visibility_outlined, size: 19, color: Pb.muted),
-                            onPressed: () => setLocal(() => show = !show),
-                          ),
-                        ),
-                      ),
-                      if (error != null) ...[
-                        const SizedBox(height: 12),
+                const SizedBox(height: 5),
+                TextField(
+                  controller: newCtrl,
+                  obscureText: !show,
+                  style: TextStyle(fontSize: 15, color: Pb.text),
+                  cursorColor: Pb.primary,
+                  decoration: Pb.input(hint: 'Cel puțin 6 caractere').copyWith(
+                    contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+                    suffixIcon: IconButton(
+                      splashRadius: 18,
+                      icon: Icon(show ? Icons.visibility_off_outlined : Icons.visibility_outlined, size: 19, color: Pb.muted),
+                      onPressed: () => setLocal(() => show = !show),
+                    ),
+                  ),
+                ),
+                if (error != null) ...[
+                  const SizedBox(height: 12),
                         PbAlert(type: PbAlertType.danger, icon: Icons.error_outline, child: Text(error!, style: const TextStyle(fontSize: 14))),
-                      ],
-                    ],
-                  ),
-                ),
-                Container(height: 1, color: Pb.border),
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      PbButton(text: 'Renunță', variant: PbVariant.secondary, onPressed: () => Navigator.of(ctx).pop()),
-                      const SizedBox(width: 8),
-                      PbButton(
-                        text: 'Schimbă parola',
-                        icon: Icons.check,
-                        loading: saving,
-                        onPressed: saving
-                            ? null
-                            : () async {
-                                if (currentCtrl.text.isEmpty) {
-                                  setLocal(() => error = 'Scrie parola curentă.');
-                                  return;
-                                }
-                                if (newCtrl.text.trim().length < 6) {
-                                  setLocal(() => error = 'Parola nouă trebuie să aibă cel puțin 6 caractere.');
-                                  return;
-                                }
-                                setLocal(() {
-                                  saving = true;
-                                  error = null;
-                                });
-                                try {
-                                  await _applyPassword(currentCtrl.text.trim(), newCtrl.text.trim());
-                                  if (ctx.mounted) Navigator.of(ctx).pop();
-                                  _showSnackbar('ACCESS KEY UPDATED.', friendly: 'Parola a fost schimbată.');
-                                } on FirebaseAuthException catch (e) {
-                                  setLocal(() {
-                                    saving = false;
-                                    error = (e.code == 'wrong-password' || e.code == 'invalid-credential')
-                                        ? 'Parola curentă nu e corectă.'
-                                        : (e.code == 'weak-password' ? 'Parola nouă e prea slabă.' : (e.message ?? 'Nu am putut schimba parola.'));
-                                  });
-                                } catch (e) {
-                                  setLocal(() {
-                                    saving = false;
-                                    error = 'Nu am putut schimba parola. Încearcă din nou.';
-                                  });
-                                }
-                              },
-                      ),
-                    ],
-                  ),
-                ),
+                ],
               ],
             ),
           ),
+          actions: [
+            PbButton(text: 'Renunță', variant: PbVariant.outlineSecondary, onPressed: () => Navigator.of(ctx).pop()),
+            PbButton(
+              text: 'Schimbă parola',
+              loading: saving,
+              onPressed: saving
+                  ? null
+                  : () async {
+                      if (currentCtrl.text.isEmpty) {
+                        setLocal(() => error = 'Scrie parola curentă.');
+                        return;
+                      }
+                      if (newCtrl.text.trim().length < 6) {
+                        setLocal(() => error = 'Parola nouă trebuie să aibă cel puțin 6 caractere.');
+                        return;
+                      }
+                      setLocal(() {
+                        saving = true;
+                        error = null;
+                      });
+                      try {
+                        await _applyPassword(currentCtrl.text.trim(), newCtrl.text.trim());
+                        if (ctx.mounted) Navigator.of(ctx).pop();
+                        _showSnackbar('ACCESS KEY UPDATED.', friendly: 'Parola a fost schimbată.');
+                      } on FirebaseAuthException catch (e) {
+                        setLocal(() {
+                          saving = false;
+                          error = (e.code == 'wrong-password' || e.code == 'invalid-credential')
+                              ? 'Parola curentă nu e corectă.'
+                              : (e.code == 'weak-password' ? 'Parola nouă e prea slabă.' : (e.message ?? 'Nu am putut schimba parola.'));
+                        });
+                      } catch (e) {
+                        setLocal(() {
+                          saving = false;
+                          error = 'Nu am putut schimba parola. Încearcă din nou.';
+                        });
+                      }
+                    },
+            ),
+          ],
         ),
       ),
     );

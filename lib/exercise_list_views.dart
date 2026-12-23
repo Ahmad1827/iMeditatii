@@ -997,7 +997,7 @@ extension _Views on _ExerciseListScreenState {
                     const SizedBox(width: 12),
                     Padding(
                       padding: const EdgeInsets.only(bottom: 2),
-                      child: Text('${total.length} probleme · $done rezolvate', style: TextStyle(fontSize: 13, color: Pb.muted)),
+                      child: Text('${total.length} probleme, $done rezolvate', style: TextStyle(fontSize: 13, color: Pb.muted)),
                     ),
                   ],
                 ),

@@ -4,6 +4,7 @@ import 'statement.dart';
 import 'statement_text.dart';
 import 'ui_components.dart';
 import 'zoom_view.dart';
+import 'home_kit.dart';
 
 // =============================================================================
 // A STATEMENT AS ON THE EXAM SHEET
@@ -120,23 +121,23 @@ class StatementSheet extends StatelessWidget {
   /// from (the homework sheet, lib/homework_export.dart). Without [title] it
   /// starts at the story.
   static List<Widget> blocksOf(SheetText text, {bool title = true, bool examples = true}) => [
-      if (title && text.title.isNotEmpty)
+    if (title && text.title.isNotEmpty)
         Text(text.title, style: const TextStyle(fontFamily: 'Arimo', fontWeight: FontWeight.w700, fontSize: 17, height: 1.3, color: StatementText.ink, letterSpacing: 0)),
-      for (final p in text.paragraphs) _p(p),
-      for (final (i, o) in text.options.indexed) _p('**${String.fromCharCode(97 + i)})** $o'),
-      if (text.input != null) _led('Date de intrare', text.input!),
-      if (text.output != null) _led('Date de ieșire', text.output!),
-      if (text.limits.isNotEmpty) _p('**Restricții și precizări:**\n${text.limits.map((l) => '- $l').join('\n')}'),
-      if (examples) ...[
-        for (final (i, ex) in text.examples.indexed) ...[
-          _p(text.examples.length == 1 ? '**Exemplu:**' : '**Exemplul ${i + 1}:**'),
-          _example(text, ex),
-          // what explains the first example, under it (as on the problem's page)
-          if (i == 0) ..._explained(text),
-        ],
-        if (text.examples.isEmpty) ..._explained(text),
+    for (final p in text.paragraphs) _p(p),
+    for (final (i, o) in text.options.indexed) _p('**${String.fromCharCode(97 + i)})** $o'),
+    if (text.input != null) _led('Date de intrare', text.input!),
+    if (text.output != null) _led('Date de ieșire', text.output!),
+    if (text.limits.isNotEmpty) _p('**Restricții și precizări:**\n${text.limits.map((l) => '- $l').join('\n')}'),
+    if (examples) ...[
+      for (final (i, ex) in text.examples.indexed) ...[
+        _p(text.examples.length == 1 ? '**Exemplu:**' : '**Exemplul ${i + 1}:**'),
+        _example(text, ex),
+        // what explains the first example, under it (as on the problem's page)
+        if (i == 0) ..._explained(text),
       ],
-    ];
+      if (text.examples.isEmpty) ..._explained(text),
+    ],
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -155,37 +156,37 @@ class StatementSheet extends StatelessWidget {
 }
 
 void showStatementSheet(BuildContext context, Map problem) => showDialog<void>(
-      context: context,
-      barrierColor: Colors.black87,
-      builder: (d) => Dialog(
-        backgroundColor: Pb.surface,
-        insetPadding: const EdgeInsets.all(16),
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 860),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(18, 10, 6, 10),
-                child: Row(
-                  children: [
-                    Expanded(child: Text('Enunțul pe foaie', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Pb.text))),
-                    IconButton(tooltip: 'Închide', icon: Icon(Icons.close, color: Pb.muted), onPressed: () => Navigator.of(d).pop()),
-                  ],
-                ),
-              ),
-              Container(height: 1, color: Pb.border),
-              Flexible(child: ZoomView(child: StatementSheet(SheetText.of(problem)))),
-              Container(height: 1, color: Pb.border),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(18, 8, 18, 12),
-                child: Text(zoomHelp, style: TextStyle(fontSize: 12.5, color: Pb.muted)),
-              ),
-            ],
+  context: context,
+  barrierColor: Colors.black87,
+  builder: (d) => Dialog(
+    backgroundColor: HomeInk.card,
+    insetPadding: const EdgeInsets.all(16),
+    clipBehavior: Clip.antiAlias,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(HomeCard.radius)),
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 860),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 12, 12),
+            child: Row(
+              children: [
+                    Expanded(child: Text('Enunțul pe foaie', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Pb.text))),
+                HomeIcon(Icons.close, tip: 'Închide', onTap: () => Navigator.of(d).pop()),
+              ],
+            ),
           ),
-        ),
+          Container(height: 1, color: Pb.border),
+          Flexible(child: ZoomView(child: StatementSheet(SheetText.of(problem)))),
+          Container(height: 1, color: Pb.border),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, 12),
+            child: Text(zoomHelp, style: TextStyle(fontSize: 12.5, color: Pb.muted)),
+          ),
+        ],
       ),
-    );
+    ),
+  ),
+);

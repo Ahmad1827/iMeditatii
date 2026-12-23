@@ -166,7 +166,7 @@ void main() {
       await tester.pump();
       expect(find.text('Suma a două numere'), findsOneWidget);
       expect(find.text('pbinfo.ro › sum'), findsOneWidget);
-      expect(find.text('Link · pbinfo.ro'), findsOneWidget);
+      expect(find.text('Link, pbinfo.ro'), findsOneWidget);
       expect(find.text('0/1 rezolvate'), findsOneWidget); // links don't count as problems
     });
 

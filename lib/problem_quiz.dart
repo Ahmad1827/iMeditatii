@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import 'app_colors.dart';
 import 'ui_components.dart';
+import 'home_kit.dart';
 
 // =============================================================================
 // QUESTIONS BEFORE A PROBLEM
@@ -133,20 +134,15 @@ class _ProblemQuizCardState extends State<ProblemQuizCard> {
   }
 
   Widget _frame(bool clean, Widget child) => Container(
-        decoration: clean
-            ? BoxDecoration(
-                color: Pb.surface,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Pb.border),
-                boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.18), blurRadius: 30, offset: const Offset(0, 12))],
-              )
-            : BoxDecoration(
-                color: AppColors.cardBg,
-                border: Border.all(color: AppColors.border, width: 3),
-                boxShadow: AppStyle.hardShadow(6),
-              ),
-        child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(20, 18, 20, 14), child: child),
-      );
+    decoration: clean
+        ? HomeDeco()
+        : BoxDecoration(
+            color: AppColors.cardBg,
+            border: Border.all(color: AppColors.border, width: 3),
+            boxShadow: AppStyle.hardShadow(6),
+          ),
+    child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(20, 18, 20, 14), child: child),
+  );
 
   /// Before the questions: whether the student wants them.
   Widget _invite(bool clean) {

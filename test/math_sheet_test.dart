@@ -109,7 +109,7 @@ void main() {
     // the admin's queue
     await tester.pumpWidget(const MaterialApp(home: Scaffold(body: SingleChildScrollView(child: SheetReviewQueue(reviewerId: 'admin')))));
     await tester.pumpAndSettle();
-    expect(find.text('Mihai Ionescu · Reuniunea a două mulțimi'), findsOneWidget);
+    expect(find.text('Mihai Ionescu, Reuniunea a două mulțimi'), findsOneWidget);
     expect(find.text('Răspunsul corect: 8'), findsOneWidget); // from the problem, for the reviewer only
     await tester.tap(find.text('Acceptă'));
     await tester.pumpAndSettle();

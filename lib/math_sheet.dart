@@ -13,6 +13,7 @@ import 'ink_page.dart';
 import 'statement_text.dart';
 import 'ui_components.dart';
 import 'workspace_screen.dart' show wsAgo;
+import 'home_kit.dart';
 
 // =============================================================================
 // MATHS ON A SHEET
@@ -47,12 +48,12 @@ Future<String> uploadSolutionPhoto(String uid, String key, Uint8List bytes) asyn
 
 /// A picture of a solution, full screen, to zoom in on.
 void showSolutionPhoto(BuildContext context, String url) => showDialog<void>(
-      context: context,
-      barrierColor: Colors.black87,
-      builder: (d) => Dialog(
-        backgroundColor: Colors.transparent,
-        insetPadding: const EdgeInsets.all(16),
-        child: Stack(
+  context: context,
+  barrierColor: Colors.black87,
+  builder: (d) => Dialog(
+    backgroundColor: Colors.transparent,
+    insetPadding: const EdgeInsets.all(16),
+    child: Stack(
           children: [
             InteractiveViewer(maxScale: 5, child: Center(child: Image.network(url, fit: BoxFit.contain))),
             Positioned(
@@ -218,8 +219,8 @@ class _MathSheetPanelState extends State<MathSheetPanel> {
         final narrow = MediaQuery.of(d).size.width < 700;
         return Dialog(
           insetPadding: EdgeInsets.all(narrow ? 0 : 24),
-          backgroundColor: Pb.surface,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(narrow ? 0 : 16)),
+          backgroundColor: HomeInk.card,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(narrow ? 0 : HomeCard.radius)),
           clipBehavior: Clip.antiAlias,
           child: Padding(
             padding: EdgeInsets.all(narrow ? 10 : 16),
@@ -316,7 +317,7 @@ class _MathSheetPanelState extends State<MathSheetPanel> {
 
   @override
   Widget build(BuildContext context) {
-    final card = BoxDecoration(color: Pb.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: Pb.border.withOpacity(0.7)));
+    final card = HomeDeco();
     if (_uid == null) {
       return Container(
         padding: const EdgeInsets.all(18),
@@ -446,12 +447,7 @@ class _MathSheetPanelState extends State<MathSheetPanel> {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  Expanded(
-                    child: Text(
-                      _dirty && sheet != null ? 'Ai modificat rezolvarea de când ai trimis-o.' : '',
-                      style: TextStyle(fontSize: 13, color: Pb.muted),
-                    ),
-                  ),
+                  // on the left: the homework button floats over the right corner
                   PbButton(
                     text: sheet == null ? 'Trimite la verificare' : 'Trimite din nou',
                     icon: Icons.send_outlined,
@@ -459,6 +455,14 @@ class _MathSheetPanelState extends State<MathSheetPanel> {
                     loading: _sending,
                     onPressed: canSend ? _send : null,
                   ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      _dirty && sheet != null ? 'Ai modificat rezolvarea de când ai trimis-o.' : '',
+                      style: TextStyle(fontSize: 13, color: Pb.muted),
+                    ),
+                  ),
+                  if (MediaQuery.sizeOf(context).width >= 700) const SizedBox(width: 56),
                 ],
               ),
             ],
@@ -506,7 +510,7 @@ class SheetSubmission extends StatelessWidget {
           [
             if (s.lastAt != null) 'Trimisă ${when(s.lastAt)}',
             if (!s.pending && s.reviewedAt != null) 'verificată ${when(s.reviewedAt)}',
-          ].join(' · '),
+          ].join(', '),
           style: TextStyle(fontSize: 13, color: Pb.muted),
         ),
         if (s.last.isNotEmpty) ...[
@@ -687,10 +691,10 @@ class _SheetReviewCardState extends State<SheetReviewCard> {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (widget.showStudent) ...[
-          Text('${s.studentName.isEmpty ? 'Elev' : s.studentName} · ${p?.title ?? s.key}',
+          Text('${s.studentName.isEmpty ? 'Elev' : s.studentName}, ${p?.title ?? s.key}',
               style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: Pb.text)),
           const SizedBox(height: 2),
-          Text('${p == null ? '' : '${p.subject}, a ${p.grade}-a · '}trimisă ${wsAgo(s.lastAt)}', style: TextStyle(fontSize: 13, color: Pb.muted)),
+          Text('${p == null ? '' : '${p.subject}, a ${p.grade}-a, '}trimisă ${wsAgo(s.lastAt)}', style: TextStyle(fontSize: 13, color: Pb.muted)),
           const SizedBox(height: 10),
         ],
         if (!s.pending)

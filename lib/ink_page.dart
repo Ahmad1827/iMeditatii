@@ -425,20 +425,20 @@ class _InkPageState extends State<InkPage> {
 
   // ---------------------------------------------------------------- toolbar
   Widget _btn(IconData icon, String tip, VoidCallback? onTap, {bool sel = false}) => Tooltip(
-        message: tip,
-        waitDuration: const Duration(milliseconds: 400),
-        child: InkWell(
-          onTap: onTap,
-          canRequestFocus: false,
-          borderRadius: BorderRadius.circular(8),
-          child: Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(color: sel ? Pb.primary.withOpacity(0.14) : Colors.transparent, borderRadius: BorderRadius.circular(8)),
-            child: Icon(icon, size: 19, color: onTap == null ? Pb.muted.withOpacity(0.35) : (sel ? Pb.primary : Pb.muted)),
-          ),
-        ),
-      );
+    message: tip,
+    waitDuration: const Duration(milliseconds: 400),
+    child: InkWell(
+      onTap: onTap,
+      canRequestFocus: false,
+      borderRadius: BorderRadius.circular(8),
+      child: Container(
+        width: 34,
+        height: 34,
+        decoration: BoxDecoration(color: sel ? Pb.primary.withOpacity(0.14) : Colors.transparent, borderRadius: BorderRadius.circular(8)),
+        child: Icon(icon, size: 19, color: onTap == null ? Pb.muted.withOpacity(0.35) : (sel ? Pb.link : Pb.muted)),
+      ),
+    ),
+  );
 
   Widget _sep() => Container(width: 1, height: 22, margin: const EdgeInsets.symmetric(horizontal: 6), color: Pb.border);
 
@@ -507,7 +507,7 @@ class _InkPageState extends State<InkPage> {
                       child: Container(
                         width: 4.0 + i * 4,
                         height: 4.0 + i * 4,
-                        decoration: BoxDecoration(color: _size == i ? Pb.primary : Pb.muted, shape: BoxShape.circle),
+                        decoration: BoxDecoration(color: _size == i ? Pb.link : Pb.muted, shape: BoxShape.circle),
                       ),
                     ),
                   ),

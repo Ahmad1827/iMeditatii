@@ -66,7 +66,7 @@ Future<void> showHomeworkDialog(BuildContext ctx, Homework h, String uid) => sho
       context: ctx,
       builder: (c) => wsDialogShell(
         title: h.displayTitle,
-        subtitle: 'De la ${h.teacherName}${h.audience.isEmpty ? '' : ' · ${h.audience}'}',
+        subtitle: 'De la ${h.teacherName}${h.audience.isEmpty ? '' : ', ${h.audience}'}',
         body: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
           child: HomeworkDetails(homework: h, uid: uid, onNavigate: () => Navigator.of(c).pop(), showHeader: false),
@@ -169,7 +169,7 @@ class _HomeworkDetailsState extends State<HomeworkDetails> {
         if (widget.showHeader) ...[
           Text(h.displayTitle, style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: Pb.text)),
           const SizedBox(height: 2),
-          Text('De la ${h.teacherName}${h.audience.isEmpty ? '' : ' · ${h.audience}'}', style: TextStyle(fontSize: 13, color: Pb.muted)),
+          Text('De la ${h.teacherName}${h.audience.isEmpty ? '' : ', ${h.audience}'}', style: TextStyle(fontSize: 13, color: Pb.muted)),
           const SizedBox(height: 8),
         ],
         if (widget.showPills)
@@ -342,7 +342,7 @@ class _HomeworkDetailsState extends State<HomeworkDetails> {
       ok: ok,
       color: c,
       title: p.title.isEmpty ? p.id : p.title,
-      sub: [p.subject, if (p.grade.isNotEmpty) gradeInline(p.grade)].join(' · '),
+      sub: [p.subject, if (p.grade.isNotEmpty) gradeInline(p.grade)].join(', '),
       trailing: ok ? hwPill('Rezolvată', hwGreen, icon: Icons.check) : _go2('Rezolvă', c),
       onTap: () => _go(p.path),
     ));
@@ -360,7 +360,7 @@ class _HomeworkDetailsState extends State<HomeworkDetails> {
       ok: false,
       color: c,
       title: l.displayTitle,
-      sub: l.host.isEmpty ? l.url : 'Link · ${l.host}',
+      sub: l.host.isEmpty ? l.url : 'Link, ${l.host}',
       trailing: _go2('Deschide', c),
       onTap: () => _openLink(l),
     );
