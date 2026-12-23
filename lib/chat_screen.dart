@@ -740,15 +740,36 @@ class _ChatScreenState extends State<ChatScreen> {
           HomeIcon(Icons.lock_open_outlined, tip: 'Deblochează sesiunea (admin)', onTap: _unlockSessionByOwner, onSky: true, size: 42),
           const SizedBox(width: 8),
         ],
-        Tooltip(
-          message: canCall ? 'Pornește apelul video' : 'Plătește lecția ca să intri în apel',
-          child: PbButton(
-            text: isMobile ? '' : (canCall ? 'Apel video' : 'Plătește $_teacherPrice RON'),
-            icon: Icons.videocam_outlined,
-            loading: _isLoadingPayment,
-            onPressed: _isLoadingPayment ? null : _startOrJoinCall,
+        if (isMobile)
+          Tooltip(
+            message: canCall ? 'Pornește apelul video' : 'Plătește lecția ca să intri în apel',
+            child: HomeTap(
+              label: canCall ? 'Pornește apelul video' : 'Plătește lecția ca să intri în apel',
+              press: 0.95,
+              onTap: () {
+                if (!_isLoadingPayment) _startOrJoinCall();
+              },
+              builder: (h) => Container(
+                width: 46,
+                height: 42,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: HomeInk.solid, borderRadius: BorderRadius.circular(13)),
+                child: _isLoadingPayment
+                    ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                    : const Icon(Icons.videocam_outlined, size: 21, color: Colors.white),
+              ),
+            ),
+          )
+        else
+          Tooltip(
+            message: canCall ? 'Pornește apelul video' : 'Plătește lecția ca să intri în apel',
+            child: PbButton(
+              text: canCall ? 'Apel video' : 'Plătește $_teacherPrice RON',
+              icon: Icons.videocam_outlined,
+              loading: _isLoadingPayment,
+              onPressed: _isLoadingPayment ? null : _startOrJoinCall,
+            ),
           ),
-        ),
       ],
     );
 
