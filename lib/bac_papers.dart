@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 
 import 'app_link.dart';
 import 'glass.dart';
+import 'home_kit.dart';
 import 'ui_components.dart' show Pb, PbButton, PbVariant, PbSize;
 
 class BacPaper {
@@ -127,29 +128,23 @@ class _BacPapersViewState extends State<BacPapersView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        GlassBox(
-          padding: EdgeInsets.all(widget.isMobile ? 14 : 18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Subiectele oficiale de la bacalaureat, proba E.d) Informatică, profilul matematică-informatică, limbajul C/C++, '
-                'fiecare cu baremul lui: modelele, simulările, testele de antrenament din 2020 și 2021 și toate sesiunile. '
-                'Sus, la Antrenament, sunt și subiecte III scrise pentru site, mai grele. Se deschid ca PDF într-o filă nouă.',
-                style: TextStyle(fontSize: 13.5, color: Pb.muted, height: 1.45),
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: [
-                  _Chip(label: 'Toți anii', selected: _year == null, onTap: () => setState(() => _year = null)),
-                  if (_practice.isNotEmpty)
-                    _Chip(label: 'Antrenament', selected: _year == 0, onTap: () => setState(() => _year = 0)),
-                  for (final y in years) _Chip(label: '$y', selected: _year == y, onTap: () => setState(() => _year = y)),
-                ],
-              ),
-            ],
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            HomeChip('Toți anii', onSky: true, selected: _year == null, onTap: () => setState(() => _year = null)),
+            if (_practice.isNotEmpty) HomeChip('Antrenament', onSky: true, selected: _year == 0, onTap: () => setState(() => _year = 0)),
+            for (final y in years) HomeChip('$y', onSky: true, selected: _year == y, onTap: () => setState(() => _year = y)),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
+          child: Text(
+            'Proba E.d) Informatică, profilul matematică-informatică, limbajul C/C++: modele, simulări, testele de antrenament '
+            'din 2020 și 2021 și toate sesiunile. La Antrenament sunt și subiecte III scrise pentru site, mai grele. '
+            'Se deschid ca PDF, într-o filă nouă.',
+            style: TextStyle(fontSize: 14, color: HomeInk.skyMuted, height: 1.5),
           ),
         ),
         if (_practice.isNotEmpty && (_year == null || _year == 0)) ...[
@@ -165,12 +160,12 @@ class _BacPapersViewState extends State<BacPapersView> {
   }
 
   Widget _yearCard(int year, List<BacPaper> papers) => GlassBox(
-        padding: EdgeInsets.fromLTRB(widget.isMobile ? 14 : 18, 14, widget.isMobile ? 14 : 18, 6),
+        padding: EdgeInsets.fromLTRB(widget.isMobile ? 16 : 22, 18, widget.isMobile ? 16 : 22, 8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(children: [
-              Text('$year', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Pb.text, letterSpacing: -0.3)),
+              Text('$year', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.3)),
               const SizedBox(width: 10),
               Text(papers.length == 1 ? '1 subiect' : '${papers.length} subiecte', style: TextStyle(fontSize: 13, color: Pb.muted)),
             ]),
@@ -184,12 +179,12 @@ class _BacPapersViewState extends State<BacPapersView> {
       );
 
   Widget _practiceCard() => GlassBox(
-        padding: EdgeInsets.fromLTRB(widget.isMobile ? 14 : 18, 14, widget.isMobile ? 14 : 18, 6),
+        padding: EdgeInsets.fromLTRB(widget.isMobile ? 16 : 22, 18, widget.isMobile ? 16 : 22, 8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text('Antrenament · Subiectul al III-lea',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Pb.text, letterSpacing: -0.3)),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.3)),
             const SizedBox(height: 4),
             Text(
               'Subiecte scrise pentru site, mai grele decât cele de la examen, dar în același tipar: subprogram, '
@@ -302,46 +297,6 @@ class _ProblemLinkState extends State<_ProblemLink> {
               decoration: _h ? TextDecoration.underline : TextDecoration.none,
               decorationColor: Pb.link,
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Chip extends StatefulWidget {
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-  const _Chip({required this.label, required this.selected, required this.onTap});
-
-  @override
-  State<_Chip> createState() => _ChipState();
-}
-
-class _ChipState extends State<_Chip> {
-  bool _h = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final sel = widget.selected;
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _h = true),
-      onExit: (_) => setState(() => _h = false),
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-          decoration: BoxDecoration(
-            color: sel ? Pb.primary.withOpacity(0.10) : (_h ? Pb.hoverBg : Colors.transparent),
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: sel ? Pb.primary.withOpacity(0.6) : Pb.border),
-          ),
-          child: Text(
-            widget.label,
-            style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? Pb.primary : Pb.text),
           ),
         ),
       ),

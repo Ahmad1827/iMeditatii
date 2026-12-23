@@ -109,41 +109,8 @@ extension _Views on _ExerciseListScreenState {
   }
 
   // ---------------------------------------------------------------- the bar on top
-  Widget _fChip(String label, int? count, bool sel, VoidCallback onTap, {Color? color, IconData? icon}) {
-    final accent = color ?? Pb.link;
-    final empty = count == 0 && !sel;
-    return _LHover(
-      onTap: onTap,
-      builder:
-          (h) => AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
-            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-            decoration: BoxDecoration(
-              color: sel ? accent.withOpacity(0.12) : (h ? Pb.hoverBg : Colors.transparent),
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: sel ? accent.withOpacity(0.7) : Pb.border, width: sel ? 1.4 : 1),
-            ),
-            child: Opacity(
-              opacity: empty ? 0.45 : 1,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (color != null && icon == null) ...[
-                    Container(width: 7, height: 7, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
-                    const SizedBox(width: 6),
-                  ],
-                  if (icon != null) ...[Icon(icon, size: 14, color: sel ? accent : (color ?? Pb.muted)), const SizedBox(width: 5)],
-                  Text(label, style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w700 : FontWeight.w500, color: sel ? accent : Pb.text)),
-                  if (count != null) ...[
-                    const SizedBox(width: 6),
-                    Text('$count', style: TextStyle(fontSize: 12, color: sel ? accent : Pb.muted, fontWeight: FontWeight.w500)),
-                  ],
-                ],
-              ),
-            ),
-          ),
-    );
-  }
+  Widget _fChip(String label, int? count, bool sel, VoidCallback onTap, {Color? color, IconData? icon}) =>
+      HomeChip(label, selected: sel, onTap: onTap, color: color, icon: icon, count: count);
 
   Widget _cFacetBar(bool isMobile) {
     final base = displayedExercises;
@@ -281,7 +248,7 @@ extension _Views on _ExerciseListScreenState {
       ]),
     ];
 
-    final open = _fOpen ?? !isMobile;
+    final open = _fOpen ?? false;
     final hasYears = allYears.isNotEmpty;
     final views = [
       (ExView.lista, Icons.view_list_rounded, 'Listă'),
@@ -290,26 +257,23 @@ extension _Views on _ExerciseListScreenState {
       (ExView.tabla, Icons.view_kanban_outlined, 'Tablă'),
       (ExView.ani, Icons.timeline, hasYears ? 'Pe ani' : 'Pe niveluri'),
     ];
-    final switcher = PbLineTabs(children: [
-      for (final (v, icon, name) in views)
-        PbLineTab(
-          label: name,
-          icon: icon,
-          showLabel: !isMobile || _view == v,
-          selected: _view == v,
-          color: _subjectColor,
-          onTap: () {
-            _set(() => _view = v);
-            SharedPreferences.getInstance().then((p) => p.setString(_ExerciseListScreenState._viewKey, v.name));
-          },
-        ),
-    ]);
+    final switcher = HomeSegments(
+      icons: [for (final v in views) v.$2],
+      labels: [for (final v in views) v.$3],
+      terse: isMobile,
+      selected: views.indexWhere((v) => v.$1 == _view),
+      onPick: (i) {
+        _set(() => _view = views[i].$1);
+        SharedPreferences.getInstance().then((p) => p.setString(_ExerciseListScreenState._viewKey, views[i].$1.name));
+      },
+    );
 
     final sortLabel = _sort == 'implicit' && !_search.isEmpty ? 'Relevanță' : _sortNames[_sort]!;
     final sort = PopupMenuButton<String>(
       tooltip: 'Ordonează',
       initialValue: _sort,
       color: Pb.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: Pb.border)),
       onSelected: (v) => _set(() => _sort = v),
       itemBuilder:
           (_) => [
@@ -324,8 +288,9 @@ extension _Views on _ExerciseListScreenState {
                 ),
           ],
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), border: Border.all(color: Pb.border)),
+        height: 38,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: Pb.border)),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -341,7 +306,7 @@ extension _Views on _ExerciseListScreenState {
     final clear =
         _activeFilters == 0
             ? null
-            : _LHover(
+            : CkHover(
               onTap: _clearFilters,
               builder:
                   (h) => Row(
@@ -362,59 +327,75 @@ extension _Views on _ExerciseListScreenState {
                   ),
             );
 
-    return GlassBox(
-      padding: EdgeInsets.fromLTRB(isMobile ? 14 : 18, 14, isMobile ? 14 : 18, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _LHover(
-            onTap: isMobile ? () => _set(() => _fOpen = !open) : null,
-            builder: (h) => Row(
-              children: [
-                Icon(Icons.tune, size: 18, color: _subjectColor),
-                const SizedBox(width: 8),
-                Text('Subcategorii', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: Pb.text)),
-                if (!open && _activeFilters > 0) ...[
-                  const SizedBox(width: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
-                    decoration: BoxDecoration(color: _subjectColor, borderRadius: BorderRadius.circular(99)),
-                    child: Text('$_activeFilters', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white)),
-                  ),
-                ],
-                const Spacer(),
-                if (clear != null && open) clear,
-                if (isMobile) ...[
-                  const SizedBox(width: 8),
-                  AnimatedRotation(
-                    turns: open ? 0.5 : 0,
-                    duration: const Duration(milliseconds: 200),
-                    child: Icon(Icons.expand_more, size: 22, color: Pb.muted),
-                  ),
-                ],
-              ],
+    final filters = CkHover(
+      press: 0.97,
+      onTap: () => _set(() => _fOpen = !open),
+      builder: (h) => Container(
+        height: 38,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+          color: open || h ? HomeInk.inset : null,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: Pb.border),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.tune, size: 16, color: Pb.muted),
+            const SizedBox(width: 6),
+            Text('Filtre', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Pb.text)),
+            if (_activeFilters > 0) ...[
+              const SizedBox(width: 7),
+              Container(
+                width: 20,
+                height: 20,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(color: Pb.primary, shape: BoxShape.circle),
+                child: Text('$_activeFilters', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white, height: 1)),
+              ),
+            ],
+            const SizedBox(width: 2),
+            AnimatedRotation(
+              turns: open ? 0.5 : 0,
+              duration: const Duration(milliseconds: 200),
+              child: Icon(Icons.expand_more, size: 18, color: Pb.muted),
             ),
-          ),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 240),
-            curve: Curves.easeOutCubic,
-            alignment: Alignment.topCenter,
-            // folded, the first row (the years, where there are) stays in sight
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [const SizedBox(height: 12), ...(open ? lines : lines.take(1))],
-            ),
-          ),
-          Container(height: 1, color: Pb.border, margin: const EdgeInsets.only(top: 4, bottom: 12)),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [SingleChildScrollView(scrollDirection: Axis.horizontal, child: switcher), sort],
-          ),
-        ],
+          ],
+        ),
       ),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            switcher,
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [if (clear != null) clear, filters, sort],
+            ),
+          ],
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 240),
+          curve: homeEase,
+          alignment: Alignment.topCenter,
+          // folded, the years stay in sight, where the grade has them
+          child: open || allYears.length > 1
+              ? Padding(
+                  padding: const EdgeInsets.only(top: 14),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: open ? lines : lines.take(1).toList()),
+                )
+              : const SizedBox(width: double.infinity),
+        ),
+      ],
     );
   }
 
@@ -428,17 +409,17 @@ extension _Views on _ExerciseListScreenState {
             : (selectedCategory == 'Toate' ? 'Toate problemele' : AppStyle.sentence(selectedCategory));
 
     final head = Padding(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+      padding: EdgeInsets.fromLTRB(isMobile ? 14 : 20, 16, isMobile ? 14 : 20, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
               Expanded(
-                child: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: Pb.text)),
+                child: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Pb.text)),
               ),
               const SizedBox(width: 8),
-              Text('${rows.length} probleme', style: TextStyle(fontSize: 12.5, color: Pb.muted)),
+              Text('${rows.length} probleme', style: TextStyle(fontSize: 13.5, color: Pb.muted)),
               if (_isTeacher && !_hwMode) ...[
                 const SizedBox(width: 12),
                 PbButton(
@@ -533,21 +514,21 @@ extension _Views on _ExerciseListScreenState {
   /// Under a chapter's title: its grile, in the Grile tab.
   Widget _grileLink(GrileSet g) => Material(
         color: Pb.primary.withValues(alpha: 0.07),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
         child: InkWell(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
           onTap: () => _openGrile(g.id),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
             child: Row(children: [
-              const Icon(Icons.checklist_rtl, size: 18, color: Pb.primary),
+              Icon(Icons.checklist_rtl, size: 18, color: Pb.link),
               const SizedBox(width: 10),
               Expanded(
                 child: Text('${g.all.length} de grile pentru acest capitol, cu explicații',
                     style: TextStyle(fontSize: 13.5, color: Pb.text, fontWeight: FontWeight.w500)),
               ),
-              Text('Deschide', style: const TextStyle(fontSize: 13.5, color: Pb.primary, fontWeight: FontWeight.w700)),
-              const Icon(Icons.chevron_right, size: 18, color: Pb.primary),
+              Text('Deschide', style: TextStyle(fontSize: 13.5, color: Pb.link, fontWeight: FontWeight.w600)),
+              Icon(Icons.chevron_right, size: 18, color: Pb.link),
             ]),
           ),
         ),
@@ -596,7 +577,7 @@ extension _Views on _ExerciseListScreenState {
     if (_hwMode) return _pickBox(e, size);
     final review = _isSolved(e) ? null : _review(e);
     if (review != null) {
-      return Icon(review.rejected ? Icons.cancel : Icons.hourglass_top_rounded, size: size, color: review.rejected ? Pb.danger : const Color(0xFFB45309));
+      return Icon(review.rejected ? Icons.cancel : Icons.hourglass_top_rounded, size: size, color: Pb.ink(review.rejected ? Pb.danger : _cAmber));
     }
     return switch (_statusOf(e)) {
       'rezolvate' => Icon(Icons.check_circle, size: size, color: _cGreen),
@@ -608,15 +589,7 @@ extension _Views on _ExerciseListScreenState {
   Widget _diffPill(String diff, {bool small = false}) {
     if (diff.isEmpty) return Text('–', style: TextStyle(fontSize: 13, color: Pb.muted));
     final dc = _diffColor(diff);
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: small ? 8 : 10, vertical: small ? 2 : 4),
-      decoration: BoxDecoration(color: dc.withOpacity(0.15), borderRadius: BorderRadius.circular(999)),
-      // one line: extrem de dificil is written Extrem (its purple says the rest), foarte dificil shrinks a little
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Text(hardStep(diff) == 3 ? 'Extrem' : AppStyle.sentence(diff), maxLines: 1, style: TextStyle(fontSize: small ? 12 : 13, fontWeight: FontWeight.w700, color: dc)),
-      ),
-    );
+    return HomeTag(_diffName(diff), dc, small: small);
   }
 
   /// "Model 2026", "Olimpiadă 2024": what kind of paper, when it says.
@@ -627,15 +600,11 @@ extension _Views on _ExerciseListScreenState {
     return parts.join(' ');
   }
 
-  Widget _tag(String text, Color c) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-    decoration: BoxDecoration(color: c.withOpacity(0.10), borderRadius: BorderRadius.circular(6), border: Border.all(color: c.withOpacity(0.28))),
-    child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: c)),
-  );
+  Widget _tag(String text, Color c) => HomeTag(text, c, small: true);
 
   Widget _open(Map<String, dynamic> e, Widget Function(bool h) builder) => AppLink(
     to: '/exercitiu/${e['id']}?materie=${Uri.encodeComponent(widget.subject)}&clasa=${Uri.encodeComponent(selectedGrade)}',
-    child: _LHover(
+    child: CkHover(
       onTap: () => _openExercise(e),
       builder: (h) {
         final child = builder(h);
@@ -669,7 +638,7 @@ extension _Views on _ExerciseListScreenState {
         if (!isMobile)
           Container(
             color: Pb.hoverBg,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
             child: LayoutBuilder(
               builder:
                   (context, b) => Row(
@@ -721,13 +690,11 @@ extension _Views on _ExerciseListScreenState {
       (h) => AnimatedContainer(
         duration: const Duration(milliseconds: 170),
         curve: Curves.easeOut,
-        transform: Matrix4.translationValues(0, h ? -3 : 0, 0),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: h ? cc.withOpacity(AppColors.isDark ? 0.10 : 0.05) : Pb.surface.withOpacity(AppColors.isDark ? 0.55 : 0.75),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: h ? cc.withOpacity(0.6) : Pb.border, width: 1.2),
-          boxShadow: h ? [BoxShadow(color: cc.withOpacity(0.18), blurRadius: 18, offset: const Offset(0, 8))] : null,
+          color: h ? HomeInk.hover : null,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: h ? cc.withOpacity(0.5) : Pb.border),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -748,7 +715,7 @@ extension _Views on _ExerciseListScreenState {
                         AppStyle.sentence(cat.replaceFirst(RegExp(r'^\d+\.\s*'), '')),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 12, color: cc, fontWeight: FontWeight.w600),
+                        style: TextStyle(fontSize: 12.5, color: Pb.ink(cc), fontWeight: FontWeight.w600),
                       ),
                     ],
                   ),
@@ -761,7 +728,7 @@ extension _Views on _ExerciseListScreenState {
               TextSpan(children: _hlSpans('${e['title']}')),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: h ? cc : Pb.text, height: 1.3),
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Pb.text, height: 1.3),
             ),
             const SizedBox(height: 6),
             if (statement.isNotEmpty)
@@ -806,10 +773,10 @@ extension _Views on _ExerciseListScreenState {
       e,
       (h) => AnimatedContainer(
         duration: const Duration(milliseconds: 120),
-        padding: EdgeInsets.symmetric(horizontal: isMobile ? 12 : 16, vertical: 9),
+        padding: EdgeInsets.symmetric(horizontal: isMobile ? 14 : 20, vertical: 10),
         decoration: BoxDecoration(
-          color: h ? cc.withOpacity(0.08) : (i.isOdd ? Pb.tableStripe.withOpacity(0.6) : Colors.transparent),
-          border: Border(top: BorderSide(color: Pb.border.withOpacity(0.7)), left: BorderSide(color: h ? cc : Colors.transparent, width: 3)),
+          color: h ? HomeInk.hover : Colors.transparent,
+          border: Border(top: BorderSide(color: Pb.border)),
         ),
         child: Row(
           children: [
@@ -821,7 +788,7 @@ extension _Views on _ExerciseListScreenState {
                 TextSpan(children: _hlSpans('${e['title']}')),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: h ? cc : Pb.text),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Pb.text),
               ),
             ),
             if (!isMobile) ...[
@@ -838,10 +805,10 @@ extension _Views on _ExerciseListScreenState {
               SizedBox(width: 150, child: tag.isEmpty ? const SizedBox.shrink() : Align(alignment: Alignment.centerLeft, child: _tag(tag, _cBlue))),
             ],
             const SizedBox(width: 8),
-            Tooltip(message: AppStyle.sentence(diff), child: Container(width: 9, height: 9, decoration: BoxDecoration(color: dc, shape: BoxShape.circle))),
+            Tooltip(message: _diffName(diff), child: Container(width: 9, height: 9, decoration: BoxDecoration(color: dc, shape: BoxShape.circle))),
             if (!isMobile) ...[
               const SizedBox(width: 6),
-              SizedBox(width: 50, child: Text(AppStyle.sentence(diff), style: TextStyle(fontSize: 12.5, color: dc, fontWeight: FontWeight.w600))),
+              SizedBox(width: 50, child: Text(_diffName(diff), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: Pb.ink(dc), fontWeight: FontWeight.w600))),
             ],
           ],
         ),
@@ -863,8 +830,8 @@ extension _Views on _ExerciseListScreenState {
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           color: c.$4.withOpacity(AppColors.isDark ? 0.07 : 0.05),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: c.$4.withOpacity(0.25)),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: c.$4.withOpacity(0.2)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -874,13 +841,13 @@ extension _Views on _ExerciseListScreenState {
               padding: const EdgeInsets.fromLTRB(4, 2, 4, 10),
               child: Row(
                 children: [
-                  Icon(c.$3, size: 16, color: c.$4),
+                  Icon(c.$3, size: 16, color: Pb.ink(c.$4)),
                   const SizedBox(width: 7),
                   Expanded(child: Text(c.$2, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Pb.text))),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(color: c.$4.withOpacity(0.15), borderRadius: BorderRadius.circular(99)),
-                    child: Text('${items.length}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c.$4)),
+                    child: Text('${items.length}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Pb.ink(c.$4))),
                   ),
                 ],
               ),
@@ -923,18 +890,11 @@ extension _Views on _ExerciseListScreenState {
       e,
       (h) => AnimatedContainer(
         duration: const Duration(milliseconds: 140),
-        transform: Matrix4.translationValues(h ? 2 : 0, 0, 0),
-        padding: const EdgeInsets.fromLTRB(11, 9, 11, 9),
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
         decoration: BoxDecoration(
-          color: Pb.surface,
-          borderRadius: BorderRadius.circular(9),
-          border: Border(
-            left: BorderSide(color: cc, width: 3.5),
-            top: BorderSide(color: h ? cc.withOpacity(0.5) : Pb.border),
-            right: BorderSide(color: h ? cc.withOpacity(0.5) : Pb.border),
-            bottom: BorderSide(color: h ? cc.withOpacity(0.5) : Pb.border),
-          ),
-          boxShadow: [BoxShadow(color: Colors.black.withOpacity(h ? 0.10 : 0.04), blurRadius: h ? 10 : 3, offset: const Offset(0, 2))],
+          color: h ? Color.alphaBlend(HomeInk.hover, Pb.surface) : Pb.surface,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: h ? cc.withOpacity(0.5) : Pb.border),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -952,9 +912,9 @@ extension _Views on _ExerciseListScreenState {
                 const SizedBox(width: 8),
                 Container(width: 7, height: 7, decoration: BoxDecoration(color: _diffColor(diff), shape: BoxShape.circle)),
                 const SizedBox(width: 4),
-                Text(AppStyle.sentence(diff), style: TextStyle(fontSize: 12, color: Pb.muted)),
+                Text(_diffName(diff), style: TextStyle(fontSize: 12, color: Pb.muted)),
                 const SizedBox(width: 8),
-                if (tag.isNotEmpty) Flexible(child: Text(tag, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: _cBlue))),
+                if (tag.isNotEmpty) Flexible(child: Text(tag, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: Pb.ink(_cBlue)))),
               ],
             ),
           ],
@@ -1044,16 +1004,13 @@ extension _Views on _ExerciseListScreenState {
                 const SizedBox(height: 8),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 260),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(99),
-                    child: LinearProgressIndicator(value: total.isEmpty ? 0 : done / total.length, minHeight: 5, backgroundColor: Pb.border, color: c),
-                  ),
+                  child: HomeProgress(total.isEmpty ? 0 : done / total.length, color: c, height: 6),
                 ),
                 const SizedBox(height: 12),
                 for (final kk in kindKeys) ...[
                   Padding(
                     padding: const EdgeInsets.only(bottom: 6, top: 2),
-                    child: Text(kk.toUpperCase(), style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Pb.muted, letterSpacing: 0.8)),
+                    child: Text(kk, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Pb.muted)),
                   ),
                   LayoutBuilder(
                     builder: (context, b) {
@@ -1090,9 +1047,9 @@ extension _Views on _ExerciseListScreenState {
         duration: const Duration(milliseconds: 140),
         padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
         decoration: BoxDecoration(
-          color: h ? cc.withOpacity(0.08) : Pb.surface.withOpacity(AppColors.isDark ? 0.5 : 0.7),
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: h ? cc.withOpacity(0.55) : Pb.border),
+          color: h ? HomeInk.hover : null,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: h ? cc.withOpacity(0.5) : Pb.border),
         ),
         child: Row(
           children: [
@@ -1106,7 +1063,7 @@ extension _Views on _ExerciseListScreenState {
                     TextSpan(children: _hlSpans('${e['title']}')),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: h ? cc : Pb.text),
+                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Pb.text),
                   ),
                   const SizedBox(height: 2),
                   Text(
