@@ -161,18 +161,18 @@ final GoRouter _router = GoRouter(
     ),
     GoRoute(
       path: '/profesor/:id',
-      builder: (context, state) => TeacherProfileScreen(teacherId: state.pathParameters['id']!),
+      builder: (context, state) => TeacherProfileScreen(key: ValueKey(state.pathParameters['id']), teacherId: state.pathParameters['id']!),
     ),
     GoRoute(
       path: '/elev/:id',
-      builder: (context, state) => UserProfileScreen(userId: state.pathParameters['id']!),
+      builder: (context, state) => UserProfileScreen(key: ValueKey(state.pathParameters['id']), userId: state.pathParameters['id']!),
     ),
     GoRoute(
       path: '/chat/:chatId',
       builder: (context, state) {
         final chatId = state.pathParameters['chatId']!;
         final teacherName = state.extra as String? ?? 'Mesaje';
-        return ChatScreen(chatId: chatId, teacherName: teacherName);
+        return ChatScreen(key: ValueKey(chatId), chatId: chatId, teacherName: teacherName);
       },
     ),
     GoRoute(
@@ -189,7 +189,7 @@ final GoRouter _router = GoRouter(
     ),
     GoRoute(
       path: '/toate-recenziile/:teacherId',
-      builder: (context, state) => AllReviewsScreen(teacherId: state.pathParameters['teacherId']!),
+      builder: (context, state) => AllReviewsScreen(key: ValueKey(state.pathParameters['teacherId']), teacherId: state.pathParameters['teacherId']!),
     ),
     GoRoute(
       path: '/adauga-recenzie',
@@ -286,7 +286,7 @@ final GoRouter _router = GoRouter(
     ),
     GoRoute(
       path: '/resurse/:articleId',
-      builder: (context, state) => ResourceDetailScreen(articleId: state.pathParameters['articleId']!),
+      builder: (context, state) => ResourceDetailScreen(key: ValueKey(state.pathParameters['articleId']), articleId: state.pathParameters['articleId']!),
     ),
     GoRoute(
       path: '/adauga-articol',
