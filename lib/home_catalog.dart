@@ -151,7 +151,7 @@ class _HomeCatalogState extends State<HomeCatalog> {
       runSpacing: 10,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        _Segments(
+        HomeSegments(
           labels: ['Toate', for (final g in grades) gradeRoman[g] ?? g],
           tips: ['Toate clasele', for (final g in grades) gradeTitle(g)],
           selected: _grade == null ? 0 : grades.indexOf(_grade!) + 1,
@@ -340,57 +340,6 @@ class _HomeCatalogState extends State<HomeCatalog> {
 }
 
 // ----------------------------------------------------------------- PARTS
-/// One choice out of a few, side by side; the chosen one is raised.
-class _Segments extends StatelessWidget {
-  final List<String> labels;
-  final List<String> tips;
-  final int selected;
-  final ValueChanged<int> onPick;
-
-  const _Segments({required this.labels, required this.tips, required this.selected, required this.onPick});
-
-  @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(3),
-        decoration: BoxDecoration(color: HomeInk.inset, borderRadius: BorderRadius.circular(12)),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (var i = 0; i < labels.length; i++)
-                HomeTap(
-                  label: tips[i],
-                  onTap: () => onPick(i),
-                  builder: (h) {
-                    final sel = i == selected;
-                    return Container(
-                      constraints: const BoxConstraints(minWidth: 38),
-                      alignment: Alignment.center,
-                      height: 32,
-                      padding: const EdgeInsets.symmetric(horizontal: 11),
-                      decoration: BoxDecoration(
-                        color: sel ? HomeInk.thumb : null,
-                        borderRadius: BorderRadius.circular(9),
-                        border: Border.all(color: sel ? HomeInk.line : Colors.transparent),
-                      ),
-                      child: Text(
-                        labels[i],
-                        style: TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: sel ? FontWeight.w600 : FontWeight.w500,
-                          color: sel || h ? HomeInk.text : HomeInk.muted,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-            ],
-          ),
-        ),
-      );
-}
-
 /// A subject, on or off.
 class _SubjectChip extends StatelessWidget {
   final String subject;

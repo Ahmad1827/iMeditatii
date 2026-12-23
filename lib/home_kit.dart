@@ -343,6 +343,136 @@ class HomeButton extends StatelessWidget {
   }
 }
 
+/// One choice out of a few, side by side; the chosen one is raised.
+class HomeSegments extends StatelessWidget {
+  final List<String> labels;
+  final List<String>? tips; // what a screen reader says, where the label is short
+  final List<IconData>? icons;
+  final int selected; // -1: none
+  final ValueChanged<int> onPick;
+
+  /// Straight on the sky: solid, a little taller.
+  final bool onSky;
+
+  /// Only the chosen one keeps its words (icons, on a narrow screen).
+  final bool terse;
+
+  const HomeSegments({
+    super.key,
+    required this.labels,
+    required this.selected,
+    required this.onPick,
+    this.tips,
+    this.icons,
+    this.onSky = false,
+    this.terse = false,
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: EdgeInsets.all(onSky ? 4 : 3),
+        decoration: BoxDecoration(
+          color: onSky ? HomeInk.card : HomeInk.inset,
+          borderRadius: BorderRadius.circular(onSky ? 14 : 12),
+          border: onSky ? Border.all(color: HomeInk.line) : null,
+        ),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(mainAxisSize: MainAxisSize.min, children: [for (var i = 0; i < labels.length; i++) _one(i)]),
+        ),
+      );
+
+  Widget _one(int i) {
+    final sel = i == selected;
+    final words = !terse || sel || icons == null;
+    return HomeTap(
+      label: tips?[i] ?? (words ? null : labels[i]),
+      onTap: () => onPick(i),
+      builder: (h) {
+        // on the solid one the chosen part is green: a raised part wouldn't show
+        final ink = sel ? (onSky ? HomeInk.green : HomeInk.text) : (h ? HomeInk.text : HomeInk.muted);
+        final part = Container(
+          constraints: const BoxConstraints(minWidth: 38),
+          alignment: Alignment.center,
+          height: onSky ? 38 : 32,
+          padding: EdgeInsets.symmetric(horizontal: onSky ? 15 : 11),
+          decoration: BoxDecoration(
+            color: sel ? (onSky ? HomeInk.green.withOpacity(0.12) : HomeInk.thumb) : (h && onSky ? HomeInk.hover : null),
+            borderRadius: BorderRadius.circular(onSky ? 10 : 9),
+            border: Border.all(color: sel ? (onSky ? HomeInk.green.withOpacity(0.3) : HomeInk.line) : Colors.transparent),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icons != null) Icon(icons![i], size: onSky ? 18 : 16, color: ink),
+              if (icons != null && words) const SizedBox(width: 7),
+              if (words)
+                Text(
+                  labels[i],
+                  style: TextStyle(fontSize: onSky ? 15 : 13.5, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: ink),
+                ),
+            ],
+          ),
+        );
+        return words ? part : Tooltip(message: labels[i], child: part);
+      },
+    );
+  }
+}
+
+/// A word or two in a colour: a difficulty, a kind, a state.
+class HomeTag extends StatelessWidget {
+  final String text;
+  final Color color;
+  final IconData? icon;
+  final bool small;
+
+  const HomeTag(this.text, this.color, {super.key, this.icon, this.small = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final ink = Pb.ink(color);
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: small ? 8 : 10, vertical: small ? 2.5 : 4),
+      decoration: BoxDecoration(color: color.withOpacity(0.13), borderRadius: BorderRadius.circular(8)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[Icon(icon, size: small ? 13 : 14, color: ink), const SizedBox(width: 5)],
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: small ? 12 : 12.5, fontWeight: FontWeight.w600, color: ink, height: 1.3),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// How far along, as a thin round bar.
+class HomeProgress extends StatelessWidget {
+  final double value;
+  final Color? color;
+  final double height;
+
+  const HomeProgress(this.value, {super.key, this.color, this.height = 8});
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+        borderRadius: BorderRadius.circular(height / 2),
+        child: LinearProgressIndicator(
+          value: value.clamp(0.0, 1.0),
+          minHeight: height,
+          backgroundColor: HomeInk.inset,
+          color: color ?? HomeInk.green,
+        ),
+      );
+}
+
 /// A quiet link with an arrow, at the foot of a card.
 class HomeMore extends StatelessWidget {
   final String text;

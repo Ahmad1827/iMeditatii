@@ -10,6 +10,8 @@ import 'package:go_router/go_router.dart';
 
 import 'app_link.dart';
 import 'app_colors.dart';
+import 'clean_kit.dart' show CkHover;
+import 'home_kit.dart';
 import 'classes_models.dart' show Classes, HwProblem, Solution;
 import 'custom_navbar.dart' show CustomNavbar;
 import 'progress.dart';
@@ -538,10 +540,10 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
     final inGrade = allExercises.where((e) => e['grade'] == selectedGrade).toList();
     final rows = _sorted(displayedExercises.where((e) => _passes(e)).toList());
 
-    Widget box(double max, Widget child) => Center(
+    Widget box(Widget child) => Center(
           child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: max),
-            child: Padding(padding: EdgeInsets.symmetric(horizontal: isMobile ? 12 : 24), child: child),
+            constraints: const BoxConstraints(maxWidth: 1208),
+            child: Padding(padding: EdgeInsets.symmetric(horizontal: isMobile ? 14 : 28), child: child),
           ),
         );
 
@@ -609,29 +611,32 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
               onToggleCards: () => setState(() => _cHidden = !_cHidden),
               hideLabel: 'Ascunde problemele',
               showLabel: 'Arată problemele',
+              smallToggle: true,
               child: StickyFooterScroll(
                 controller: _cScroll,
                 body: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      SizedBox(height: isMobile ? 20 : 36),
-                      box(1180, KeyedSubtree(key: _cTopKey, child: _LReveal(child: _cHeader(inGrade, isMobile)))),
-                      SizedBox(height: isMobile ? 14 : 20),
+                      SizedBox(height: isMobile ? 56 : 44),
+                      box(KeyedSubtree(key: _cTopKey, child: HomeReveal(child: _cHeader(inGrade, isMobile)))),
+                      SizedBox(height: isMobile ? 20 : 28),
                       box(
-                          1180,
-                          KeyedSubtree(
-                            key: _cMainKey,
-                            child: _LReveal(
-                              delayMs: 140,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  if (!isLoading && !_bac && !_grile) ...[slide(isMobile ? -1.4 : 1.6, _cFacetBar(isMobile)), SizedBox(height: isMobile ? 12 : 16)],
-                                  body,
-                                ],
-                              ),
+                        KeyedSubtree(
+                          key: _cMainKey,
+                          child: HomeReveal(
+                            delayMs: 70,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                slide(isMobile ? -1.4 : 1.6, _cToolbar(isMobile)),
+                                SizedBox(height: isMobile ? 12 : 20),
+                                body,
+                              ],
                             ),
-                          )),
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: isMobile ? 20 : 44),
                     ],
                   ),
                 footer: KeyedSubtree(key: _cFootKey, child: _cFooter(isMobile)),
@@ -644,49 +649,86 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
   }
 
   // ---------------------------------------------------------------- header
+  /// The subject straight on the sky, and how far the student got in the grade.
   Widget _cHeader(List<Map<String, dynamic>> inGrade, bool isMobile) {
-    final c = _subjectColor;
     final total = inGrade.length;
-    final ratio = total == 0 ? 0.0 : completedCount / total;
+    final grade = isSchoolGrade(selectedGrade) ? 'Clasa ${_gradeLabel(selectedGrade)}' : selectedGrade;
+    final subject = widget.subject.toLowerCase();
+    return HomeTitle(
+      narrow: isMobile,
+      title: _grile ? 'Grile de $subject' : (_bac ? 'Subiecte de BAC' : 'Probleme de $subject'),
+      text: _grile
+          ? 'Grile pe capitole, cu explicații: teste rapide, secțiuni întregi și greșelile tale, reluate până le știi.'
+          : _bac
+              ? 'Subiectele de bacalaureat la informatică, cu baremele lor, din 2019 până azi.'
+              : isLoading
+                  ? 'Se încarcă problemele…'
+                  : total == 0
+                      ? 'Nu sunt încă probleme pentru ${isSchoolGrade(selectedGrade) ? 'clasa ${_gradeLabel(selectedGrade)}' : selectedGrade}.'
+                      : '$grade: $total probleme cu evaluare automată, în ${availableCategories.length} capitole.',
+      actions: [
+        HomeSegments(
+          onSky: true,
+          icons: [for (final m in ExerciseListScreen.subjects) m.$1],
+          labels: [for (final m in ExerciseListScreen.subjects) m.$2],
+          selected: ExerciseListScreen.subjects.indexWhere((m) => m.$2 == widget.subject),
+          onPick: (i) => _switchSubject(ExerciseListScreen.subjects[i].$2),
+        ),
+      ],
+      side: _bac || _grile || isLoading || total == 0 ? null : _cProgress(grade, total),
+    );
+  }
 
-    final ring = SizedBox(
-      width: isMobile ? 84 : 96,
-      height: isMobile ? 84 : 96,
-      child: Stack(
-        fit: StackFit.expand,
+  Widget _cProgress(String grade, int total) {
+    final left = total - completedCount;
+    return HomeCard(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          TweenAnimationBuilder<double>(
-            tween: Tween(begin: 0, end: ratio),
-            duration: const Duration(milliseconds: 900),
-            curve: Curves.easeOutCubic,
-            builder: (_, v, __) => CircularProgressIndicator(
-              value: v,
-              strokeWidth: 8,
-              strokeCap: StrokeCap.round,
-              backgroundColor: Pb.gray,
-              color: c,
-            ),
+          Row(
+            children: [
+              Expanded(child: Text(grade, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: HomeInk.text))),
+              HomeTag('${(100 * completedCount / total).floor()}%', Pb.primary),
+            ],
           ),
-          Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text('$completedCount', style: TextStyle(fontSize: isMobile ? 24 : 28, fontWeight: FontWeight.w700, color: Pb.text, height: 1)),
-                Text('din $total', style: TextStyle(fontSize: 12, color: Pb.muted)),
-              ],
-            ),
+          const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Text(
+                '$completedCount',
+                style: TextStyle(fontSize: 40, fontWeight: FontWeight.w700, letterSpacing: -1.4, height: 1, color: HomeInk.text, fontFeatures: homeDigits),
+              ),
+              const SizedBox(width: 9),
+              Flexible(child: Text('din $total rezolvate', style: TextStyle(fontSize: 15, color: HomeInk.muted))),
+            ],
+          ),
+          const SizedBox(height: 14),
+          HomeProgress(completedCount / total),
+          const SizedBox(height: 10),
+          Text(
+            left == 0 ? 'Le-ai rezolvat pe toate!' : (left == 1 ? 'Mai ai una de rezolvat' : 'Mai ai $left de rezolvat'),
+            style: TextStyle(fontSize: 14, color: HomeInk.muted),
           ),
         ],
       ),
     );
+  }
 
-    final toggle = PbLineTabs(children: [
+  // ---------------------------------------------------------------- toolbar
+  /// One card over the list: where to look (the grades, the search), then how
+  /// (the views, the filters, the order). The filters stay folded until asked for.
+  Widget _cToolbar(bool isMobile) {
+    final tabs = PbLineTabs(children: [
       for (final g in availableGrades)
         PbLineTab(
           label: _gradeLabel(g),
           count: '${allExercises.where((e) => e['grade'] == g).length}',
           selected: selectedGrade == g && !_bac && !_grile,
-          color: c,
+          color: Pb.link,
           onTap: () => _selectGrade(g),
         ),
       // the papers themselves, as PDFs: Informatică's BAC
@@ -695,7 +737,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
           label: 'Subiecte BAC',
           icon: Icons.picture_as_pdf_outlined,
           selected: _bac,
-          color: c,
+          color: Pb.link,
           onTap: () => setState(() {
             _bac = true;
             _grile = false;
@@ -708,7 +750,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
           icon: Icons.checklist_rtl,
           count: '${_grileSets.fold<int>(0, (n, s) => n + s.all.length)}',
           selected: _grile,
-          color: c,
+          color: Pb.link,
           onTap: () => _openGrile(null),
         ),
       // the university section: a page of its own, with its own look
@@ -725,70 +767,6 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
       ),
     ]);
 
-    Widget subjectTile(IconData icon, String name, String tagline) {
-      final sel = widget.subject == name;
-      final sc = _colorOf(name);
-      return _LHover(
-        onTap: () => _switchSubject(name),
-        builder: (h) {
-          final badge = AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            width: isMobile ? 34 : 42,
-            height: isMobile ? 34 : 42,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: sel ? sc : sc.withOpacity(h ? 0.18 : 0.12),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(icon, size: isMobile ? 18 : 21, color: sel ? Colors.white : sc),
-          );
-          final title = Text(
-            name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: isMobile ? 14.5 : 16.5, fontWeight: FontWeight.w700, color: sel || h ? Pb.text : Pb.muted, letterSpacing: -0.2),
-          );
-          return AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            curve: Curves.easeOut,
-            transform: Matrix4.translationValues(0, h && !sel ? -2 : 0, 0),
-            padding: EdgeInsets.all(isMobile ? 10 : 12),
-            decoration: BoxDecoration(
-              color: sel ? sc.withOpacity(0.08) : (h ? Pb.hoverBg : Colors.transparent),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: sel ? sc.withOpacity(0.65) : Pb.border, width: 1.5),
-              boxShadow: sel ? [BoxShadow(color: sc.withOpacity(0.18), blurRadius: 18, offset: const Offset(0, 6))] : null,
-            ),
-            child: Row(
-              children: [
-                badge,
-                SizedBox(width: isMobile ? 9 : 12),
-                Expanded(
-                  child: isMobile
-                      ? title
-                      : Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            title,
-                            const SizedBox(height: 1),
-                            Text(tagline, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: Pb.muted)),
-                          ],
-                        ),
-                ),
-                if (!isMobile)
-                  AnimatedOpacity(
-                    duration: const Duration(milliseconds: 180),
-                    opacity: sel ? 1 : 0,
-                    child: Icon(Icons.check_circle, size: 18, color: sc),
-                  ),
-              ],
-            ),
-          );
-        },
-      );
-    }
-
     final search = TextField(
       controller: _cSearch,
       onChanged: (v) {
@@ -797,13 +775,12 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
         _updateCategoriesAndFilter();
       },
       style: TextStyle(fontSize: 14.5, color: Pb.text),
-      cursorColor: Pb.primary,
-      decoration: Pb.input(hint: isMobile ? 'Caută: titlu, enunț, sursă, #id' : 'Caută în titlu, enunț, capitol sau sursă (ex. 2024 iunie, matrice, #61)').copyWith(
-        prefixIcon: Icon(Icons.search, size: 18, color: Pb.muted),
-        prefixIconConstraints: const BoxConstraints(minWidth: 38, minHeight: 38),
+      cursorColor: HomeInk.green,
+      decoration: homeSearch('Titlu, enunț, sursă sau #număr').copyWith(
         suffixIcon: searchQuery.isEmpty
             ? null
             : IconButton(
+                tooltip: 'Șterge căutarea',
                 icon: Icon(Icons.close, size: 17, color: Pb.muted),
                 splashRadius: 16,
                 onPressed: () {
@@ -812,64 +789,44 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
                   _updateCategoriesAndFilter();
                 },
               ),
-        contentPadding: const EdgeInsets.symmetric(vertical: 11, horizontal: 12),
       ),
     );
 
-    final info = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text('Probleme cu evaluare automată', style: TextStyle(fontSize: 13, color: Pb.muted)),
-        const SizedBox(height: 10),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 540),
-          child: Row(
-            children: [
-              for (final (i, m) in ExerciseListScreen.subjects.indexed) ...[
-                if (i > 0) const SizedBox(width: 10),
-                Expanded(child: subjectTile(m.$1, m.$2, m.$3)),
-              ],
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          _grile
-              ? 'Grile pe capitole, cu explicații: teste rapide, secțiuni întregi și greșelile tale, reluate până le știi.'
-              : _bac
-              ? 'Subiectele de bacalaureat la informatică, cu baremele lor, din 2019 până azi.'
-              : total == 0
-              ? 'Nu sunt încă probleme pentru ${isSchoolGrade(selectedGrade) ? 'clasa ${_gradeLabel(selectedGrade)}' : selectedGrade}.'
-              : '${isSchoolGrade(selectedGrade) ? 'Clasa ${_gradeLabel(selectedGrade)}' : selectedGrade}: $total probleme în ${availableCategories.length} capitole. '
-                  '${completedCount == total && total > 0 ? 'Le-ai rezolvat pe toate!' : 'Mai ai ${total - completedCount} de rezolvat.'}',
-          style: TextStyle(fontSize: 14.5, color: Pb.muted, height: 1.5),
-        ),
-      ],
-    );
-
-    return GlassBox(
-      padding: EdgeInsets.all(isMobile ? 18 : 24),
+    final list = !isLoading && !_bac && !_grile;
+    final side = isMobile ? 12.0 : 18.0;
+    return HomeCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          isMobile
-              ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [info, if (!_bac && !_grile) ...[const SizedBox(height: 14), ring]])
-              : Row(children: [Expanded(child: info), if (!_bac && !_grile) ...[const SizedBox(width: 24), ring]]),
-          const SizedBox(height: 18),
-          if (isMobile) ...[
-            if (availableGrades.isNotEmpty)
-              Align(alignment: Alignment.centerLeft, child: SingleChildScrollView(scrollDirection: Axis.horizontal, child: toggle)),
-            const SizedBox(height: 10),
-            search,
-          ] else
-            Row(
-              children: [
-                if (availableGrades.isNotEmpty) toggle,
-                const SizedBox(width: 16),
-                Expanded(child: search),
-              ],
+          DecoratedBox(
+            decoration: BoxDecoration(border: list ? Border(bottom: BorderSide(color: HomeInk.line)) : null),
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(isMobile ? 4 : 8, 8, side, 0),
+              child: LayoutBuilder(
+                builder: (context, b) {
+                  final row = SingleChildScrollView(scrollDirection: Axis.horizontal, child: tabs);
+                  // the search beside the tabs only where both have room
+                  if (!list || b.maxWidth < 1040) return Align(alignment: Alignment.bottomLeft, heightFactor: 1, child: row);
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(child: Align(alignment: Alignment.bottomLeft, heightFactor: 1, child: row)),
+                      const SizedBox(width: 12),
+                      SizedBox(width: 270, child: Padding(padding: const EdgeInsets.only(bottom: 8), child: search)),
+                    ],
+                  );
+                },
+              ),
             ),
+          ),
+          if (list) ...[
+            LayoutBuilder(
+              builder: (context, b) => b.maxWidth - 8 - side >= 1040
+                  ? const SizedBox.shrink()
+                  : Padding(padding: EdgeInsets.fromLTRB(side, 12, side, 0), child: search),
+            ),
+            Padding(padding: EdgeInsets.fromLTRB(side, 12, side, 12), child: _cFacetBar(isMobile)),
+          ],
         ],
       ),
     );
@@ -880,7 +837,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
     Widget row(String cat, int count, int done, Color? c) {
       final sel = selectedCategory == cat;
       final accent = c ?? Pb.primary;
-      return _LHover(
+      return CkHover(
         onTap: () {
           setState(() {
             selectedCategory = cat;
@@ -888,23 +845,20 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
           });
           _updateCategoriesAndFilter();
         },
-        builder: (h) => AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
+        builder: (h) => Container(
+          margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
           decoration: BoxDecoration(
-            color: sel ? accent.withOpacity(0.08) : (h ? Pb.hoverBg : Colors.transparent),
-            border: Border(
-              top: BorderSide(color: Pb.border),
-              left: BorderSide(color: sel ? accent : Colors.transparent, width: 3),
-            ),
+            color: sel ? accent.withOpacity(0.12) : (h ? HomeInk.hover : null),
+            borderRadius: BorderRadius.circular(12),
           ),
-          padding: const EdgeInsets.fromLTRB(13, 10, 14, 10),
           child: Row(
             children: [
               if (c != null)
                 Container(width: 8, height: 8, decoration: BoxDecoration(color: c, shape: BoxShape.circle))
               else
-                Icon(Icons.apps, size: 14, color: sel ? accent : Pb.muted),
-              const SizedBox(width: 10),
+                Icon(Icons.apps, size: 14, color: sel ? Pb.link : Pb.muted),
+              SizedBox(width: c != null ? 13 : 7),
               Expanded(
                 child: Text(
                   AppStyle.sentence(cat),
@@ -914,7 +868,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
                 ),
               ),
               const SizedBox(width: 8),
-              Text(done > 0 ? '$done/$count' : '$count', style: TextStyle(fontSize: 12.5, color: done == count && count > 0 ? _cGreen : Pb.muted)),
+              Text(done > 0 ? '$done/$count' : '$count', style: TextStyle(fontSize: 12.5, color: done == count && count > 0 ? Pb.link : Pb.muted, fontFeatures: homeDigits)),
             ],
           ),
         ),
@@ -928,11 +882,9 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+            padding: const EdgeInsets.fromLTRB(20, 16, 16, 8),
             child: Row(
               children: [
-                Icon(Icons.folder_open_outlined, size: 18, color: Pb.muted),
-                const SizedBox(width: 8),
                 Text('Capitole', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: Pb.text)),
               ],
             ),
@@ -940,6 +892,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
           row('Toate', inGrade.length, doneIn(inGrade), null),
           for (final cat in availableCategories)
             row(cat, inGrade.where((e) => e['category'] == cat).length, doneIn(inGrade.where((e) => e['category'] == cat)), _catColor(cat)),
+          const SizedBox(height: 10),
         ],
       ),
     );
@@ -947,15 +900,15 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
 
   Widget _cChip(String label, bool sel, VoidCallback onTap, {Color? color, IconData? icon}) {
     final accent = color ?? Pb.link;
-    return _LHover(
+    return CkHover(
       onTap: onTap,
       builder: (h) => AnimatedContainer(
         duration: const Duration(milliseconds: 150),
-        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: sel ? accent.withOpacity(0.10) : (h ? Pb.hoverBg : Colors.transparent),
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: sel ? accent.withOpacity(0.6) : Pb.border),
+          color: sel ? Color.alphaBlend(accent.withOpacity(0.13), Pb.surface) : (h ? Pb.hoverBg : Pb.surface),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: sel ? accent.withOpacity(0.55) : Pb.border),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -964,8 +917,8 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
               Container(width: 7, height: 7, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
               const SizedBox(width: 6),
             ],
-            if (icon != null) ...[Icon(icon, size: 14, color: sel ? accent : Pb.muted), const SizedBox(width: 5)],
-            Text(label, style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? accent : Pb.text)),
+            if (icon != null) ...[Icon(icon, size: 14, color: sel ? Pb.ink(accent) : Pb.muted), const SizedBox(width: 5)],
+            Text(label, style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? Pb.ink(accent) : Pb.text)),
           ],
         ),
       ),
@@ -1029,15 +982,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
                 const SizedBox(height: 8),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 280),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(99),
-                    child: LinearProgressIndicator(
-                      value: total == 0 ? 0 : done / total,
-                      minHeight: 6,
-                      backgroundColor: Pb.border,
-                      color: cc,
-                    ),
-                  ),
+                  child: HomeProgress(total == 0 ? 0 : done / total, color: cc, height: 6),
                 ),
               ],
             ),
@@ -1054,14 +999,14 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
           padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
           decoration: BoxDecoration(
             color: output ? cc.withOpacity(AppColors.isDark ? 0.14 : 0.09) : Pb.hoverBg,
-            borderRadius: BorderRadius.circular(7),
-            border: Border.all(color: output ? cc.withOpacity(0.4) : Pb.border),
+            borderRadius: BorderRadius.circular(9),
+            border: Border.all(color: output ? cc.withOpacity(0.35) : Pb.border),
           ),
           child: Text(text,
               maxLines: 4,
               overflow: TextOverflow.clip,
               softWrap: false,
-              style: mono.copyWith(color: output ? cc : Pb.muted, fontWeight: output ? FontWeight.w700 : FontWeight.w500)),
+              style: mono.copyWith(color: output ? Pb.ink(cc) : Pb.muted, fontWeight: output ? FontWeight.w700 : FontWeight.w500)),
         );
     final input = Flexible(child: box('${example[0]}', false));
     final output = Flexible(child: box('${example[1]}', true));
@@ -1099,7 +1044,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
             child: Icon(
               review.rejected ? Icons.cancel : Icons.hourglass_top_rounded,
               size: 22,
-              color: review.rejected ? Pb.danger : const Color(0xFFB45309),
+              color: Pb.ink(review.rejected ? Pb.danger : _cAmber),
             ),
           )
         : tried
@@ -1112,14 +1057,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
 
     final diffPill = diff.isEmpty
         ? Text('–', style: TextStyle(fontSize: 13.5, color: Pb.muted))
-        : Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-            decoration: BoxDecoration(color: dc.withOpacity(0.15), borderRadius: BorderRadius.circular(999)),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(hardStep(diff) == 3 ? 'Extrem' : AppStyle.sentence(diff), maxLines: 1, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: dc)),
-            ),
-          );
+        : FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: HomeTag(hardStep(diff) == 3 ? 'Extrem' : AppStyle.sentence(diff), dc));
 
     // who made it: the name, and "Creată de Ahmad" in full on hover
     final credit = problemCredit(e, fromSiteFiles: e['source'] == 'json', grade: selectedGrade);
@@ -1143,7 +1081,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
     // "BAC 2024 iunie · " before the statement, when the problem has a source
     final second = [if (sursa.isNotEmpty) sursa, if (statement.isNotEmpty) statement].join(' · ');
 
-    return AppLink(to: '/exercitiu/${e['id']}?materie=${Uri.encodeComponent(widget.subject)}&clasa=${Uri.encodeComponent(selectedGrade)}', child: _LHover(
+    return AppLink(to: '/exercitiu/${e['id']}?materie=${Uri.encodeComponent(widget.subject)}&clasa=${Uri.encodeComponent(selectedGrade)}', child: CkHover(
       onTap: () => _openExercise(e),
       builder: (h) => CustomPaint(
         painter: glow == null
@@ -1158,13 +1096,10 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
         child: AnimatedContainer(
         duration: const Duration(milliseconds: 140),
         decoration: BoxDecoration(
-          color: _hwMode && _isPicked(e) ? Pb.primary.withOpacity(0.07) : (h ? cc.withOpacity(0.06) : Colors.transparent),
-          border: Border(
-            top: BorderSide(color: Pb.border),
-            left: BorderSide(color: h || (_hwMode && _isPicked(e)) ? (_hwMode ? Pb.primary : cc) : Colors.transparent, width: 3),
-          ),
+          color: _hwMode && _isPicked(e) ? Pb.primary.withOpacity(0.10) : (h ? HomeInk.hover : Colors.transparent),
+          border: Border(top: BorderSide(color: Pb.border)),
         ),
-        padding: EdgeInsets.fromLTRB(isMobile ? 11 : 17, isMobile ? 14 : 18, isMobile ? 14 : 20, isMobile ? 14 : 18),
+        padding: EdgeInsets.fromLTRB(isMobile ? 14 : 20, isMobile ? 14 : 18, isMobile ? 14 : 20, isMobile ? 14 : 18),
         child: LayoutBuilder(
           builder: (context, b) {
             final showExample = !isMobile && example != null && b.maxWidth >= _cExampleMin;
@@ -1177,7 +1112,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
               ]),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: isMobile ? 15.5 : 16, fontWeight: FontWeight.w600, color: h ? cc : Pb.text, height: 1.3),
+              style: TextStyle(fontSize: isMobile ? 15.5 : 16, fontWeight: FontWeight.w600, color: Pb.text, height: 1.3),
             );
             final line = second.isEmpty
                 ? null
@@ -1943,78 +1878,6 @@ class _SingleColumnQuestCardState extends State<SingleColumnQuestCard> {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-// =============================================================================
-// small helpers (Clean)
-// =============================================================================
-class _LHover extends StatefulWidget {
-  final Widget Function(bool hover) builder;
-  final VoidCallback? onTap;
-
-  const _LHover({required this.builder, this.onTap});
-
-  @override
-  State<_LHover> createState() => _LHoverState();
-}
-
-class _LHoverState extends State<_LHover> {
-  bool _hover = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: widget.onTap != null ? SystemMouseCursors.click : SystemMouseCursors.basic,
-      onEnter: (_) => setState(() => _hover = true),
-      onExit: (_) => setState(() => _hover = false),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: widget.onTap,
-        child: widget.builder(_hover),
-      ),
-    );
-  }
-}
-
-class _LReveal extends StatefulWidget {
-  final Widget child;
-  final int delayMs;
-
-  const _LReveal({required this.child, this.delayMs = 0});
-
-  @override
-  State<_LReveal> createState() => _LRevealState();
-}
-
-class _LRevealState extends State<_LReveal> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 520));
-  late final Animation<double> _a = CurvedAnimation(parent: _c, curve: Curves.easeOutCubic);
-
-  @override
-  void initState() {
-    super.initState();
-    Future.delayed(Duration(milliseconds: widget.delayMs), () {
-      if (mounted) _c.forward();
-    });
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (MediaQuery.of(context).disableAnimations) return widget.child;
-    return FadeTransition(
-      opacity: _a,
-      child: SlideTransition(
-        position: Tween(begin: const Offset(0, 0.03), end: Offset.zero).animate(_a),
-        child: widget.child,
       ),
     );
   }
