@@ -173,7 +173,7 @@ class _Muster {
 const Map<_Company, _Muster> _musters = {
   _Company.knights: _Muster('flag_knight', ['knight', 'knight', 'knight2'], rider: 'knight_rider', shields: true),
   _Company.vikings: _Muster('flag_viking', ['viking', 'viking', 'viking2'], shields: true),
-  _Company.rangers: _Muster('flag_ranger', ['ranger'], rider: 'ranger_rider'),
+  _Company.rangers: _Muster('flag_ranger', ['ranger', 'ranger2'], rider: 'ranger_rider'),
   _Company.wizards: _Muster('flag_wizard', ['wizard', 'wizard2']),
 };
 
