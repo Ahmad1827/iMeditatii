@@ -86,7 +86,11 @@ double _moonShift = 0;
 
 /// A night that begins on the screen (day_night.dart) has its moon rise where it
 /// is seen, and go on from there.
-void moonRises(Size s, DateTime now) => _moonShift = (_moonShift + moonAtRest - moonProgress(s, now)) % 1.0;
+void moonRises(Size s, DateTime now) => _moonShift = (_moonShift + moonRisen - moonProgress(s, now)) % 1.0;
+
+/// Where on its way a moon that has just risen is: on the left, the sun has set on
+/// the right.
+const double moonRisen = 0.24;
 
 /// Where it stands when the animations are off.
 const double moonAtRest = 0.585;
@@ -94,17 +98,22 @@ const double moonAtRest = 0.585;
 ui.Shader? _haloShader;
 double _haloRadius = 0;
 
+/// Where things come up from behind the hills, and where they go down, as parts of
+/// the width.
+const double riseSide = 0.07, setSide = 0.92;
+
 /// Where the moon is while the night comes: up from behind the hills on the left
-/// of its place ([rise] 0), then over to it (1).
-Offset moonRise(Size s, double u, double rise) {
+/// ([rise] 0), then over to its place (1). In the [morning] it goes from its place (1)
+/// over to the right and down behind them (0).
+Offset moonRise(Size s, double u, double rise, {bool morning = false}) {
   final to = moonAt(s, u);
   if (rise >= 1) return to;
-  final a = rise * math.pi / 2, x = to.dx - math.min(s.width * 0.16, 260);
+  final a = rise * math.pi / 2, x = s.width * (morning ? setSide : riseSide);
   final y = skylineAt(s, x) + moonRadius(s) * 1.6;
   return Offset(x + (to.dx - x) * (1 - math.cos(a)), y + (to.dy - y) * math.sin(a));
 }
 
-void paintMoon(Canvas canvas, Size size, double u, {double fade = 1, double rise = 1}) {
+void paintMoon(Canvas canvas, Size size, double u, {double fade = 1, double rise = 1, bool morning = false}) {
   final picture = SkyPictures.moon;
   if (picture == null) return;
   final show = fade * _ease(math.min(u, 1 - u) / 0.06); // comes and goes at the edges
@@ -121,7 +130,7 @@ void paintMoon(Canvas canvas, Size size, double u, {double fade = 1, double rise
       const [0, 0.24, 0.6, 1],
     );
   }
-  final at = moonRise(size, u, rise);
+  final at = moonRise(size, u, rise, morning: morning);
   canvas.save();
   if (rise < 1) canvas.clipPath(skyAbove(size));
   canvas.translate(at.dx, at.dy);

@@ -1113,7 +1113,15 @@ class _SkyPainter extends CustomPainter {
       if (DayNight.calm && night < 1) {
         paintMoon(canvas, size, s._moon ?? moonAtRest, fade: fade * night);
       } else if (night > 0.42) {
-        paintMoon(canvas, size, s._moon ?? moonAtRest, fade: fade * span(night, 0.42, 0.6), rise: night == 1 ? 1 : span(night, 0.42, 1));
+        final morning = DayNight.morning;
+        paintMoon(
+          canvas,
+          size,
+          s._moon ?? moonAtRest,
+          fade: fade * span(night, 0.42, 0.6),
+          rise: night == 1 ? 1 : span(night, morning ? 0.5 : 0.42, 1),
+          morning: morning,
+        );
       }
     }
 
