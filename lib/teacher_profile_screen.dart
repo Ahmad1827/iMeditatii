@@ -15,7 +15,7 @@ import 'app_colors.dart';
 import 'custom_navbar.dart';
 import 'home_ambient.dart' show HomeSky;
 import 'sticky_footer.dart';
-import 'clean_kit.dart' show CkAvatar, CkFooter, ckCardTitle, ckSubjectColor;
+import 'clean_kit.dart' show CkFooter, ckCardTitle, ckSubjectColor;
 import 'home_kit.dart';
 import 'ui_components.dart'
     show StyleBuilder, AppStyle, Pb, PbButton, PbVariant, PbSize, PbLink, PbAlert, PbAlertType;
@@ -486,78 +486,26 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
     );
   }
 
-  /// The face and the name straight on the sky, with what they teach.
   Widget _cHero(String name, String email, String image, String subject, String experience, bool isApproved, bool isMyProfile, String uid,
       Color c, bool isMobile, {required Widget side}) {
     final years = int.tryParse(experience) ?? 0;
-    final size = isMobile ? 76.0 : 108.0;
-
-    final face = Stack(
-      alignment: Alignment.bottomRight,
-      children: [
-        Container(
-          padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(color: HomeInk.card, shape: BoxShape.circle),
-          child: CkAvatar(name: name, image: image, size: size, color: c),
-        ),
-        if (isMyProfile)
-          Tooltip(
-            message: 'Schimbă poza',
-            child: HomeTap(
-              label: 'Schimbă poza',
-              press: 0.94,
-              onTap: () {
-                if (!_uploading) _changePhoto(uid);
-              },
-              builder: (h) => Container(
-                width: 34,
-                height: 34,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(color: Pb.primary, shape: BoxShape.circle, border: Border.all(color: HomeInk.card, width: 3)),
-                child: _uploading
-                    ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                    : const Icon(Icons.photo_camera_outlined, color: Colors.white, size: 16),
-              ),
-            ),
-          ),
-      ],
-    );
-
-    final words = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            name,
-            style: TextStyle(fontSize: isMobile ? 26 : 38, fontWeight: FontWeight.w700, letterSpacing: isMobile ? -0.6 : -1, height: 1.12, color: HomeInk.skyText),
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          'Profesor de ${subject.isEmpty ? 'meditații' : subject[0].toLowerCase() + subject.substring(1)}, '
+    return HomeWho(
+      name: name,
+      image: image,
+      color: c,
+      narrow: isMobile,
+      onPhoto: isMyProfile ? () => _changePhoto(uid) : null,
+      uploading: _uploading,
+      text: 'Profesor de ${subject.isEmpty ? 'meditații' : subject[0].toLowerCase() + subject.substring(1)}, '
           '${years == 0 ? 'nou pe iMeditații' : '$years ${years == 1 ? 'an' : (years >= 20 ? 'de ani' : 'ani')} de experiență'}',
-          style: TextStyle(fontSize: isMobile ? 15 : 17, color: HomeInk.skyMuted, height: 1.45),
-        ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          runSpacing: 6,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            isApproved
-                ? HomeTag('Profil verificat', Pb.primary, icon: Icons.verified, onSky: true)
-                : const HomeTag('În așteptare', _cAmber, icon: Icons.hourglass_top_rounded, onSky: true),
-            if (email.isNotEmpty) Text(email, style: TextStyle(fontSize: 14, color: HomeInk.skyMuted)),
-          ],
-        ),
+      tags: [
+        isApproved
+            ? HomeTag('Profil verificat', Pb.primary, icon: Icons.verified, onSky: true)
+            : const HomeTag('În așteptare', _cAmber, icon: Icons.hourglass_top_rounded, onSky: true),
+        if (email.isNotEmpty) Text(email, style: TextStyle(fontSize: 14, color: HomeInk.skyMuted)),
       ],
+      side: side,
     );
-
-    final who = Row(children: [face, SizedBox(width: isMobile ? 14 : 24), Expanded(child: words)]);
-    if (isMobile) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [who, const SizedBox(height: 20), side]);
-    return Row(children: [Expanded(child: who), const SizedBox(width: 36), SizedBox(width: 340, child: side)]);
   }
 
   /// What an hour costs, how the students rate it, and the way to write.
