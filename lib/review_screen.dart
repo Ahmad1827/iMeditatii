@@ -5,9 +5,9 @@ import 'package:go_router/go_router.dart';
 
 import 'theme_manager.dart';
 import 'app_colors.dart';
-import 'clean_kit.dart';
+import 'home_kit.dart';
 import 'home_ambient.dart' show HomeSky;
-import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbVariant, PbSize, PbAlert, PbAlertType;
+import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbSize, PbAlert, PbAlertType;
 
 class RetroBlock extends StatelessWidget {
   final Widget child;
@@ -284,8 +284,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
   }
 
   // ===========================================================================
-  // CLEAN — star rating with a mood face and labels, quick tags, live preview
-  // of how the review will look on the teacher's profile. Meadow scene.
+  // CLEAN: the question on the sky, with how the review will look on the
+  // teacher's profile under it; the stars, the tags and the words on a card.
   // ===========================================================================
   Widget _buildClean(BuildContext context) {
     final isMobile = MediaQuery.of(context).size.width < 760;
@@ -307,7 +307,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
               scale: on && (_hoverStar == i + 1 || (_hoverStar == null && _rating == i + 1)) ? 1.18 : 1,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: Icon(on ? Icons.star_rounded : Icons.star_outline_rounded, size: isMobile ? 42 : 50, color: on ? const Color(0xFFF59E0B) : Pb.border),
+                child: Icon(on ? Icons.star_rounded : Icons.star_outline_rounded, size: isMobile ? 42 : 50, color: on ? const Color(0xFFF59E0B) : Pb.inputBorder),
               ),
             ),
           ),
@@ -320,74 +320,38 @@ class _ReviewScreenState extends State<ReviewScreen> {
     final form = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            IconButton(
-              tooltip: 'Înapoi',
-              icon: Icon(Icons.arrow_back, color: Pb.muted),
-              onPressed: () => context.canPop() ? context.pop() : context.go('/chat/${widget.chatId}'),
-            ),
-            const SizedBox(width: 4),
-            Text('Recenzie', style: TextStyle(fontSize: 13.5, color: Pb.muted)),
-          ],
-        ),
-        const SizedBox(height: 6),
-        Center(child: CkAvatar(name: widget.teacherName, image: '', size: 56)),
-        const SizedBox(height: 10),
-        Text('Cum a fost lecția cu ${widget.teacherName}?',
-            textAlign: TextAlign.center, style: TextStyle(fontSize: isMobile ? 21 : 24, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.3)),
-        const SizedBox(height: 4),
-        Text('Părerea ta îi ajută pe alți elevi să aleagă profesorul potrivit.',
-            textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: Pb.muted)),
-        const SizedBox(height: 22),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 220),
           transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
-          child: Icon(_faces[shown - 1], key: ValueKey(shown), size: 46, color: faceColor),
+          child: Icon(_faces[shown - 1], key: ValueKey(shown), size: 46, color: Pb.ink(faceColor)),
         ),
         const SizedBox(height: 8),
         stars,
         const SizedBox(height: 6),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 180),
-          child: Text(_labels[shown - 1], key: ValueKey('l$shown'), textAlign: TextAlign.center, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: faceColor)),
+          child: Text(_labels[shown - 1], key: ValueKey('l$shown'), textAlign: TextAlign.center, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Pb.ink(faceColor))),
         ),
         const SizedBox(height: 22),
-        Text(_rating >= 4 ? 'Ce ți-a plăcut?' : 'Ce n-a mers bine?', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Pb.text)),
+        Text(_rating >= 4 ? 'Ce ți-a plăcut?' : 'Ce n-a mers bine?', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Pb.text)),
         const SizedBox(height: 8),
         Wrap(
           spacing: 6,
           runSpacing: 6,
           children: [
             for (final t in tags)
-              CkHover(
+              HomeChip(
+                t,
+                selected: _tags.contains(t),
+                icon: _tags.contains(t) ? Icons.check : null,
                 onTap: () => setState(() => _tags.contains(t) ? _tags.remove(t) : _tags.add(t)),
-                builder: (h) {
-                  final sel = _tags.contains(t);
-                  return AnimatedContainer(
-                    duration: const Duration(milliseconds: 150),
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: sel ? Pb.primary.withOpacity(0.12) : (h ? Pb.hoverBg : Colors.transparent),
-                      borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: sel ? Pb.primary.withOpacity(0.6) : Pb.border),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (sel) ...[Icon(Icons.check, size: 14, color: Pb.link), const SizedBox(width: 4)],
-                        Text(t, style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? Pb.link : Pb.text)),
-                      ],
-                    ),
-                  );
-                },
               ),
           ],
         ),
         const SizedBox(height: 18),
         Row(
           children: [
-            Text('Comentariu', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Pb.text)),
+            Text('Comentariu', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Pb.text)),
             const SizedBox(width: 6),
             Text('(opțional)', style: TextStyle(fontSize: 12.5, color: Pb.muted)),
             const Spacer(),
@@ -400,7 +364,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
           maxLines: 4,
           maxLength: 500,
           style: TextStyle(fontSize: 15, color: Pb.text, height: 1.5),
-          cursorColor: Pb.primary,
+          cursorColor: Pb.link,
           decoration: Pb.input(hint: 'Ce ar trebui să știe un alt elev despre lecție?').copyWith(counterText: '', contentPadding: const EdgeInsets.all(14)),
         ),
         if (_error != null) ...[
@@ -410,7 +374,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
         const SizedBox(height: 18),
         PbButton(
           text: 'Publică recenzia',
-          icon: Icons.send_outlined,
+          size: PbSize.lg,
           fullWidth: true,
           loading: _isSubmitting,
           onPressed: _isSubmitting ? null : _submitReview,
@@ -419,24 +383,17 @@ class _ReviewScreenState extends State<ReviewScreen> {
     );
 
     // live preview of how it will show on the profile
-    final preview = Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(14), border: Border.all(color: Pb.border)),
+    final preview = HomeCard(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Icon(Icons.visibility_outlined, size: 16, color: Pb.muted),
-              const SizedBox(width: 6),
-              Text('Așa va apărea pe profil', style: TextStyle(fontSize: 12.5, color: Pb.muted)),
-            ],
-          ),
+          Text('Așa va apărea pe profil', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Pb.muted)),
           const SizedBox(height: 12),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CircleAvatar(radius: 16, backgroundColor: Pb.primary.withOpacity(0.14), child: const Icon(Icons.person, size: 16, color: Pb.primary)),
+              CircleAvatar(radius: 16, backgroundColor: Pb.primary.withOpacity(0.14), child: Icon(Icons.person, size: 16, color: Pb.link)),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
@@ -451,12 +408,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                         spacing: 4,
                         runSpacing: 4,
                         children: [
-                          for (final t in _tags)
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                              decoration: BoxDecoration(color: Pb.surface, borderRadius: BorderRadius.circular(999), border: Border.all(color: Pb.border)),
-                              child: Text(t, style: TextStyle(fontSize: 11.5, color: Pb.text)),
-                            ),
+                          for (final t in _tags) HomeTag(t, Pb.muted, small: true),
                         ],
                       ),
                     ],
@@ -474,17 +426,13 @@ class _ReviewScreenState extends State<ReviewScreen> {
       ),
     );
 
-    final card = Container(
-      key: _cardKey,
-      padding: EdgeInsets.all(isMobile ? 18 : 28),
-      decoration: ckDeco(),
-      child: isMobile
-          ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [form, const SizedBox(height: 18), preview])
-          : Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [Expanded(child: form), const SizedBox(width: 24), SizedBox(width: 280, child: Padding(padding: const EdgeInsets.only(top: 56), child: preview))],
-            ),
+    final title = HomeTitle(
+      narrow: isMobile,
+      above: HomeBack(text: 'Înapoi la discuție', onTap: () => context.canPop() ? context.pop() : context.go('/chat/${widget.chatId}')),
+      title: 'Cum a fost lecția cu ${widget.teacherName}?',
+      text: 'Părerea ta îi ajută pe alți elevi să aleagă profesorul potrivit.',
     );
+    final card = HomeCard(padding: EdgeInsets.all(isMobile ? 20 : 28), child: form);
 
     return Scaffold(
       backgroundColor: Pb.page,
@@ -492,8 +440,32 @@ class _ReviewScreenState extends State<ReviewScreen> {
         blockers: [_cardKey],
         child: Center(
           child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: isMobile ? 12 : 24, vertical: isMobile ? 24 : 48),
-            child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 860), child: CkReveal(child: card)),
+            padding: EdgeInsets.symmetric(horizontal: isMobile ? 14 : 28, vertical: isMobile ? 24 : 40),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: isMobile ? 520 : 1040),
+              child: HomeReveal(
+                child: KeyedSubtree(
+                  key: _cardKey,
+                  child: isMobile
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [title, const SizedBox(height: 18), card, const SizedBox(height: 14), preview],
+                        )
+                      : Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [title, const SizedBox(height: 26), SizedBox(width: 400, child: preview)],
+                              ),
+                            ),
+                            const SizedBox(width: 48),
+                            SizedBox(width: 460, child: card),
+                          ],
+                        ),
+                ),
+              ),
+            ),
           ),
         ),
       ),
