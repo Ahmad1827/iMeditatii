@@ -508,7 +508,10 @@ class _SubjectCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            Text(desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, color: Pb.muted, height: 1.45)),
+            SizedBox(
+              height: MediaQuery.textScalerOf(context).scale(14) * 1.45 * 2, // two lines, so the cards in a row end together
+              child: Text(desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, color: Pb.muted, height: 1.45)),
+            ),
             const SizedBox(height: 14),
             SizedBox(
               height: 28,
