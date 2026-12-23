@@ -898,33 +898,6 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
     );
   }
 
-  Widget _cChip(String label, bool sel, VoidCallback onTap, {Color? color, IconData? icon}) {
-    final accent = color ?? Pb.link;
-    return CkHover(
-      onTap: onTap,
-      builder: (h) => AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: sel ? Color.alphaBlend(accent.withOpacity(0.13), Pb.surface) : (h ? Pb.hoverBg : Pb.surface),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: sel ? accent.withOpacity(0.55) : Pb.border),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (color != null) ...[
-              Container(width: 7, height: 7, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
-              const SizedBox(width: 6),
-            ],
-            if (icon != null) ...[Icon(icon, size: 14, color: sel ? Pb.ink(accent) : Pb.muted), const SizedBox(width: 5)],
-            Text(label, style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? Pb.ink(accent) : Pb.text)),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _cCategoryChips(List<Map<String, dynamic>> inGrade) {
     void pick(String c) {
       setState(() => selectedCategory = c);
@@ -935,11 +908,11 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
-          Padding(padding: const EdgeInsets.only(right: 6), child: _cChip('Toate capitolele', selectedCategory == 'Toate', () => pick('Toate'))),
+          Padding(padding: const EdgeInsets.only(right: 6), child: HomeChip('Toate capitolele', onSky: true, selected: selectedCategory == 'Toate', onTap: () => pick('Toate'))),
           for (final cat in availableCategories)
             Padding(
               padding: const EdgeInsets.only(right: 6),
-              child: _cChip(AppStyle.sentence(cat), selectedCategory == cat, () => pick(cat), color: _catColor(cat)),
+              child: HomeChip(AppStyle.sentence(cat), onSky: true, selected: selectedCategory == cat, onTap: () => pick(cat), color: _catColor(cat)),
             ),
         ],
       ),

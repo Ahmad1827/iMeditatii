@@ -109,42 +109,8 @@ extension _Views on _ExerciseListScreenState {
   }
 
   // ---------------------------------------------------------------- the bar on top
-  Widget _fChip(String label, int? count, bool sel, VoidCallback onTap, {Color? color, IconData? icon}) {
-    final accent = color ?? Pb.link;
-    final ink = Pb.ink(accent);
-    final empty = count == 0 && !sel;
-    return CkHover(
-      onTap: onTap,
-      builder:
-          (h) => AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
-            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6.5),
-            decoration: BoxDecoration(
-              color: sel ? accent.withOpacity(0.13) : (h ? HomeInk.hover : Colors.transparent),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: sel ? accent.withOpacity(0.55) : Pb.border),
-            ),
-            child: Opacity(
-              opacity: empty ? 0.45 : 1,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (color != null && icon == null) ...[
-                    Container(width: 7, height: 7, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
-                    const SizedBox(width: 6),
-                  ],
-                  if (icon != null) ...[Icon(icon, size: 14, color: sel || color != null ? ink : Pb.muted), const SizedBox(width: 5)],
-                  Text(label, style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? ink : Pb.text)),
-                  if (count != null) ...[
-                    const SizedBox(width: 6),
-                    Text('$count', style: TextStyle(fontSize: 12, color: sel ? ink : Pb.muted, fontWeight: FontWeight.w500, fontFeatures: homeDigits)),
-                  ],
-                ],
-              ),
-            ),
-          ),
-    );
-  }
+  Widget _fChip(String label, int? count, bool sel, VoidCallback onTap, {Color? color, IconData? icon}) =>
+      HomeChip(label, selected: sel, onTap: onTap, color: color, icon: icon, count: count);
 
   Widget _cFacetBar(bool isMobile) {
     final base = displayedExercises;

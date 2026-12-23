@@ -453,6 +453,64 @@ class HomeTag extends StatelessWidget {
   }
 }
 
+/// Something to turn on or off, or one of many to choose: a filter, a chapter.
+class HomeChip extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback? onTap;
+  final Color? color; // its own; a dot of it before the label, unless there is an icon
+  final IconData? icon;
+  final int? count; // at 0 the chip fades
+
+  /// Straight on the sky: solid.
+  final bool onSky;
+
+  const HomeChip(this.label, {super.key, required this.selected, required this.onTap, this.color, this.icon, this.count, this.onSky = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = color ?? HomeInk.green;
+    final ink = Pb.ink(accent);
+    final base = onSky ? HomeInk.card : Colors.transparent;
+    Widget chip(bool h) => Container(
+          padding: EdgeInsets.symmetric(horizontal: onSky ? 13 : 11, vertical: onSky ? 8 : 6.5),
+          decoration: BoxDecoration(
+            color: selected ? Color.alphaBlend(accent.withOpacity(0.13), base) : (h ? Color.alphaBlend(HomeInk.hover, base) : base),
+            borderRadius: BorderRadius.circular(onSky ? 12 : 10),
+            border: Border.all(color: selected ? accent.withOpacity(0.55) : HomeInk.line),
+          ),
+          child: Opacity(
+            opacity: count == 0 && !selected ? 0.45 : 1,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  Icon(icon, size: 14.5, color: selected || color != null ? ink : HomeInk.muted),
+                  const SizedBox(width: 6),
+                ] else if (color != null) ...[
+                  Container(width: 7, height: 7, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+                  const SizedBox(width: 6),
+                ],
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 13.5, fontWeight: selected ? FontWeight.w600 : FontWeight.w500, color: selected ? ink : HomeInk.text, height: 1.3),
+                  ),
+                ),
+                if (count != null) ...[
+                  const SizedBox(width: 6),
+                  Text('$count', style: TextStyle(fontSize: 12.5, color: selected ? ink : HomeInk.muted, fontFeatures: homeDigits)),
+                ],
+              ],
+            ),
+          ),
+        );
+    return onTap == null ? chip(false) : HomeTap(onTap: onTap!, press: 0.97, builder: chip);
+  }
+}
+
 /// How far along, as a thin round bar.
 class HomeProgress extends StatelessWidget {
   final double value;

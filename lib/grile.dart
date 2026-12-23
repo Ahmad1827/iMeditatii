@@ -17,6 +17,7 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'glass.dart';
+import 'home_kit.dart';
 import 'grade_label.dart';
 import 'ui_components.dart' show Pb, PbButton, PbVariant, PbSize, PbLink, PbCodeBox;
 
@@ -303,17 +304,15 @@ class _GrileViewState extends State<GrileView> {
     }
     final first = sets.where((s) => s.id == widget.openSet).toList();
     final ordered = [...first, ...sets.where((s) => s.id != widget.openSet)];
-    final pad = widget.isMobile ? 14.0 : 18.0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        GlassBox(
-          padding: EdgeInsets.all(pad),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 2),
           child: Text(
-            'Grile pe capitole: întrebări cu patru variante, dintre care una singură e corectă. Alegi un test, '
-            'răspunzi și vezi pe loc de ce e așa. La final primești scorul și poți relua greșelile. '
+            'Fiecare întrebare are patru variante, dintre care una singură e corectă, și vezi pe loc de ce e așa. '
             'Ce ai răspuns rămâne pe acest dispozitiv. Pe calculator merge și din tastatură: A–D sau 1–4, apoi Enter.',
-            style: TextStyle(fontSize: 13.5, color: Pb.muted, height: 1.45),
+            style: TextStyle(fontSize: 14, color: HomeInk.skyMuted, height: 1.5),
           ),
         ),
         for (final s in ordered) ...[const SizedBox(height: 14), _setCard(s)],
@@ -329,7 +328,7 @@ class _GrileViewState extends State<GrileView> {
     final unseen = all.where((q) => !_answers.containsKey(q.id)).toList();
     final pool = _pool(s);
     final level = _level[s.id];
-    final pad = widget.isMobile ? 14.0 : 20.0;
+    final pad = widget.isMobile ? 16.0 : 22.0;
     final where = isSchoolGrade(s.grade) ? 'Clasa ${gradeShort(s.grade)} · ${s.chapter}' : s.chapter;
 
     return GlassBox(
@@ -342,7 +341,7 @@ class _GrileViewState extends State<GrileView> {
             spacing: 10,
             runSpacing: 4,
             children: [
-              Text(s.title, style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800, color: Pb.text, letterSpacing: -0.3)),
+              Text(s.title, style: TextStyle(fontSize: 21, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.3)),
               Text('$where · ${all.length} grile', style: TextStyle(fontSize: 13, color: Pb.muted)),
             ],
           ),
@@ -366,11 +365,11 @@ class _GrileViewState extends State<GrileView> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text('Nivel:', style: TextStyle(fontSize: 13, color: Pb.muted)),
-              _Chip(label: 'Toate (${all.length})', selected: level == null, onTap: () => setState(() => _level[s.id] = null)),
+              HomeChip('Toate (${all.length})', selected: level == null, onTap: () => setState(() => _level[s.id] = null)),
               for (final l in _levels)
                 if (all.any((q) => q.level == l))
-                  _Chip(
-                    label: '${_levelNames[l]} (${all.where((q) => q.level == l).length})',
+                  HomeChip(
+                    '${_levelNames[l]} (${all.where((q) => q.level == l).length})',
                     color: _levelColor(l),
                     selected: level == l,
                     onTap: () => setState(() => _level[s.id] = l),
@@ -458,7 +457,7 @@ class _GrileViewState extends State<GrileView> {
       ],
     );
     final side = Row(mainAxisSize: MainAxisSize.min, children: [
-      Text('$right / ${qs.length}', style: TextStyle(fontSize: 13, color: right == qs.length ? Pb.success : Pb.muted, fontWeight: FontWeight.w600)),
+      Text('$right / ${qs.length}', style: TextStyle(fontSize: 13, color: right == qs.length ? Pb.link : Pb.muted, fontFeatures: homeDigits, fontWeight: FontWeight.w600)),
       const SizedBox(width: 10),
       PbButton(
         text: 'Exersează',
@@ -481,7 +480,7 @@ class _GrileViewState extends State<GrileView> {
     final n = run.questions.length;
     final picked = run.picked[run.i];
     final answered = picked != null;
-    final pad = widget.isMobile ? 14.0 : 22.0;
+    final pad = widget.isMobile ? 16.0 : 24.0;
 
     final top = Row(children: [
       PbLink(text: '← Grile', fontSize: 13.5, onTap: _leave),
@@ -522,12 +521,12 @@ class _GrileViewState extends State<GrileView> {
         border = Pb.success;
         fill = Pb.success.withValues(alpha: 0.10);
         mark = Icons.check_circle;
-        markColor = Pb.success;
+        markColor = Pb.link;
       } else if (isPicked) {
         border = Pb.danger;
         fill = Pb.danger.withValues(alpha: 0.10);
         mark = Icons.cancel;
-        markColor = Pb.danger;
+        markColor = Pb.ink(Pb.danger);
       }
       final dim = answered && !isAnswer && !isPicked;
       return Padding(
@@ -535,7 +534,7 @@ class _GrileViewState extends State<GrileView> {
         child: Material(
           color: fill ?? Pb.surface,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(12),
             side: BorderSide(color: border, width: answered && (isAnswer || isPicked) ? 1.6 : 1),
           ),
           clipBehavior: Clip.antiAlias,
@@ -543,7 +542,7 @@ class _GrileViewState extends State<GrileView> {
             key: ValueKey('grila-opt-$shown'),
             onTap: answered ? null : () => _pick(shown),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -551,7 +550,7 @@ class _GrileViewState extends State<GrileView> {
                     width: 26,
                     height: 26,
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(6)),
+                    decoration: BoxDecoration(color: Pb.gray, borderRadius: BorderRadius.circular(8)),
                     child: Text(String.fromCharCode(65 + shown),
                         style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: dim ? Pb.muted : Pb.text)),
                   ),
@@ -576,7 +575,7 @@ class _GrileViewState extends State<GrileView> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: (right ? Pb.success : Pb.danger).withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: (right ? Pb.success : Pb.danger).withValues(alpha: 0.35)),
       ),
       child: Column(
@@ -584,7 +583,7 @@ class _GrileViewState extends State<GrileView> {
         children: [
           Text(
             right ? 'Corect!' : 'Greșit. Răspunsul corect: ${String.fromCharCode(65 + run.order[run.i].indexOf(q.answer))}.',
-            style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: right ? Pb.success : Pb.danger),
+            style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: right ? Pb.link : Pb.ink(Pb.danger)),
           ),
           if (q.explanation.isNotEmpty) ...[
             const SizedBox(height: 6),
@@ -662,7 +661,7 @@ class _GrileViewState extends State<GrileView> {
             : pct >= 50
                 ? 'Bine, dar mai e de lucru: citește explicațiile de mai jos și reia greșelile.'
                 : 'Reia teoria capitolului, apoi încearcă din nou greșelile.';
-    final pad = widget.isMobile ? 14.0 : 22.0;
+    final pad = widget.isMobile ? 16.0 : 24.0;
     final color = pct >= 80 ? Pb.success : (pct >= 50 ? const Color(0xFFD97706) : Pb.danger);
 
     return GlassBox(
@@ -682,13 +681,13 @@ class _GrileViewState extends State<GrileView> {
               height: 76,
               child: Stack(alignment: Alignment.center, children: [
                 SizedBox.expand(child: CircularProgressIndicator(value: n == 0 ? 0 : right / n, strokeWidth: 7, color: color, backgroundColor: Pb.gray)),
-                Text('$pct%', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Pb.text)),
+                Text('$pct%', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Pb.text)),
               ]),
             ),
             const SizedBox(width: 18),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('$right din $n corecte', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: Pb.text)),
+                Text('$right din $n corecte', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Pb.text)),
                 const SizedBox(height: 4),
                 Text(msg, style: TextStyle(fontSize: 14, color: Pb.muted, height: 1.4)),
               ]),
@@ -729,14 +728,14 @@ class _GrileViewState extends State<GrileView> {
     return Container(
       margin: const EdgeInsets.only(top: 10),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), border: Border.all(color: Pb.border), color: Pb.surface),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: Pb.border), color: Pb.surface),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('${k + 1}. ${q.question}', style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: Pb.text, height: 1.4)),
           const SizedBox(height: 6),
-          if (mine != null) Text('Ai ales: $mine', style: TextStyle(fontSize: 13.5, color: Pb.danger, height: 1.4)),
-          Text('Corect: ${q.options[q.answer]}', style: TextStyle(fontSize: 13.5, color: Pb.success, fontWeight: FontWeight.w600, height: 1.4)),
+          if (mine != null) Text('Ai ales: $mine', style: TextStyle(fontSize: 13.5, color: Pb.ink(Pb.danger), height: 1.4)),
+          Text('Corect: ${q.options[q.answer]}', style: TextStyle(fontSize: 13.5, color: Pb.link, fontWeight: FontWeight.w600, height: 1.4)),
           if (q.explanation.isNotEmpty) ...[
             const SizedBox(height: 4),
             Text(q.explanation, style: TextStyle(fontSize: 13.5, color: Pb.muted, height: 1.45)),
@@ -752,52 +751,5 @@ class _LevelBadge extends StatelessWidget {
   const _LevelBadge(this.level);
 
   @override
-  Widget build(BuildContext context) {
-    final c = _levelColor(level);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(color: c.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(99)),
-      child: Text(level, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: c)),
-    );
-  }
-}
-
-class _Chip extends StatefulWidget {
-  final String label;
-  final bool selected;
-  final Color? color;
-  final VoidCallback onTap;
-  const _Chip({required this.label, required this.selected, required this.onTap, this.color});
-
-  @override
-  State<_Chip> createState() => _ChipState();
-}
-
-class _ChipState extends State<_Chip> {
-  bool _h = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final sel = widget.selected;
-    final c = widget.color ?? Pb.primary;
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _h = true),
-      onExit: (_) => setState(() => _h = false),
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-          decoration: BoxDecoration(
-            color: sel ? c.withValues(alpha: 0.12) : (_h ? Pb.hoverBg : Colors.transparent),
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: sel ? c.withValues(alpha: 0.6) : Pb.border),
-          ),
-          child: Text(widget.label,
-              style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? c : Pb.text)),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => HomeTag(level, _levelColor(level), small: true);
 }
