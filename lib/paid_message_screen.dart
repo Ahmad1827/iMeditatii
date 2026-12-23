@@ -6,9 +6,9 @@ import 'package:go_router/go_router.dart';
 
 import 'theme_manager.dart';
 import 'app_colors.dart';
-import 'clean_kit.dart';
 import 'home_ambient.dart' show HomeSky;
-import 'ui_components.dart' show StyleBuilder, Pb, PbButton, PbVariant, PbAlert, PbAlertType;
+import 'ui_components.dart' show StyleBuilder, Pb, PbButton, PbSize, PbAlert, PbAlertType;
+import 'home_kit.dart';
 
 class RetroBlock extends StatelessWidget {
   final Widget child;
@@ -252,47 +252,19 @@ class _PaidMessageScreenState extends State<PaidMessageScreen> {
       children: [
         Row(
           children: [
-            IconButton(
-              tooltip: 'Înapoi',
-              icon: Icon(Icons.arrow_back, color: Pb.muted),
-              onPressed: _isPaying ? null : () => context.canPop() ? context.pop() : context.go('/materii'),
-            ),
-            const SizedBox(width: 4),
-            Text('Mesaj direct', style: TextStyle(fontSize: 13.5, color: Pb.muted)),
+            Text('Mesajul tău', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Pb.text)),
+            const Spacer(),
+            Text('$words ${words == 1 ? 'cuvânt' : 'cuvinte'}', style: TextStyle(fontSize: 13, color: Pb.muted)),
           ],
         ),
         const SizedBox(height: 8),
-        Row(
-          children: [
-            CkAvatar(name: widget.teacherName, image: '', size: 48),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Către', style: TextStyle(fontSize: 12.5, color: Pb.muted)),
-                  Text(widget.teacherName, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: Pb.text)),
-                ],
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 18),
-        Row(
-          children: [
-            Text('Mesajul tău', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Pb.text)),
-            const Spacer(),
-            Text('$words ${words == 1 ? 'cuvânt' : 'cuvinte'}', style: TextStyle(fontSize: 12, color: Pb.muted)),
-          ],
-        ),
-        const SizedBox(height: 6),
         TextField(
           controller: _msgCtrl,
           enabled: !_isPaying,
           maxLines: 7,
           style: TextStyle(fontSize: 15, color: Pb.text, height: 1.5),
           cursorColor: Pb.primary,
-          decoration: Pb.input(hint: 'Salut! Aș avea nevoie de ajutor cu…\n\nSpune-i pe scurt ce vrei să lucrați, ce clasă ești și când ești disponibil.')
+          decoration: Pb.input(hint: 'Salut! Aș avea nevoie de ajutor cu…')
               .copyWith(contentPadding: const EdgeInsets.all(14)),
         ),
         const SizedBox(height: 10),
@@ -301,30 +273,16 @@ class _PaidMessageScreenState extends State<PaidMessageScreen> {
           runSpacing: 6,
           children: [
             for (final s in const ['Pregătire pentru Bac', 'Ajutor la temă', 'O lecție de recapitulare'])
-              CkHover(
+              HomeChip(
+                s,
+                selected: false,
+                icon: Icons.add,
                 onTap: _isPaying
                     ? null
                     : () {
                         final t = _msgCtrl.text.trim();
                         _msgCtrl.text = t.isEmpty ? 'Salut! Aș avea nevoie de: $s.' : '$t\n$s.';
                       },
-                builder: (h) => AnimatedContainer(
-                  duration: const Duration(milliseconds: 140),
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: h ? Pb.hoverBg : Colors.transparent,
-                    borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: Pb.border),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.add, size: 13, color: Pb.muted),
-                      const SizedBox(width: 4),
-                      Text(s, style: TextStyle(fontSize: 12.5, color: Pb.text)),
-                    ],
-                  ),
-                ),
               ),
           ],
         ),
@@ -338,7 +296,7 @@ class _PaidMessageScreenState extends State<PaidMessageScreen> {
     Widget step(int n, String label) {
       final done = _step > n;
       final active = _step == n;
-      final c = done ? Pb.primary : (active ? const Color(0xFF3B82F6) : Pb.muted);
+      final c = done ? Pb.link : (active ? Pb.text : Pb.muted);
       return Padding(
         padding: const EdgeInsets.only(bottom: 8),
         child: Row(
@@ -347,13 +305,13 @@ class _PaidMessageScreenState extends State<PaidMessageScreen> {
               width: 18,
               height: 18,
               child: done
-                  ? const Icon(Icons.check_circle, size: 18, color: Pb.primary)
+                  ? Icon(Icons.check_circle, size: 18, color: Pb.link)
                   : (active
-                      ? const CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF3B82F6))
+                      ? CircularProgressIndicator(strokeWidth: 2, color: Pb.link)
                       : Icon(Icons.radio_button_unchecked, size: 18, color: Pb.border)),
             ),
             const SizedBox(width: 10),
-            Text(label, style: TextStyle(fontSize: 13.5, fontWeight: active ? FontWeight.w600 : FontWeight.w400, color: c)),
+            Text(label, style: TextStyle(fontSize: 14.5, fontWeight: active ? FontWeight.w600 : FontWeight.w400, color: c)),
           ],
         ),
       );
@@ -369,60 +327,38 @@ class _PaidMessageScreenState extends State<PaidMessageScreen> {
           ),
         );
 
-    final receipt = Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(14), border: Border.all(color: Pb.border)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.receipt_long_outlined, size: 18, color: Pb.muted),
-              const SizedBox(width: 8),
-              Text('Sumar', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Pb.text)),
-            ],
-          ),
-          const SizedBox(height: 10),
-          line('Primul mesaj', '$price RON'),
-          line('Comision platformă', '0 RON'),
-          Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: _Dashes(color: Pb.border)),
-          line('Total', '$price RON', bold: true),
-          const SizedBox(height: 14),
-          if (_isPaying) ...[
-            step(1, 'Verificăm plata'),
-            step(2, 'Confirmăm tranzacția'),
-            step(3, 'Trimitem mesajul'),
-          ] else ...[
-            PbButton(
-              text: 'Plătește $price RON și trimite',
-              icon: Icons.lock_outline,
-              fullWidth: true,
-              onPressed: _sendPaidMessage,
-            ),
-            const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.verified_user_outlined, size: 14, color: Pb.muted),
-                const SizedBox(width: 5),
-                Text('Plată securizată', style: TextStyle(fontSize: 12, color: Pb.muted)),
-              ],
-            ),
-          ],
-        ],
-      ),
+    final receipt = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        line('Primul mesaj', '$price RON'),
+        line('Comision platformă', '0 RON'),
+        Container(height: 1, margin: const EdgeInsets.symmetric(vertical: 8), color: Pb.border),
+        line('Total', '$price RON', bold: true),
+        const SizedBox(height: 16),
+        if (_isPaying) ...[
+          step(1, 'Verificăm plata'),
+          step(2, 'Confirmăm tranzacția'),
+          step(3, 'Trimitem mesajul'),
+        ] else
+          PbButton(text: 'Plătește $price RON și trimite', size: PbSize.lg, fullWidth: true, onPressed: _sendPaidMessage),
+      ],
     );
 
-    final card = Container(
-      key: _cardKey,
-      padding: EdgeInsets.all(isMobile ? 18 : 28),
-      decoration: ckDeco(),
-      child: isMobile
-          ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [composer, const SizedBox(height: 18), receipt])
-          : Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [Expanded(child: composer), const SizedBox(width: 24), SizedBox(width: 270, child: Padding(padding: const EdgeInsets.only(top: 56), child: receipt))],
-            ),
+    final title = HomeTitle(
+      narrow: isMobile,
+      above: HomeBack(
+        text: 'Înapoi',
+        onTap: () {
+          if (_isPaying) return;
+          context.canPop() ? context.pop() : context.go('/materii');
+        },
+      ),
+      title: 'Scrie-i lui ${widget.teacherName}',
+      text: 'Spune-i pe scurt ce vrei să lucrați, ce clasă ești și când ești disponibil.',
+    );
+    final card = HomeCard(
+      padding: EdgeInsets.all(isMobile ? 20 : 28),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [composer, const SizedBox(height: 22), receipt]),
     );
 
     return Scaffold(
@@ -431,8 +367,18 @@ class _PaidMessageScreenState extends State<PaidMessageScreen> {
         blockers: [_cardKey],
         child: Center(
           child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: isMobile ? 12 : 24, vertical: isMobile ? 24 : 48),
-            child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 860), child: CkReveal(child: card)),
+            padding: EdgeInsets.symmetric(horizontal: isMobile ? 14 : 28, vertical: isMobile ? 24 : 40),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: isMobile ? 520 : 1040),
+              child: HomeReveal(
+                child: KeyedSubtree(
+                  key: _cardKey,
+                  child: isMobile
+                      ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [title, const SizedBox(height: 18), card])
+                      : Row(children: [Expanded(child: title), const SizedBox(width: 48), SizedBox(width: 480, child: card)]),
+                ),
+              ),
+            ),
           ),
         ),
       ),
@@ -545,23 +491,6 @@ class _PaidMessageScreenState extends State<PaidMessageScreen> {
               ),
             ),
           ),
-        );
-      },
-    );
-  }
-}
-
-class _Dashes extends StatelessWidget {
-  final Color color;
-  const _Dashes({required this.color});
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, c) {
-        final n = (c.maxWidth / 8).floor();
-        return Row(
-          children: List.generate(n, (_) => Expanded(child: Container(height: 1, margin: const EdgeInsets.symmetric(horizontal: 2), color: color))),
         );
       },
     );
