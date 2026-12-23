@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import 'app_colors.dart';
+import 'day_night.dart';
+import 'sky_life.dart';
 
 // =============================================================================
 // THE LANDSCAPE BEHIND THE PAGES
@@ -16,6 +18,9 @@ import 'app_colors.dart';
 //   All of it (picture, colours, stars, halos) is drawn once into a single image
 //   of the screen's size, so a frame costs one image copy, however much there is
 //   in the sky. It is drawn again only for another size or another theme.
+//
+//   While the day turns into night (day_night.dart) both of them are there, one
+//   over the other, with the sunset between: _DuskPainter.
 // =============================================================================
 class SkyBackdrop extends StatefulWidget {
   const SkyBackdrop({super.key});
@@ -29,26 +34,44 @@ class SkyBackdrop extends StatefulWidget {
 class _SkyBackdropState extends State<SkyBackdrop> {
   static ui.Image? _picture; // the decoded landscape, shared by every page
 
-  // The last image drawn, kept for the next page: it opens with the sky there.
-  static ui.Image? _baked;
-  static Size _bakedSize = Size.zero;
-  static double _bakedScale = 0;
-  static bool _bakedDark = false;
+  // The day and the night of this screen, drawn when first needed and kept for the
+  // next page (it opens with the sky there) and for the next change of the theme.
+  static final Map<bool, ui.Image> _looks = {};
+  static Size _looksSize = Size.zero;
+  static double _looksScale = 0;
 
   ui.Image? _shown;
+  bool _shownDark = false;
   bool _arrived = _picture == null; // fade in only when it comes after the page
   Timer? _resize;
+
+  // only while the day turns into night or back
+  ui.Image? _day, _night;
+
+  // The first sunset needs the other picture and a few effects this browser has
+  // not made yet. They are made while nothing happens, so the click finds them.
+  static bool _warm = false;
+  bool _rehearsing = false;
+  Timer? _soon;
 
   @override
   void initState() {
     super.initState();
     if (_picture == null) _load();
+    DayNight.changing.addListener(_onChanging);
+  }
+
+  void _onChanging() {
+    if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
     _resize?.cancel();
+    _soon?.cancel();
+    DayNight.changing.removeListener(_onChanging);
     _shown?.dispose();
+    _dropDusk();
     super.dispose();
   }
 
@@ -67,26 +90,63 @@ class _SkyBackdropState extends State<SkyBackdrop> {
     stream.addListener(listener);
   }
 
-  void _show(ui.Image image) {
-    final old = _shown;
-    _shown = image.clone();
+  /// Another picture in the place of [old], for as long as this page needs it.
+  ui.Image _swap(ui.Image? old, ui.Image now) {
+    if (old != null && old.isCloneOf(now)) return old;
+    _later(old);
+    return now.clone();
+  }
+
+  void _later(ui.Image? old) {
     // the frame on the screen may still be using it
     if (old != null) SchedulerBinding.instance.addPostFrameCallback((_) => old.dispose());
   }
 
-  void _bake(Size size, double scale, bool dark) {
-    final recorder = ui.PictureRecorder();
-    final canvas = Canvas(recorder)..scale(scale);
-    paintLandscape(canvas, size, _picture!, dark: dark);
-    final picture = recorder.endRecording();
-    final image = picture.toImageSync((size.width * scale).round(), (size.height * scale).round());
-    picture.dispose();
-    _baked?.dispose();
-    _baked = image;
-    _bakedSize = size;
-    _bakedScale = scale;
-    _bakedDark = dark;
-    _show(image);
+  static bool _has(Size size, double scale, bool dark) => _looksSize == size && _looksScale == scale && _looks[dark] != null;
+
+  static ui.Image _look(Size size, double scale, bool dark) {
+    if (_looksSize != size || _looksScale != scale) {
+      for (final i in _looks.values) {
+        i.dispose();
+      }
+      _looks.clear();
+      _looksSize = size;
+      _looksScale = scale;
+    }
+    return _looks[dark] ??= () {
+      final recorder = ui.PictureRecorder();
+      final canvas = Canvas(recorder)..scale(scale);
+      paintLandscape(canvas, size, _picture!, dark: dark);
+      final picture = recorder.endRecording();
+      final image = picture.toImageSync((size.width * scale).round(), (size.height * scale).round());
+      picture.dispose();
+      return image;
+    }();
+  }
+
+  void _prepare(Size size, double scale) {
+    if (_soon != null || (_warm && _has(size, scale, !_shownDark))) return;
+    _soon = Timer(const Duration(milliseconds: 3500), () {
+      if (!mounted || DayNight.changing.value) return _soon = null;
+      _look(size, scale, !_shownDark);
+      _soon = Timer(const Duration(milliseconds: 600), () {
+        _soon = null;
+        if (!mounted || _warm || DayNight.changing.value || !_has(size, scale, true) || !_has(size, scale, false)) return;
+        _warm = true;
+        DayNight.rehearse();
+        // a sunset for one frame, with the landscape over it
+        setState(() => _rehearsing = true);
+        SchedulerBinding.instance.addPostFrameCallback((_) {
+          if (mounted) setState(() => _rehearsing = false);
+        });
+      });
+    });
+  }
+
+  void _dropDusk() {
+    _later(_day);
+    _later(_night);
+    _day = _night = null;
   }
 
   @override
@@ -98,19 +158,28 @@ class _SkyBackdropState extends State<SkyBackdrop> {
         // past the picture's own pixels there is nothing sharper to draw
         final ratio = MediaQuery.devicePixelRatioOf(context);
         final scale = math.min(ratio, math.max(1.0, 2048 / size.width));
-        final sameLook = _bakedDark == dark && _bakedScale == scale && _baked != null;
-        if (sameLook && _bakedSize == size) {
-          _resize?.cancel();
-          if (_shown == null || !_shown!.isCloneOf(_baked!)) _show(_baked!);
-        } else if (_shown != null && _bakedDark == dark) {
+        if (DayNight.changing.value) {
+          _day = _swap(_day, _look(size, scale, false));
+          _night = _swap(_night, _look(size, scale, true));
+          _shown = _swap(_shown, _look(size, scale, dark));
+          _shownDark = dark;
+          return CustomPaint(size: size, painter: _DuskPainter(_day!, _night!));
+        }
+        _resize?.cancel();
+        if (_shown != null && _shownDark == dark && !_has(size, scale, dark)) {
           // the window is being resized: stretch what is there, draw when it stops
-          _resize?.cancel();
           _resize = Timer(const Duration(milliseconds: 160), () {
-            if (mounted) setState(() => _bake(size, scale, AppColors.isDark));
+            if (mounted) setState(() => _look(size, scale, dark));
           });
         } else {
-          _bake(size, scale, dark);
+          _shown = _swap(_shown, _look(size, scale, dark));
+          _shownDark = dark;
+          _prepare(size, scale);
         }
+      }
+      _dropDusk();
+      if (_rehearsing && _shown != null && _looks.length == 2) {
+        return CustomPaint(size: size, painter: _DuskPainter(_looks[false]!, _looks[true]!, at: 0.42, under: _shown));
       }
       final image = _shown;
       final view = image == null
@@ -219,6 +288,119 @@ void _halo(Canvas canvas, Size size, Offset at, double radius, Color color, doub
         const [0, 0.38, 1],
       ),
   );
+}
+
+/// Where the sun is while the day ends: from its place, over to the right and
+/// down behind the hills.
+Offset sunAt(Size size, double night) {
+  final a = span(night, 0, 0.62) * math.pi / 2;
+  final from = Offset(size.width * _daySun.dx, size.height * _daySun.dy);
+  final x = size.width * (_daySun.dx + 0.07), y = skylineAt(size, x) + sunRadius(size) * 1.5;
+  return Offset(from.dx + (x - from.dx) * math.sin(a), from.dy + (y - from.dy) * (1 - math.cos(a)));
+}
+
+double sunRadius(Size size) => moonRadius(size) * 1.2;
+
+/// Day and night over each other, and what is between them: the sun going down
+/// behind the hills, the horizon on fire, the light of it on the grass.
+class _DuskPainter extends CustomPainter {
+  _DuskPainter(this.day, this.night, {this.at, this.under}) : super(repaint: DayNight.night);
+  final ui.Image day, night;
+
+  // a rehearsal: at a moment of its own, and hidden by the picture it is under
+  final double? at;
+  final ui.Image? under;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    _paint(canvas, size);
+    final cover = under;
+    if (cover == null) return;
+    paintMoon(canvas, size, moonAtRest, fade: 0.9, rise: 0.8);
+    canvas.drawImageRect(
+      cover,
+      Offset.zero & Size(cover.width.toDouble(), cover.height.toDouble()),
+      Offset.zero & size,
+      Paint()..filterQuality = FilterQuality.low,
+    );
+  }
+
+  void _paint(Canvas canvas, Size size) {
+    final n = at ?? DayNight.night.value, all = Offset.zero & size;
+    void picture(ui.Image image, double light) {
+      if (light <= 0) return;
+      canvas.drawImageRect(
+        image,
+        Offset.zero & Size(image.width.toDouble(), image.height.toDouble()),
+        all,
+        Paint()
+          ..filterQuality = FilterQuality.low
+          ..color = Colors.white.withOpacity(light),
+      );
+    }
+
+    if (DayNight.calm && at == null) {
+      picture(day, 1);
+      picture(night, n);
+      return;
+    }
+
+    final sun = sunAt(size, n), r = sunRadius(size);
+    final horizon = skylineAt(size, sun.dx);
+    picture(day, 1);
+    picture(night, span(n, 0.24, 0.96));
+
+    // the colours of the evening: strongest when the sun touches the hills
+    final glow = math.pow(math.sin(math.pi * ((n - 0.06) / 0.86).clamp(0.0, 1.0)), 1.2).toDouble();
+    if (glow <= 0.001) return;
+    Color c(int rgb, double a) => Color(0xFF000000 | rgb).withOpacity((a * glow).clamp(0.0, 1.0).toDouble());
+    final low = horizon / size.height;
+    canvas.drawRect(
+      all,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          Offset.zero,
+          Offset(0, size.height),
+          [c(0x3B3F86, 0.42), c(0x8A5AA0, 0.50), c(0xE8758A, 0.62), c(0xFFA35C, 0.80), c(0xFFB46E, 0.38), c(0x8C4A5C, 0.17), c(0x3A2A55, 0.20)],
+          [0, low * 0.42, low * 0.74, low * 0.97, math.min(0.96, low + 0.015), math.min(0.97, low + 0.12), 1],
+        ),
+    );
+    final wide = size.longestSide * 0.62;
+    canvas.drawRect(
+      all,
+      Paint()
+        ..blendMode = BlendMode.plus
+        ..shader = ui.Gradient.radial(
+          Offset(sun.dx, math.min(sun.dy, horizon + r)),
+          wide,
+          [c(0xFFC86E, 0.62), c(0xFF8A4A, 0.26), c(0xFF5E50, 0.08), c(0xFF5E50, 0)],
+          const [0, 0.16, 0.48, 1],
+        ),
+    );
+
+    // the sun itself, behind the hills
+    final up = span(n, 0, 0.10);
+    if (up > 0 && sun.dy - r < horizon + r * 2) {
+      final red = span(n, 0.2, 0.55);
+      canvas.save();
+      canvas.clipPath(skyAbove(size));
+      canvas.drawCircle(
+        sun,
+        r,
+        Paint()
+          ..shader = ui.Gradient.radial(sun, r, [
+            Color.lerp(const Color(0xFFFFFDF0), const Color(0xFFFFE9A8), red)!.withOpacity(up),
+            Color.lerp(const Color(0xFFFFF3C4), const Color(0xFFFFB454), red)!.withOpacity(up),
+            Color.lerp(const Color(0xFFFFE79A), const Color(0xFFFF7F45), red)!.withOpacity(up),
+            Color.lerp(const Color(0xFFFFE79A), const Color(0xFFFF7F45), red)!.withOpacity(0),
+          ], const [0, 0.6, 0.93, 1]),
+      );
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DuskPainter old) => old.day != day || old.night != night;
 }
 
 List<double> _saturation(double s) {
