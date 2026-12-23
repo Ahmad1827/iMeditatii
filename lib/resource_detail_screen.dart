@@ -203,15 +203,27 @@ class _ResourceDetailScreenState extends State<ResourceDetailScreen> {
                   body: Column(
                     children: [
                       const CustomNavbar(),
-                      const SizedBox(height: 24),
-                      PbContainer(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const PbAlert(type: PbAlertType.danger, text: 'Lecția nu a fost găsită.'),
-                            const SizedBox(height: 12),
-                            AppLink(to: '/resurse', child: PbLink(text: 'Înapoi la lecții', underline: true, onTap: () => context.go('/resurse'))),
-                          ],
+                      Expanded(
+                        child: HomeSky(
+                          child: Align(
+                            alignment: const Alignment(0, -0.5),
+                            child: Padding(
+                              padding: const EdgeInsets.all(20),
+                              child: HomeCard(
+                                padding: const EdgeInsets.fromLTRB(32, 26, 32, 28),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text('Lecția nu a fost găsită.', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: Pb.text)),
+                                    const SizedBox(height: 6),
+                                    Text('Poate s-a mutat sau adresa e scrisă greșit.', textAlign: TextAlign.center, style: TextStyle(fontSize: 14.5, color: Pb.muted)),
+                                    const SizedBox(height: 18),
+                                    AppLink(to: '/resurse', child: PbButton(text: 'Vezi toate lecțiile', onPressed: () => context.go('/resurse'))),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ],
