@@ -299,7 +299,10 @@ class _HomeSkyState extends State<HomeSky> {
   void _onDayNight() {
     if (_where() == null || _size == Size.zero) return;
     if (DayNight.changing.value) {
-      if (DayNight.night.value == 0) moonRises(_size, HomeSky.clock());
+      if (DayNight.night.value == 0) {
+        moonRises(_size, HomeSky.clock());
+        _moon = moonRisen; // also when nothing moves and no tick will say it
+      }
     } else if (!ThemeManager.isDark && _birds.isEmpty) {
       _nextFlock = math.min(_nextFlock, _now + 0.4);
     }
@@ -316,6 +319,8 @@ class _HomeSkyState extends State<HomeSky> {
         _t0 = _now;
         _ticker.stop();
       }
+      final u = _moon;
+      if (u != null && (u < 0.1 || u > 0.9)) _moon = null; // it doesn't stay out of the sky
       _birds.clear();
       _dragons.clear();
       _drops.clear();
