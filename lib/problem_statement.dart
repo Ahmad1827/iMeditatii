@@ -125,7 +125,7 @@ class _ProblemStatementState extends State<ProblemStatement> {
           children: [
             Row(
               children: [
-                Icon(icon, size: 17, color: Pb.primary),
+                Icon(icon, size: 17, color: Pb.link),
                 const SizedBox(width: 8),
                 Text(title, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: Pb.text)),
               ],
@@ -183,7 +183,7 @@ class _ProblemStatementState extends State<ProblemStatement> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.picture_as_pdf_outlined, size: 20, color: Pb.primary),
+                  Icon(Icons.picture_as_pdf_outlined, size: 20, color: Pb.link),
                   const SizedBox(width: 10),
                   Flexible(
                     child: Column(
@@ -314,7 +314,7 @@ class _ProblemStatementState extends State<ProblemStatement> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('CERINȚA', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Pb.primary, letterSpacing: 1.2)),
+              Text('CERINȚA', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: Pb.link, letterSpacing: 1.2)),
               const SizedBox(height: 8),
               if (paragraphs.isEmpty) Text('Fără enunț.', style: TextStyle(fontSize: 15.5, color: Pb.muted)),
               for (final (i, p) in paragraphs.indexed)
@@ -344,7 +344,7 @@ class _ProblemStatementState extends State<ProblemStatement> {
                         height: 26,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(color: Pb.primary.withOpacity(0.12), shape: BoxShape.circle),
-                        child: Text(String.fromCharCode(65 + i), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Pb.primary)),
+                        child: Text(String.fromCharCode(65 + i), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Pb.link)),
                       ),
                       const SizedBox(width: 10),
                       Expanded(child: StatementText(o, fontSize: 15, height: 1.5)),
@@ -369,7 +369,7 @@ class _ProblemStatementState extends State<ProblemStatement> {
                   Container(
                     padding: const EdgeInsets.all(5),
                     decoration: BoxDecoration(color: tint.withOpacity(0.13), borderRadius: BorderRadius.circular(7)),
-                    child: Icon(icon, size: 15, color: tint),
+                    child: Icon(icon, size: 15, color: Pb.ink(tint)),
                   ),
                   const SizedBox(width: 8),
                   Expanded(child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Pb.text))),

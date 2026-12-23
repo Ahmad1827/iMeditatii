@@ -830,7 +830,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
                 child: Row(children: [
-                  const Icon(Icons.psychology_alt_outlined, size: 26, color: Pb.primary),
+                  Icon(Icons.psychology_alt_outlined, size: 26, color: Pb.link),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -840,7 +840,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                     ]),
                   ),
                   const SizedBox(width: 8),
-                  Icon(kept || c.open ? Icons.open_in_new_rounded : Icons.arrow_forward, size: 18, color: Pb.primary),
+                  Icon(kept || c.open ? Icons.open_in_new_rounded : Icons.arrow_forward, size: 18, color: Pb.link),
                 ]),
               ),
             ),
@@ -1208,7 +1208,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
 
   Widget _buildClean(bool isMobile) {
     if (exerciseData == null) {
-      return _cShell(const Center(child: CircularProgressIndicator(color: Pb.primary)), sky: false);
+      return _cShell(Center(child: CircularProgressIndicator(color: Pb.link)), sky: false);
     }
     if (exerciseData!.isEmpty) {
       return _cShell(Center(
@@ -1647,7 +1647,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     if (isRunningCode) {
       return Row(
         children: [
-          const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary)),
+          SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link)),
           const SizedBox(width: 8),
           Flexible(child: Text('Se evaluează... ($total gata)', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: Pb.muted))),
         ],
@@ -2131,7 +2131,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.code, size: 15, color: Pb.primary),
+                  Icon(Icons.code, size: 15, color: Pb.link),
                   const SizedBox(width: 6),
                   Text('C++ 20', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Pb.text)),
                 ],
@@ -2260,7 +2260,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
 
     Widget iconBtn(IconData i, String tip, VoidCallback f, {bool on = false}) => IconButton(
           icon: Icon(i, size: 19),
-          color: on ? Pb.primary : Pb.muted,
+          color: on ? Pb.link : Pb.muted,
           tooltip: tip,
           splashRadius: 18,
           visualDensity: VisualDensity.compact,
@@ -2352,7 +2352,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
             decoration: BoxDecoration(border: Border(bottom: BorderSide(color: Pb.border))),
             child: Row(
               children: [
-                Icon(Icons.article_outlined, size: 16, color: Pb.primary),
+                Icon(Icons.article_outlined, size: 16, color: Pb.link),
                 const SizedBox(width: 8),
                 Expanded(child: Text('Enunț', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Pb.text))),
                 iconBtn(isMobile ? Icons.close : Icons.chevron_left, 'Ascunde enunțul', () => setState(() => _fStatement = false)),
@@ -2539,7 +2539,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     final Widget banner = isRunningCode
         ? Row(
             children: [
-              const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary)),
+              SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link)),
               const SizedBox(width: 10),
               Text('Se rulează testele... ($total gata)', style: TextStyle(fontSize: 14, color: Pb.muted)),
             ],

@@ -90,7 +90,7 @@ class StatementText extends StatelessWidget {
                     SizedBox(
                       width: parts ? 28 : 18,
                       child: parts
-                          ? Text(b.labels[i], style: _style.copyWith(fontWeight: FontWeight.w700, color: paper ? ink : Pb.primary))
+                          ? Text(b.labels[i], style: _style.copyWith(fontWeight: FontWeight.w700, color: paper ? ink : Pb.link))
                           : Padding(
                               padding: EdgeInsets.only(top: fontSize * height / 2 - 3, left: 4),
                               child: Container(width: 6, height: 6, decoration: BoxDecoration(color: paper ? ink : Pb.primary, shape: BoxShape.circle)),

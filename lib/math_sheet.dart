@@ -338,7 +338,7 @@ class _MathSheetPanelState extends State<MathSheetPanel> {
       stream: _sent,
       builder: (context, snap) {
         if (!snap.hasData && !snap.hasError) {
-          return Container(height: 200, decoration: card, alignment: Alignment.center, child: const CircularProgressIndicator(color: Pb.primary));
+          return Container(height: 200, decoration: card, alignment: Alignment.center, child: CircularProgressIndicator(color: Pb.link));
         }
         final data = snap.data?.data();
         final s = data == null ? null : Solution.fromJson(data);
@@ -555,7 +555,7 @@ class _SheetHistoryState extends State<SheetHistory> {
           var list = snap.data ?? const <Solution>[];
           if (list.isEmpty && widget.current != null) list = [widget.current!];
           if (list.isEmpty) {
-            if (!snap.hasData && !snap.hasError) return const Center(child: CircularProgressIndicator(color: Pb.primary));
+            if (!snap.hasData && !snap.hasError) return Center(child: CircularProgressIndicator(color: Pb.link));
             return Text('Nu ai trimis încă o rezolvare.', style: TextStyle(fontSize: 14.5, color: Pb.muted));
           }
           return Column(
@@ -783,7 +783,7 @@ class _SheetReviewQueueState extends State<SheetReviewQueue> {
         builder: (context, name) => StreamBuilder<List<Solution>>(
           stream: _queue,
           builder: (context, q) {
-            if (!q.hasData && !q.hasError) return const Padding(padding: EdgeInsets.all(20), child: Center(child: CircularProgressIndicator(color: Pb.primary)));
+            if (!q.hasData && !q.hasError) return Padding(padding: EdgeInsets.all(20), child: Center(child: CircularProgressIndicator(color: Pb.link)));
             final list = q.data ?? const <Solution>[];
             if (list.isEmpty) {
               return Padding(
