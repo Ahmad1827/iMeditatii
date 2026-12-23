@@ -458,7 +458,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                   setState(() => _cQuery = '');
                 },
               )
-            : (isMobile ? null : Padding(padding: const EdgeInsets.only(right: 10), child: keyCap)),
+            : (isMobile ? null : Padding(padding: const EdgeInsets.only(right: 10), child: Center(widthFactor: 1, heightFactor: 1, child: keyCap))),
         suffixIconConstraints: const BoxConstraints(minWidth: 36, minHeight: 36),
       ),
     );
