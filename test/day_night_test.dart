@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -8,7 +9,6 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iMeditatii/day_night.dart';
 import 'package:iMeditatii/home_ambient.dart';
-import 'package:iMeditatii/sky_backdrop.dart';
 import 'package:iMeditatii/sky_life.dart';
 import 'package:iMeditatii/theme_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -61,7 +61,7 @@ void main() {
     expect(oldLook(), findsNWidgets(2)); // the bar, and what stands on the sky
     expect(DayNight.night.value, 0); // the first frame looks as before
     var before = 0.0, seen = 0;
-    for (var ms = 0; ms < 2700; ms += 50) {
+    for (var ms = 0; ms < 3300; ms += 50) {
       await t.pump(const Duration(milliseconds: 50));
       final n = DayNight.night.value;
       expect(n, greaterThanOrEqualTo(before));
@@ -85,7 +85,7 @@ void main() {
     await t.pump(const Duration(milliseconds: 100));
     ThemeManager.toggleTheme();
     await t.pump();
-    for (var i = 0; i < 26; i++) {
+    for (var i = 0; i < 32; i++) {
       await t.pump(const Duration(milliseconds: 50));
     }
     final half = DayNight.night.value;
@@ -129,47 +129,59 @@ void main() {
     expect(DayNight.changing.value, isFalse);
   });
 
-  test('the sun ends behind the hills and the moon comes from behind them, on every screen', () {
-    for (final size in const [Size(390, 784), Size(820, 1100), Size(1440, 840), Size(1920, 1000), Size(2560, 1300)]) {
-      final down = sunAt(size, 1);
-      expect(down.dy - sunRadius(size), greaterThan(skylineAt(size, down.dx)), reason: '$size');
-      expect(sunAt(size, 0).dy, lessThan(size.height * 0.2));
-      for (final u in const [0.05, moonAtRest, 0.95]) {
+  const screens = [Size(390, 784), Size(820, 1100), Size(1440, 840), Size(1920, 1000), Size(2560, 1300)];
+
+  test('the sun and the moon go behind the hills and come from behind them, on every screen', () {
+    for (final size in screens) {
+      final r = moonRadius(size);
+      for (final u in const [0.05, risen, 0.585, 0.95]) {
         for (final morning in const [false, true]) {
-          final from = moonRise(size, u, 0, morning: morning);
-          expect(from.dy - moonRadius(size), greaterThan(skylineAt(size, from.dx)), reason: '$size $u');
+          final moon = moonRise(size, u, 0, morning: morning), sun = sunAt(size, u, 1, morning: morning);
+          expect(moon.dy - r, greaterThan(skylineAt(size, moon.dx)), reason: '$size $u');
+          expect(sun.dy - r, greaterThan(skylineAt(size, sun.dx)), reason: '$size $u');
           expect(moonRise(size, u, 1, morning: morning), moonAt(size, u));
+          expect(sunAt(size, u, 0, morning: morning), moonAt(size, u));
           expect((moonRise(size, u, 0.999, morning: morning) - moonAt(size, u)).distance, lessThan(4));
+          expect((sunAt(size, u, 0.005, morning: morning) - moonAt(size, u)).distance, lessThan(4));
         }
       }
-      final up = sunAt(size, 1, morning: true);
-      expect(up.dy - sunRadius(size), greaterThan(skylineAt(size, up.dx)), reason: '$size');
-      expect(sunAt(size, 0, morning: true), sunAt(size, 0));
       for (var x = 0.0; x <= size.width; x += 20) {
         expect(skylineAt(size, x), lessThan(ridgeAt(size, x)), reason: '$size at $x');
       }
+    }
+  });
+
+  test('a new sun and a new moon start at the top on the left, and go on to the right from there', () {
+    for (final size in screens) {
       final now = DateTime(2026, 12, 23, 21);
       moonRises(size, now);
-      expect(moonProgress(size, now), closeTo(moonRisen, 0.001));
+      sunRises(size, now);
+      for (final progress in const [moonProgress, sunProgress]) {
+        expect(progress(size, now), closeTo(risen, 0.001));
+        var before = moonAt(size, progress(size, now));
+        expect(before.dx, lessThan(size.width * 0.3));
+        expect(before.dy, lessThan(size.height * 0.2));
+        for (var s = 1; s <= 30; s++) {
+          final at = moonAt(size, progress(size, now.add(Duration(seconds: s))));
+          expect(at.dx - before.dx, inInclusiveRange(4, 10), reason: '$size after $s s');
+          before = at;
+        }
+      }
     }
   });
 
   test('the sun and the moon are never on the same side while one follows the other', () {
-    for (final size in const [Size(390, 784), Size(820, 1100), Size(1440, 840), Size(1920, 1000), Size(2560, 1300)]) {
-      // in the evening the sun sets on the right and the moon comes up on the left
-      for (var n = 0.0; n <= 1; n += 0.05) {
-        final sun = sunAt(size, n), moon = moonRise(size, moonRisen, span(n, 0.42, 1));
-        expect(sun.dx, greaterThan(size.width * 0.75), reason: '$size $n');
-        expect(moon.dx, lessThan(size.width * 0.3), reason: '$size $n');
-      }
-      // in the morning the moon sets on the right, from wherever it is, before the sun,
+    for (final size in screens) {
+      final r = moonRadius(size);
+      bool seen(Offset at) => at.dy - r < skylineAt(size, at.dx);
+      // wherever the one that goes is, it is down on the right before the one that comes,
       // up on the left, is over the hills
-      for (final u in const [0.05, moonRisen, 0.5, 0.75, 0.95]) {
-        for (var n = 1.0; n >= 0; n -= 0.05) {
-          final sun = sunAt(size, n, morning: true), moon = moonRise(size, u, span(n, 0.5, 1), morning: true);
-          bool seen(Offset at, double r) => at.dy - r < skylineAt(size, at.dx);
-          if (n < 0.42 || !seen(sun, sunRadius(size)) || !seen(moon, moonRadius(size))) continue;
-          expect(moon.dx - sun.dx, greaterThan(size.width * 0.5), reason: '$size $u $n');
+      for (final u in const [0.05, risen, 0.5, 0.75, 0.95]) {
+        for (var n = 0.0; n <= 1; n += 0.05) {
+          final sun = sunAt(size, u, n), moon = moonRise(size, risen, span(n, 0.42, 1));
+          if (n > 0.42 && seen(sun) && seen(moon)) expect(sun.dx - moon.dx, greaterThan(size.width * 0.5), reason: 'evening $size $u $n');
+          final up = sunAt(size, risen, n, morning: true), down = moonRise(size, u, span(n, 0.5, 1), morning: true);
+          if (n > 0.42 && seen(up) && seen(down)) expect(down.dx - up.dx, greaterThan(size.width * 0.5), reason: 'morning $size $u $n');
         }
       }
     }
@@ -185,37 +197,32 @@ void main() {
     }
 
     ThemeManager.toggleTheme(); // evening
-    await wait(1300);
+    await wait(1600);
     expect(DayNight.morning, isFalse);
     ThemeManager.toggleTheme(); // no: back over the same way
     expect(DayNight.morning, isFalse);
-    await wait(2800);
+    await wait(3400);
     ThemeManager.toggleTheme();
-    await wait(2800);
+    await wait(3400);
     expect(DayNight.night.value, 1);
     ThemeManager.toggleTheme(); // morning
     expect(DayNight.morning, isTrue);
-    await wait(1300);
+    await wait(1600);
     ThemeManager.toggleTheme();
     expect(DayNight.morning, isTrue);
-    await wait(2800);
+    await wait(3400);
     expect(DayNight.night.value, 1);
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());
   });
 
-  testWidgets('with the animations off there is a moon too, wherever it was when they stopped', (t) async {
-    t.view.physicalSize = const Size(1440, 840);
+  // the sky alone, with its pictures there, and how to look at a place of it
+  Future<Future<List<int>> Function(Offset)> openSky(WidgetTester t, Size size) async {
+    t.view.physicalSize = size;
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
-    const size = Size(1440, 840);
-    // a moment when the moon is out of the sky, at the edge of its way
-    var now = DateTime(2026, 12, 23, 21);
-    while (moonProgress(size, now) > 0.01) {
-      now = now.add(const Duration(seconds: 1));
-    }
-    HomeSky.clock = () => now;
-    addTearDown(() => HomeSky.clock = DateTime.now);
+    HomeSky.dice = () => math.Random(3); // the same clouds every time, not over the sun
+    addTearDown(() => HomeSky.dice = math.Random.new);
     final edge = GlobalKey();
     await t.pumpWidget(MaterialApp(
       home: RepaintBoundary(
@@ -223,35 +230,92 @@ void main() {
         child: ValueListenableBuilder(valueListenable: ThemeManager.themeNotifier, builder: (_, __, ___) => HomeSky(cardsHidden: true, child: const SizedBox())),
       ),
     ));
-    for (var i = 0; i < 40 && SkyPictures.moon == null; i++) {
+    for (var i = 0; i < 60 && (SkyPictures.moon == null || SkyPictures.sun == null || i < 20); i++) {
       await t.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
       await t.pump(const Duration(milliseconds: 50));
     }
     expect(SkyPictures.moon, isNotNull);
-
-    Future<int> light(Offset at) async => (await t.runAsync(() async {
+    expect(SkyPictures.sun, isNotNull);
+    return (at) async => (await t.runAsync(() async {
           final image = await (edge.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage();
           final bytes = (await image.toByteData())!;
-          var sum = 0;
+          final sum = [0, 0, 0];
           for (var dy = -8; dy <= 8; dy += 4) {
             for (var dx = -8; dx <= 8; dx += 4) {
-              sum += bytes.getUint8(((at.dy + dy).round() * image.width + (at.dx + dx).round()) * 4 + 1);
+              for (var c = 0; c < 3; c++) {
+                sum[c] += bytes.getUint8(((at.dy + dy).round() * image.width + (at.dx + dx).round()) * 4 + c);
+              }
             }
           }
           image.dispose();
-          return sum ~/ 25;
+          return [for (final v in sum) v ~/ 25];
         }))!;
+  }
 
+  testWidgets('with the animations off there is a sun and a moon too, wherever they were when they stopped', (t) async {
+    const size = Size(1440, 840);
+    // a moment when they are out of the sky, at the edge of their way
+    var now = DateTime(2026, 12, 23, 21);
+    moonRises(size, now);
+    sunRises(size, now);
+    while (moonProgress(size, now) > 0.01) {
+      now = now.add(const Duration(seconds: 1));
+    }
+    HomeSky.clock = () => now;
+    addTearDown(() => HomeSky.clock = DateTime.now);
+    final look = await openSky(t, size);
     ThemeManager.motionNotifier.value = false; // at the edge
     await t.pump();
-    ThemeManager.toggleTheme();
-    for (var ms = 0; ms < 700; ms += 50) {
-      await t.pump(const Duration(milliseconds: 50));
+    final here = moonAt(size, risen), there = moonAt(size, 0.8);
+    expect((await look(here))[0] - (await look(there))[0], greaterThan(25), reason: 'the sun');
+    for (final night in const [1.0, 0.0]) {
+      ThemeManager.toggleTheme();
+      for (var ms = 0; ms < 700; ms += 50) {
+        await t.pump(const Duration(milliseconds: 50));
+      }
+      expect(DayNight.night.value, night);
+      expect((await look(here))[0] - (await look(there))[0], greaterThan(25), reason: 'night $night');
     }
-    expect(DayNight.night.value, 1);
-    expect(await light(moonAt(size, moonRisen)), greaterThan(100));
-    expect(await light(moonAt(size, 0.8)), lessThan(80));
     await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the sun of the morning is the sun of the day: no jump in its place, its size or its colour', (t) async {
+    const size = Size(1440, 840);
+    await openSky(t, size); // for the pictures
+    await t.pumpWidget(const SizedBox());
+    Future<(List<int>, int)> sun(double n, bool morning) async => (await t.runAsync(() async {
+          final rec = ui.PictureRecorder();
+          final canvas = Canvas(rec)..drawColor(const Color(0xFF4060A0), BlendMode.src);
+          paintSun(canvas, size, risen, 0, night: n, morning: morning);
+          final image = await rec.endRecording().toImage(1440, 840);
+          final px = (await image.toByteData())!;
+          final at = sunAt(size, risen, n, morning: morning);
+          int c(int x, int i) => px.getUint8((at.dy.round() * 1440 + x) * 4 + i);
+          // the disc: from its middle to where its red begins to go
+          var wide = 0;
+          while (c(at.dx.round() + wide, 0) > 250) {
+            wide++;
+          }
+          image.dispose();
+          return ([for (var i = 0; i < 3; i++) c(at.dx.round(), i)], wide);
+        }))!;
+    for (final morning in const [true, false]) {
+      var (before, wide) = await sun(0, morning);
+      var was = sunAt(size, risen, 0, morning: morning);
+      expect(before, [greaterThan(250), greaterThan(225), lessThan(215)]); // warm, by day too
+      for (var p = 0.0; p < 0.5; p += 1 / 64) { // 50 ms each
+        final n = Curves.easeInOutSine.transform(p);
+        final at = sunAt(size, risen, n, morning: morning);
+        if (at.dy + moonRadius(size) > skylineAt(size, at.dx)) break; // half behind the hills
+        final (c, w) = await sun(n, morning);
+        for (var i = 0; i < 3; i++) {
+          expect((c[i] - before[i]).abs(), lessThan(14), reason: 'colour at $n: $before, $c');
+        }
+        expect((w - wide).abs(), lessThan(7), reason: 'size at $n');
+        expect((at - was).distance, lessThan(90), reason: 'place at $n');
+        (before, wide, was) = (c, w, at);
+      }
+    }
   });
 
   test('every figure has its atlas, and every frame is inside it', () async {

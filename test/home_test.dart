@@ -163,6 +163,7 @@ void main() {
   test('the moon follows the clock slowly, and comes round again', () {
     const size = Size(1440, 840);
     final start = DateTime(2026, 12, 23, 21);
+    moonRises(size, start);
     var before = moonProgress(size, start), rounds = 0;
     for (var s = 1; s <= 440; s++) {
       final u = moonProgress(size, start.add(Duration(seconds: s)));
