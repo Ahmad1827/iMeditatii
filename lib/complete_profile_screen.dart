@@ -6,9 +6,10 @@ import 'classes_models.dart';
 
 import 'theme_manager.dart';
 import 'app_colors.dart';
-import 'clean_kit.dart';
-import 'home_ambient.dart' show HomeSky, HomeScene;
-import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbAlert, PbAlertType;
+import 'auth_kit.dart';
+import 'clean_kit.dart' show ckSubjectIcon;
+import 'home_kit.dart';
+import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbSize, PbAlert, PbAlertType;
 
 class RetroBlock extends StatelessWidget {
   final Widget child;
@@ -156,7 +157,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   // ---- clean state
   String? _error;
   bool _tried = false;
-  final GlobalKey _cardKey = GlobalKey();
 
   @override
   void initState() {
@@ -273,107 +273,69 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   }
 
   // ===========================================================================
-  // CLEAN — checklist with a live completion ring that fills as you type,
-  // role tiles, subject chips. Dragon scene (same as login / signup).
+  // CLEAN: what is left to fill in on the sky, ticked as you type; the form on
+  // its card (same page as sign in and sign up).
   // ===========================================================================
   Widget _buildClean(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width < 820;
+    final isMobile = MediaQuery.of(context).size.width < 860;
     final checks = <(String, bool)>[
       ('Numele complet', _nameOk),
-      ('Telefon', _phoneOk),
+      ('Telefonul', _phoneOk),
       ('Rolul ales', true),
       if (role == 'teacher') ('Materia predată', selectedSubject != null),
     ];
-    final done = checks.where((c) => c.$2).length;
-    final pct = done / checks.length;
-
-    Widget label(String t) => Padding(
-          padding: const EdgeInsets.only(bottom: 6),
-          child: Text(t, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Pb.text)),
-        );
+    final left = checks.where((c) => !c.$2).length;
 
     Widget input(TextEditingController c, String hint, IconData icon, bool ok, {TextInputType? type}) => TextField(
           controller: c,
           keyboardType: type,
           enabled: !loading,
           style: TextStyle(fontSize: 15, color: Pb.text),
-          cursorColor: Pb.primary,
-          decoration: Pb.input(hint: hint).copyWith(
-            prefixIcon: Icon(icon, size: 19, color: Pb.muted),
-            suffixIcon: c.text.isEmpty
+          cursorColor: Pb.link,
+          decoration: authInput(
+            hint,
+            icon,
+            suffix: c.text.isEmpty
                 ? null
-                : Icon(ok ? Icons.check_circle : Icons.error_outline, size: 19, color: ok ? Pb.primary : (_tried ? const Color(0xFFE5484D) : Pb.muted)),
-            contentPadding: const EdgeInsets.symmetric(vertical: 13, horizontal: 12),
+                : Icon(ok ? Icons.check_circle : Icons.error_outline, size: 19, color: ok ? Pb.link : (_tried ? Pb.ink(Pb.danger) : Pb.muted)),
           ),
         );
 
-    Widget roleTile(String value, String title, String sub, IconData icon, Color c) {
-      final sel = role == value;
-      return Expanded(
-        child: CkHover(
-          onTap: loading
-              ? null
-              : () => setState(() {
-                    role = value;
-                    if (value == 'user') selectedSubject = null;
-                  }),
-          builder: (h) => AnimatedContainer(
-            duration: const Duration(milliseconds: 160),
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: sel ? c.withOpacity(0.08) : (h ? Pb.hoverBg : Colors.transparent),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: sel ? c : Pb.border, width: sel ? 1.6 : 1),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 36,
-                      height: 36,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(color: c.withOpacity(0.13), borderRadius: BorderRadius.circular(10)),
-                      child: Icon(icon, size: 19, color: c),
-                    ),
-                    const Spacer(),
-                    Icon(sel ? Icons.radio_button_checked : Icons.radio_button_unchecked, size: 19, color: sel ? c : Pb.border),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Text(title, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Pb.text)),
-                const SizedBox(height: 2),
-                Text(sub, style: TextStyle(fontSize: 12.5, color: Pb.muted, height: 1.35)),
-              ],
-            ),
+    Widget pick(String value, String title, String text, IconData icon) => Expanded(
+          child: AuthPick(
+            selected: role == value,
+            icon: icon,
+            title: title,
+            text: text,
+            onTap: loading
+                ? null
+                : () => setState(() {
+                      role = value;
+                      if (value == 'user') selectedSubject = null;
+                    }),
           ),
-        ),
-      );
-    }
+        );
 
     final form = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Text('Ultimul pas', style: TextStyle(fontSize: 14, color: Pb.muted)),
-        const SizedBox(height: 2),
-        Text('Completează-ți profilul', style: TextStyle(fontSize: isMobile ? 24 : 28, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.4)),
-        const SizedBox(height: 6),
-        Text('Avem nevoie de câteva detalii ca profesorii și elevii să te poată contacta.', style: TextStyle(fontSize: 14, color: Pb.muted, height: 1.5)),
-        const SizedBox(height: 22),
-        label('Nume complet'),
+        const AuthLabel('Nume complet'),
         input(nameCtrl, 'Ex.: Andrei Popescu', Icons.person_outline, _nameOk),
         const SizedBox(height: 14),
-        label('Telefon'),
+        const AuthLabel('Telefon'),
         input(phoneCtrl, 'Ex.: 0722 123 456', Icons.phone_outlined, _phoneOk, type: TextInputType.phone),
         const SizedBox(height: 18),
-        label('Cum folosești iMeditații?'),
-        Row(
-          children: [
-            roleTile('user', 'Elev', 'Învăț, exersez și caut profesori.', Icons.backpack_outlined, Pb.primary),
-            const SizedBox(width: 10),
-            roleTile('teacher', 'Profesor', 'Predau și primesc elevi.', Icons.school_outlined, const Color(0xFF3B82F6)),
-          ],
+        const AuthLabel('Cum folosești iMeditații?'),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              pick('user', 'Elev', 'Învăț, exersez și caut profesori.', Icons.school_outlined),
+              const SizedBox(width: 10),
+              pick('teacher', 'Profesor', 'Predau și primesc elevi.', Icons.co_present_outlined),
+            ],
+          ),
         ),
         AnimatedSize(
           duration: const Duration(milliseconds: 220),
@@ -385,34 +347,18 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      label('Ce materie predai?'),
+                      const AuthLabel('Ce materie predai?'),
                       Wrap(
                         spacing: 6,
                         runSpacing: 6,
                         children: [
                           for (final s in subjects)
-                            CkHover(
-                              onTap: loading ? null : () => setState(() => selectedSubject = s),
-                              builder: (h) {
-                                final sel = selectedSubject == s;
-                                final c = ckSubjectColor(s);
-                                return AnimatedContainer(
-                                  duration: const Duration(milliseconds: 140),
-                                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-                                  decoration: BoxDecoration(
-                                    color: sel ? c.withOpacity(0.12) : (h ? Pb.hoverBg : Colors.transparent),
-                                    borderRadius: BorderRadius.circular(999),
-                                    border: Border.all(color: sel ? c : Pb.border),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(ckSubjectIcon(s), size: 14, color: sel ? c : Pb.muted),
-                                      const SizedBox(width: 5),
-                                      Text(s, style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? c : Pb.text)),
-                                    ],
-                                  ),
-                                );
+                            HomeChip(
+                              s,
+                              selected: selectedSubject == s,
+                              icon: ckSubjectIcon(s),
+                              onTap: () {
+                                if (!loading) setState(() => selectedSubject = s);
                               },
                             ),
                         ],
@@ -428,7 +374,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         const SizedBox(height: 20),
         PbButton(
           text: role == 'teacher' ? 'Salvează și mergi la panou' : 'Salvează și începe',
-          icon: Icons.arrow_forward,
+          size: PbSize.lg,
           fullWidth: true,
           loading: loading,
           onPressed: loading ? null : _saveProfile,
@@ -436,99 +382,26 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       ],
     );
 
-    final meter = Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Pb.primary.withOpacity(0.06),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Pb.primary.withOpacity(0.2)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return AuthPage(
+      narrow: isMobile,
+      navbar: false,
+      formWidth: 480,
+      title: 'Completează-ți profilul',
+      text: 'Avem nevoie de câteva detalii ca profesorii și elevii să te poată contacta.',
+      under: Row(
         children: [
-          Center(
-            child: SizedBox(
-              width: 104,
-              height: 104,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  TweenAnimationBuilder<double>(
-                    tween: Tween(begin: 0, end: pct),
-                    duration: const Duration(milliseconds: 500),
-                    curve: Curves.easeOutCubic,
-                    builder: (_, v, __) => CircularProgressIndicator(
-                      value: v,
-                      strokeWidth: 9,
-                      strokeCap: StrokeCap.round,
-                      backgroundColor: Pb.gray,
-                      color: pct == 1 ? Pb.primary : const Color(0xFF3B82F6),
-                    ),
-                  ),
-                  Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text('${(pct * 100).round()}%', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: Pb.text, height: 1)),
-                        Text('completat', style: TextStyle(fontSize: 11.5, color: Pb.muted)),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+          SizedBox(width: isMobile ? 120 : 180, child: HomeProgress(1 - left / checks.length)),
+          const SizedBox(width: 12),
+          Flexible(
+            child: Text(
+              left == 0 ? 'Gata, poți salva.' : 'Mai ai $left ${left == 1 ? 'pas' : 'pași'}.',
+              style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: HomeInk.skyText),
             ),
-          ),
-          const SizedBox(height: 18),
-          for (final c in checks)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Row(
-                children: [
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 200),
-                    transitionBuilder: (w, a) => ScaleTransition(scale: a, child: w),
-                    child: Icon(
-                      c.$2 ? Icons.check_circle : Icons.radio_button_unchecked,
-                      key: ValueKey('${c.$1}${c.$2}'),
-                      size: 18,
-                      color: c.$2 ? Pb.primary : Pb.border,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Text(c.$1, style: TextStyle(fontSize: 13.5, color: c.$2 ? Pb.text : Pb.muted, decoration: c.$2 ? TextDecoration.lineThrough : null)),
-                ],
-              ),
-            ),
-          const SizedBox(height: 6),
-          Text(
-            pct == 1 ? 'Gata! Poți salva.' : 'Mai ai ${checks.length - done} ${checks.length - done == 1 ? 'pas' : 'pași'}.',
-            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: pct == 1 ? Pb.link : Pb.muted),
           ),
         ],
       ),
-    );
-
-    final card = Container(
-      key: _cardKey,
-      padding: EdgeInsets.all(isMobile ? 20 : 30),
-      decoration: ckDeco(),
-      child: isMobile
-          ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [meter, const SizedBox(height: 20), form])
-          : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: form), const SizedBox(width: 28), SizedBox(width: 250, child: meter)]),
-    );
-
-    return Scaffold(
-      backgroundColor: Pb.page,
-      body: HomeSky(
-        scene: HomeScene.fantasy,
-        blockers: [_cardKey],
-        child: Center(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: isMobile ? 12 : 24, vertical: isMobile ? 24 : 48),
-            child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 860), child: CkReveal(child: card)),
-          ),
-        ),
-      ),
+      points: [for (final (t, ok) in checks) (ok ? Icons.check_circle : Icons.radio_button_unchecked, t)],
+      form: form,
     );
   }
 

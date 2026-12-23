@@ -5,9 +5,9 @@ import 'classes_models.dart';
 
 import 'theme_manager.dart';
 import 'app_colors.dart';
-import 'clean_kit.dart';
+import 'home_kit.dart';
 import 'home_ambient.dart' show HomeSky, HomeScene;
-import 'ui_components.dart' show StyleBuilder, Pb, PbButton, PbAlert, PbAlertType;
+import 'ui_components.dart' show StyleBuilder, Pb, PbButton, PbSize, PbAlert, PbAlertType;
 
 class RetroBlock extends StatelessWidget {
   final Widget child;
@@ -179,99 +179,73 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
   }
 
   // ===========================================================================
-  // CLEAN — two role cards with what each role gets, and a "where you'll land"
-  // preview strip that follows the selection. Dragon scene.
+  // CLEAN: the question on the sky, a card for each role with what it gets, and
+  // where it leads beside the button.
   // ===========================================================================
   Widget _buildClean(BuildContext context) {
     final isMobile = MediaQuery.of(context).size.width < 720;
-    const blue = Color(0xFF3B82F6);
 
-    final student = _RoleCard(
-      selected: _picked == 'student',
-      color: Pb.primary,
-      icon: Icons.backpack_outlined,
-      title: 'Sunt elev',
-      subtitle: 'Vreau să învăț și să exersez.',
-      perks: const ['Probleme cu verificare automată', 'Lecții pentru clasele IX–XII', 'Meditații 1 la 1 cu profesori verificați'],
-      onTap: () => setState(() => _picked = 'student'),
-    );
-    final teacher = _RoleCard(
-      selected: _picked == 'teacher',
-      color: blue,
-      icon: Icons.school_outlined,
-      title: 'Sunt profesor',
-      subtitle: 'Vreau să predau și să găsesc elevi.',
-      perks: const ['Profil public cu recenzii', 'Chat și lecții video cu tablă', 'Plăți direct în cont prin Stripe'],
-      onTap: () => setState(() => _picked = 'teacher'),
-    );
+    Widget role(String value, IconData icon, String title, String text, List<String> gets) => _RoleCard(
+          selected: _picked == value,
+          icon: icon,
+          title: title,
+          text: text,
+          gets: gets,
+          onTap: () => setState(() => _picked = value),
+        );
+    final student = role('student', Icons.backpack_outlined, 'Sunt elev', 'Vreau să învăț și să exersez.',
+        const ['Probleme cu verificare automată', 'Lecții pentru clasele IX–XII', 'Meditații 1 la 1 cu profesori verificați']);
+    final teacher = role('teacher', Icons.school_outlined, 'Sunt profesor', 'Vreau să predau și să găsesc elevi.',
+        const ['Profil public cu recenzii', 'Chat și lecții video cu tablă', 'Plăți direct în cont prin Stripe']);
 
-    final c = _picked == 'teacher' ? blue : Pb.primary;
-    final landing = AnimatedSwitcher(
-      duration: const Duration(milliseconds: 220),
-      child: Container(
-        key: ValueKey(_picked),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        decoration: BoxDecoration(color: c.withOpacity(0.07), borderRadius: BorderRadius.circular(12)),
-        child: Row(
-          children: [
-            Icon(_picked == 'teacher' ? Icons.dashboard_outlined : Icons.travel_explore, size: 19, color: c),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                _picked == 'teacher'
-                    ? 'Mergi direct în Panoul profesorului, unde îți vezi elevii și mesajele.'
-                    : 'Mergi la lista de materii, ca să-ți alegi primul profesor.',
-                style: TextStyle(fontSize: 13.5, color: Pb.text, height: 1.4),
-              ),
-            ),
-          ],
-        ),
-      ),
+    final next = Text(
+      _picked == 'teacher'
+          ? 'Mergi direct în panoul profesorului, unde îți vezi elevii și mesajele.'
+          : 'Mergi la lista de materii, ca să-ți alegi primul profesor.',
+      style: TextStyle(fontSize: 14.5, color: Pb.muted, height: 1.45),
+    );
+    final go = PbButton(
+      text: _picked == 'teacher' ? 'Continuă ca profesor' : 'Continuă ca elev',
+      size: PbSize.lg,
+      fullWidth: isMobile,
+      loading: _saving != null,
+      onPressed: _saving != null ? null : () => _setRole(context, _picked),
     );
 
-    final card = Container(
+    final page = Column(
       key: _cardKey,
-      padding: EdgeInsets.all(isMobile ? 18 : 30),
-      decoration: ckDeco(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HomeTitle(
+          narrow: isMobile,
+          above: HomeBack(text: 'Înapoi', onTap: () => _back(context)),
+          title: 'Cum vrei să folosești iMeditații?',
+          text: '${widget.email.isEmpty ? '' : 'Contul tău: ${widget.email}. '}Poți schimba asta mai târziu din profil.',
+        ),
+        SizedBox(height: isMobile ? 20 : 28),
+        if (isMobile) ...[student, const SizedBox(height: 12), teacher] else
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [Expanded(child: student), const SizedBox(width: 16), Expanded(child: teacher)],
+            ),
+          ),
+        const SizedBox(height: 16),
+        HomeCard(
+          padding: EdgeInsets.all(isMobile ? 16 : 18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              IconButton(tooltip: 'Înapoi', icon: Icon(Icons.arrow_back, color: Pb.muted), onPressed: () => _back(context)),
-              const Spacer(),
-              if (widget.email.isNotEmpty)
-                Flexible(
-                  child: Text(widget.email, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: Pb.muted)),
-                ),
+              if (_error != null) ...[
+                PbAlert(type: PbAlertType.danger, icon: Icons.error_outline, child: Text(_error!, style: const TextStyle(fontSize: 14))),
+                const SizedBox(height: 14),
+              ],
+              if (isMobile) ...[next, const SizedBox(height: 14), go] else
+                Row(children: [Expanded(child: next), const SizedBox(width: 20), go]),
             ],
           ),
-          const SizedBox(height: 8),
-          Text('Cum vrei să folosești iMeditații?',
-              textAlign: TextAlign.center, style: TextStyle(fontSize: isMobile ? 23 : 28, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.4)),
-          const SizedBox(height: 6),
-          Text('Poți schimba asta mai târziu din profil.', textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: Pb.muted)),
-          const SizedBox(height: 24),
-          if (isMobile) ...[student, const SizedBox(height: 12), teacher] else
-            IntrinsicHeight(
-              child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Expanded(child: student), const SizedBox(width: 14), Expanded(child: teacher)]),
-            ),
-          const SizedBox(height: 16),
-          landing,
-          if (_error != null) ...[
-            const SizedBox(height: 12),
-            PbAlert(type: PbAlertType.danger, icon: Icons.error_outline, child: Text(_error!, style: const TextStyle(fontSize: 14))),
-          ],
-          const SizedBox(height: 18),
-          PbButton(
-            text: _picked == 'teacher' ? 'Continuă ca profesor' : 'Continuă ca elev',
-            icon: Icons.arrow_forward,
-            fullWidth: true,
-            loading: _saving != null,
-            onPressed: _saving != null ? null : () => _setRole(context, _picked),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
 
     return Scaffold(
@@ -281,8 +255,8 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
         blockers: [_cardKey],
         child: Center(
           child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: isMobile ? 12 : 24, vertical: isMobile ? 24 : 48),
-            child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: CkReveal(child: card)),
+            padding: EdgeInsets.symmetric(horizontal: isMobile ? 14 : 28, vertical: isMobile ? 24 : 40),
+            child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 820), child: HomeReveal(child: page)),
           ),
         ),
       ),
@@ -367,91 +341,53 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
   }
 }
 
-class _RoleCard extends StatefulWidget {
+class _RoleCard extends StatelessWidget {
   final bool selected;
-  final Color color;
   final IconData icon;
   final String title;
-  final String subtitle;
-  final List<String> perks;
+  final String text;
+  final List<String> gets;
   final VoidCallback onTap;
 
-  const _RoleCard({
-    required this.selected,
-    required this.color,
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.perks,
-    required this.onTap,
-  });
-
-  @override
-  State<_RoleCard> createState() => _RoleCardState();
-}
-
-class _RoleCardState extends State<_RoleCard> {
-  bool _hover = false;
+  const _RoleCard({required this.selected, required this.icon, required this.title, required this.text, required this.gets, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    final c = widget.color;
-    final sel = widget.selected;
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hover = true),
-      onExit: (_) => setState(() => _hover = false),
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          transform: Matrix4.translationValues(0, _hover && !sel ? -2 : 0, 0),
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: sel ? c.withOpacity(0.07) : Pb.surface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: sel ? c : (_hover ? c.withOpacity(0.45) : Pb.border), width: sel ? 1.8 : 1),
-            boxShadow: sel ? [BoxShadow(color: c.withOpacity(0.18), blurRadius: 22, offset: const Offset(0, 8))] : null,
+    final green = HomeInk.green;
+    return Semantics(
+      selected: selected,
+      child: HomeTap(
+        onTap: onTap,
+        press: 0.98,
+        builder: (h) => Container(
+          padding: const EdgeInsets.fromLTRB(20, 18, 18, 16),
+          decoration: HomeDeco(
+            color: selected ? Color.alphaBlend(HomeInk.solid.withOpacity(0.09), HomeInk.card) : (h ? Color.alphaBlend(HomeInk.hover, HomeInk.card) : null),
+            edge: selected ? green : null,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(color: c.withOpacity(0.13), borderRadius: BorderRadius.circular(12)),
-                    child: Icon(widget.icon, size: 22, color: c),
-                  ),
-                  const Spacer(),
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 180),
-                    transitionBuilder: (w, a) => ScaleTransition(scale: a, child: w),
-                    child: Icon(
-                      sel ? Icons.check_circle : Icons.circle_outlined,
-                      key: ValueKey(sel),
-                      size: 22,
-                      color: sel ? c : Pb.border,
-                    ),
-                  ),
+                  Icon(icon, size: 24, color: selected ? green : Pb.muted),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(title, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.3))),
+                  Icon(selected ? Icons.check_circle : Icons.circle_outlined, size: 22, color: selected ? green : Pb.inputBorder),
                 ],
               ),
+              const SizedBox(height: 6),
+              Text(text, style: TextStyle(fontSize: 14.5, color: Pb.muted, height: 1.45)),
               const SizedBox(height: 14),
-              Text(widget.title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Pb.text)),
-              const SizedBox(height: 3),
-              Text(widget.subtitle, style: TextStyle(fontSize: 13.5, color: Pb.muted)),
-              const SizedBox(height: 14),
-              for (final p in widget.perks)
+              for (final g in gets)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 7),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(padding: const EdgeInsets.only(top: 2), child: Icon(Icons.check, size: 15, color: c)),
-                      const SizedBox(width: 8),
-                      Expanded(child: Text(p, style: TextStyle(fontSize: 13.5, color: Pb.text, height: 1.4))),
+                      Padding(padding: const EdgeInsets.only(top: 3), child: Icon(Icons.check, size: 15, color: green)),
+                      const SizedBox(width: 9),
+                      Expanded(child: Text(g, style: TextStyle(fontSize: 14, color: Pb.text, height: 1.4))),
                     ],
                   ),
                 ),
