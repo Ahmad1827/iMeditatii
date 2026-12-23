@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -294,56 +296,55 @@ class CkBadgeGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final list = onlyEarned ? items.where((a) => a.earned).toList() : items;
-    return Wrap(
-      spacing: 10,
-      runSpacing: 10,
-      children: [
-        for (final a in list)
-          Tooltip(
-            message: a.earned ? '${a.title}: obținută' : '${a.title}: ${a.have} din ${a.goal}',
-            child: Container(
-              width: 150,
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: a.earned ? a.color.withOpacity(0.09) : Pb.hoverBg,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: a.earned ? a.color.withOpacity(0.4) : Pb.border),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+    return LayoutBuilder(
+      builder: (context, box) {
+        const gap = 10.0;
+        final n = math.max(2, ((box.maxWidth + gap) / (150 + gap)).floor());
+        return Column(
+          children: [
+            for (var i = 0; i < list.length; i += n)
+              Padding(
+                padding: EdgeInsets.only(top: i == 0 ? 0 : gap),
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Container(
-                        width: 32,
-                        height: 32,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: a.earned ? a.color.withOpacity(0.18) : Pb.gray,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(a.earned ? a.icon : Icons.lock_outline, size: 17, color: a.earned ? Pb.ink(a.color) : Pb.muted),
-                      ),
-                      const Spacer(),
-                      if (a.earned) Icon(Icons.check_circle, size: 16, color: a.color),
+                      for (var k = i; k < i + n; k++) ...[
+                        if (k > i) const SizedBox(width: gap),
+                        Expanded(child: k < list.length ? _badge(list[k]) : const SizedBox.shrink()),
+                      ],
                     ],
                   ),
-                  const SizedBox(height: 8),
-                  Text(a.title, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: a.earned ? Pb.text : Pb.muted)),
-                  const SizedBox(height: 2),
-                  Text(a.desc, style: TextStyle(fontSize: 12, color: Pb.muted, height: 1.35)),
-                  if (!a.earned) ...[
-                    const SizedBox(height: 8),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(99),
-                      child: LinearProgressIndicator(value: a.progress, minHeight: 4, color: a.color, backgroundColor: Pb.gray),
-                    ),
-                  ],
-                ],
+                ),
               ),
-            ),
-          ),
-      ],
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _badge(CkAchievement a) {
+    final ink = Pb.ink(a.color);
+    return Tooltip(
+      message: a.earned ? '${a.title}: obținută' : '${a.title}: ${a.have} din ${a.goal}',
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+        decoration: BoxDecoration(
+          color: a.earned ? a.color.withOpacity(0.10) : HomeInk.inset,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(a.earned ? a.icon : Icons.lock_outline, size: 22, color: a.earned ? ink : Pb.muted),
+            const SizedBox(height: 10),
+            Text(a.title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: a.earned ? Pb.text : Pb.muted)),
+            const SizedBox(height: 2),
+            Text(a.desc, style: TextStyle(fontSize: 13, color: Pb.muted, height: 1.35)),
+            if (!a.earned) ...[const Spacer(), const SizedBox(height: 10), HomeProgress(a.progress, color: a.color, height: 5)],
+          ],
+        ),
+      ),
     );
   }
 }
