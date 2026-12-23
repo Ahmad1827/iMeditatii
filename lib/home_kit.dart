@@ -222,7 +222,7 @@ class HomeTitle extends StatelessWidget {
         ],
       ],
     );
-    if (side == null) return words;
+    if (side == null) return Align(alignment: Alignment.centerLeft, heightFactor: 1, child: words);
     return narrow
         ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [words, const SizedBox(height: 20), side!])
         : Row(children: [Expanded(child: words), const SizedBox(width: 36), SizedBox(width: sideWidth, child: side)]);

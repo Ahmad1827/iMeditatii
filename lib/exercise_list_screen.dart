@@ -516,6 +516,9 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
     return Pb.muted;
   }
 
+  /// "Ușoară"; extrem de dificil is written Extrem (its purple says the rest).
+  String _diffName(String d) => hardStep(d) == 3 ? 'Extrem' : (d.isEmpty ? d : d[0].toUpperCase() + d.substring(1).toLowerCase());
+
   String _diffKey(String d) {
     if (hardStep(d) != null) return 'grea';
     final l = d.toLowerCase();
@@ -662,7 +665,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
           : _bac
               ? 'Subiectele de bacalaureat la informatică, cu baremele lor, din 2019 până azi.'
               : isLoading
-                  ? 'Se încarcă problemele…'
+                  ? 'Probleme cu evaluare automată, pe clase și capitole.'
                   : total == 0
                       ? 'Nu sunt încă probleme pentru ${isSchoolGrade(selectedGrade) ? 'clasa ${_gradeLabel(selectedGrade)}' : selectedGrade}.'
                       : '$grade: $total probleme cu evaluare automată, în ${availableCategories.length} capitole.',
@@ -776,7 +779,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
       },
       style: TextStyle(fontSize: 14.5, color: Pb.text),
       cursorColor: HomeInk.green,
-      decoration: homeSearch('Titlu, enunț, sursă sau #număr').copyWith(
+      decoration: homeSearch('Caută titlu, enunț, #id').copyWith(
         suffixIcon: searchQuery.isEmpty
             ? null
             : IconButton(
@@ -812,7 +815,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
                     children: [
                       Expanded(child: Align(alignment: Alignment.bottomLeft, heightFactor: 1, child: row)),
                       const SizedBox(width: 12),
-                      SizedBox(width: 270, child: Padding(padding: const EdgeInsets.only(bottom: 8), child: search)),
+                      SizedBox(width: 208, child: Padding(padding: const EdgeInsets.only(bottom: 8), child: search)),
                     ],
                   );
                 },
@@ -1030,7 +1033,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
 
     final diffPill = diff.isEmpty
         ? Text('–', style: TextStyle(fontSize: 13.5, color: Pb.muted))
-        : FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: HomeTag(hardStep(diff) == 3 ? 'Extrem' : AppStyle.sentence(diff), dc));
+        : FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: HomeTag(_diffName(diff), dc));
 
     // who made it: the name, and "Creată de Ahmad" in full on hover
     final credit = problemCredit(e, fromSiteFiles: e['source'] == 'json', grade: selectedGrade);

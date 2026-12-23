@@ -589,8 +589,7 @@ extension _Views on _ExerciseListScreenState {
   Widget _diffPill(String diff, {bool small = false}) {
     if (diff.isEmpty) return Text('–', style: TextStyle(fontSize: 13, color: Pb.muted));
     final dc = _diffColor(diff);
-    // one line: extrem de dificil is written Extrem (its purple says the rest)
-    return HomeTag(hardStep(diff) == 3 ? 'Extrem' : AppStyle.sentence(diff), dc, small: small);
+    return HomeTag(_diffName(diff), dc, small: small);
   }
 
   /// "Model 2026", "Olimpiadă 2024": what kind of paper, when it says.
@@ -806,10 +805,10 @@ extension _Views on _ExerciseListScreenState {
               SizedBox(width: 150, child: tag.isEmpty ? const SizedBox.shrink() : Align(alignment: Alignment.centerLeft, child: _tag(tag, _cBlue))),
             ],
             const SizedBox(width: 8),
-            Tooltip(message: AppStyle.sentence(diff), child: Container(width: 9, height: 9, decoration: BoxDecoration(color: dc, shape: BoxShape.circle))),
+            Tooltip(message: _diffName(diff), child: Container(width: 9, height: 9, decoration: BoxDecoration(color: dc, shape: BoxShape.circle))),
             if (!isMobile) ...[
               const SizedBox(width: 6),
-              SizedBox(width: 50, child: Text(AppStyle.sentence(diff), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: Pb.ink(dc), fontWeight: FontWeight.w600))),
+              SizedBox(width: 50, child: Text(_diffName(diff), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: Pb.ink(dc), fontWeight: FontWeight.w600))),
             ],
           ],
         ),
@@ -913,7 +912,7 @@ extension _Views on _ExerciseListScreenState {
                 const SizedBox(width: 8),
                 Container(width: 7, height: 7, decoration: BoxDecoration(color: _diffColor(diff), shape: BoxShape.circle)),
                 const SizedBox(width: 4),
-                Text(AppStyle.sentence(diff), style: TextStyle(fontSize: 12, color: Pb.muted)),
+                Text(_diffName(diff), style: TextStyle(fontSize: 12, color: Pb.muted)),
                 const SizedBox(width: 8),
                 if (tag.isNotEmpty) Flexible(child: Text(tag, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: Pb.ink(_cBlue)))),
               ],
