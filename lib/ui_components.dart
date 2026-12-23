@@ -332,9 +332,14 @@ class _PbButtonState extends State<PbButton> {
       PbSize.lg => (16.5, const EdgeInsets.symmetric(horizontal: 20, vertical: 12.5), 13),
     };
 
-    final label = Text(
-      widget.text,
-      style: TextStyle(fontSize: fs, fontWeight: FontWeight.w600, color: c.fg, height: 1.25),
+    // in a tight place the words give way, not the button's edge
+    final label = Flexible(
+      child: Text(
+        widget.text,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(fontSize: fs, fontWeight: FontWeight.w600, color: c.fg, height: 1.25),
+      ),
     );
 
     final content = Row(

@@ -111,6 +111,18 @@ void main() {
     expect(n, 1);
   });
 
+  testWidgets('a button with no room for its words shortens them', (t) async {
+    await show(
+      t,
+      500,
+      Column(children: [
+        SizedBox(width: 90, child: PbButton(text: 'Un text mult prea lung', icon: Icons.check, onPressed: () {})),
+        SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [PbButton(text: 'Fără margini', onPressed: () {})])),
+      ]),
+    );
+    expect(t.takeException(), isNull);
+  });
+
   // A shadow stretched below the size it was drawn for shows as a dark ring:
   // darkest a step away from the card instead of right next to it.
   testWidgets('the shadow only gets lighter away from a card, also from a short one', (t) async {
