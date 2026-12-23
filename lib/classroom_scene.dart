@@ -218,76 +218,51 @@ class _ClassroomViewState extends State<ClassroomView> with SingleTickerProvider
     final narrow = width < 760;
     final sheet = narrow ? 16.0 : 40.0; // the paper's margin
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(narrow ? 10 : 24, 16, narrow ? 10 : 24, 110),
+      padding: EdgeInsets.fromLTRB(narrow ? 14 : 28, narrow ? 16 : 24, narrow ? 14 : 28, 110),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1080),
-          child: Container(
-            padding: EdgeInsets.fromLTRB(sheet, narrow ? 18 : 30, sheet, narrow ? 22 : 34),
-            decoration: BoxDecoration(
-              color: paperColor,
-              borderRadius: BorderRadius.circular(4),
-              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.12), blurRadius: 30, offset: const Offset(0, 12))],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _signs(classes, c),
-                SizedBox(height: narrow ? 18 : 28),
-                _front(classes, c, hw, narrow),
-                SizedBox(height: narrow ? 22 : 36),
-                // what to do here, before the benches: on a phone they run long
-                if (c != null) ...[
-                  Center(child: _hint(c)),
-                  SizedBox(height: narrow ? 14 : 20),
-                ],
-                _benches(c, hw, narrow, math.min(1080.0, width - (narrow ? 20 : 48)) - sheet * 2),
-              ],
-            ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // the classes, straight on the sky
+              _signs(classes, c),
+              SizedBox(height: narrow ? 14 : 18),
+              Container(
+                padding: EdgeInsets.fromLTRB(sheet, narrow ? 18 : 34, sheet, narrow ? 22 : 34),
+                decoration: HomeDeco(color: paperColor),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _front(classes, c, hw, narrow),
+                    SizedBox(height: narrow ? 22 : 36),
+                    // what to do here, before the benches: on a phone they run long
+                    if (c != null) ...[
+                      Center(child: _hint(c)),
+                      SizedBox(height: narrow ? 14 : 20),
+                    ],
+                    _benches(c, hw, narrow, math.min(1080.0, width - (narrow ? 28 : 56)) - sheet * 2),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
 
-  /// The classes as words along the top of the page, the open one
-  /// underlined by hand.
-  Widget _signs(List<SchoolClass> classes, SchoolClass? c) {
-    Widget tab(String text, {bool on = false, IconData? icon, VoidCallback? onTap}) => CkHover(
-          onTap: onTap,
-          builder: (h) => CustomPaint(
-            painter: on || h ? _Underline(on ? inkColor : inkColor.withOpacity(0.3), seed: text.hashCode) : null,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(2, 4, 2, 9),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (icon != null) ...[Icon(icon, size: 15, color: Pb.primary), const SizedBox(width: 5)],
-                  Text(
-                    text,
-                    style: TextStyle(
-                      fontSize: 14.5,
-                      fontWeight: on ? FontWeight.w700 : FontWeight.w500,
-                      color: icon != null ? Pb.primary : inkColor.withOpacity(on ? 1 : 0.55),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-    return Wrap(
-      spacing: 22,
-      runSpacing: 8,
-      children: [
-        for (final x in classes) tab(x.displayName, on: x.id == c?.id, onTap: () => setState(() => _selected = x.id)),
-        if (widget.teacher)
-          tab('Clasă nouă', icon: Icons.add, onTap: _newClass)
-        else
-          tab(classes.isEmpty ? 'Am un cod de clasă' : 'Altă clasă', icon: Icons.vpn_key_outlined, onTap: _joinByCode),
-      ],
-    );
-  }
+  Widget _signs(List<SchoolClass> classes, SchoolClass? c) => Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final x in classes) HomeChip(x.displayName, selected: x.id == c?.id, onSky: true, onTap: () => setState(() => _selected = x.id)),
+          if (widget.teacher)
+            HomeChip('Clasă nouă', selected: false, icon: Icons.add, onSky: true, onTap: _newClass)
+          else
+            HomeChip(classes.isEmpty ? 'Am un cod de clasă' : 'Altă clasă', selected: false, icon: Icons.vpn_key_outlined, onSky: true, onTap: _joinByCode),
+        ],
+      );
 
   /// The board and the catedra.
   Widget _front(List<SchoolClass> classes, SchoolClass? c, List<Homework> hw, bool narrow) {
@@ -302,7 +277,7 @@ class _ClassroomViewState extends State<ClassroomView> with SingleTickerProvider
               widget.teacher
                   ? 'Fă o clasă (chiar și pentru un singur elev), trimite-i linkul și elevii își iau loc în bănci.'
                   : 'Deschide linkul primit de la profesor sau scrie codul clasei.',
-              style: chalk(narrow ? 20 : 23, color: inkColor.withOpacity(0.6), weight: FontWeight.w400),
+              style: chalk(narrow ? 20 : 23, color: inkColor.withOpacity(0.72), weight: FontWeight.w400),
             ),
             const SizedBox(height: 16),
             ChalkButton(
@@ -312,19 +287,19 @@ class _ClassroomViewState extends State<ClassroomView> with SingleTickerProvider
               onTap: widget.teacher ? _newClass : _joinByCode,
             ),
           ] else ...[
-            Text(c.subject.isEmpty ? 'Clasa' : c.subject, style: chalk(narrow ? 20 : 22, color: Pb.primary, weight: FontWeight.w600)),
+            Text(c.subject.isEmpty ? 'Clasa' : c.subject, style: chalk(narrow ? 20 : 22, color: Pb.link, weight: FontWeight.w600)),
             Text(c.displayName, style: chalk(narrow ? 40 : 52, height: 1.1)),
             const SizedBox(height: 4),
             Text(
               widget.teacher
                   ? '${c.members.isEmpty ? 'Niciun elev încă' : (c.members.length == 1 ? '1 elev' : '${c.members.length} elevi')} · cod ${c.id}'
                   : 'cu ${c.teacherName}',
-              style: chalk(narrow ? 20 : 23, color: inkColor.withOpacity(0.6), weight: FontWeight.w400),
+              style: chalk(narrow ? 20 : 23, color: inkColor.withOpacity(0.72), weight: FontWeight.w400),
             ),
             // straight to the desk, without looking for it
             if (_shortcut(c, hw) case (final label, final focus)) ...[
               const SizedBox(height: 14),
-              ChalkButton(text: label, icon: widget.teacher ? Icons.mark_email_unread_outlined : Icons.menu_book_outlined, filled: true, color: Pb.primary, onTap: () => _goTo(focus)),
+              ChalkButton(text: label, icon: widget.teacher ? Icons.mark_email_unread_outlined : Icons.menu_book_outlined, filled: true, color: Pb.link, onTap: () => _goTo(focus)),
             ],
             if (widget.teacher) ...[
               const SizedBox(height: 16),
@@ -464,7 +439,7 @@ class _ClassroomViewState extends State<ClassroomView> with SingleTickerProvider
     } else {
       text = meUnseated ? 'Alege-ți un loc: apasă pe un scaun liber.' : 'Apasă pe banca ta ca să-ți vezi temele.';
     }
-    return Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: 13.5, fontStyle: FontStyle.italic, color: inkColor.withOpacity(0.5)));
+    return Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: 14.5, color: inkColor.withOpacity(0.7)));
   }
 
   // ---------------------------------------------------------------- the desk
@@ -597,7 +572,7 @@ class _Bench extends StatelessWidget {
         children: [
           Positioned.fill(
             child: RepaintBoundary(
-              child: CustomPaint(painter: _BenchSketch(sides, ink: inkColor, paper: paperColor, accent: Pb.primary)),
+              child: CustomPaint(painter: _BenchSketch(sides, ink: inkColor, paper: paperColor, accent: Pb.link)),
             ),
           ),
           for (var i = 0; i < 2; i++) ..._sideWidgets(context, sides[i], w * (0.25 + 0.5 * i), w, h),
@@ -625,7 +600,7 @@ class _Bench extends StatelessWidget {
                 border: Border.all(color: (s.paperLate ? hwRed : inkColor).withOpacity(0.7), width: 0.9),
               ),
               child: Text(s.paper!,
-                  style: TextStyle(fontSize: math.max(10, w * 0.05), fontWeight: FontWeight.w600, color: s.paperLate ? hwRed : inkColor)),
+                  style: TextStyle(fontSize: math.max(10, w * 0.05), fontWeight: FontWeight.w600, color: s.paperLate ? Pb.ink(hwRed) : inkColor)),
             ),
           ),
         ),
@@ -637,7 +612,7 @@ class _Bench extends StatelessWidget {
           child: Container(
             width: math.max(9, w * 0.045),
             height: math.max(9, w * 0.045),
-            decoration: BoxDecoration(color: Pb.primary, shape: BoxShape.circle, border: Border.all(color: paperColor, width: 1.5)),
+            decoration: BoxDecoration(color: Pb.link, shape: BoxShape.circle, border: Border.all(color: paperColor, width: 1.5)),
           ),
         ),
       // the name, written under the chair
@@ -656,7 +631,7 @@ class _Bench extends StatelessWidget {
                     fontSize: math.max(11, w * 0.054),
                     fontWeight: s.me || s.pickable ? FontWeight.w700 : FontWeight.w500,
                     fontStyle: s.pickable ? FontStyle.italic : null,
-                    color: s.me || s.pickable ? Pb.primary : inkColor.withOpacity(0.75),
+                    color: s.me || s.pickable ? Pb.link : inkColor.withOpacity(0.75),
                   ),
                 ),
         ),
@@ -815,7 +790,7 @@ class _Catedra extends StatelessWidget {
                 height: 48,
                 child: Center(
                   child: Text('CATEDRA',
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, letterSpacing: 4, color: hv ? Pb.primary : inkColor.withOpacity(0.5))),
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, letterSpacing: 4, color: hv ? Pb.link : inkColor.withOpacity(0.5))),
                 ),
               ),
               Positioned(
@@ -901,20 +876,6 @@ class _DeskTop extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _DeskTop old) => old.ink != ink || old.wood != wood;
-}
-
-/// A hand-drawn line under a word.
-class _Underline extends CustomPainter {
-  final Color color;
-  final int seed;
-  _Underline(this.color, {required this.seed});
-
-  @override
-  void paint(Canvas canvas, Size size) =>
-      Pen(canvas, color: color, width: 1.6, seed: seed).line(Offset(0, size.height - 2), Offset(size.width, size.height - 3.5), over: 3);
-
-  @override
-  bool shouldRepaint(covariant _Underline old) => old.color != color || old.seed != seed;
 }
 
 /// A student's desk as the teacher sees it: the notebook with what the
@@ -1098,7 +1059,7 @@ class _Notebook extends StatelessWidget {
 
     // where it stands: solved, new, what to tap
     Widget status(bool h) {
-      final link = h ? c : Pb.primary;
+      final link = h ? c : Pb.link;
       final small = isMobile ? 13.5 : 15.5;
       Widget go(String text) => Row(mainAxisSize: MainAxisSize.min, children: [
             Text(text, style: TextStyle(fontSize: isMobile ? 14 : 17, fontWeight: FontWeight.w700, color: link)),
@@ -1117,7 +1078,7 @@ class _Notebook extends StatelessWidget {
             if (sol != null && sol.isNewFor(viewer)) ...[
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
-                decoration: BoxDecoration(color: Pb.primary, borderRadius: BorderRadius.circular(99)),
+                decoration: BoxDecoration(color: Pb.link, borderRadius: BorderRadius.circular(99)),
                 child: const Text('nou', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white)),
               ),
               const SizedBox(width: 10),
