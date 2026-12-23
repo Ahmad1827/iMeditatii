@@ -6,6 +6,7 @@ import 'app_link.dart';
 import 'problem_statement.dart';
 import 'ui_components.dart';
 import 'grade_label.dart';
+import 'home_kit.dart';
 
 // =============================================================================
 // THE STATEMENT BESIDE THE CODE, IN THE IDE
@@ -139,20 +140,20 @@ class _IdeStatementPanelState extends State<IdeStatementPanel> {
   }
 
   Widget _message(IconData icon, String text) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 30, color: Pb.muted),
-              const SizedBox(height: 10),
+    child: Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 30, color: Pb.muted),
+          const SizedBox(height: 10),
               Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: Pb.muted, height: 1.45)),
-            ],
-          ),
-        ),
-      );
+        ],
+      ),
+    ),
+  );
 
-  String _where(ProblemRef p) => [p.subject, if (p.grade.isNotEmpty) gradeInline(p.grade), if ('${p.data['category'] ?? ''}'.isNotEmpty) '${p.data['category']}'].join(' · ');
+  String _where(ProblemRef p) => [p.subject, if (p.grade.isNotEmpty) gradeInline(p.grade), if ('${p.data['category'] ?? ''}'.isNotEmpty) '${p.data['category']}'].join(', ');
 
   Widget _resultsList() {
     final results = _results;
@@ -168,8 +169,8 @@ class _IdeStatementPanelState extends State<IdeStatementPanel> {
             onTap: () => _pick(p),
             child: Container(
               // the first one is what Enter opens
-              color: i == 0 ? Pb.primary.withOpacity(0.08) : null,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+              color: i == 0 ? HomeInk.green.withOpacity(0.1) : null,
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -194,58 +195,50 @@ class _IdeStatementPanelState extends State<IdeStatementPanel> {
   }
 
   Widget _statement(ProblemRef p) => Scrollbar(
-        controller: _scroll,
-        child: SingleChildScrollView(
-          controller: _scroll,
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
+    controller: _scroll,
+    child: SingleChildScrollView(
+      controller: _scroll,
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 28),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
               Text('#${p.id}. ${p.title}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Pb.text, height: 1.3)),
-              const SizedBox(height: 3),
-              Text(_where(p), style: TextStyle(fontSize: 13, color: Pb.muted)),
-              const SizedBox(height: 4),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: AppLink(
-                  to: p.path,
-                  child: PbLink(text: 'Deschide pagina problemei', fontSize: 13.5, onTap: () => launchInNewTab(p.path)),
-                ),
-              ),
-              const SizedBox(height: 14),
-              ProblemStatement(key: ValueKey(p.key), problem: p.data, showOptions: true),
-            ],
+          const SizedBox(height: 3),
+          Text(_where(p), style: TextStyle(fontSize: 13, color: Pb.muted)),
+          const SizedBox(height: 4),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: AppLink(
+              to: p.path,
+              child: PbLink(text: 'Deschide pagina problemei', fontSize: 13.5, onTap: () => launchInNewTab(p.path)),
+            ),
           ),
-        ),
-      );
+          const SizedBox(height: 14),
+          ProblemStatement(key: ValueKey(p.key), problem: p.data, showOptions: true),
+        ],
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
     final searching = _query.text.trim().isNotEmpty;
     return Container(
-      decoration: BoxDecoration(color: Pb.surface, border: Border(left: BorderSide(color: Pb.border))),
+      color: HomeInk.card,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(14, 8, 4, 6),
+            padding: const EdgeInsets.fromLTRB(18, 10, 10, 8),
             child: Row(
               children: [
-                Icon(Icons.description_outlined, size: 18, color: Pb.link),
-                const SizedBox(width: 7),
-                Expanded(child: Text('Cerință', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Pb.text))),
-                IconButton(
-                  tooltip: 'Închide',
-                  icon: Icon(Icons.close, size: 18, color: Pb.muted),
-                  splashRadius: 17,
-                  visualDensity: VisualDensity.compact,
-                  onPressed: widget.onClose,
-                ),
+                Expanded(child: Text('Cerință', style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: Pb.text))),
+                HomeIcon(Icons.close, tip: 'Închide', onTap: widget.onClose),
               ],
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 14),
             child: TextField(
               key: const Key('ide-problem-search'),
               controller: _query,
@@ -254,17 +247,8 @@ class _IdeStatementPanelState extends State<IdeStatementPanel> {
                 final r = _results;
                 if (r.isNotEmpty) _pick(r.first);
               },
-              decoration: InputDecoration(
-                isDense: true,
-                hintText: 'Numărul sau numele problemei',
-                hintStyle: TextStyle(fontSize: 14, color: Pb.muted),
-                prefixIcon: Icon(Icons.search, size: 18, color: Pb.muted),
-                suffixIcon: searching
-                    ? IconButton(tooltip: 'Șterge', icon: Icon(Icons.clear, size: 16, color: Pb.muted), splashRadius: 16, onPressed: _query.clear)
-                    : null,
-                contentPadding: const EdgeInsets.symmetric(vertical: 10),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: Pb.inputBorder)),
-                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Pb.primary, width: 1.5)),
+              decoration: homeSearch('Numărul sau numele problemei').copyWith(
+                suffixIcon: searching ? HomeIcon(Icons.clear, tip: 'Șterge', onTap: _query.clear) : null,
               ),
             ),
           ),
