@@ -232,7 +232,7 @@ void main() {
     await tester.tap(find.text('Fixează sus'));
     await tester.pumpAndSettle();
     expect((await db.collection('workspace_docs').doc(docId).get())['pinned'], true);
-    expect(find.text('FIXATE'), findsOneWidget);
+    expect(find.text('Fixate'), findsOneWidget);
     await tester.tap(find.byTooltip('Opțiuni').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Șterge'));
