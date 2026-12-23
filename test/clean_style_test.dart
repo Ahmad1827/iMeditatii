@@ -67,6 +67,48 @@ void main() {
       }
     });
 
+    testWidgets('a name stands on a card, as tall as the one beside it, ${mode.name}', (t) async {
+      ThemeManager.themeNotifier.value = mode;
+      const side = HomeCard(padding: EdgeInsets.all(20), child: Text('Alături'));
+      for (final width in const [320.0, 390.0, 1100.0]) {
+        final narrow = width < 900;
+        for (final head in [
+          HomeTitle(
+            card: true,
+            title: 'Bună, Alexandru-Constantin',
+            text: 'O propoziție despre ce se poate face aici, pe mai multe rânduri pe telefon.',
+            narrow: narrow,
+            actions: [for (final a in ['Atelier', 'Clase și teme', 'Problemă nouă']) HomeButton(text: a, primary: a == 'Atelier', onTap: () {})],
+            side: side,
+          ),
+          HomeWho(
+            name: 'Alexandru-Constantin Popescu-Ionescu',
+            image: '',
+            color: Pb.primary,
+            narrow: narrow,
+            text: 'Profesor de informatică, 3 ani de experiență',
+            tags: const [HomeTag('Profil verificat', Pb.primary), Text('un.email.destul.de.lung@exemplu.ro')],
+            actions: [HomeButton(text: 'Editează profilul', primary: false, onTap: () {})],
+            onPhoto: () {},
+            side: side,
+          ),
+        ]) {
+          await show(t, width, head);
+          expect(t.takeException(), isNull, reason: '$width px');
+          final cards = find.byType(HomeCard);
+          expect(cards, findsNWidgets(2));
+          final (a, b) = (t.getRect(cards.first), t.getRect(cards.last));
+          if (narrow) {
+            expect(b.top, greaterThan(a.bottom));
+            expect(b.width, a.width);
+          } else {
+            expect((b.top, b.bottom), (a.top, a.bottom));
+            expect(b.left, greaterThan(a.right));
+          }
+        }
+      }
+    });
+
     testWidgets('the shared pieces fit a phone and a desktop, ${mode.name}', (t) async {
       ThemeManager.themeNotifier.value = mode;
       ThemeManager.deckNotifier.value = true;

@@ -455,7 +455,7 @@ class _UserProfileViewScreenState extends State<UserProfileViewScreen> {
           color: color,
           narrow: isMobile,
           text: bio,
-          tags: [HomeTag(isTeacher ? 'Profesor' : 'Elev', color, onSky: true)],
+          tags: [HomeTag(isTeacher ? 'Profesor' : 'Elev', color)],
           actions: [
             if (!isMe)
               HomeButton(
@@ -468,7 +468,7 @@ class _UserProfileViewScreenState extends State<UserProfileViewScreen> {
           ],
           side: stats,
         ),
-        SizedBox(height: isMobile ? 20 : 30),
+        SizedBox(height: isMobile ? 14 : 20),
         achievements,
       ],
     );

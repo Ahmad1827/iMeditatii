@@ -169,7 +169,8 @@ class _HomeDecoPainter extends BoxPainter {
 // ----------------------------------------------------------------- TITLE
 /// The top of a page: its name straight on the sky, a line under it, what can
 /// be done there, and at most one small card on the right. The same on every
-/// screen, a step smaller than the greeting of the home page.
+/// screen, a step smaller than the greeting of the home page. A dashboard, where
+/// it greets someone by name, has it on a [card].
 class HomeTitle extends StatelessWidget {
   final String title;
   final String? text;
@@ -178,6 +179,9 @@ class HomeTitle extends StatelessWidget {
   final Widget? side;
   final double sideWidth;
   final bool narrow;
+
+  /// On a card of its own, as tall as the one beside it, instead of on the sky.
+  final bool card;
 
   const HomeTitle({
     super.key,
@@ -188,6 +192,7 @@ class HomeTitle extends StatelessWidget {
     this.actions = const [],
     this.side,
     this.sideWidth = 320,
+    this.card = false,
   });
 
   @override
@@ -202,19 +207,22 @@ class HomeTitle extends StatelessWidget {
           child: Text(
             title,
             style: TextStyle(
-              fontSize: narrow ? 30 : 42,
+              fontSize: card ? (narrow ? 26 : 34) : (narrow ? 30 : 42),
               fontWeight: FontWeight.w700,
-              letterSpacing: narrow ? -0.7 : -1.2,
+              letterSpacing: card ? (narrow ? -0.6 : -0.9) : (narrow ? -0.7 : -1.2),
               height: 1.12,
-              color: HomeInk.skyText,
+              color: card ? HomeInk.text : HomeInk.skyText,
             ),
           ),
         ),
         if (text != null) ...[
           SizedBox(height: narrow ? 8 : 10),
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: Text(text!, style: TextStyle(fontSize: narrow ? 15.5 : 17, color: HomeInk.skyMuted, height: 1.5)),
+            constraints: BoxConstraints(maxWidth: card ? double.infinity : 560),
+            child: Text(
+              text!,
+              style: TextStyle(fontSize: card ? (narrow ? 15 : 16) : (narrow ? 15.5 : 17), color: card ? HomeInk.muted : HomeInk.skyMuted, height: 1.5),
+            ),
           ),
         ],
         if (actions.isNotEmpty) ...[
@@ -223,11 +231,29 @@ class HomeTitle extends StatelessWidget {
         ],
       ],
     );
+    if (card) return _headCard(words, side, sideWidth, narrow);
     if (side == null) return Align(alignment: Alignment.centerLeft, heightFactor: 1, child: words);
     return narrow
         ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [words, const SizedBox(height: 20), side!])
         : Row(children: [Expanded(child: words), const SizedBox(width: 36), SizedBox(width: sideWidth, child: side)]);
   }
+}
+
+/// The card a page starts with; the one beside it is made as tall.
+Widget _headCard(Widget child, Widget? side, double sideWidth, bool narrow) {
+  final card = HomeCard(
+    padding: narrow ? const EdgeInsets.all(18) : const EdgeInsets.symmetric(horizontal: 26, vertical: 24),
+    child: Align(alignment: Alignment.centerLeft, heightFactor: 1, child: child),
+  );
+  if (side == null) return card;
+  return narrow
+      ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [card, const SizedBox(height: 14), side])
+      : IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [Expanded(child: card), const SizedBox(width: 20), SizedBox(width: sideWidth, child: side)],
+          ),
+        );
 }
 
 /// A small square button with only an icon; what it does is in its tooltip.
@@ -408,7 +434,14 @@ class HomeButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[Icon(icon, size: 19, color: fg), const SizedBox(width: 8)],
-            Text(text, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, color: fg, height: 1.2)),
+            Flexible(
+              child: Text(
+                text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, color: fg, height: 1.2),
+              ),
+            ),
           ],
         ),
       ),
@@ -718,7 +751,7 @@ class _HomeRevealState extends State<HomeReveal> with SingleTickerProviderStateM
   }
 }
 
-/// Someone's photo and name straight on the sky, with one small card beside them.
+/// Someone's photo and name on a card, with a smaller one beside it.
 class HomeWho extends StatelessWidget {
   final String name;
   final String image;
@@ -754,11 +787,7 @@ class HomeWho extends StatelessWidget {
     final face = Stack(
       alignment: Alignment.bottomRight,
       children: [
-        Container(
-          padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(color: HomeInk.card, shape: BoxShape.circle),
-          child: CkAvatar(name: name, image: image, size: narrow ? 76 : 108, color: color),
-        ),
+        CkAvatar(name: name, image: image, size: narrow ? 76 : 108, color: color),
         if (onPhoto != null)
           Tooltip(
             message: 'Schimbă poza',
@@ -789,15 +818,12 @@ class HomeWho extends StatelessWidget {
           header: true,
           child: Text(
             name,
-            style: TextStyle(fontSize: narrow ? 26 : 38, fontWeight: FontWeight.w700, letterSpacing: narrow ? -0.6 : -1, height: 1.12, color: HomeInk.skyText),
+            style: TextStyle(fontSize: narrow ? 24 : 34, fontWeight: FontWeight.w700, letterSpacing: narrow ? -0.5 : -0.9, height: 1.12, color: HomeInk.text),
           ),
         ),
         if (text != null && text!.isNotEmpty) ...[
           const SizedBox(height: 6),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: Text(text!, style: TextStyle(fontSize: narrow ? 15 : 17, color: HomeInk.skyMuted, height: 1.45)),
-          ),
+          Text(text!, style: TextStyle(fontSize: narrow ? 15 : 16, color: HomeInk.muted, height: 1.45)),
         ],
         if (tags.isNotEmpty) ...[
           const SizedBox(height: 10),
@@ -811,14 +837,18 @@ class HomeWho extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (above != null) ...[Align(alignment: Alignment.centerLeft, child: above!), SizedBox(height: narrow ? 12 : 16)],
-        if (narrow) ...[
-          who,
-          if (actions.isNotEmpty) ...[const SizedBox(height: 14), Wrap(spacing: 10, runSpacing: 10, children: actions)],
-          if (side != null) ...[const SizedBox(height: 20), side!],
-        ] else if (side == null)
-          who
-        else
-          Row(children: [Expanded(child: who), const SizedBox(width: 36), SizedBox(width: sideWidth, child: side)]),
+        _headCard(
+          narrow && actions.isNotEmpty
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [who, const SizedBox(height: 16), Wrap(spacing: 10, runSpacing: 10, children: actions)],
+                )
+              : who,
+          side,
+          sideWidth,
+          narrow,
+        ),
       ],
     );
   }

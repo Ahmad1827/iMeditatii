@@ -599,8 +599,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
       onPhoto: isMe ? _pickImage : null,
       uploading: _uploading,
       tags: [
-        HomeTag(_role == 'teacher' ? 'Profesor' : 'Elev', color, onSky: true),
-        if ((_email ?? '').isNotEmpty && _email != 'N/A') Text(_email!, style: TextStyle(fontSize: 14, color: HomeInk.skyMuted)),
+        HomeTag(_role == 'teacher' ? 'Profesor' : 'Elev', color),
+        if ((_email ?? '').isNotEmpty && _email != 'N/A') Text(_email!, style: TextStyle(fontSize: 14, color: HomeInk.muted)),
       ],
       actions: [if (isMe) HomeButton(text: 'Editează profilul', icon: Icons.edit_outlined, primary: false, onTap: _cEditDialog)],
       side: stats,
@@ -613,7 +613,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         cover,
-        SizedBox(height: isMobile ? 20 : 30),
+        SizedBox(height: isMobile ? 14 : 20),
         if (isMobile) ...[left, const SizedBox(height: 14), right] else
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: left), const SizedBox(width: 20), SizedBox(width: 340, child: right)]),
       ],
