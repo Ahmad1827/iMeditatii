@@ -6,7 +6,7 @@ import 'classes_models.dart';
 import 'theme_manager.dart';
 import 'app_colors.dart';
 import 'home_kit.dart';
-import 'home_ambient.dart' show HomeSky, HomeScene;
+import 'home_ambient.dart' show HomeSky;
 import 'ui_components.dart' show StyleBuilder, Pb, PbButton, PbSize, PbAlert, PbAlertType;
 
 class RetroBlock extends StatelessWidget {
@@ -251,7 +251,6 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
     return Scaffold(
       backgroundColor: Pb.page,
       body: HomeSky(
-        scene: HomeScene.fantasy,
         blockers: [_cardKey],
         child: Center(
           child: SingleChildScrollView(

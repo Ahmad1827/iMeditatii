@@ -7,7 +7,7 @@ import 'package:flutter/services.dart' show rootBundle;
 
 // =============================================================================
 // THE CAST OF THE LANDSCAPE
-//   Knights, vikings, rangers, wizards, their flags and the dragons: 3D models
+//   Knights, vikings, rangers, wizards and their flags: 3D models
 //   rendered frame by frame (tool/characters), one small atlas for each, loaded
 //   when it is about to come on the scene. A figure costs one image copy.
 // =============================================================================

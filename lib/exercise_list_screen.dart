@@ -15,7 +15,7 @@ import 'home_kit.dart';
 import 'classes_models.dart' show Classes, HwProblem, Solution;
 import 'custom_navbar.dart' show CustomNavbar;
 import 'progress.dart';
-import 'home_ambient.dart' show HomeSky, HomeScene;
+import 'home_ambient.dart' show HomeSky;
 import 'sticky_footer.dart';
 import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbVariant, PbSize, PbLink, PbContainer, PbLineTab, PbLineTabs;
 import 'grade_label.dart';
@@ -608,7 +608,6 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
           const CustomNavbar(),
           Expanded(
             child: HomeSky(
-              scene: HomeScene.fantasy,
               blockers: [_cTopKey, if (!_cHidden) _cMainKey, _cFootKey],
               cardsHidden: _cHidden,
               onToggleCards: () => setState(() => _cHidden = !_cHidden),

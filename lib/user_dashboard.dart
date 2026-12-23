@@ -11,7 +11,7 @@ import 'workspace_cards.dart';
 import 'clean_kit.dart';
 import 'custom_navbar.dart';
 import 'progress.dart';
-import 'home_ambient.dart' show HomeSky, HomeScene;
+import 'home_ambient.dart' show HomeSky;
 import 'sticky_footer.dart';
 import 'ui_components.dart' show StyleBuilder, Pb, PbButton, PbVariant, PbSize;
 import 'home_kit.dart';
@@ -228,7 +228,7 @@ class _UserDashboardState extends State<UserDashboard> {
 
   // ===========================================================================
   // CLEAN — "Panoul meu": greeting, searchable conversations and a progress
-  // card with a level ring and per-subject bars. Dragon scene.
+  // card with a level ring and per-subject bars.
   // ===========================================================================
 
   String _when(Timestamp? t) {
@@ -249,7 +249,6 @@ class _UserDashboardState extends State<UserDashboard> {
           const CustomNavbar(),
           Expanded(
             child: HomeSky(
-              scene: HomeScene.fantasy,
               blockers: [_mainKey, _footKey],
               cardsHidden: _hidden,
               onToggleCards: () => setState(() => _hidden = !_hidden),

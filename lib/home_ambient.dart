@@ -19,17 +19,13 @@ import 'ui_components.dart';
 // HomeSky — fundal + nori interactivi + armate care marșează
 // + tab secret cu arc/praștie + buton care ascunde TOT conținutul paginii.
 //
-// scene: HomeScene.meadow  -> păsări (pagina principală, lecții)
-//        HomeScene.fantasy -> dragoni (probleme, autentificare)
-// peste tot: soarele, noaptea luna, stelele și licuricii, ziua puful de păpădie (sky_life.dart)
+// peste tot: stoluri de păsări, soarele, noaptea luna, stelele și licuricii, ziua puful de păpădie (sky_life.dart)
 //
 // `blockers`    = zonele cu conținut (carduri); acolo click-urile merg normal.
 // `cardsHidden` = true -> tot conținutul (child) coboară și dispare,
-//                 ca să se vadă scena (dragoni, armate).
-// `cheerSignal` = schimbă valoarea ca armata să strige și dragonii să scuipe foc.
+//                 ca să se vadă scena (păsări, armate).
+// `cheerSignal` = schimbă valoarea ca armata să strige.
 // ============================================================================
-enum HomeScene { meadow, fantasy }
-
 class HomeSky extends StatefulWidget {
   final Widget child;
   final List<GlobalKey> blockers;
@@ -38,7 +34,6 @@ class HomeSky extends StatefulWidget {
   final bool armies;
   final String hideLabel;
   final String showLabel;
-  final HomeScene scene;
   final int cheerSignal;
 
   /// The hide button as an icon, its label in a tooltip, where cards scroll under it.
@@ -53,7 +48,6 @@ class HomeSky extends StatefulWidget {
     this.armies = true,
     this.hideLabel = 'Ascunde panourile',
     this.showLabel = 'Arată panourile',
-    this.scene = HomeScene.meadow,
     this.cheerSignal = 0,
     this.smallToggle = false,
   });
@@ -100,28 +94,6 @@ class _Bird {
   double vy = 0;
   final double phase;
   bool startled = false;
-}
-
-class _Dragon {
-  _Dragon({
-    required this.x,
-    required this.y,
-    required this.vx,
-    required this.scale,
-    required this.phase,
-    required this.look,
-    required this.nextBreath,
-  });
-  double x;
-  double y;
-  double vx;
-  double vy = 0;
-  final double scale;
-  final double phase;
-  final CastUnit look;
-  double fire = 0;
-  double nextBreath;
-  bool fleeing = false;
 }
 
 class _Drop {
@@ -180,11 +152,9 @@ const Map<_Company, _Muster> _musters = {
   _Company.wizards: _Muster('flag_wizard', ['wizard', 'wizard2']),
 };
 
-const List<String> _dragonLooks = ['dragon_green', 'dragon_red', 'dragon_blue'];
-
 /// Every figure the scene can ask for.
 @visibleForTesting
-Set<String> get sceneCast => {for (final m in _musters.values) ...m.all, ..._dragonLooks};
+Set<String> get sceneCast => {for (final m in _musters.values) ...m.all};
 
 class _Soldier {
   _Soldier(this.look, this.dx, this.lane, this.seed, {required this.rides, this.banner = false});
@@ -252,16 +222,12 @@ class _HomeSkyState extends State<HomeSky> {
   double? _moon, _sun; // where on their way they are; null: not moved yet
   double _sunNow() => _sun ?? risen;
 
-  final List<_Dragon> _dragons = [];
-  double _nextDragon = 3;
-
   _Army? _army;
   double _nextArmy = 2;
   double _armyRaise = 0;
   bool _armyHint = false;
   _Company? _coming; // the next one to pass, while its pictures load
   _Company? _lastCompany;
-  String? _nextLook; // the same, for the dragons
 
   _Weapon? _weapon;
   bool _drawerOpen = false;
@@ -280,7 +246,6 @@ class _HomeSkyState extends State<HomeSky> {
   bool _hoverThing = false;
   bool _hoverClick = false;
 
-  bool get _fantasy => widget.scene == HomeScene.fantasy;
 
   @override
   void initState() {
@@ -331,7 +296,6 @@ class _HomeSkyState extends State<HomeSky> {
       if (out(_moon)) _moon = null;
       if (out(_sun)) _sun = null;
       _birds.clear();
-      _dragons.clear();
       _drops.clear();
       _feathers.clear();
       _shots.clear();
@@ -396,9 +360,6 @@ class _HomeSkyState extends State<HomeSky> {
   void _celebrate() {
     final a = _army;
     if (a != null) a.cheer = _cheerLen;
-    for (final d in _dragons) {
-      d.fire = 1;
-    }
   }
 
   Offset get _origin => Offset(_size.width - 70, _size.height - 64);
@@ -425,55 +386,6 @@ class _HomeSkyState extends State<HomeSky> {
           shape: i % 3,
         ));
       }
-    }
-  }
-
-  // ------------------------------------------------------------------ dragons
-  _Dragon? _dragonAt(Offset p, {double slack = 0}) {
-    for (final d in _dragons) {
-      final head = Offset(d.x + (d.vx < 0 ? -1 : 1) * 34 * d.scale, d.y - 10 * d.scale);
-      if ((Offset(d.x, d.y) - p).distance < 34 * d.scale + slack || (head - p).distance < 14 * d.scale + slack) return d;
-    }
-    return null;
-  }
-
-  void _spawnDragon() {
-    _nextLook ??= _pick(_dragonLooks);
-    if (!Cast.ready([_nextLook!])) return;
-    final look = Cast.unit(_nextLook!);
-    _nextLook = null;
-    if (look == null) return;
-    final dir = _rnd.nextBool() ? 1.0 : -1.0;
-    final y0 = _size.height * (0.08 + _rnd.nextDouble() * 0.22);
-    final sp = 55 + _rnd.nextDouble() * 30;
-    final sc = 0.85 + _rnd.nextDouble() * 0.45;
-    void add(double back, double dy, double s) => _dragons.add(_Dragon(
-          x: (dir > 0 ? -150.0 : _size.width + 150) - dir * back,
-          y: y0 + dy,
-          vx: dir * sp,
-          scale: s,
-          phase: _rnd.nextDouble() * math.pi * 2,
-          look: look,
-          nextBreath: _now + 3 + _rnd.nextDouble() * 6,
-        ));
-    add(0, 0, sc);
-    if (_rnd.nextDouble() < 0.35) add(120, 28, sc * 0.6);
-    _nextDragon = _now + 18 + _rnd.nextDouble() * 12;
-  }
-
-  void _hurtDragon(_Dragon d) {
-    d.fire = 1;
-    d.fleeing = true;
-    d.vy = -110;
-    d.vx *= 1.9;
-    for (var i = 0; i < 8; i++) {
-      _feathers.add(_Feather(
-        x: d.x,
-        y: d.y,
-        vx: (_rnd.nextDouble() - 0.5) * 80,
-        vy: -10 + _rnd.nextDouble() * 40,
-        born: _now,
-      ));
     }
   }
 
@@ -548,19 +460,7 @@ class _HomeSkyState extends State<HomeSky> {
     }
     _drops.removeWhere((d) => _now - d.born > 1.3 || d.y > _size.height);
 
-    if (_fantasy) {
-      if (!_reduce && _now >= _nextDragon) _spawnDragon();
-      for (final d in _dragons) {
-        d.x += d.vx * dt;
-        d.y += d.vy * dt + math.sin(_now * 1.2 + d.phase) * 14 * dt;
-        d.fire = math.max(0.0, d.fire - dt * 0.9);
-        if (!d.fleeing && _now >= d.nextBreath) {
-          d.fire = 1;
-          d.nextBreath = _now + 8 + _rnd.nextDouble() * 10;
-        }
-      }
-      _dragons.removeWhere((d) => d.x < -280 || d.x > _size.width + 280 || d.y < -220);
-    } else if (!_reduce && _now >= _nextFlock) {
+    if (!_reduce && _now >= _nextFlock) {
       final y0 = _size.height * (0.10 + _rnd.nextDouble() * 0.18);
       final speed = 70 + _rnd.nextDouble() * 20;
       // a wedge: one in front, the others behind it on two sides
@@ -726,13 +626,6 @@ class _HomeSkyState extends State<HomeSky> {
         hit = true;
       }
     }
-    if (_fantasy) {
-      final d = _dragonAt(p, slack: 6);
-      if (d != null && !d.fleeing) {
-        _hurtDragon(d);
-        hit = true;
-      }
-    }
     final a = _army;
     if (a != null) {
       final m = _soldierAt(p, slack: 5);
@@ -788,7 +681,7 @@ class _HomeSkyState extends State<HomeSky> {
     return null;
   }
 
-  bool _clickableAt(Offset p) => _soldierAt(p) != null || (_fantasy && _dragonAt(p) != null);
+  bool _clickableAt(Offset p) => _soldierAt(p) != null;
 
   bool _blocked(Offset global) {
     // when the content is hidden, its cards no longer block the scene
@@ -826,13 +719,6 @@ class _HomeSkyState extends State<HomeSky> {
         s.react = 1;
       }
       return;
-    }
-    if (_fantasy) {
-      final d = _dragonAt(p);
-      if (d != null) {
-        d.fire = 1;
-        return;
-      }
     }
     final b = _birdAt(p);
     if (b != null && !b.startled) {
@@ -1115,7 +1001,6 @@ class _SkyPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final now = s._now;
-    final fantasy = s._fantasy;
 
     final fade = s._still ? 1.0 : SkyPictures.fade;
 
@@ -1196,10 +1081,6 @@ class _SkyPainter extends CustomPainter {
       paintBird(canvas, Offset(b.x, b.y), b.scale, now * (b.startled ? 17 : 7.5) + b.phase, force, feathers, left: b.vx < 0);
     }
 
-    for (final d in s._dragons) {
-      _paintDragon(canvas, d, now, night);
-    }
-
     for (final f in s._feathers) {
       final k = ((now - f.born) / 1.8).clamp(0.0, 1.0).toDouble();
       canvas.save();
@@ -1207,7 +1088,7 @@ class _SkyPainter extends CustomPainter {
       canvas.rotate(f.rot);
       canvas.drawOval(
         Rect.fromCenter(center: Offset.zero, width: 7, height: 2.6),
-        Paint()..color = (fantasy ? const Color(0xFF7A8C7E) : const Color(0xFF8A8F86)).withOpacity(1 - k),
+        Paint()..color = const Color(0xFF8A8F86).withOpacity(1 - k),
       );
       canvas.restore();
     }
@@ -1305,40 +1186,6 @@ class _IconPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _IconPainter old) => old.kind != kind || old.color != color;
-}
-
-// ============================================================================
-// DRAGON
-// ============================================================================
-/// Where the fire comes out, in units of the 3D world (it is drawn flying left).
-const Offset _mouth = Offset(-2.05, -1.35);
-
-void _paintDragon(Canvas canvas, _Dragon d, double now, double night) {
-  final k = 27 * d.scale;
-  canvas.save();
-  canvas.translate(d.x, d.y);
-  canvas.scale(d.vx < 0 ? 1 : -1, 1);
-  canvas.save();
-  canvas.translate(0, 1.5 * k); // from the feet to the middle of the body
-  // its wings beat twice in a round
-  d.look.paint(canvas, Act.walk, now * (d.fleeing ? 1.05 : 0.55) + d.phase, k, _figure(night, 0.34));
-  canvas.restore();
-  if (d.fire > 0) {
-    final reach = math.min(1.0, (1 - d.fire) * 3 + 0.2);
-    for (var i = 0; i < 9; i++) {
-      final q = i / 8;
-      final col = q < 0.35
-          ? Color.lerp(const Color(0xFFFFF0A8), const Color(0xFFF7B955), q / 0.35)!
-          : Color.lerp(const Color(0xFFF7B955), const Color(0xFFD9573A), (q - 0.35) / 0.65)!;
-      paintGlow(
-        canvas,
-        Offset(_mouth.dx * k - 74 * q * reach * d.scale, (_mouth.dy + 1.5) * k + (8 * q * q + math.sin(now * 20 + i) * 1.2) * d.scale),
-        (7 + 17 * q) * d.scale,
-        col.withOpacity(d.fire * (1 - q * 0.6)),
-      );
-    }
-  }
-  canvas.restore();
 }
 
 /// The figures are seen through the air of the landscape: [air] of its colours.

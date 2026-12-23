@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'app_colors.dart';
 import 'clean_kit.dart';
 import 'custom_navbar.dart';
-import 'home_ambient.dart' show HomeSky, HomeScene;
+import 'home_ambient.dart' show HomeSky;
 import 'sticky_footer.dart';
 import 'ui_components.dart' show StyleBuilder, Pb;
 import 'home_kit.dart';
@@ -263,7 +263,7 @@ class _UserProfileViewScreenState extends State<UserProfileViewScreen> {
 
   // ===========================================================================
   // CLEAN — public player card: cover banner, stats, badges and LEADERBOARD
-  // RANK computed from the real standings. Dragon scene.
+  // RANK computed from the real standings.
   // ===========================================================================
   static const Color _cBlue = Color(0xFF3B82F6);
 
@@ -298,7 +298,6 @@ class _UserProfileViewScreenState extends State<UserProfileViewScreen> {
           const CustomNavbar(),
           Expanded(
             child: HomeSky(
-              scene: HomeScene.fantasy,
               blockers: [_mainKey, _footKey],
               cardsHidden: _hidden,
               onToggleCards: () => setState(() => _hidden = !_hidden),

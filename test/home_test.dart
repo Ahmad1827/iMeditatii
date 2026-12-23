@@ -188,23 +188,21 @@ void main() {
   });
 
   for (final mode in const [ThemeMode.light, ThemeMode.dark]) {
-    for (final scene in HomeScene.values) {
-      testWidgets('two minutes of ${scene.name}, ${mode.name}: the scene draws without errors, and stops when told to', (t) async {
-        ThemeManager.themeNotifier.value = mode;
-        addTearDown(() => ThemeManager.motionNotifier.value = true);
-        await t.pumpWidget(MaterialApp(home: HomeSky(scene: scene, child: const SizedBox.expand())));
-        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
-        for (var i = 0; i < 1200; i++) {
-          await t.pump(const Duration(milliseconds: 100));
-        }
-        expect(t.takeException(), isNull);
-        ThemeManager.motionNotifier.value = false;
+    testWidgets('two minutes, ${mode.name}: the scene draws without errors, and stops when told to', (t) async {
+      ThemeManager.themeNotifier.value = mode;
+      addTearDown(() => ThemeManager.motionNotifier.value = true);
+      await t.pumpWidget(MaterialApp(home: HomeSky(child: const SizedBox.expand())));
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      for (var i = 0; i < 1200; i++) {
         await t.pump(const Duration(milliseconds: 100));
-        await t.pump(const Duration(milliseconds: 100));
-        expect(SchedulerBinding.instance.hasScheduledFrame, isFalse);
-        await t.pumpWidget(const SizedBox());
-      });
-    }
+      }
+      expect(t.takeException(), isNull);
+      ThemeManager.motionNotifier.value = false;
+      await t.pump(const Duration(milliseconds: 100));
+      await t.pump(const Duration(milliseconds: 100));
+      expect(SchedulerBinding.instance.hasScheduledFrame, isFalse);
+      await t.pumpWidget(const SizedBox());
+    });
   }
 
   testWidgets('the small hide button hides the page, then says how to bring it back', (t) async {
