@@ -148,7 +148,7 @@ class _TeacherWorkspaceCardState extends State<TeacherWorkspaceCard> {
                                           if (d.section.trim().isNotEmpty) d.section.trim(),
                                           d.isCode ? _codeSummary(d.content, d.langLabel) : (d.isInk ? 'Scris de mână' : 'Notițe'),
                                           'modificat ${wsAgo(d.updatedAt)}',
-                                        ].join(' · '),
+                                        ].join(', '),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(fontSize: 12.5, color: Pb.muted),
@@ -304,7 +304,7 @@ class _ReceivedMaterialsCardState extends State<ReceivedMaterialsCard> {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'De la ${s.teacherName}${preview.isEmpty ? '' : ' · $preview'}',
+                    'De la ${s.teacherName}${preview.isEmpty ? '' : ', $preview'}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 13, color: Pb.muted),

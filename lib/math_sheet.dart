@@ -507,7 +507,7 @@ class SheetSubmission extends StatelessWidget {
           [
             if (s.lastAt != null) 'Trimisă ${when(s.lastAt)}',
             if (!s.pending && s.reviewedAt != null) 'verificată ${when(s.reviewedAt)}',
-          ].join(' · '),
+          ].join(', '),
           style: TextStyle(fontSize: 13, color: Pb.muted),
         ),
         if (s.last.isNotEmpty) ...[
@@ -688,10 +688,10 @@ class _SheetReviewCardState extends State<SheetReviewCard> {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (widget.showStudent) ...[
-          Text('${s.studentName.isEmpty ? 'Elev' : s.studentName} · ${p?.title ?? s.key}',
+          Text('${s.studentName.isEmpty ? 'Elev' : s.studentName}, ${p?.title ?? s.key}',
               style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: Pb.text)),
           const SizedBox(height: 2),
-          Text('${p == null ? '' : '${p.subject}, a ${p.grade}-a · '}trimisă ${wsAgo(s.lastAt)}', style: TextStyle(fontSize: 13, color: Pb.muted)),
+          Text('${p == null ? '' : '${p.subject}, a ${p.grade}-a, '}trimisă ${wsAgo(s.lastAt)}', style: TextStyle(fontSize: 13, color: Pb.muted)),
           const SizedBox(height: 10),
         ],
         if (!s.pending)

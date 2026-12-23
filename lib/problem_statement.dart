@@ -382,8 +382,8 @@ class _ProblemStatementState extends State<ProblemStatement> {
           ),
         );
     final cards = [
-      if (input != null) card(Icons.login, const Color(0xFF2563EB), _file == null ? 'Date de intrare' : 'Date de intrare · $_file.in', input),
-      if (output != null) card(Icons.logout, Pb.primary, _file == null ? 'Date de ieșire' : 'Date de ieșire · $_file.out', output),
+      if (input != null) card(Icons.login, const Color(0xFF2563EB), _file == null ? 'Date de intrare' : 'Date de intrare, $_file.in', input),
+      if (output != null) card(Icons.logout, Pb.primary, _file == null ? 'Date de ieșire' : 'Date de ieșire, $_file.out', output),
     ];
     return LayoutBuilder(
       builder: (context, c) => c.maxWidth >= 480 && cards.length == 2

@@ -954,7 +954,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
                     maxLines: 2, overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: isMobile ? 16 : 18, fontWeight: FontWeight.w700, color: Pb.text, height: 1.25)),
                 const SizedBox(height: 3),
-                Text('$total probleme · $done rezolvate', style: TextStyle(fontSize: 13, color: Pb.muted)),
+                Text('$total probleme, $done rezolvate', style: TextStyle(fontSize: 13, color: Pb.muted)),
                 const SizedBox(height: 8),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 280),
