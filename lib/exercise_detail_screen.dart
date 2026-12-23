@@ -1379,7 +1379,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
   /// the student got, and (on a computer) Rulează / Trimite.
   Widget _aBar(bool isMobile) {
     final listRoute = '/lista-exercitii?materie=${Uri.encodeComponent(widget.subject)}';
-    final grade = isSchoolGrade(widget.grade) ? 'a ${widget.grade}-a' : widget.grade;
+    final grade = gradeShort(widget.grade);
     final crumb = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -1787,7 +1787,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       [
         ('Probleme', '/exercitii'),
         (widget.subject, listRoute),
-        (isSchoolGrade(widget.grade) ? 'Clasa a ${widget.grade}-a' : widget.grade, null),
+        (gradeTitle(widget.grade), null),
       ],
       link: (to, child) => AppLink(to: to, child: child),
       onGo: (to) => context.go(to),
@@ -1907,6 +1907,9 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     );
   }
 
+  /// "ușoară" as the list writes it: Ușoară.
+  static String _diffName(String d) => d.trim().isEmpty ? d : d.trim()[0].toUpperCase() + d.trim().substring(1).toLowerCase();
+
   List<Widget> _cChipItems({bool onSky = false}) {
     final diffRaw = _str(['dificultate', 'difficulty']);
     final diff = (diffRaw ?? '').toLowerCase();
@@ -1928,10 +1931,10 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     Widget chip(String label, {Color? fg, IconData? icon}) => HomeTag(label, fg ?? Pb.muted, icon: icon, onSky: onSky);
 
     return [
-      if (diffRaw != null) chip(AppStyle.sentence(diffRaw), fg: diffColor),
+      if (diffRaw != null) chip(_diffName(diffRaw), fg: diffColor),
       chip(kind, icon: _kind == 'cod' ? Icons.code : (_isSheet ? Icons.draw_outlined : Icons.quiz_outlined)),
       if (_file != null) chip('$_file.in / $_file.out', icon: Icons.description_outlined),
-      chip(isSchoolGrade(widget.grade) ? 'Clasa a ${widget.grade}-a' : widget.grade, icon: isSchoolGrade(widget.grade) ? Icons.school_outlined : Icons.emoji_events_outlined),
+      chip(gradeTitle(widget.grade), icon: isSchoolGrade(widget.grade) ? Icons.school_outlined : Icons.emoji_events_outlined),
       if (time != null) chip(time, icon: Icons.timer_outlined),
       if (mem != null) chip(mem, icon: Icons.memory),
       for (final t in tags) chip(t, icon: Icons.sell_outlined),
