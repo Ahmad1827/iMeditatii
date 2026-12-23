@@ -10,6 +10,7 @@ import 'package:iMeditatii/home_catalog.dart';
 import 'package:iMeditatii/home_hero.dart';
 import 'package:iMeditatii/home_side.dart';
 import 'package:iMeditatii/sky_backdrop.dart';
+import 'package:iMeditatii/sky_life.dart';
 import 'package:iMeditatii/theme_manager.dart';
 
 Map<String, dynamic> problem(int id, String title, {String subject = 'Informatică', String grade = '9'}) =>
@@ -137,6 +138,70 @@ void main() {
     expect(times.length, 3);
     expect(SchedulerBinding.instance.hasScheduledFrame, isFalse);
   });
+
+  test('the moon stays in the sky above the greeting, all the way over, on every screen', () {
+    // the space of the page under the bar, and where the greeting starts in it
+    for (final (size, greeting) in const [
+      (Size(390, 784), 60.0),
+      (Size(820, 1100), 60.0),
+      (Size(1440, 840), 124.0),
+      (Size(1920, 1000), 150.0),
+    ]) {
+      final r = moonRadius(size);
+      final from = (size.width / 2 - 576) / size.width; // the page's own column
+      for (var u = 0.0; u <= 1; u += 0.01) {
+        final at = moonAt(size, u);
+        expect(at.dy - r, greaterThan(0), reason: '$size $u');
+        if (u > from && u < 1 - from) expect(at.dy + r, lessThan(greeting), reason: '$size $u');
+      }
+    }
+  });
+
+  test('the moon follows the clock slowly, and comes round again', () {
+    const size = Size(1440, 840);
+    final start = DateTime(2026, 12, 23, 21);
+    var before = moonProgress(size, start), rounds = 0;
+    for (var s = 1; s <= 440; s++) {
+      final u = moonProgress(size, start.add(Duration(seconds: s)));
+      if (u < before) {
+        rounds++;
+      } else {
+        expect((moonAt(size, u) - moonAt(size, before)).distance, lessThan(9));
+      }
+      before = u;
+    }
+    expect(rounds, 2);
+  });
+
+  test('the ridge the armies walk on is on the hills and has no steps', () {
+    for (final size in const [Size(390, 784), Size(1440, 840), Size(2560, 1300)]) {
+      for (var x = -100.0; x < size.width + 100; x += 4) {
+        final y = ridgeAt(size, x);
+        expect(y, inInclusiveRange(size.height * 0.66, size.height * 0.80), reason: '$size at $x');
+        expect((ridgeAt(size, x + 4) - y).abs(), lessThan(3), reason: '$size at $x');
+      }
+    }
+  });
+
+  for (final mode in const [ThemeMode.light, ThemeMode.dark]) {
+    for (final scene in HomeScene.values) {
+      testWidgets('two minutes of ${scene.name}, ${mode.name}: the scene draws without errors, and stops when told to', (t) async {
+        ThemeManager.themeNotifier.value = mode;
+        addTearDown(() => ThemeManager.motionNotifier.value = true);
+        await t.pumpWidget(MaterialApp(home: HomeSky(scene: scene, child: const SizedBox.expand())));
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+        for (var i = 0; i < 1200; i++) {
+          await t.pump(const Duration(milliseconds: 100));
+        }
+        expect(t.takeException(), isNull);
+        ThemeManager.motionNotifier.value = false;
+        await t.pump(const Duration(milliseconds: 100));
+        await t.pump(const Duration(milliseconds: 100));
+        expect(SchedulerBinding.instance.hasScheduledFrame, isFalse);
+        await t.pumpWidget(const SizedBox());
+      });
+    }
+  }
 
   testWidgets('the small hide button hides the page, then says how to bring it back', (t) async {
     t.view.physicalSize = const Size(1200, 800);

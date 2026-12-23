@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 
 import 'app_colors.dart';
 import 'sky_backdrop.dart';
+import 'sky_life.dart';
 import 'theme_manager.dart';
 import 'ui_components.dart';
 
@@ -17,7 +18,8 @@ import 'ui_components.dart';
 // + tab secret cu arc/praștie + buton care ascunde TOT conținutul paginii.
 //
 // scene: HomeScene.meadow  -> păsări (pagina principală, lecții)
-//        HomeScene.fantasy -> dragoni + licurici (probleme, autentificare)
+//        HomeScene.fantasy -> dragoni (probleme, autentificare)
+// peste tot: noaptea luna, stelele și licuricii, ziua puful de păpădie (sky_life.dart)
 //
 // `blockers`    = zonele cu conținut (carduri); acolo click-urile merg normal.
 // `cardsHidden` = true -> tot conținutul (child) coboară și dispare,
@@ -58,6 +60,10 @@ class HomeSky extends StatefulWidget {
   /// behind the editor is drawn less often, so the frames go to the typing.
   static void noteTyping() => _typedAt = DateTime.now().millisecondsSinceEpoch;
   static int _typedAt = 0;
+
+  /// The time the moon follows; the tests set their own.
+  @visibleForTesting
+  static DateTime Function() clock = DateTime.now;
   static bool get typing => DateTime.now().millisecondsSinceEpoch - _typedAt < 700;
 
   @override
@@ -67,7 +73,8 @@ class HomeSky extends StatefulWidget {
 enum _Weapon { bow, sling }
 
 class _Cloud {
-  _Cloud({required this.x, required this.y, required this.scale, required this.speed});
+  _Cloud({required this.x, required this.y, required this.scale, required this.speed, required this.shape});
+  final int shape; // which of the painted ones
   double x;
   double y;
   final double scale;
@@ -80,7 +87,8 @@ class _Cloud {
 }
 
 class _Bird {
-  _Bird({required this.x, required this.y, required this.vx, required this.phase});
+  _Bird({required this.x, required this.y, required this.vx, required this.phase, required this.scale});
+  final double scale;
   double x;
   double y;
   double vx;
@@ -194,9 +202,8 @@ class _Army {
 class _HomeSkyState extends State<HomeSky> {
   static const double g = 900;
 
-  static const double _armySpeed = 50;
-  static const double _armyGroundFrac = 0.82;
-  static const double _armyGap = 4;
+  static const double _armySpeed = 32;
+  static const double _armyGap = 9;
   static const double _cheerLen = 1.8;
   static const List<int> _coats = [0xFF8C7360, 0xFFB7A894, 0xFF5E5148, 0xFFCBBFA8, 0xFF7A6A58];
   static const List<int> _hairs = [0xFFC9A96A, 0xFF6B4F3A, 0xFFA0522D, 0xFF3E3028];
@@ -232,6 +239,7 @@ class _HomeSkyState extends State<HomeSky> {
   final List<_Shot> _shots = [];
   final List<_Spark> _sparks = [];
   double _nextFlock = 4;
+  double? _moon; // where on its way the moon is; null: it hasn't moved yet
 
   final List<_Dragon> _dragons = [];
   double _nextDragon = 3;
@@ -265,6 +273,7 @@ class _HomeSkyState extends State<HomeSky> {
   void initState() {
     super.initState();
     _ticker = PacedTicker(_tick);
+    SkyPictures.load();
     ThemeManager.motionNotifier.addListener(_syncMotion);
     HardwareKeyboard.instance.addHandler(_onKey);
   }
@@ -360,12 +369,17 @@ class _HomeSkyState extends State<HomeSky> {
 
   void _ensureClouds() {
     if (_clouds.isEmpty) {
-      for (var i = 0; i < 6; i++) {
+      // spread over the width, the small ones far away: higher up and slower
+      final count = _size.width < 700 ? 4 : 6;
+      for (var i = 0; i < count; i++) {
+        final near = i / (count - 1);
+        final slot = (i * 5 + 2) % count + 0.15 + _rnd.nextDouble() * 0.7;
         _clouds.add(_Cloud(
-          x: _rnd.nextDouble() * _size.width,
-          y: _size.height * (0.06 + _rnd.nextDouble() * 0.30),
-          scale: 0.7 + _rnd.nextDouble() * 0.7,
-          speed: 6 + _rnd.nextDouble() * 8,
+          x: slot / count * _size.width,
+          y: _size.height * (0.07 + near * 0.17 + _rnd.nextDouble() * 0.10),
+          scale: (0.55 + near * 0.75) * (_size.width < 700 ? 0.8 : 1),
+          speed: 5 + near * 7 + _rnd.nextDouble() * 2,
+          shape: i % 3,
         ));
       }
     }
@@ -417,8 +431,9 @@ class _HomeSkyState extends State<HomeSky> {
   }
 
   // ------------------------------------------------------------------ army helpers
-  double get _armyScale => (_size.height / 850).clamp(0.8, 1.3).toDouble();
-  double _groundAt(double x) => _size.height * _armyGroundFrac + math.sin(x * 0.0045) * 6;
+  // far enough to belong to the hills: they walk along a crest of the painting
+  double get _armyScale => (_size.height / 850).clamp(0.8, 1.3).toDouble() * 0.64;
+  double _groundAt(double x) => ridgeAt(_size, x) + 2;
   Offset get _tabPoint => Offset(10, _size.height * 0.5 + 23);
   double get _pointStartX => math.min(_size.width * 0.55, 600.0);
 
@@ -533,6 +548,7 @@ class _HomeSkyState extends State<HomeSky> {
     if (_size == Size.zero) return;
     _ensureClouds();
 
+    _moon = moonProgress(_size, HomeSky.clock());
     final drift = _reduce ? 0.0 : 1.0;
     final decay = math.pow(0.15, dt).toDouble();
 
@@ -572,12 +588,16 @@ class _HomeSkyState extends State<HomeSky> {
     } else if (!_reduce && _now >= _nextFlock) {
       final y0 = _size.height * (0.10 + _rnd.nextDouble() * 0.18);
       final speed = 70 + _rnd.nextDouble() * 20;
-      for (var i = 0; i < 3; i++) {
+      // a wedge: one in front, the others behind it on two sides
+      final count = 5 + _rnd.nextInt(4), size = 0.7 + _rnd.nextDouble() * 0.35;
+      for (var i = 0; i < count; i++) {
+        final row = (i + 1) ~/ 2, side = i.isOdd ? 1 : -1;
         _birds.add(_Bird(
-          x: -40.0 - i * 30,
-          y: y0 + (i.isOdd ? 14.0 : -6.0) * i,
+          x: -40.0 - row * 34 * size - _rnd.nextDouble() * 7,
+          y: y0 + side * row * 13 * size + _rnd.nextDouble() * 5,
           vx: speed,
-          phase: _rnd.nextDouble() * math.pi * 2,
+          phase: row * -0.55 + _rnd.nextDouble() * 0.5,
+          scale: size * (0.92 + _rnd.nextDouble() * 0.16),
         ));
       }
       _nextFlock = _now + 22 + _rnd.nextDouble() * 8;
@@ -1061,7 +1081,7 @@ class _HomeSkyState extends State<HomeSky> {
               const Positioned.fill(child: RepaintBoundary(child: SkyBackdrop())),
               Positioned.fill(
                 child: IgnorePointer(
-                  child: RepaintBoundary(child: CustomPaint(painter: _SkyPainter(this, _frame, dark))),
+                  child: RepaintBoundary(child: CustomPaint(painter: _SkyPainter(this, Listenable.merge([_frame, SkyPictures.arrived]), dark))),
                 ),
               ),
               // the whole page content sinks and fades out when hidden
@@ -1109,11 +1129,23 @@ class _SkyPainter extends CustomPainter {
     final now = s._now;
     final fantasy = s._fantasy;
 
+    final fade = s._still ? 1.0 : SkyPictures.fade;
+
+    if (dark) {
+      paintTwinkles(canvas, size, now);
+      if (!s._still) paintFallingStar(canvas, size, now);
+      paintMoon(canvas, size, s._moon ?? moonAtRest, fade: fade);
+    }
+
     final army = s._army;
     if (army != null) _paintArmy(canvas, s, army, dark);
+    if (!s._still) dark ? paintFireflies(canvas, size, now) : paintSeeds(canvas, size, now);
 
-    final cloud = _cloudImage(dark);
-    final cloudPaint = Paint()..filterQuality = FilterQuality.low;
+    final clouds = SkyPictures.clouds;
+    final cloudPaint = Paint()
+      ..filterQuality = FilterQuality.medium
+      ..color = Colors.white.withOpacity((dark ? 0.62 : 0.94) * fade)
+      ..colorFilter = dark ? const ColorFilter.mode(Color(0xFF6A70AE), BlendMode.modulate) : null;
 
     for (final c in s._clouds) {
       final sc = c.scale * (1 + 0.15 * math.sin(c.puff * math.pi));
@@ -1129,10 +1161,12 @@ class _SkyPainter extends CustomPainter {
           sigma: 16,
         );
       }
+      if (clouds == null) continue;
+      final w = clouds.width.toDouble(), h = clouds.height / 3;
       canvas.drawImageRect(
-        cloud,
-        Rect.fromLTWH(0, 0, cloud.width.toDouble(), cloud.height.toDouble()),
-        Rect.fromCenter(center: Offset(x, y), width: _cloudW * sc, height: _cloudH * sc),
+        clouds,
+        Rect.fromLTWH(0, h * c.shape, w, h),
+        Rect.fromCenter(center: Offset(x, y), width: 345 * sc, height: 345 * sc * h / w),
         cloudPaint,
       );
     }
@@ -1145,18 +1179,11 @@ class _SkyPainter extends CustomPainter {
       canvas.drawLine(Offset(d.x, d.y), Offset(d.x + 2, d.y - 8), rain);
     }
 
-    final bird = Paint()
-      ..color = (dark ? const Color(0xFFB8C4BA) : const Color(0xFF5B6B60)).withOpacity(0.65)
-      ..strokeWidth = 1.7
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
+    final feathers = (dark ? const Color(0xFFB3B9EA) : const Color(0xFF486173)).withOpacity(dark ? 0.55 : 0.78);
     for (final b in s._birds) {
-      final flap = math.sin(now * (b.startled ? 16 : 7) + b.phase) * 4.5;
-      final path = Path()
-        ..moveTo(b.x - 8, b.y - 2 + flap)
-        ..quadraticBezierTo(b.x - 4, b.y - 4, b.x, b.y)
-        ..quadraticBezierTo(b.x + 4, b.y - 4, b.x + 8, b.y - 2 + flap);
-      canvas.drawPath(path, bird);
+      // beats its wings for a while, then glides
+      final force = b.startled ? 1.25 : 0.16 + 0.84 * (0.5 + 0.5 * math.sin(now * 0.7 + b.phase)).clamp(0.0, 1.0);
+      paintBird(canvas, Offset(b.x, b.y), b.scale, now * (b.startled ? 17 : 7.5) + b.phase, force, feathers, left: b.vx < 0);
     }
 
     for (final d in s._dragons) {
@@ -1174,27 +1201,7 @@ class _SkyPainter extends CustomPainter {
       );
       canvas.restore();
     }
-
   }
-
-  // One cloud (three soft ovals) is blurred once per theme into an image;
-  // a blur on every frame is what slow computers struggle with.
-  static const double _cloudW = 340, _cloudH = 170, _cloudRes = 1.5;
-  static final Map<bool, ui.Image> _clouds = {};
-
-  static ui.Image _cloudImage(bool dark) => _clouds[dark] ??= () {
-        final rec = ui.PictureRecorder();
-        final c = Canvas(rec);
-        c.scale(_cloudRes);
-        c.translate(_cloudW / 2, _cloudH / 2);
-        final paint = Paint()
-          ..color = dark ? const Color(0x24A9B0EE) : Colors.white.withOpacity(0.62)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14);
-        c.drawOval(Rect.fromCenter(center: Offset.zero, width: 220, height: 50), paint);
-        c.drawOval(Rect.fromCenter(center: const Offset(-55, 6), width: 140, height: 40), paint);
-        c.drawOval(Rect.fromCenter(center: const Offset(60, -10), width: 130, height: 46), paint);
-        return rec.endRecording().toImageSync((_cloudW * _cloudRes).round(), (_cloudH * _cloudRes).round());
-      }();
 
   @override
   bool shouldRepaint(covariant _SkyPainter old) => old.dark != dark;
@@ -1318,7 +1325,9 @@ void _paintDragon(Canvas canvas, _Dragon d, double now, bool dark) {
 
   canvas.saveLayer(
     Rect.fromCenter(center: Offset(d.x, d.y), width: 320 * d.scale, height: 220 * d.scale),
-    Paint()..color = Colors.white.withOpacity(dark ? 0.72 : 0.84),
+    Paint()
+      ..color = Colors.white.withOpacity(dark ? 0.86 : 0.88)
+      ..colorFilter = hillAir(dark, 0.60),
   );
   canvas.translate(d.x, d.y);
   canvas.scale(d.vx < 0 ? -d.scale : d.scale, d.scale);
@@ -1391,12 +1400,11 @@ void _paintDragon(Canvas canvas, _Dragon d, double now, bool dark) {
       final col = k < 0.35
           ? Color.lerp(const Color(0xFFFFF0A8), const Color(0xFFF7B955), k / 0.35)!
           : Color.lerp(const Color(0xFFF7B955), const Color(0xFFD9573A), (k - 0.35) / 0.65)!;
-      canvas.drawCircle(
+      paintGlow(
+        canvas,
         Offset(46 + 74 * k * reach, -9 + 8 * k * k + math.sin(now * 20 + i) * 1.2),
-        2.5 + 9 * k,
-        Paint()
-          ..color = col.withOpacity(d.fire * (1 - k * 0.6) * 0.85)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, 1 + 3 * k),
+        7 + 17 * k,
+        col.withOpacity(d.fire * (1 - k * 0.6)),
       );
     }
   }
@@ -1466,7 +1474,6 @@ double _restAngle(_Wpn w) {
 void _paintArmy(Canvas canvas, _HomeSkyState s, _Army a, bool dark) {
   final sc = s._armyScale;
   final size = s._size;
-  final g = size.height * _HomeSkyState._armyGroundFrac;
   final tail = a.members.fold<double>(0, (t, m) => math.max(t, m.dx * sc + m.lag));
   final left = a.x - 140 * sc;
   final right = a.x + tail + 120 * sc;
@@ -1479,9 +1486,18 @@ void _paintArmy(Canvas canvas, _HomeSkyState s, _Army a, bool dark) {
       ? 0.0
       : math.min(1.0, a.cheer / 0.3) * math.min(1.0, (_HomeSkyState._cheerLen - a.cheer) / 0.2);
 
+  // the crest under them goes up and down
+  var top = double.infinity, low = 0.0;
+  for (var i = 0; i <= 8; i++) {
+    final y = s._groundAt(left + (right - left) * i / 8);
+    top = math.min(top, y);
+    low = math.max(low, y);
+  }
   canvas.saveLayer(
-    Rect.fromLTRB(left, g - 200 * sc, right, g + 40 * sc),
-    Paint()..color = Colors.white.withOpacity(dark ? 0.62 : 0.76),
+    Rect.fromLTRB(math.max(left, -20), top - 215 * sc, math.min(right, size.width + 20), low + 40 * sc),
+    Paint()
+      ..color = Colors.white.withOpacity(dark ? 0.86 : 0.88)
+      ..colorFilter = hillAir(dark, dark ? 0.82 : 0.72),
   );
 
   for (final m in order) {
@@ -1545,15 +1561,6 @@ void _paintArmy(Canvas canvas, _HomeSkyState s, _Army a, bool dark) {
     canvas.restore();
   }
   canvas.restore();
-
-  _softOval(
-    canvas,
-    Rect.fromLTRB(left, g - 6 * sc, right, g + 24 * sc),
-    (dark ? const Color(0xFF8FA0A8) : Colors.white).withOpacity(dark ? 0.16 : 0.34),
-    refW: 600,
-    refH: 30,
-    sigma: 14,
-  );
 }
 
 // A blurred oval (a shadow on the ground, the mist under an army) is blurred

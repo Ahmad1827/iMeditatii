@@ -1,0 +1,353 @@
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+
+// =============================================================================
+// WHAT LIVES IN THE LANDSCAPE
+//   The moon and its way over the sky, twinkling and falling stars, birds,
+//   fireflies at night and floating seeds by day, and the ridge of the painting
+//   the armies walk on. HomeSky (home_ambient.dart) moves and draws them.
+//
+//   Most of it is a function of the time alone, with nothing to keep or update,
+//   and nothing here blurs while the page runs: the moon and the clouds are
+//   pictures (tool/sky/moon.py, tool/sky/clouds.py), a glow is one small image.
+// =============================================================================
+
+/// The painted pictures of the sky, loaded once for all the pages.
+class SkyPictures {
+  static const String moonAsset = 'assets/images/moon.webp';
+  static const String cloudsAsset = 'assets/images/clouds.webp';
+
+  static ui.Image? moon;
+  static ui.Image? clouds;
+
+  /// Changes when one of them arrives.
+  static final ValueNotifier<int> arrived = ValueNotifier(0);
+
+  static final Stopwatch _since = Stopwatch();
+  static bool _asked = false;
+
+  static void load() {
+    if (_asked) return;
+    _asked = true;
+    _one(cloudsAsset, (i) => clouds = i);
+    _one(moonAsset, (i) => moon = i);
+  }
+
+  /// 0 to 1 after they arrive, so they come into the sky instead of popping up.
+  static double get fade => (_since.elapsedMilliseconds / 700).clamp(0.0, 1.0).toDouble();
+
+  static void _one(String asset, void Function(ui.Image) keep) {
+    final stream = AssetImage(asset).resolve(ImageConfiguration.empty);
+    late final ImageStreamListener listener;
+    listener = ImageStreamListener((info, _) {
+      keep(info.image.clone());
+      info.dispose();
+      stream.removeListener(listener);
+      _since.start();
+      arrived.value++;
+    }, onError: (e, _) {
+      stream.removeListener(listener);
+      debugPrint('iMeditatii: nu găsesc $asset (verifică pubspec.yaml): $e');
+    });
+    stream.addListener(listener);
+  }
+}
+
+double _ease(double t) {
+  final k = t.clamp(0.0, 1.0).toDouble();
+  return k * k * (3 - 2 * k);
+}
+
+// ----------------------------------------------------------------- THE MOON
+/// How wide the moon is drawn (its radius), and its way over the sky: a shallow
+/// arc along the top, above the greeting of the home page, never behind it.
+double moonRadius(Size s) => (s.shortestSide * 0.044).clamp(17, s.width < 900 ? 22 : 38).toDouble();
+
+Offset moonAt(Size s, double u) {
+  final r = moonRadius(s);
+  final narrow = s.width < 900; // the greeting starts higher there
+  final top = narrow ? r + 10 : math.max(r + 9, s.height * 0.075);
+  final side = 2 * u - 1;
+  return Offset(-r + u * (s.width + 2 * r), top + (narrow ? 4 : s.height * 0.045) * side * side);
+}
+
+/// Where on its way it is (0 left, 1 right) at this time of the day. It follows
+/// the clock, not the page, so it goes on from the same place on the next page.
+double moonProgress(Size s, DateTime now) {
+  const speed = 7.0; // pixels a second: as slow as the clouds
+  final way = s.width + 2 * moonRadius(s);
+  return (now.millisecondsSinceEpoch / 1000 * speed / way) % 1.0;
+}
+
+/// Where it stands when the animations are off.
+const double moonAtRest = 0.585;
+
+ui.Shader? _haloShader;
+double _haloRadius = 0;
+
+void paintMoon(Canvas canvas, Size size, double u, {double fade = 1}) {
+  final picture = SkyPictures.moon;
+  if (picture == null) return;
+  final show = fade * _ease(math.min(u, 1 - u) / 0.06); // comes and goes at the edges
+  if (show <= 0) return;
+  final r = moonRadius(size);
+  final halo = size.height * 0.34;
+  if (_haloShader == null || _haloRadius != halo) {
+    _haloRadius = halo;
+    const c = Color(0xFFA9B2F5);
+    _haloShader = ui.Gradient.radial(
+      Offset.zero,
+      halo,
+      [c.withOpacity(0.36), c.withOpacity(0.12), c.withOpacity(0.035), c.withOpacity(0)],
+      const [0, 0.24, 0.6, 1],
+    );
+  }
+  final at = moonAt(size, u);
+  canvas.save();
+  canvas.translate(at.dx, at.dy);
+  canvas.drawCircle(
+    Offset.zero,
+    halo,
+    Paint()
+      ..shader = _haloShader
+      ..color = Colors.white.withOpacity(show),
+  );
+  canvas.rotate((u - 0.5) * 0.5); // it leans as it goes, as the real one does
+  canvas.drawImageRect(
+    picture,
+    Offset.zero & Size(picture.width.toDouble(), picture.height.toDouble()),
+    Rect.fromCircle(center: Offset.zero, radius: r * 1.02),
+    Paint()
+      ..filterQuality = FilterQuality.medium
+      ..color = Colors.white.withOpacity(show),
+  );
+  canvas.restore();
+}
+
+// ----------------------------------------------------------------- STARS
+class _Star {
+  _Star(math.Random r)
+      : x = r.nextDouble(),
+        y = 0.02 + 0.44 * math.pow(r.nextDouble(), 1.2).toDouble(),
+        size = 0.9 + r.nextDouble() * 0.9,
+        pace = 0.7 + r.nextDouble() * 1.3,
+        phase = r.nextDouble() * math.pi * 2;
+  final double x, y, size, pace, phase;
+}
+
+final math.Random _starSeed = math.Random(5);
+final List<_Star> _twinkling = List.generate(24, (_) => _Star(_starSeed));
+
+/// A few of the stars (the others are painted on the sky) shine and fade.
+void paintTwinkles(Canvas canvas, Size size, double now) {
+  final dot = Paint();
+  final ray = Paint()..strokeWidth = 0.8;
+  final narrow = size.width < 900;
+  for (final s in _twinkling) {
+    // not among the letters of the greeting, where a star reads as an accent
+    if (narrow ? (s.y > 0.07 && s.y < 0.31) : (s.x > 0.08 && s.x < 0.48 && s.y > 0.12)) continue;
+    final wave = 0.5 + 0.5 * math.sin(now * s.pace + s.phase);
+    final light = 0.18 + 0.78 * wave * wave;
+    final at = Offset(s.x * size.width, s.y * size.height);
+    dot.color = const Color(0xFFF3F1FF).withOpacity(light);
+    canvas.drawCircle(at, s.size, dot);
+    if (s.size > 1.5 && light > 0.45) {
+      final l = 6.5 * (light - 0.45) / 0.5;
+      ray.color = const Color(0xFFDDE1FF).withOpacity((light - 0.45) * 0.9);
+      canvas.drawLine(at - Offset(l, 0), at + Offset(l, 0), ray);
+      canvas.drawLine(at - Offset(0, l), at + Offset(0, l), ray);
+    }
+  }
+}
+
+/// A falling star now and then: one in each stretch of [_fallEvery] seconds.
+const double _fallEvery = 16;
+
+void paintFallingStar(Canvas canvas, Size size, double now) {
+  final turn = (now / _fallEvery).floor();
+  final r = math.Random(turn * 7919 + 13);
+  final start = 3 + r.nextDouble() * (_fallEvery - 5);
+  const length = 0.95;
+  final t = (now - turn * _fallEvery - start) / length;
+  if (t <= 0 || t >= 1) return;
+  final right = r.nextBool();
+  final angle = 0.30 + r.nextDouble() * 0.28;
+  final way = Offset((right ? 1 : -1) * math.cos(angle), math.sin(angle));
+  final from = Offset(size.width * (right ? 0.08 + r.nextDouble() * 0.5 : 0.42 + r.nextDouble() * 0.5), size.height * (0.03 + r.nextDouble() * 0.16));
+  final head = from + way * (math.min(size.width, 900) * 0.36 * (1 - math.pow(1 - t, 2)).toDouble());
+  final tail = head - way * (120 * math.sin(t * math.pi));
+  final light = math.sin(t * math.pi);
+  canvas.drawLine(
+    tail,
+    head,
+    Paint()
+      ..strokeWidth = 1.7
+      ..strokeCap = StrokeCap.round
+      ..shader = ui.Gradient.linear(tail, head, [const Color(0x00DDE1FF), const Color(0xFFF6F4FF).withOpacity(0.9 * light)]),
+  );
+  canvas.drawCircle(head, 1.6, Paint()..color = Colors.white.withOpacity(light));
+}
+
+// ----------------------------------------------------------------- MEADOW
+ui.Image? _glow;
+
+/// A soft round light, white; tinted where it is drawn.
+ui.Image _glowImage() => _glow ??= () {
+      final rec = ui.PictureRecorder();
+      Canvas(rec).drawCircle(
+        const Offset(32, 32),
+        32,
+        Paint()
+          ..shader = ui.Gradient.radial(
+            const Offset(32, 32),
+            32,
+            const [Color(0xCCFFFFFF), Color(0x55FFFFFF), Color(0x18FFFFFF), Color(0x00FFFFFF)],
+            const [0, 0.22, 0.55, 1],
+          ),
+      );
+      return rec.endRecording().toImageSync(64, 64);
+    }();
+
+void paintGlow(Canvas canvas, Offset at, double radius, Color color) => canvas.drawImageRect(
+      _glowImage(),
+      const Rect.fromLTWH(0, 0, 64, 64),
+      Rect.fromCircle(center: at, radius: radius),
+      Paint()
+        ..filterQuality = FilterQuality.low
+        ..colorFilter = ColorFilter.mode(color, BlendMode.modulate),
+    );
+
+/// Night: fireflies over the grass, each on its own slow loop, lit in turns.
+void paintFireflies(Canvas canvas, Size size, double now) {
+  final r = math.Random(41);
+  final count = (size.width / 80).round().clamp(6, 22).toInt();
+  for (var i = 0; i < count; i++) {
+    final x = r.nextDouble() * size.width, y = size.height * (0.72 + 0.25 * r.nextDouble());
+    final p = r.nextDouble() * math.pi * 2, q = 0.7 + r.nextDouble() * 0.6;
+    final wave = math.sin(now * 0.9 * q + p * 3);
+    if (wave <= 0) continue;
+    final light = _ease(wave * 1.3);
+    final at = Offset(
+      x + 44 * math.sin(now * 0.21 * q + p) + 13 * math.sin(now * 0.63 + p * 2),
+      y + 17 * math.sin(now * 0.34 * q + p * 1.7) + 6 * math.cos(now * 0.8 + p),
+    );
+    paintGlow(canvas, at, 13, const Color(0xFFDDF08A).withOpacity(0.75 * light));
+    canvas.drawCircle(at, 1.3, Paint()..color = const Color(0xFFFBFFD9).withOpacity(light));
+  }
+}
+
+/// Day: dandelion seeds carried over the grass by the same wind as the clouds.
+void paintSeeds(Canvas canvas, Size size, double now) {
+  final r = math.Random(17);
+  final count = (size.width / 150).round().clamp(3, 11).toInt();
+  final tufts = <Offset>[], stems = <Offset>[];
+  for (var i = 0; i < count; i++) {
+    final way = size.width + 60;
+    final speed = 11 + r.nextDouble() * 12, p = r.nextDouble() * math.pi * 2;
+    final x = (r.nextDouble() * way + now * speed) % way - 30;
+    final y = size.height * (0.66 + 0.29 * r.nextDouble()) + 13 * math.sin(now * 0.55 + p) + 4 * math.sin(now * 1.4 + p * 2);
+    final lean = 0.35 + 0.22 * math.sin(now * 0.9 + p), k = 0.8 + r.nextDouble() * 0.5;
+    final up = Offset(math.sin(lean), -math.cos(lean));
+    final crown = Offset(x, y) + up * (4 * k);
+    stems
+      ..add(Offset(x, y) - up * (5 * k))
+      ..add(crown);
+    for (var j = -3; j <= 3; j++) {
+      final a = lean + j * 0.36;
+      tufts
+        ..add(crown)
+        ..add(crown + Offset(math.sin(a), -math.cos(a)) * (6.2 - j.abs() * 0.35) * k);
+    }
+  }
+  canvas.drawPoints(
+    ui.PointMode.lines,
+    stems,
+    Paint()
+      ..color = const Color(0xB3667A4E)
+      ..strokeWidth = 1.1
+      ..strokeCap = StrokeCap.round,
+  );
+  canvas.drawPoints(
+    ui.PointMode.lines,
+    tufts,
+    Paint()
+      ..color = const Color(0xE6FFFFFF)
+      ..strokeWidth = 0.9
+      ..strokeCap = StrokeCap.round,
+  );
+}
+
+// ----------------------------------------------------------------- BIRDS
+/// A bird far away, flying to the right: a small body and two wings that bend
+/// at the elbow, the tips a beat behind. [beat] is the angle of the wing beat,
+/// [force] how strongly it beats (near 0 it glides).
+void paintBird(Canvas canvas, Offset at, double k, double beat, double force, Color color, {bool left = false}) {
+  final elbow = -1.6 - 4.6 * math.sin(beat) * force;
+  final tip = -2.4 - 8.2 * math.sin(beat - 0.75) * force;
+  final paint = Paint()..color = color;
+  canvas.save();
+  canvas.translate(at.dx, at.dy);
+  canvas.scale(left ? -k : k, k);
+  final path = Path();
+  for (final (side, far) in const [(-1.0, 0.82), (1.0, 1.0)]) {
+    final x = side * far;
+    path
+      ..moveTo(x * 0.6, -1.1)
+      ..quadraticBezierTo(x * 4.2, elbow - 1.4, x * 7.2, elbow)
+      ..quadraticBezierTo(x * 11, (elbow + tip) / 2 - 0.9, x * 15.5, tip)
+      ..quadraticBezierTo(x * 10.5, (elbow + tip) / 2 + 1.7, x * 6.6, elbow + 2.4)
+      ..quadraticBezierTo(x * 3.2, elbow * 0.4 + 2.2, x * 0.6, 1.3)
+      ..close();
+  }
+  canvas.drawPath(path, paint);
+  canvas.drawPath(
+    Path()
+      ..moveTo(5.6, -0.7)
+      ..quadraticBezierTo(2.6, -2.3, -2.4, -1.0)
+      ..lineTo(-6.4, -1.7)
+      ..lineTo(-6.0, 0.9)
+      ..quadraticBezierTo(1.4, 2.6, 5.6, -0.7)
+      ..close(),
+    paint,
+  );
+  canvas.restore();
+}
+
+// ----------------------------------------------------------------- THE RIDGE
+/// The second crest of the hills in assets/images/background.jpg, from left to
+/// right, as parts of the picture's height: what walks there walks on the paint.
+const List<double> _ridge = [
+  0.7838, 0.7736, 0.7626, 0.7559, 0.7538, 0.7520, 0.7502, 0.7461, 0.7409, 0.7376, 0.7370, //
+  0.7385, 0.7350, 0.7317, 0.7360, 0.7386, 0.7414, 0.7442, 0.7478, 0.7567, 0.7654, 0.7736, //
+  0.7793, 0.7831, 0.7861, 0.7837, 0.7788, 0.7731, 0.7666, 0.7581, 0.7490, 0.7442, 0.7426,
+];
+const Size _painting = Size(2048, 1117);
+
+/// The height of the ridge on the screen at [x], with the picture laid out as
+/// SkyBackdrop does (cover, kept at the bottom).
+double ridgeAt(Size size, double x) {
+  final k = math.max(size.width / _painting.width, size.height / _painting.height);
+  final u = ((x - size.width / 2) / k / _painting.width + 0.5).clamp(0.0, 1.0) * (_ridge.length - 1);
+  final i = math.min(u.floor(), _ridge.length - 2);
+  final f = _ease(u - i);
+  final y = _ridge[i] * (1 - f) + _ridge[i + 1] * f;
+  return size.height - (1 - y) * _painting.height * k;
+}
+
+/// Pulls the colours of what is drawn towards those of the hills, light for
+/// light and dark for dark: figures seen through the same air as the landscape.
+ColorFilter hillAir(bool dark, double k) {
+  final lo = dark ? const [12, 17, 36] : const [30, 66, 50];
+  final hi = dark ? const [92, 104, 160] : const [214, 232, 180];
+  const w = [0.2126, 0.7152, 0.0722];
+  return ColorFilter.matrix([
+    for (var row = 0; row < 3; row++) ...[
+      for (var col = 0; col < 3; col++) (row == col ? 1 - k : 0) + k * (hi[row] - lo[row]) / 255 * w[col],
+      0,
+      k * lo[row],
+    ],
+    0, 0, 0, 1, 0, //
+  ]);
+}
