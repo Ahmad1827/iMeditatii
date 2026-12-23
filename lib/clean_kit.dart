@@ -140,7 +140,7 @@ class CkAvatar extends StatelessWidget {
         backgroundColor: c.withOpacity(0.15),
         backgroundImage: image.isNotEmpty ? NetworkImage(image) : null,
         onBackgroundImageError: image.isNotEmpty ? (_, __) {} : null,
-        child: image.isEmpty ? Text(ckInitials(name), style: TextStyle(fontSize: size * 0.34, fontWeight: FontWeight.w700, color: c)) : null,
+        child: image.isEmpty ? Text(ckInitials(name), style: TextStyle(fontSize: size * 0.34, fontWeight: FontWeight.w700, color: Pb.ink(c))) : null,
       ),
     );
   }
@@ -237,7 +237,7 @@ class CkCover extends StatelessWidget {
                         backgroundImage: image.isNotEmpty ? NetworkImage(image) : null,
                         onBackgroundImageError: image.isNotEmpty ? (_, __) {} : null,
                         child: image.isEmpty
-                            ? Text(ckInitials(name), style: TextStyle(fontSize: avatar * 0.3, fontWeight: FontWeight.w700, color: color))
+                            ? Text(ckInitials(name), style: TextStyle(fontSize: avatar * 0.3, fontWeight: FontWeight.w700, color: Pb.ink(color)))
                             : null,
                       ),
                     ),
@@ -322,7 +322,7 @@ class CkBadgeGrid extends StatelessWidget {
                           color: a.earned ? a.color.withOpacity(0.18) : Pb.gray,
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(a.earned ? a.icon : Icons.lock_outline, size: 17, color: a.earned ? a.color : Pb.muted),
+                        child: Icon(a.earned ? a.icon : Icons.lock_outline, size: 17, color: a.earned ? Pb.ink(a.color) : Pb.muted),
                       ),
                       const Spacer(),
                       if (a.earned) Icon(Icons.check_circle, size: 16, color: a.color),

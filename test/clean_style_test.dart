@@ -56,6 +56,17 @@ void main() {
       }
     });
 
+    test('any accent becomes a readable text colour on a card and on its own tint, ${mode.name}', () {
+      ThemeManager.themeNotifier.value = mode;
+      const accents = [Pb.primary, Pb.danger, Color(0xFF3B82F6), Color(0xFFF59E0B), Color(0xFFE5484D), Color(0xFF8B5CF6), Color(0xFF14B8A6), Color(0xFF10B981)];
+      for (final c in accents) {
+        for (final back in [Pb.surface, Pb.gray, Color.alphaBlend(c.withOpacity(0.14), Pb.surface)]) {
+          expect(contrast(Pb.ink(c), back), greaterThanOrEqualTo(4.45), reason: '$c');
+        }
+        expect(Pb.ink(c), Pb.ink(c));
+      }
+    });
+
     testWidgets('the shared pieces fit a phone and a desktop, ${mode.name}', (t) async {
       ThemeManager.themeNotifier.value = mode;
       ThemeManager.deckNotifier.value = true;

@@ -98,6 +98,21 @@ class Pb {
   static const Color success = primary;
   static const Color danger = Color(0xFFDC3545);
 
+  /// [c] as text or an icon: the same hue, darker by day and lighter by night,
+  /// just until it can be read (4.5:1) on a card and on a tint of itself. The
+  /// colours themselves stay for fills, bars and dots.
+  static Color ink(Color c) => _inks[(c.value, _d)] ??= () {
+        final back = Color.alphaBlend(c.withOpacity(0.14), gray).computeLuminance() + 0.05;
+        var hsl = HSLColor.fromColor(c.withAlpha(255));
+        while (true) {
+          final now = hsl.toColor().computeLuminance() + 0.05;
+          final l = hsl.lightness + (_d ? 0.015 : -0.015);
+          if ((_d ? now / back : back / now) >= 4.5 || l <= 0 || l >= 1) return hsl.toColor();
+          hsl = hsl.withLightness(l);
+        }
+      }();
+  static final Map<(int, bool), Color> _inks = {};
+
   static Color get successBg => _d ? const Color(0xFF18322F) : const Color(0xFFE4F4EA);
   static Color get successText => _d ? const Color(0xFF82E2A8) : const Color(0xFF14532D);
   static Color get successBorder => _d ? const Color(0xFF275243) : const Color(0xFFC5E5D0);

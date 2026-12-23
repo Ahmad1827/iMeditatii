@@ -649,7 +649,7 @@ class _PbTabState extends State<_PbTab> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
           decoration: BoxDecoration(
-            border: Border(bottom: widget.active ? const BorderSide(color: Pb.primary, width: 2) : side),
+            border: Border(bottom: widget.active ? BorderSide(color: Pb.link, width: 2) : side),
           ),
           child: row,
         ),
@@ -694,7 +694,7 @@ class _PbLineTabState extends State<PbLineTab> {
   @override
   Widget build(BuildContext context) {
     final sel = widget.selected;
-    final c = widget.color ?? Pb.primary;
+    final c = Pb.ink(widget.color ?? Pb.primary);
     final fg = sel || _hover ? Pb.text : Pb.muted;
     final tab = MouseRegion(
       cursor: SystemMouseCursors.click,
