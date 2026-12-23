@@ -5,12 +5,14 @@ import 'package:go_router/go_router.dart';
 
 import 'theme_manager.dart';
 import 'app_colors.dart';
+import 'auth_kit.dart' show AuthPick;
 import 'clean_kit.dart';
 import 'custom_navbar.dart';
 import 'home_ambient.dart' show HomeSky, HomeScene;
 import 'math_sheet.dart' show isMathSubject;
 import 'problem_quiz.dart' show QuizQuestion;
 import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbVariant, PbSize, PbAlert, PbAlertType;
+import 'home_kit.dart';
 
 class RetroBlock extends StatelessWidget {
   final Widget child;
@@ -416,115 +418,86 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
   static const _diffs = {'usoara': ('Ușoară', Color(0xFF10B981)), 'medie': ('Medie', Color(0xFFF59E0B)), 'grea': ('Grea', Color(0xFFE5484D))};
 
   InputDecoration _dec(String hint, {IconData? icon, bool mono = false}) => Pb.input(hint: hint).copyWith(
-        prefixIcon: icon == null ? null : Icon(icon, size: 18, color: Pb.muted),
-        contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-        errorStyle: const TextStyle(fontSize: 12),
-      );
+    prefixIcon: icon == null ? null : Icon(icon, size: 18, color: Pb.muted),
+    contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+    errorStyle: const TextStyle(fontSize: 12),
+  );
 
   Widget _label(String t, {String? hint}) => Padding(
-        padding: const EdgeInsets.only(bottom: 6),
-        child: Row(
-          children: [
+    padding: const EdgeInsets.only(bottom: 6),
+    child: Row(
+      children: [
             Text(t, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Pb.text)),
-            if (hint != null) ...[const SizedBox(width: 6), Text(hint, style: TextStyle(fontSize: 12.5, color: Pb.muted))],
-          ],
-        ),
-      );
+        if (hint != null) ...[const SizedBox(width: 6), Text(hint, style: TextStyle(fontSize: 12.5, color: Pb.muted))],
+      ],
+    ),
+  );
 
   Widget _section(int n, String title, List<Widget> children) => Container(
-        margin: const EdgeInsets.only(bottom: 14),
-        padding: const EdgeInsets.all(20),
-        decoration: ckDeco(),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    margin: const EdgeInsets.only(bottom: 16),
+    padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
+    decoration: HomeDeco(),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
           children: [
-            Row(
-              children: [
-                Container(
-                  width: 26,
-                  height: 26,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(color: Pb.primary.withOpacity(0.12), shape: BoxShape.circle),
-                  child: Text('$n', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Pb.primary)),
-                ),
-                const SizedBox(width: 10),
-                Text(title, style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: Pb.text)),
-              ],
+            Container(
+              width: 28,
+              height: 28,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: HomeInk.green.withOpacity(0.13), borderRadius: BorderRadius.circular(9)),
+                  child: Text('$n', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Pb.link)),
             ),
-            const SizedBox(height: 16),
-            ...children,
+            const SizedBox(width: 12),
+                Expanded(child: Text(title, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Pb.text))),
           ],
         ),
-      );
+        const SizedBox(height: 16),
+        ...children,
+      ],
+    ),
+  );
 
   Widget _chips<T>(List<T> values, T current, String Function(T) label, void Function(T) onPick, {Color Function(T)? color}) => Wrap(
-        spacing: 6,
-        runSpacing: 6,
+    spacing: 8,
+    runSpacing: 8,
         children: [
-          for (final v in values)
-            CkHover(
-              onTap: () => setState(() => onPick(v)),
-              builder: (h) {
-                final sel = v == current;
-                final c = color?.call(v) ?? Pb.link;
-                return AnimatedContainer(
-                  duration: const Duration(milliseconds: 140),
-                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: sel ? c.withOpacity(0.12) : (h ? Pb.hoverBg : Colors.transparent),
-                    borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: sel ? c : Pb.border),
-                  ),
-                  child: Text(label(v), style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? c : Pb.text)),
-                );
-              },
-            ),
+          for (final v in values) HomeChip(label(v), selected: v == current, color: color?.call(v), onTap: () => setState(() => onPick(v))),
         ],
-      );
+  );
 
   Widget _buildClean(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
     final isMobile = w < 1000;
 
-    final typeCards = Row(
-      children: [
-        for (final e in const [
-          ('text', 'Răspuns scurt', Icons.short_text, 'Un număr sau un cuvânt'),
-          ('grila', 'Grilă', Icons.checklist, '4 variante, una corectă'),
-          ('cod', 'Programare', Icons.code, 'Cod C++ cu teste'),
-        ])
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 3),
-              child: CkHover(
-                onTap: () => setState(() => _selectedType = e.$1),
-                builder: (h) {
-                  final sel = _selectedType == e.$1;
-                  return AnimatedContainer(
-                    duration: const Duration(milliseconds: 150),
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: sel ? Pb.primary.withOpacity(0.08) : (h ? Pb.hoverBg : Colors.transparent),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: sel ? Pb.primary : Pb.border, width: sel ? 1.6 : 1),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(e.$3, size: 20, color: sel ? Pb.primary : Pb.muted),
-                        const SizedBox(height: 8),
-                        Text(e.$2, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Pb.text)),
-                        const SizedBox(height: 2),
-                        Text(e.$4, style: TextStyle(fontSize: 12, color: Pb.muted, height: 1.3)),
-                      ],
-                    ),
-                  );
-                },
-              ),
+    const kinds = [
+      ('text', 'Răspuns scurt', Icons.short_text, 'Un număr sau un cuvânt'),
+      ('grila', 'Grilă', Icons.checklist, '4 variante, una corectă'),
+      ('cod', 'Programare', Icons.code, 'Cod C++ cu teste'),
+    ];
+    // the same choice as at sign-up
+    Widget kind((String, String, IconData, String) e) => AuthPick(
+          selected: _selectedType == e.$1,
+          icon: e.$3,
+          title: e.$2,
+          text: e.$4,
+          onTap: () => setState(() => _selectedType = e.$1),
+        );
+
+    final typeCards = w < 560
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [for (final (i, e) in kinds.indexed) Padding(padding: EdgeInsets.only(top: i == 0 ? 0 : 8), child: kind(e))],
+          )
+        : IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (i, e) in kinds.indexed) ...[if (i > 0) const SizedBox(width: 10), Expanded(child: kind(e))],
+              ],
             ),
-          ),
-      ],
-    );
+          );
 
     final form = Form(
       key: _formKey,
@@ -587,13 +560,10 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
           ],
           PbButton(
             text: 'Trimite spre aprobare',
-            icon: Icons.send_outlined,
             fullWidth: true,
             loading: _isSaving,
             onPressed: _isSaving ? null : _saveExercise,
           ),
-          const SizedBox(height: 8),
-          Text('Un administrator verifică problema înainte să apară pe site.', textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, color: Pb.muted)),
         ],
       ),
     );
@@ -603,26 +573,17 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            PbButton(
-              text: 'Înapoi',
-              icon: Icons.arrow_back,
-              variant: PbVariant.outlineSecondary,
-              size: PbSize.sm,
-              onPressed: () => context.canPop() ? context.pop() : context.go('/panou-profesor'),
-            ),
-          ],
+        HomeTitle(
+          narrow: isMobile,
+          above: HomeBack(text: 'Înapoi', onTap: () => context.canPop() ? context.pop() : context.go('/panou-profesor')),
+          title: 'Problemă nouă',
+          text: '${isMobile ? 'La sfârșit' : 'În dreapta'} vezi exact cum îi apare elevului. Un administrator o verifică înainte să apară pe site.',
         ),
-        const SizedBox(height: 14),
-        Text('Problemă nouă', style: TextStyle(fontSize: isMobile ? 26 : 32, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.5)),
-        const SizedBox(height: 4),
-        Text('Completează pașii de mai jos. În dreapta vezi exact cum o va vedea elevul.', style: TextStyle(fontSize: 14.5, color: Pb.muted)),
-        const SizedBox(height: 18),
+        SizedBox(height: isMobile ? 20 : 28),
         if (isMobile) ...[form, const SizedBox(height: 14), preview] else
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [Expanded(child: form), const SizedBox(width: 18), SizedBox(width: 380, child: preview)],
+            children: [Expanded(child: form), const SizedBox(width: 20), SizedBox(width: 400, child: preview)],
           ),
         const SizedBox(height: 40),
       ],
@@ -636,13 +597,14 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
           Expanded(
             child: HomeSky(
               scene: HomeScene.fantasy,
+              smallToggle: true,
               blockers: [_mainKey],
               child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(isMobile ? 12 : 24, isMobile ? 20 : 32, isMobile ? 12 : 24, 0),
+                padding: EdgeInsets.fromLTRB(isMobile ? 14 : 28, isMobile ? 56 : 40, isMobile ? 14 : 28, 0),
                 child: Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1180),
-                    child: KeyedSubtree(key: _mainKey, child: CkReveal(child: content)),
+                    constraints: const BoxConstraints(maxWidth: 1208),
+                    child: KeyedSubtree(key: _mainKey, child: HomeReveal(child: content)),
                   ),
                 ),
               ),
@@ -654,187 +616,188 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
   }
 
   Widget _cMath() => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          PbAlert(
-            type: PbAlertType.info,
-            icon: Icons.draw_outlined,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      PbAlert(
+        type: PbAlertType.info,
+        icon: Icons.draw_outlined,
             text: 'La matematică nu se verifică automat: elevul trimite rezolvarea (pe foaie sau în poze), iar tu sau profesorul ei o acceptați. Ce scrii aici vede doar cine verifică.',
-          ),
-          const SizedBox(height: 14),
-          _label('Răspunsul', hint: 'opțional'),
-          TextFormField(
-            controller: _correctAnswerController,
-            style: TextStyle(fontSize: 15, color: Pb.text, fontWeight: FontWeight.w600),
-            decoration: _dec('Ex.: x = 3', icon: Icons.check_circle_outline),
-          ),
-          const SizedBox(height: 14),
-          _label('Rezolvarea', hint: 'opțional'),
-          TextFormField(
-            controller: _workedController,
-            maxLines: 5,
-            style: TextStyle(fontSize: 15, color: Pb.text, height: 1.5),
-            decoration: _dec('Pașii pe scurt, ca să fie ușor de verificat.').copyWith(contentPadding: const EdgeInsets.all(14)),
-          ),
-        ],
-      );
+      ),
+      const SizedBox(height: 14),
+      _label('Răspunsul', hint: 'opțional'),
+      TextFormField(
+        controller: _correctAnswerController,
+        style: TextStyle(fontSize: 15, color: Pb.text, fontWeight: FontWeight.w600),
+        decoration: _dec('Ex.: x = 3', icon: Icons.check_circle_outline),
+      ),
+      const SizedBox(height: 14),
+      _label('Rezolvarea', hint: 'opțional'),
+      TextFormField(
+        controller: _workedController,
+        maxLines: 5,
+        style: TextStyle(fontSize: 15, color: Pb.text, height: 1.5),
+        decoration: _dec('Pașii pe scurt, ca să fie ușor de verificat.').copyWith(contentPadding: const EdgeInsets.all(14)),
+      ),
+    ],
+  );
 
   Widget _cText() => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _label('Răspunsul corect', hint: 'comparat exact cu ce scrie elevul'),
-          TextFormField(
-            controller: _correctAnswerController,
-            style: TextStyle(fontSize: 15, color: Pb.text, fontWeight: FontWeight.w600),
-            decoration: _dec('Ex.: 12', icon: Icons.check_circle_outline),
-            validator: (v) => _selectedType == 'text' && v!.trim().isEmpty ? 'Scrie răspunsul corect.' : null,
-          ),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _label('Răspunsul corect', hint: 'comparat exact cu ce scrie elevul'),
+      TextFormField(
+        controller: _correctAnswerController,
+        style: TextStyle(fontSize: 15, color: Pb.text, fontWeight: FontWeight.w600),
+        decoration: _dec('Ex.: 12', icon: Icons.check_circle_outline),
+        validator: (v) => _selectedType == 'text' && v!.trim().isEmpty ? 'Scrie răspunsul corect.' : null,
+      ),
+    ],
+  );
 
   Widget _cGrila() => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _label('Variantele', hint: 'bifează cercul celei corecte'),
-          for (var i = 0; i < 4; i++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Row(
-                children: [
-                  InkResponse(
-                    radius: 20,
-                    onTap: () => setState(() => _correctIdx = i),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 150),
-                      width: 30,
-                      height: 30,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: _correctIdx == i ? Pb.primary : Colors.transparent,
-                        border: Border.all(color: _correctIdx == i ? Pb.primary : Pb.border, width: 1.6),
-                      ),
-                      child: _correctIdx == i
-                          ? const Icon(Icons.check, size: 16, color: Colors.white)
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _label('Variantele', hint: 'bifează cercul celei corecte'),
+      for (var i = 0; i < 4; i++)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Row(
+            children: [
+              InkResponse(
+                radius: 20,
+                onTap: () => setState(() => _correctIdx = i),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 150),
+                  width: 30,
+                  height: 30,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: _correctIdx == i ? HomeInk.solid : Colors.transparent,
+                    border: Border.all(color: _correctIdx == i ? HomeInk.solid : Pb.border, width: 1.6),
+                  ),
+                  child: _correctIdx == i
+                      ? const Icon(Icons.check, size: 16, color: Colors.white)
                           : Text(String.fromCharCode(65 + i), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Pb.muted)),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: TextFormField(
+                  controller: _opts[i],
+                  style: TextStyle(fontSize: 15, color: Pb.text),
+                      decoration: _dec('Varianta ${String.fromCharCode(65 + i)}').copyWith(
+                        fillColor: _correctIdx == i ? HomeInk.green.withOpacity(0.08) : null,
+                      ),
+                ),
+              ),
+            ],
+          ),
+        ),
+    ],
+  );
+
+  Widget _cCode() => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _label('Fișiere', hint: 'opțional, ca la olimpiadă'),
+      TextFormField(
+        controller: _fileController,
+        style: TextStyle(fontSize: 14.5, color: Pb.text, fontFamily: 'monospace'),
+        decoration: _dec('Ex.: macarie  →  macarie.in și macarie.out', icon: Icons.description_outlined),
+            validator: (v) => _selectedType == 'cod' && !AddExerciseScreen.fileNameOk(v ?? '')
+                ? 'Doar litere, cifre, _ și -, fără spații (ex.: macarie).'
+                : null,
+      ),
+      const SizedBox(height: 4),
+      Text(
+        _fileName.isEmpty
+            ? 'Gol: se citește de la tastatură și se afișează pe ecran.'
+            : 'Se citește din $_fileName.in și se scrie în $_fileName.out; tastatura și ecranul nu se iau în calcul.',
+        style: TextStyle(fontSize: 12.5, color: Pb.muted),
+      ),
+      const SizedBox(height: 12),
+      _label('Date de intrare'),
+          TextFormField(controller: _inputFormatController, maxLines: 2, style: TextStyle(fontSize: 14.5, color: Pb.text), decoration: _dec('Ex.: Pe prima linie se află n.')),
+      const SizedBox(height: 12),
+      _label('Date de ieșire'),
+          TextFormField(controller: _outputFormatController, maxLines: 2, style: TextStyle(fontSize: 14.5, color: Pb.text), decoration: _dec('Ex.: Se afișează suma.')),
+      const SizedBox(height: 14),
+      _label('Soluția oficială', hint: 'C++'),
+      Container(
+        decoration: BoxDecoration(color: const Color(0xFF1E1E1E), borderRadius: BorderRadius.circular(12)),
+        child: TextFormField(
+          controller: _solutionCodeController,
+          maxLines: 9,
+          style: const TextStyle(color: Color(0xFFD4D4D4), fontFamily: 'monospace', fontSize: 14, height: 1.5),
+          cursorColor: Colors.white,
+          decoration: const InputDecoration(
+            hintText: '#include <iostream>\nusing namespace std;\n\nint main() {\n  \n}',
+            hintStyle: TextStyle(color: Color(0xFF6A6A6A), fontFamily: 'monospace'),
+            border: InputBorder.none,
+            contentPadding: EdgeInsets.all(14),
+          ),
+        ),
+      ),
+      const SizedBox(height: 18),
+      Row(
+        children: [
+          Expanded(child: _label('Teste de evaluare', hint: '${_testCases.length}')),
+          PbButton(text: 'Test nou', icon: Icons.add, size: PbSize.sm, variant: PbVariant.outlinePrimary, onPressed: _addTestCase),
+        ],
+      ),
+      const SizedBox(height: 6),
+      for (var i = 0; i < _testCases.length; i++)
+        Container(
+          margin: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.fromLTRB(14, 8, 14, 14),
+          decoration: BoxDecoration(color: HomeInk.inset, borderRadius: BorderRadius.circular(14)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: SizedBox(
+                      height: 36,
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                            child: Text('Testul ${i + 1}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Pb.text)),
+                      ),
+                    ),
+                  ),
+                  if (_testCases.length > 1)
+                    HomeIcon(Icons.delete_outline, tip: 'Șterge testul', color: Pb.ink(const Color(0xFFE5484D)), onTap: () => _removeTestCase(i)),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: TextFormField(
+                      controller: _testCases[i]['input'],
+                      maxLines: 3,
+                      style: TextStyle(fontFamily: 'monospace', fontSize: 13.5, color: Pb.text),
+                      decoration: _dec('Intrare'),
                     ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: TextFormField(
-                      controller: _opts[i],
-                      style: TextStyle(fontSize: 15, color: Pb.text),
-                      decoration: _dec('Varianta ${String.fromCharCode(65 + i)}').copyWith(
-                        fillColor: _correctIdx == i ? Pb.primary.withOpacity(0.06) : null,
-                      ),
+                      controller: _testCases[i]['output'],
+                      maxLines: 3,
+                      style: TextStyle(fontFamily: 'monospace', fontSize: 13.5, color: Pb.text),
+                      decoration: _dec('Ieșire așteptată'),
                     ),
                   ),
                 ],
               ),
-            ),
-        ],
-      );
-
-  Widget _cCode() => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _label('Fișiere', hint: 'opțional, ca la olimpiadă'),
-          TextFormField(
-            controller: _fileController,
-            style: TextStyle(fontSize: 14.5, color: Pb.text, fontFamily: 'monospace'),
-            decoration: _dec('Ex.: macarie  →  macarie.in și macarie.out', icon: Icons.description_outlined),
-            validator: (v) => _selectedType == 'cod' && !AddExerciseScreen.fileNameOk(v ?? '')
-                ? 'Doar litere, cifre, _ și -, fără spații (ex.: macarie).'
-                : null,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            _fileName.isEmpty
-                ? 'Gol: se citește de la tastatură și se afișează pe ecran.'
-                : 'Se citește din $_fileName.in și se scrie în $_fileName.out; tastatura și ecranul nu se iau în calcul.',
-            style: TextStyle(fontSize: 12.5, color: Pb.muted),
-          ),
-          const SizedBox(height: 12),
-          _label('Date de intrare'),
-          TextFormField(controller: _inputFormatController, maxLines: 2, style: TextStyle(fontSize: 14.5, color: Pb.text), decoration: _dec('Ex.: Pe prima linie se află n.')),
-          const SizedBox(height: 12),
-          _label('Date de ieșire'),
-          TextFormField(controller: _outputFormatController, maxLines: 2, style: TextStyle(fontSize: 14.5, color: Pb.text), decoration: _dec('Ex.: Se afișează suma.')),
-          const SizedBox(height: 14),
-          _label('Soluția oficială', hint: 'C++'),
-          Container(
-            decoration: BoxDecoration(color: const Color(0xFF1E1E1E), borderRadius: BorderRadius.circular(10)),
-            child: TextFormField(
-              controller: _solutionCodeController,
-              maxLines: 9,
-              style: const TextStyle(color: Color(0xFFD4D4D4), fontFamily: 'monospace', fontSize: 14, height: 1.5),
-              cursorColor: Colors.white,
-              decoration: const InputDecoration(
-                hintText: '#include <iostream>\nusing namespace std;\n\nint main() {\n  \n}',
-                hintStyle: TextStyle(color: Color(0xFF6A6A6A), fontFamily: 'monospace'),
-                border: InputBorder.none,
-                contentPadding: EdgeInsets.all(14),
-              ),
-            ),
-          ),
-          const SizedBox(height: 18),
-          Row(
-            children: [
-              Expanded(child: _label('Teste de evaluare', hint: '${_testCases.length}')),
-              PbButton(text: 'Test nou', icon: Icons.add, size: PbSize.sm, variant: PbVariant.outlinePrimary, onPressed: _addTestCase),
             ],
           ),
-          const SizedBox(height: 6),
-          for (var i = 0; i < _testCases.length; i++)
-            Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: Pb.border)),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      Text('Testul ${i + 1}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Pb.text)),
-                      const Spacer(),
-                      if (_testCases.length > 1)
-                        IconButton(
-                          tooltip: 'Șterge testul',
-                          splashRadius: 16,
-                          visualDensity: VisualDensity.compact,
-                          icon: const Icon(Icons.delete_outline, size: 18, color: Color(0xFFE5484D)),
-                          onPressed: () => _removeTestCase(i),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: TextFormField(
-                          controller: _testCases[i]['input'],
-                          maxLines: 3,
-                          style: TextStyle(fontFamily: 'monospace', fontSize: 13.5, color: Pb.text),
-                          decoration: _dec('Intrare'),
-                        ),
-                      ),
-                      const Padding(padding: EdgeInsets.fromLTRB(8, 14, 8, 0), child: Icon(Icons.arrow_forward, size: 16)),
-                      Expanded(
-                        child: TextFormField(
-                          controller: _testCases[i]['output'],
-                          maxLines: 3,
-                          style: TextStyle(fontFamily: 'monospace', fontSize: 13.5, color: Pb.text),
-                          decoration: _dec('Ieșire așteptată'),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-        ],
-      );
+        ),
+    ],
+  );
 
   /// What the student will see.
   Widget _cPreview() {
@@ -842,12 +805,6 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
     final d = _diffs[_difficulty]!;
     final title = _titleController.text.trim();
     final desc = _descController.text.trim();
-
-    Widget pill(String t, Color col) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-          decoration: BoxDecoration(color: col.withOpacity(0.12), borderRadius: BorderRadius.circular(999)),
-          child: Text(t, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: col)),
-        );
 
     Widget answer;
     if (_isMath) {
@@ -861,7 +818,7 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
             Expanded(child: Text('Foaia elevului, sau poze cu rezolvarea…', style: TextStyle(fontSize: 14, color: Pb.muted))),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(color: const Color(0xFF10B981), borderRadius: BorderRadius.circular(8)),
+              decoration: BoxDecoration(color: HomeInk.solid, borderRadius: BorderRadius.circular(9)),
               child: const Text('Trimite la verificare', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: Colors.white)),
             ),
           ],
@@ -876,8 +833,8 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: _correctIdx == i ? Pb.primary : Pb.border),
-                color: _correctIdx == i ? Pb.primary.withOpacity(0.06) : null,
+                border: Border.all(color: _correctIdx == i ? HomeInk.green : Pb.border),
+                color: _correctIdx == i ? HomeInk.green.withOpacity(0.08) : null,
               ),
               child: Row(
                 children: [
@@ -886,7 +843,7 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
                   Expanded(
                     child: Text(_opts[i].text.trim().isEmpty ? '…' : _opts[i].text.trim(), style: TextStyle(fontSize: 14, color: Pb.text)),
                   ),
-                  if (_correctIdx == i) const Icon(Icons.check_circle, size: 16, color: Pb.primary),
+                  if (_correctIdx == i) Icon(Icons.check_circle, size: 17, color: Pb.link),
                 ],
               ),
             ),
@@ -895,20 +852,20 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
     } else if (_selectedType == 'cod') {
       final first = _testCases.isEmpty ? null : _testCases.first;
       Widget mono(String label, String v) => Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(label, style: TextStyle(fontSize: 12, color: Pb.muted)),
-                const SizedBox(height: 4),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(8), border: Border.all(color: Pb.border)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(label, style: TextStyle(fontSize: 13, color: Pb.muted)),
+            const SizedBox(height: 4),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(color: HomeInk.inset, borderRadius: BorderRadius.circular(10)),
                   child: Text(v.isEmpty ? '…' : v, style: TextStyle(fontFamily: 'monospace', fontSize: 13, color: Pb.text)),
-                ),
-              ],
             ),
-          );
+          ],
+        ),
+      );
       answer = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -948,7 +905,7 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
             Expanded(child: Text('Răspunsul tău…', style: TextStyle(fontSize: 14, color: Pb.muted))),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(color: Pb.primary, borderRadius: BorderRadius.circular(8)),
+              decoration: BoxDecoration(color: HomeInk.solid, borderRadius: BorderRadius.circular(9)),
               child: const Text('Verifică', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: Colors.white)),
             ),
           ],
@@ -956,9 +913,8 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
       );
     }
 
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: ckDeco(edge: c.withOpacity(0.35)),
+    return HomeCard(
+      padding: const EdgeInsets.fromLTRB(22, 18, 22, 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -966,11 +922,7 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
             children: [
               Icon(Icons.visibility_outlined, size: 16, color: Pb.muted),
               const SizedBox(width: 6),
-              Text('Previzualizare elev', style: TextStyle(fontSize: 12.5, color: Pb.muted)),
-              const Spacer(),
-              Container(width: 8, height: 8, decoration: const BoxDecoration(color: Color(0xFF10B981), shape: BoxShape.circle)),
-              const SizedBox(width: 5),
-              Text('live', style: TextStyle(fontSize: 12, color: Pb.muted)),
+              Text('Așa o vede elevul', style: TextStyle(fontSize: 13.5, color: Pb.muted)),
             ],
           ),
           const SizedBox(height: 12),
@@ -978,10 +930,10 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
             spacing: 6,
             runSpacing: 6,
             children: [
-              pill(_selectedSubject, c),
-              pill('Clasa a $_selectedGrade-a', const Color(0xFF3B82F6)),
-              pill(d.$1, d.$2),
-              if (_categoryController.text.trim().isNotEmpty) pill(_categoryController.text.trim(), Pb.muted),
+              HomeTag(_selectedSubject, c, small: true),
+              HomeTag('Clasa a $_selectedGrade-a', Pb.muted, small: true),
+              HomeTag(d.$1, d.$2, small: true),
+              if (_categoryController.text.trim().isNotEmpty) HomeTag(_categoryController.text.trim(), Pb.muted, small: true),
             ],
           ),
           const SizedBox(height: 12),
@@ -1162,8 +1114,8 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
                                       child: _selectedType == 'text'
                                           ? _buildTextSection()
                                           : _selectedType == 'grila'
-                                              ? _buildGrilaSection()
-                                              : _buildCodeSection(),
+                                          ? _buildGrilaSection()
+                                          : _buildCodeSection(),
                                     ),
                                   ),
                                 ],
@@ -1189,79 +1141,80 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
   Widget _quizEditor({required bool retro}) {
     final text = retro ? AppColors.ink : Pb.text;
     final muted = retro ? AppColors.textMuted : Pb.muted;
-    final accent = retro ? AppColors.forest : Pb.primary;
+    final accent = retro ? AppColors.forest : HomeInk.solid;
     InputDecoration dec(String hint) => retro ? _inputStyle(hint) : _dec(hint);
     final style = TextStyle(fontSize: 15, color: text, fontWeight: retro ? FontWeight.w600 : FontWeight.w400);
 
     Widget draft(int i, _QuizDraft d) => Container(
-          margin: const EdgeInsets.only(bottom: 14),
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(retro ? 0 : 12),
-            border: Border.all(color: retro ? AppColors.border : Pb.border, width: retro ? 2.5 : 1),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(retro ? 0 : 14),
+        color: retro ? null : HomeInk.inset,
+        border: retro ? Border.all(color: AppColors.border, width: 2.5) : null,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
             children: [
-              Row(
-                children: [
                   Expanded(child: Text('Întrebarea ${i + 1}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: text))),
-                  IconButton(
-                    icon: Icon(Icons.delete_outline, size: 19, color: muted),
-                    tooltip: 'Șterge întrebarea',
-                    visualDensity: VisualDensity.compact,
-                    onPressed: () => setState(() => _quiz.removeAt(i).dispose()),
+              IconButton(
+                icon: Icon(Icons.delete_outline, size: 19, color: muted),
+                tooltip: 'Șterge întrebarea',
+                visualDensity: VisualDensity.compact,
+                onPressed: () => setState(() => _quiz.removeAt(i).dispose()),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          TextFormField(controller: d.question, style: style, maxLines: null, decoration: dec('Întrebarea')),
+          const SizedBox(height: 10),
+          for (var k = 0; k < 4; k++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(
+                children: [
+                  InkResponse(
+                    radius: 20,
+                    onTap: () => setState(() => d.correct = k),
+                    child: Container(
+                      width: 28,
+                      height: 28,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: retro ? BoxShape.rectangle : BoxShape.circle,
+                        color: d.correct == k ? accent : Colors.transparent,
+                        border: Border.all(color: d.correct == k ? accent : (retro ? AppColors.border : Pb.border), width: retro ? 2.5 : 1.6),
+                      ),
+                      child: d.correct == k
+                          ? const Icon(Icons.check, size: 15, color: Colors.white)
+                              : Text(String.fromCharCode(65 + k), style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: muted)),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: TextFormField(
+                      controller: d.options[k],
+                      style: style,
+                      decoration: dec(k < 2 ? 'Varianta ${String.fromCharCode(65 + k)}' : 'Varianta ${String.fromCharCode(65 + k)} (opțional)'),
+                    ),
                   ),
                 ],
               ),
-              const SizedBox(height: 6),
-              TextFormField(controller: d.question, style: style, maxLines: null, decoration: dec('Întrebarea')),
-              const SizedBox(height: 10),
-              for (var k = 0; k < 4; k++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Row(
-                    children: [
-                      InkResponse(
-                        radius: 20,
-                        onTap: () => setState(() => d.correct = k),
-                        child: Container(
-                          width: 28,
-                          height: 28,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            shape: retro ? BoxShape.rectangle : BoxShape.circle,
-                            color: d.correct == k ? accent : Colors.transparent,
-                            border: Border.all(color: d.correct == k ? accent : (retro ? AppColors.border : Pb.border), width: retro ? 2.5 : 1.6),
-                          ),
-                          child: d.correct == k
-                              ? const Icon(Icons.check, size: 15, color: Colors.white)
-                              : Text(String.fromCharCode(65 + k), style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: muted)),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: TextFormField(
-                          controller: d.options[k],
-                          style: style,
-                          decoration: dec(k < 2 ? 'Varianta ${String.fromCharCode(65 + k)}' : 'Varianta ${String.fromCharCode(65 + k)} (opțional)'),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              const SizedBox(height: 2),
-              TextFormField(controller: d.explanation, style: style, maxLines: null, decoration: dec('De ce (apare după ce elevul răspunde)')),
-            ],
-          ),
-        );
+            ),
+          const SizedBox(height: 2),
+          TextFormField(controller: d.explanation, style: style, maxLines: null, decoration: dec('De ce (apare după ce elevul răspunde)')),
+        ],
+      ),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
           'Opțional. Elevul le primește când deschide problema și le poate sări. Bifează varianta corectă.',
-          style: TextStyle(fontSize: 13, color: muted, height: 1.4),
+          style: TextStyle(fontSize: retro ? 13 : 14, color: muted, height: 1.45),
         ),
         const SizedBox(height: 12),
         for (final (i, d) in _quiz.indexed) draft(i, d),
