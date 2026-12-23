@@ -1111,7 +1111,7 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
-                child: Text(title, style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: Pb.text)),
+            child: Text(title, style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: Pb.text)),
           ),
           ...rows,
         ],
@@ -1125,12 +1125,12 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
 
     return LayoutBuilder(
       builder: (context, box) {
-        final two = box.maxWidth >= 720;
+        final columns = box.maxWidth >= 1040 ? 3 : (box.maxWidth >= 720 ? 2 : 1);
         return SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(isMobile ? 14 : 24, isMobile ? 22 : 28, isMobile ? 14 : 24, 120),
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 900),
+              constraints: BoxConstraints(maxWidth: columns == 3 ? 1120 : 900),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -1145,7 +1145,14 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
                     ],
                   ),
                   SizedBox(height: isMobile ? 20 : 26),
-                  if (two)
+                  if (columns == 3)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (final (i, g) in groups.indexed) ...[if (i > 0) const SizedBox(width: 16), Expanded(child: g)],
+                      ],
+                    )
+                  else if (columns == 2)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -1164,7 +1171,6 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
       },
     );
   }
-
 }
 
 // =============================================================================
