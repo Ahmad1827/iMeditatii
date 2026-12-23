@@ -15,6 +15,7 @@ import 'home_ambient.dart' show HomeSky;
 import 'math_sheet.dart' show SheetReviewQueue, pendingSheetCount;
 import 'sticky_footer.dart';
 import 'ui_components.dart' show StyleBuilder, Pb, PbButton, PbVariant, PbSize, showPbModal;
+import 'home_kit.dart';
 
 class RetroBlock extends StatelessWidget {
   final Widget child;
@@ -284,7 +285,6 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
   // CLEAN — "Panou profesor": stats, student strip, searchable conversations,
   // admin review queue with live counters. Meadow scene.
   // ===========================================================================
-  static const Color _cBlue = Color(0xFF3B82F6);
   static const Color _cAmber = Color(0xFFF59E0B);
   static const Color _cGreen = Color(0xFF10B981);
 
@@ -309,6 +309,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
               onToggleCards: () => setState(() => _hidden = !_hidden),
               hideLabel: 'Ascunde panoul',
               showLabel: 'Arată panoul',
+              smallToggle: true,
               child: StreamBuilder<QuerySnapshot>(
                 stream: _chatsStream,
                 builder: (context, snap) {
@@ -318,10 +319,10 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
                     controller: _scroll,
                     body: Center(
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 980),
+                        constraints: const BoxConstraints(maxWidth: 1208),
                         child: Padding(
-                          padding: EdgeInsets.fromLTRB(isMobile ? 12 : 24, isMobile ? 20 : 36, isMobile ? 12 : 24, 0),
-                          child: KeyedSubtree(key: _mainKey, child: CkReveal(child: _cBody(docs, loading, isMobile))),
+                          padding: EdgeInsets.fromLTRB(isMobile ? 14 : 28, isMobile ? 56 : 44, isMobile ? 14 : 28, isMobile ? 20 : 32),
+                          child: KeyedSubtree(key: _mainKey, child: HomeReveal(child: _cBody(docs, loading, isMobile))),
                         ),
                       ),
                     ),
@@ -353,119 +354,54 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _cHeader(docs.length, names.length, isMobile),
-        const SizedBox(height: 14),
-        if (_isAdmin) ...[_cTabs(), const SizedBox(height: 14)],
-        if (showChats) ...[
-          if (_uid.isNotEmpty) ...[TeacherWorkspaceCard(uid: _uid), const SizedBox(height: 14)],
-          if (names.isNotEmpty) ...[_cStudentStrip(names, chatIds), const SizedBox(height: 14)],
-          _cChats(docs, loading),
-        ] else
+        _cHeader(names, chatIds, isMobile),
+        SizedBox(height: isMobile ? 20 : 30),
+        if (_isAdmin) ...[_cTabs(), const SizedBox(height: 16)],
+        if (showChats)
+          if (isMobile || _uid.isEmpty) ...[
+            if (_uid.isNotEmpty) ...[TeacherWorkspaceCard(uid: _uid), const SizedBox(height: 14)],
+            _cChats(docs, loading),
+          ] else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: _cChats(docs, loading)),
+                const SizedBox(width: 20),
+                Expanded(child: TeacherWorkspaceCard(uid: _uid)),
+              ],
+            )
+        else
           _cPending(isMobile),
       ],
     );
   }
 
-  Widget _cHeader(int chats, int students, bool isMobile) {
-    Widget stat(IconData i, String v, String l, Color c) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(color: c.withOpacity(0.09), borderRadius: BorderRadius.circular(12)),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(i, size: 17, color: c),
-              const SizedBox(width: 8),
-              Text(v, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Pb.text)),
-              const SizedBox(width: 5),
-              Text(l, style: TextStyle(fontSize: 13.5, color: Pb.muted)),
-            ],
-          ),
+  /// The welcome and where to go next, straight on the sky; the students beside it.
+  Widget _cHeader(Map<String, String> names, Map<String, String> chatIds, bool isMobile) {
+    Widget to(String text, String where, {bool primary = false}) =>
+        AppLink(to: where, child: HomeButton(text: text, primary: primary, onTap: () => context.go(where)));
+    return FutureBuilder<DocumentSnapshot>(
+      future: _teacherFuture,
+      builder: (context, snap) {
+        final data = (snap.data?.data() as Map<String, dynamic>?) ?? {};
+        final first = '${data['name'] ?? ''}'.trim().split(' ').first;
+        return HomeTitle(
+          narrow: isMobile,
+          title: first.isEmpty ? 'Bine ai venit' : 'Bună, $first',
+          text: _isAdmin
+              ? 'Răspunde elevilor, pregătește materiale în atelier și aprobă problemele și lecțiile trimise.'
+              : 'Răspunde elevilor tăi, pregătește notițe și cod în atelier și adaugă probleme sau lecții noi.',
+          actions: [
+            to('Atelier', '/atelier', primary: true),
+            to('Clase și teme', '/clase'),
+            to('Problemă nouă', '/adauga-exercitiu'),
+            to('Lecție nouă', '/adauga-articol'),
+            if (_uid.isNotEmpty) to('Profilul meu', '/profesor/$_uid'),
+          ],
+          side: names.isEmpty ? null : _cStudents(names, chatIds),
+          sideWidth: 360,
         );
-
-    return Container(
-      padding: EdgeInsets.all(isMobile ? 18 : 26),
-      decoration: ckDeco(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: (_isAdmin ? _cBlue : Pb.primary).withOpacity(0.12),
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(_isAdmin ? Icons.admin_panel_settings_outlined : Icons.school_outlined, size: 14, color: _isAdmin ? _cBlue : Pb.primary),
-                    const SizedBox(width: 5),
-                    Text(_isAdmin ? 'Administrator' : 'Profesor',
-                        style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: _isAdmin ? _cBlue : Pb.primary)),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          FutureBuilder<DocumentSnapshot>(
-            future: _teacherFuture,
-            builder: (context, snap) {
-              final data = (snap.data?.data() as Map<String, dynamic>?) ?? {};
-              final first = '${data['name'] ?? ''}'.trim().split(' ').first;
-              return Text(
-                first.isEmpty ? 'Bine ai venit' : 'Bună, $first',
-                style: TextStyle(fontSize: isMobile ? 26 : 32, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.5, height: 1.15),
-              );
-            },
-          ),
-          const SizedBox(height: 6),
-          Text(
-            _isAdmin
-                ? 'Răspunde elevilor, pregătește materiale în atelier și aprobă problemele și lecțiile trimise.'
-                : 'Răspunde elevilor tăi, pregătește notițe și cod în atelier și adaugă probleme sau lecții noi.',
-            style: TextStyle(fontSize: 14.5, color: Pb.muted, height: 1.5),
-          ),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              stat(Icons.forum_outlined, '$chats', chats == 1 ? 'conversație' : 'conversații', Pb.primary),
-              stat(Icons.groups_outlined, '$students', students == 1 ? 'elev' : 'elevi', _cBlue),
-            ],
-          ),
-          const SizedBox(height: 18),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              AppLink(to: '/atelier', child: PbButton(text: 'Atelier', icon: Icons.auto_stories_outlined, onPressed: () => context.go('/atelier'))),
-              AppLink(to: '/clase', child: PbButton(text: 'Clase și teme', icon: Icons.assignment_outlined, variant: PbVariant.outlinePrimary, onPressed: () => context.go('/clase'))),
-              AppLink(to: '/adauga-exercitiu', child: PbButton(
-                text: 'Problemă nouă',
-                icon: Icons.add_task,
-                variant: PbVariant.outlinePrimary,
-                onPressed: () => context.go('/adauga-exercitiu'),
-              )),
-              AppLink(to: '/adauga-articol', child: PbButton(
-                text: 'Lecție nouă',
-                icon: Icons.menu_book_outlined,
-                variant: PbVariant.outlinePrimary,
-                onPressed: () => context.go('/adauga-articol'),
-              )),
-              if (_uid.isNotEmpty)
-                AppLink(to: '/profesor/$_uid', child: PbButton(
-                  text: 'Profilul meu',
-                  icon: Icons.person_outline,
-                  variant: PbVariant.outlineSecondary,
-                  onPressed: () => context.go('/profesor/$_uid'),
-                )),
-            ],
-          ),
-        ],
-      ),
+      },
     );
   }
 
@@ -478,8 +414,8 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
             return Container(
               margin: const EdgeInsets.only(left: 6),
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
-              decoration: BoxDecoration(color: _cAmber.withOpacity(0.18), borderRadius: BorderRadius.circular(999)),
-              child: Text('$n', style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Color(0xFFB45309))),
+              decoration: BoxDecoration(color: _cAmber.withOpacity(0.18), borderRadius: BorderRadius.circular(8)),
+              child: Text('$n', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: Pb.ink(_cAmber))),
             );
           },
         );
@@ -490,11 +426,11 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
         onTap: () => setState(() => _selectedIndex = i),
         builder: (h) => AnimatedContainer(
           duration: const Duration(milliseconds: 160),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
           decoration: BoxDecoration(
-            color: sel ? Pb.surface : (h ? Pb.surface.withOpacity(0.5) : Colors.transparent),
-            borderRadius: BorderRadius.circular(8),
-            boxShadow: sel ? [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 4, offset: const Offset(0, 1))] : null,
+            color: sel ? Color.alphaBlend(HomeInk.solid.withOpacity(0.12), HomeInk.card) : (h ? HomeInk.inset : HomeInk.inset.withOpacity(0)),
+            borderRadius: BorderRadius.circular(11),
+            border: Border.all(color: sel ? HomeInk.green.withOpacity(0.45) : Colors.transparent),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -513,7 +449,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
       alignment: Alignment.centerLeft,
       child: Container(
         padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(color: Pb.gray, borderRadius: BorderRadius.circular(12)),
+        decoration: BoxDecoration(color: HomeInk.card, borderRadius: BorderRadius.circular(15), border: Border.all(color: HomeInk.line)),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -525,50 +461,47 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
     );
   }
 
-  /// Unique: a strip with every student you've talked to; tap to jump into the chat.
-  Widget _cStudentStrip(Map<String, String> names, Map<String, String> chatIds) {
+  /// Every student they've talked to; a tap goes to the chat.
+  Widget _cStudents(Map<String, String> names, Map<String, String> chatIds) {
     final entries = names.entries.toList();
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: ckDeco(),
+    return HomeCard(
+      padding: const EdgeInsets.fromLTRB(20, 16, 0, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ckCardTitle(Icons.groups_outlined, 'Elevii tăi', trailing: Text('${entries.length}', style: TextStyle(fontSize: 13, color: Pb.muted))),
+          Text(entries.length == 1 ? 'Elevul tău' : 'Elevii tăi (${entries.length})', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: Pb.text)),
+          const SizedBox(height: 12),
           SizedBox(
-            height: 86,
+            height: 76,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.only(right: 20),
               itemCount: entries.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 14),
+              separatorBuilder: (_, __) => const SizedBox(width: 10),
               itemBuilder: (context, i) {
                 final e = entries[i];
-                return AppLink(to: '/chat/${chatIds[e.key]}', child: CkHover(
-                  onTap: () => context.go('/chat/${chatIds[e.key]}', extra: e.value),
-                  builder: (h) => SizedBox(
-                    width: 64,
-                    child: Column(
-                      children: [
-                        AnimatedContainer(
-                          duration: const Duration(milliseconds: 150),
-                          padding: const EdgeInsets.all(2),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(color: h ? ckColorFor(e.value) : Colors.transparent, width: 2),
+                return AppLink(
+                  to: '/chat/${chatIds[e.key]}',
+                  child: CkHover(
+                    press: 0.96,
+                    onTap: () => context.go('/chat/${chatIds[e.key]}', extra: e.value),
+                    builder: (h) => SizedBox(
+                      width: 60,
+                      child: Column(
+                        children: [
+                          CkAvatar(name: e.value, image: '', size: 46),
+                          const SizedBox(height: 6),
+                          Text(
+                            e.value.split(' ').first,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: h ? Pb.text : Pb.muted),
                           ),
-                          child: CkAvatar(name: e.value, image: '', size: 44),
-                        ),
-                        const SizedBox(height: 5),
-                        Text(
-                          e.value.split(' ').first,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 12.5, color: h ? Pb.text : Pb.muted),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                ));
+                );
               },
             ),
           ),
@@ -591,12 +524,11 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
       onChanged: (v) => setState(() => _q = v),
       style: TextStyle(fontSize: 14.5, color: Pb.text),
       cursorColor: Pb.primary,
-      decoration: Pb.input(hint: 'Caută un elev sau un mesaj').copyWith(
-        prefixIcon: Icon(Icons.search, size: 18, color: Pb.muted),
-        prefixIconConstraints: const BoxConstraints(minWidth: 38, minHeight: 38),
+      decoration: homeSearch('Caută un elev sau un mesaj').copyWith(
         suffixIcon: _q.isEmpty
             ? null
             : IconButton(
+                tooltip: 'Șterge căutarea',
                 icon: Icon(Icons.close, size: 17, color: Pb.muted),
                 splashRadius: 16,
                 onPressed: () {
@@ -604,7 +536,6 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
                   setState(() => _q = '');
                 },
               ),
-        contentPadding: const EdgeInsets.symmetric(vertical: 11, horizontal: 12),
       ),
     );
 
@@ -615,7 +546,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 12),
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -625,7 +556,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
             ),
           ),
           if (loading)
-            const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary)))
+            Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link)))
           else if (list.isEmpty)
             Container(
               decoration: BoxDecoration(border: Border(top: BorderSide(color: Pb.border))),
@@ -681,29 +612,14 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
   Widget _cPending(bool isMobile) {
     Widget seg(int i, String label, Stream<int> s) {
       final sel = _adminSubIndex == i;
-      return CkHover(
-        onTap: () => setState(() => _adminSubIndex = i),
-        builder: (h) => StreamBuilder<int>(
-          stream: s,
-          builder: (context, snap) {
-            final n = snap.data ?? 0;
-            return AnimatedContainer(
-              duration: const Duration(milliseconds: 150),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: sel ? Pb.link.withOpacity(0.10) : (h ? Pb.hoverBg : Colors.transparent),
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: sel ? Pb.link.withOpacity(0.6) : Pb.border),
-              ),
-              child: Text('$label ($n)', style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? Pb.link : Pb.text)),
-            );
-          },
-        ),
+      return StreamBuilder<int>(
+        stream: s,
+        builder: (context, snap) => HomeChip(label, selected: sel, count: snap.data ?? 0, onTap: () => setState(() => _adminSubIndex = i)),
       );
     }
 
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(20),
       decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -725,7 +641,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
-      decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(color: HomeInk.inset, borderRadius: BorderRadius.circular(16)),
       child: Row(
         children: [
           Container(
@@ -733,7 +649,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
             height: 36,
             alignment: Alignment.center,
             decoration: BoxDecoration(color: _cAmber.withOpacity(0.14), borderRadius: BorderRadius.circular(10)),
-            child: const Icon(Icons.hourglass_top_rounded, size: 18, color: _cAmber),
+            child: Icon(Icons.hourglass_top_rounded, size: 18, color: Pb.ink(_cAmber)),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -753,7 +669,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
           const SizedBox(width: 8),
           PbButton(text: 'Aprobă', icon: Icons.check, variant: PbVariant.success, size: PbSize.sm, onPressed: onApprove),
           const SizedBox(width: 6),
-          IconButton(tooltip: 'Respinge și șterge', splashRadius: 18, icon: const Icon(Icons.delete_outline, size: 20, color: Color(0xFFE5484D)), onPressed: onDelete),
+          IconButton(tooltip: 'Respinge și șterge', splashRadius: 18, icon: Icon(Icons.delete_outline, size: 20, color: Pb.ink(Pb.danger)), onPressed: onDelete),
         ],
       ),
     );
@@ -761,7 +677,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
 
   Widget _emptyPending(String text) => Container(
         padding: const EdgeInsets.all(22),
-        decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(12)),
+        decoration: BoxDecoration(color: HomeInk.inset, borderRadius: BorderRadius.circular(16)),
         child: Row(
           children: [
             const Icon(Icons.task_alt, size: 22, color: _cGreen),
@@ -776,7 +692,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
       stream: _pendQuests,
       builder: (context, snap) {
         if (snap.hasError) return Text('Eroare: ${snap.error}', style: const TextStyle(color: Color(0xFFE5484D)));
-        if (!snap.hasData) return const Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary));
+        if (!snap.hasData) return Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link));
         final docs = snap.data!.docs;
         if (docs.isEmpty) return _emptyPending('Nicio problemă în așteptare. Totul e verificat.');
         return Column(
@@ -803,7 +719,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
       stream: _pendArticles,
       builder: (context, snap) {
         if (snap.hasError) return Text('Eroare: ${snap.error}', style: const TextStyle(color: Color(0xFFE5484D)));
-        if (!snap.hasData) return const Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary));
+        if (!snap.hasData) return Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link));
         final docs = snap.data!.docs;
         if (docs.isEmpty) return _emptyPending('Nicio lecție în așteptare. Totul e verificat.');
         return Column(
