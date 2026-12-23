@@ -8,7 +8,9 @@ import 'custom_navbar.dart' show CustomNavbar;
 import 'home_ambient.dart' show HomeSky;
 import 'retro_widgets.dart';
 import 'sticky_footer.dart';
-import 'ui_components.dart' show StyleBuilder, Pb, PbLink, PbContainer;
+import 'ui_components.dart' show StyleBuilder, Pb;
+import 'clean_kit.dart' show CkAvatar, CkFooter, ckSubjectColor;
+import 'home_kit.dart';
 
 class SpecializationScreen extends StatefulWidget {
   const SpecializationScreen({super.key});
@@ -81,42 +83,18 @@ class _SpecializationScreenState extends State<SpecializationScreen> {
   }
 
   // ===========================================================================
-  // CLEAN — "Profesori": hero with an avatar wall, subject cards with mentor stacks
+  // CLEAN: the title on the sky with the teachers beside it, a card a subject
   // ===========================================================================
-  static const Map<String, Color> _cColors = {
-    'Matematică': Color(0xFFE5484D),
-    'Informatică': Pb.primary,
-    'Fizică': Color(0xFF8B5CF6),
-    'Chimie': Color(0xFF14B8A6),
-    'Biologie': Color(0xFF22A06B),
-    'Limba Română': Color(0xFF3B82F6),
-    'Engleză': Color(0xFFF59E0B),
-    'Franceză': Color(0xFF6366F1),
-    'Istorie': Color(0xFFD97706),
-    'Geografie': Color(0xFF0EA5E9),
-  };
-
-  Color _cColor(String name) => _cColors[name] ?? Pb.primary;
-
   List<Map<String, dynamic>> _teachersFor(List<Map<String, dynamic>> all, String subject) {
     final n = subject.toLowerCase();
     return all.where((t) => '${t['subject'] ?? ''}'.toLowerCase().contains(n)).toList();
   }
 
-  BoxDecoration _deco({double r = 16}) => BoxDecoration(
-        color: Pb.surface,
-        borderRadius: BorderRadius.circular(r),
-        border: Border.all(color: Pb.border.withOpacity(0.7)),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(AppColors.isDark ? 0.3 : 0.06), blurRadius: 24, offset: const Offset(0, 8)),
-        ],
-      );
-
   Widget _buildClean(bool isMobile) {
-    Widget box(double max, Widget child) => Center(
+    Widget box(Widget child) => Center(
           child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: max),
-            child: Padding(padding: EdgeInsets.symmetric(horizontal: isMobile ? 12 : 24), child: child),
+            constraints: const BoxConstraints(maxWidth: 1208),
+            child: Padding(padding: EdgeInsets.symmetric(horizontal: isMobile ? 14 : 28), child: child),
           ),
         );
 
@@ -132,6 +110,7 @@ class _SpecializationScreenState extends State<SpecializationScreen> {
               onToggleCards: () => setState(() => _hidden = !_hidden),
               hideLabel: 'Ascunde materiile',
               showLabel: 'Arată materiile',
+              smallToggle: true,
               child: StreamBuilder<QuerySnapshot>(
                 stream: _teachers,
                 builder: (context, snap) {
@@ -142,13 +121,14 @@ class _SpecializationScreenState extends State<SpecializationScreen> {
                     body: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        SizedBox(height: isMobile ? 20 : 40),
-                        box(1120, KeyedSubtree(key: _topKey, child: _SpReveal(child: _cHero(teachers, loading, isMobile)))),
-                        SizedBox(height: isMobile ? 18 : 24),
-                        box(1120, KeyedSubtree(key: _mainKey, child: _SpReveal(delayMs: 140, child: _cGrid(teachers, loading)))),
+                        SizedBox(height: isMobile ? 56 : 44),
+                        box(KeyedSubtree(key: _topKey, child: HomeReveal(child: _cHero(teachers, loading, isMobile)))),
+                        SizedBox(height: isMobile ? 20 : 28),
+                        box(KeyedSubtree(key: _mainKey, child: HomeReveal(delayMs: 70, child: _cGrid(teachers, loading, isMobile)))),
+                        SizedBox(height: isMobile ? 20 : 32),
                       ],
                     ),
-                    footer: KeyedSubtree(key: _footKey, child: _cFooter(isMobile)),
+                    footer: KeyedSubtree(key: _footKey, child: CkFooter(isMobile: isMobile)),
                   );
                 },
               ),
@@ -159,184 +139,104 @@ class _SpecializationScreenState extends State<SpecializationScreen> {
     );
   }
 
-  Widget _cHero(List<Map<String, dynamic>> teachers, bool loading, bool isMobile) {
-    Widget stat(IconData i, String v, String l, Color c) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(color: c.withOpacity(0.09), borderRadius: BorderRadius.circular(12)),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(i, size: 17, color: c),
-              const SizedBox(width: 8),
-              Text(v, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Pb.text)),
-              const SizedBox(width: 5),
-              Text(l, style: TextStyle(fontSize: 13.5, color: Pb.muted)),
-            ],
-          ),
-        );
-
-    Widget seg(String key, String label) {
-      final sel = _category == key;
-      final count = _disciplines.where((d) => key == 'TOATE' || d['category'] == key).length;
-      return _SpHover(
-        onTap: () => setState(() => _category = key),
-        builder: (h) => AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-          decoration: BoxDecoration(
-            color: sel ? Pb.surface : (h ? Pb.surface.withOpacity(0.5) : Colors.transparent),
-            borderRadius: BorderRadius.circular(8),
-            boxShadow: sel ? [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 4, offset: const Offset(0, 1))] : null,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(label,
-                  style: TextStyle(fontSize: 14, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? Pb.text : Pb.muted)),
-              const SizedBox(width: 6),
-              Text('$count', style: TextStyle(fontSize: 12.5, color: Pb.muted)),
-            ],
-          ),
-        ),
+  Widget _cHero(List<Map<String, dynamic>> teachers, bool loading, bool isMobile) => HomeTitle(
+        narrow: isMobile,
+        title: 'Găsește-ți profesorul',
+        text: 'Alege materia, compară profesorii după preț, experiență și recenzii, apoi scrie-i direct. Meditații 1 la 1, online.',
+        side: _cTeachers(teachers, loading),
+        sideWidth: 330,
       );
-    }
 
-    final search = TextField(
-      controller: _searchController,
-      onChanged: (v) => setState(() => _query = v.trim()),
-      style: TextStyle(fontSize: 15, color: Pb.text),
-      cursorColor: Pb.primary,
-      decoration: Pb.input(hint: 'Caută o materie sau un examen (ex. Bac, DELF)').copyWith(
-        prefixIcon: Icon(Icons.search, size: 19, color: Pb.muted),
-        prefixIconConstraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-        suffixIcon: _query.isEmpty
-            ? null
-            : IconButton(
-                icon: Icon(Icons.close, size: 18, color: Pb.muted),
-                splashRadius: 18,
-                onPressed: () {
-                  _searchController.clear();
-                  setState(() => _query = '');
-                },
-              ),
-        contentPadding: const EdgeInsets.symmetric(vertical: 13, horizontal: 12),
-      ),
-    );
-
-    final left = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text('Profesori verificați', style: TextStyle(fontSize: 14, color: Pb.muted)),
-        const SizedBox(height: 4),
-        Text(
-          'Găsește-ți profesorul',
-          style: TextStyle(fontSize: isMobile ? 26 : 32, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.5, height: 1.15),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          'Alege materia, compară profesorii după preț, experiență și recenzii, apoi scrie-i direct. Meditații 1 la 1, online.',
-          style: TextStyle(fontSize: 14.5, color: Pb.muted, height: 1.5),
-        ),
-        const SizedBox(height: 16),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            stat(Icons.groups_outlined, loading ? '…' : '${teachers.length}', 'profesori activi', Pb.primary),
-            stat(Icons.auto_stories_outlined, '${_disciplines.length}', 'materii', const Color(0xFF3B82F6)),
-            stat(Icons.videocam_outlined, '1 la 1', 'online', const Color(0xFFF59E0B)),
-          ],
-        ),
-        const SizedBox(height: 18),
-        search,
-        const SizedBox(height: 12),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Container(
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(color: Pb.gray, borderRadius: BorderRadius.circular(12)),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [for (final e in _categories.entries) seg(e.key, e.value)]),
-          ),
-        ),
-      ],
-    );
-
-    final wall = _cAvatarWall(teachers, loading);
-
-    return Container(
-      padding: EdgeInsets.all(isMobile ? 20 : 28),
-      decoration: _deco(r: 18),
-      child: isMobile
-          ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [left, const SizedBox(height: 20), wall])
-          : Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [Expanded(child: left), const SizedBox(width: 28), SizedBox(width: 300, child: wall)],
-            ),
-    );
-  }
-
-  Widget _cAvatarWall(List<Map<String, dynamic>> teachers, bool loading) {
-    final shown = teachers.take(8).toList();
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: Pb.primary.withOpacity(0.06),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Pb.primary.withOpacity(0.22)),
-      ),
+  /// Who teaches here: the faces, and that each one was checked.
+  Widget _cTeachers(List<Map<String, dynamic>> teachers, bool loading) {
+    final shown = teachers.take(6).toList();
+    final more = teachers.length - shown.length;
+    return HomeCard(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              const Icon(Icons.verified_user_outlined, size: 18, color: Pb.primary),
-              const SizedBox(width: 8),
-              Text('Profesorii noștri', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Pb.text)),
-            ],
+          Text(
+            loading ? 'Profesorii noștri' : (teachers.length == 1 ? 'Un profesor activ' : '${teachers.length}${teachers.length >= 20 ? ' de' : ''} profesori activi'),
+            style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: Pb.text),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           if (loading)
-            const SizedBox(height: 40, child: Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary)))
+            const SizedBox(height: 40, child: Center(child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary))))
           else if (shown.isEmpty)
-            Text('Primii profesori apar aici în curând.', style: TextStyle(fontSize: 13.5, color: Pb.muted))
+            Text('Primii profesori apar aici în curând.', style: TextStyle(fontSize: 14, color: Pb.muted))
           else
             Wrap(
-              spacing: 8,
-              runSpacing: 8,
+              spacing: 7,
+              runSpacing: 7,
               children: [
                 for (final t in shown)
                   Tooltip(
                     message: '${t['name'] ?? 'Profesor'}, ${t['subject'] ?? ''}',
-                    child: _SpAvatar(name: '${t['name'] ?? ''}', image: '${t['image'] ?? ''}', size: 42, color: _cColor('${t['subject'] ?? ''}')),
+                    child: CkAvatar(name: '${t['name'] ?? ''}', image: '${t['image'] ?? ''}', size: 40, color: ckSubjectColor('${t['subject'] ?? ''}')),
                   ),
-                if (teachers.length > shown.length)
+                if (more > 0)
                   Container(
-                    width: 42,
-                    height: 42,
+                    width: 40,
+                    height: 40,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(color: Pb.gray, shape: BoxShape.circle),
-                    child: Text('+${teachers.length - shown.length}',
-                        style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: Pb.muted)),
+                    child: Text('+$more', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Pb.muted)),
                   ),
               ],
             ),
-          const SizedBox(height: 14),
-          Text(
-            'Fiecare profil e verificat de un administrator înainte să apară aici.',
-            style: TextStyle(fontSize: 12.5, color: Pb.muted, height: 1.45),
-          ),
+          const SizedBox(height: 12),
+          Text('Un administrator verifică fiecare profil înainte să apară aici.', style: TextStyle(fontSize: 13.5, color: Pb.muted, height: 1.45)),
         ],
       ),
     );
   }
 
-  Widget _cGrid(List<Map<String, dynamic>> teachers, bool loading) {
+  /// One card over the subjects: what kind, and the search.
+  Widget _cToolbar(bool isMobile) {
+    final kinds = SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: HomeSegments(
+        labels: [for (final e in _categories.entries) '${e.value}  ${_disciplines.where((d) => e.key == 'TOATE' || d['category'] == e.key).length}'],
+        tips: [..._categories.values],
+        selected: _categories.keys.toList().indexOf(_category),
+        onPick: (i) => setState(() => _category = _categories.keys.elementAt(i)),
+      ),
+    );
+    final search = TextField(
+      controller: _searchController,
+      onChanged: (v) => setState(() => _query = v.trim()),
+      style: TextStyle(fontSize: 14.5, color: Pb.text),
+      cursorColor: Pb.link,
+      decoration: homeSearch('Caută o materie sau un examen').copyWith(
+        suffixIcon: _query.isEmpty
+            ? null
+            : IconButton(
+                tooltip: 'Șterge căutarea',
+                icon: Icon(Icons.close, size: 17, color: Pb.muted),
+                splashRadius: 16,
+                onPressed: () {
+                  _searchController.clear();
+                  setState(() => _query = '');
+                },
+              ),
+      ),
+    );
+    return HomeCard(
+      padding: const EdgeInsets.all(12),
+      child: isMobile
+          ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [search, const SizedBox(height: 10), Align(alignment: Alignment.centerLeft, child: kinds)])
+          : Row(children: [Expanded(child: Align(alignment: Alignment.centerLeft, child: kinds)), const SizedBox(width: 16), SizedBox(width: 320, child: search)]),
+    );
+  }
+
+  Widget _cGrid(List<Map<String, dynamic>> teachers, bool loading, bool isMobile) {
     final list = _filtered;
+    final Widget cards;
     if (list.isEmpty) {
-      return Container(
+      cards = Container(
         padding: const EdgeInsets.all(28),
-        decoration: _deco(r: 14),
+        decoration: HomeDeco(),
         child: Column(
           children: [
             Icon(Icons.search_off, size: 34, color: Pb.muted),
@@ -347,24 +247,10 @@ class _SpecializationScreenState extends State<SpecializationScreen> {
           ],
         ),
       );
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 4, bottom: 12),
-          child: Row(
-            children: [
-              Text('Materii', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Pb.text)),
-              const SizedBox(width: 10),
-              Text('${list.length}', style: TextStyle(fontSize: 13, color: Pb.muted)),
-            ],
-          ),
-        ),
-        LayoutBuilder(builder: (context, box) {
+    } else {
+      cards = LayoutBuilder(builder: (context, box) {
           final cols = box.maxWidth > 900 ? 3 : (box.maxWidth > 560 ? 2 : 1);
-          const gap = 14.0;
+          const gap = 16.0;
           final w = (box.maxWidth - gap * (cols - 1)) / cols;
           return Wrap(
             spacing: gap,
@@ -373,12 +259,12 @@ class _SpecializationScreenState extends State<SpecializationScreen> {
               for (final d in list)
                 SizedBox(
                   width: w,
-                  child: AppLink(to: '/materii/${Uri.encodeComponent(d['name'] as String)}', child: _SpSubjectCard(
+                  child: AppLink(to: '/materii/${Uri.encodeComponent(d['name'] as String)}', child: _SubjectCard(
                     icon: d['icon'] as IconData,
                     title: d['name'] as String,
                     tag: d['tag'] as String,
                     desc: d['desc'] as String,
-                    color: _cColor(d['name'] as String),
+                    color: ckSubjectColor(d['name'] as String),
                     teachers: _teachersFor(teachers, d['name'] as String),
                     loading: loading,
                     onTap: () => context.go('/materii/${Uri.encodeComponent(d['name'] as String)}', extra: d),
@@ -386,29 +272,11 @@ class _SpecializationScreenState extends State<SpecializationScreen> {
                 ),
             ],
           );
-        }),
-      ],
-    );
-  }
-
-  Widget _cFooter(bool isMobile) {
-    final links = [
-      AppLink(to: '/termeni-si-conditii', child: PbLink(text: 'Termeni și condiții', fontSize: 14, onTap: () => context.go('/termeni-si-conditii'))),
-      AppLink(to: '/politica-confidentialitate', child: PbLink(text: 'Politica de confidențialitate', fontSize: 14, onTap: () => context.go('/politica-confidentialitate'))),
-    ];
-    final copy = Text('© 2026 iMeditații', style: TextStyle(color: Pb.muted, fontSize: 14));
-    return Container(
-      decoration: BoxDecoration(color: Pb.surface, border: Border(top: BorderSide(color: Pb.border))),
-      padding: const EdgeInsets.symmetric(vertical: 22),
-      child: PbContainer(
-        child: isMobile
-            ? Column(children: [
-                copy,
-                const SizedBox(height: 10),
-                Wrap(spacing: 18, runSpacing: 8, alignment: WrapAlignment.center, children: links),
-              ])
-            : Row(children: [copy, const Spacer(), ...links.expand((l) => [const SizedBox(width: 22), l])]),
-      ),
+        });
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [_cToolbar(isMobile), SizedBox(height: isMobile ? 14 : 20), cards],
     );
   }
 
@@ -586,35 +454,7 @@ class _SpecializationScreenState extends State<SpecializationScreen> {
 // =============================================================================
 // Clean helpers
 // =============================================================================
-class _SpAvatar extends StatelessWidget {
-  final String name;
-  final String image;
-  final double size;
-  final Color color;
-
-  const _SpAvatar({required this.name, required this.image, required this.size, required this.color});
-
-  @override
-  Widget build(BuildContext context) {
-    final parts = name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).take(2);
-    final initials = parts.isEmpty ? '?' : parts.map((w) => w[0].toUpperCase()).join();
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Pb.surface, width: 2)),
-      child: CircleAvatar(
-        backgroundColor: color.withOpacity(0.16),
-        backgroundImage: image.isNotEmpty ? NetworkImage(image) : null,
-        onBackgroundImageError: image.isNotEmpty ? (_, __) {} : null,
-        child: image.isEmpty
-            ? Text(initials, style: TextStyle(fontSize: size * 0.32, fontWeight: FontWeight.w700, color: color))
-            : null,
-      ),
-    );
-  }
-}
-
-class _SpSubjectCard extends StatefulWidget {
+class _SubjectCard extends StatelessWidget {
   final IconData icon;
   final String title;
   final String tag;
@@ -624,7 +464,7 @@ class _SpSubjectCard extends StatefulWidget {
   final bool loading;
   final VoidCallback onTap;
 
-  const _SpSubjectCard({
+  const _SubjectCard({
     required this.icon,
     required this.title,
     required this.tag,
@@ -636,162 +476,76 @@ class _SpSubjectCard extends StatefulWidget {
   });
 
   @override
-  State<_SpSubjectCard> createState() => _SpSubjectCardState();
-}
-
-class _SpSubjectCardState extends State<_SpSubjectCard> {
-  bool _hover = false;
-
-  @override
   Widget build(BuildContext context) {
-    final c = widget.color;
-    final n = widget.teachers.length;
-    final stack = widget.teachers.take(3).toList();
-
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hover = true),
-      onExit: (_) => setState(() => _hover = false),
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          transform: Matrix4.translationValues(0, _hover ? -3 : 0, 0),
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: Pb.surface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: _hover ? c.withOpacity(0.55) : Pb.border.withOpacity(0.7)),
-            boxShadow: [
-              BoxShadow(
-                color: (_hover ? c : Colors.black).withOpacity(_hover ? 0.16 : (AppColors.isDark ? 0.3 : 0.06)),
-                blurRadius: _hover ? 28 : 24,
-                offset: const Offset(0, 8),
-              ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+    final n = teachers.length;
+    final faces = teachers.take(3).toList();
+    return HomeTap(
+      onTap: onTap,
+      press: 0.98,
+      builder: (h) => Container(
+        padding: const EdgeInsets.fromLTRB(20, 18, 18, 18),
+        decoration: HomeDeco(color: h ? Color.alphaBlend(HomeInk.hover, HomeInk.card) : null),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 42,
+                  height: 42,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(color: color.withOpacity(0.13), borderRadius: BorderRadius.circular(12)),
+                  child: Icon(icon, size: 22, color: Pb.ink(color)),
+                ),
+                const SizedBox(width: 13),
+                Expanded(child: Text(title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Pb.text, height: 1.25))),
+                AnimatedSlide(
+                  duration: const Duration(milliseconds: 160),
+                  curve: homeEase,
+                  offset: h ? const Offset(0.2, 0) : Offset.zero,
+                  child: Icon(Icons.arrow_forward, size: 18, color: h ? Pb.text : Pb.muted),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, color: Pb.muted, height: 1.45)),
+            const SizedBox(height: 14),
+            SizedBox(
+              height: 28,
+              child: Row(
                 children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(color: c.withOpacity(0.12), borderRadius: BorderRadius.circular(12)),
-                    child: Icon(widget.icon, size: 22, color: c),
-                  ),
-                  const Spacer(),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-                    decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(999)),
-                    child: Text(widget.tag, style: TextStyle(fontSize: 12, color: Pb.muted)),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 14),
-              Text(widget.title, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: _hover ? c : Pb.text)),
-              const SizedBox(height: 4),
-              Text(widget.desc,
-                  maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, color: Pb.muted, height: 1.4)),
-              const SizedBox(height: 14),
-              Row(
-                children: [
-                  if (stack.isNotEmpty)
+                  if (faces.isNotEmpty) ...[
                     SizedBox(
-                      width: 28.0 + (stack.length - 1) * 20,
-                      height: 28,
+                      width: 28.0 + (faces.length - 1) * 20,
                       child: Stack(
                         children: [
-                          for (var i = 0; i < stack.length; i++)
+                          for (final (i, t) in faces.indexed)
                             Positioned(
                               left: i * 20.0,
-                              child: _SpAvatar(name: '${stack[i]['name'] ?? ''}', image: '${stack[i]['image'] ?? ''}', size: 28, color: c),
+                              child: Container(
+                                decoration: BoxDecoration(color: HomeInk.card, shape: BoxShape.circle),
+                                padding: const EdgeInsets.all(1.5),
+                                child: CkAvatar(name: '${t['name'] ?? ''}', image: '${t['image'] ?? ''}', size: 25, color: color),
+                              ),
                             ),
                         ],
                       ),
                     ),
-                  if (stack.isNotEmpty) const SizedBox(width: 8),
+                    const SizedBox(width: 9),
+                  ],
                   Expanded(
                     child: Text(
-                      widget.loading
-                          ? 'Se încarcă...'
-                          : (n == 0 ? 'Niciun profesor încă' : (n == 1 ? '1 profesor' : '$n profesori')),
-                      style: TextStyle(fontSize: 13, fontWeight: n > 0 ? FontWeight.w600 : FontWeight.w400, color: n > 0 ? Pb.text : Pb.muted),
+                      loading ? 'Se încarcă…' : (n == 0 ? 'Niciun profesor încă' : (n == 1 ? 'Un profesor' : '$n profesori')),
+                      style: TextStyle(fontSize: 13.5, fontWeight: n > 0 ? FontWeight.w600 : FontWeight.w400, color: n > 0 ? Pb.text : Pb.muted),
                     ),
                   ),
-                  AnimatedSlide(
-                    duration: const Duration(milliseconds: 180),
-                    offset: _hover ? const Offset(0.25, 0) : Offset.zero,
-                    child: Icon(Icons.arrow_forward, size: 16, color: _hover ? c : Pb.muted),
-                  ),
+                  Text(tag, style: TextStyle(fontSize: 13, color: Pb.muted)),
                 ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
-    );
-  }
-}
-
-class _SpHover extends StatefulWidget {
-  final Widget Function(bool hover) builder;
-  final VoidCallback? onTap;
-  const _SpHover({required this.builder, this.onTap});
-
-  @override
-  State<_SpHover> createState() => _SpHoverState();
-}
-
-class _SpHoverState extends State<_SpHover> {
-  bool _hover = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: widget.onTap != null ? SystemMouseCursors.click : SystemMouseCursors.basic,
-      onEnter: (_) => setState(() => _hover = true),
-      onExit: (_) => setState(() => _hover = false),
-      child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: widget.onTap, child: widget.builder(_hover)),
-    );
-  }
-}
-
-class _SpReveal extends StatefulWidget {
-  final Widget child;
-  final int delayMs;
-  const _SpReveal({required this.child, this.delayMs = 0});
-
-  @override
-  State<_SpReveal> createState() => _SpRevealState();
-}
-
-class _SpRevealState extends State<_SpReveal> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 520));
-  late final Animation<double> _a = CurvedAnimation(parent: _c, curve: Curves.easeOutCubic);
-
-  @override
-  void initState() {
-    super.initState();
-    Future.delayed(Duration(milliseconds: widget.delayMs), () {
-      if (mounted) _c.forward();
-    });
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (MediaQuery.of(context).disableAnimations) return widget.child;
-    return FadeTransition(
-      opacity: _a,
-      child: SlideTransition(position: Tween(begin: const Offset(0, 0.03), end: Offset.zero).animate(_a), child: widget.child),
     );
   }
 }
