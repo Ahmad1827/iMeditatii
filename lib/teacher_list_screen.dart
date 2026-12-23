@@ -835,7 +835,7 @@ class _TeacherTile extends StatelessWidget {
             ),
             const SizedBox(height: 14),
             SizedBox(
-              height: 42, // two lines, so the cards in a row end together
+              height: MediaQuery.textScalerOf(context).scale(14) * 1.45 * 2, // two lines, so the cards in a row end together
               child: Text(
                 bio.isEmpty ? 'Meditații 1 la 1, online, cu tablă interactivă și pregătire pentru examene.' : bio,
                 maxLines: 2,
