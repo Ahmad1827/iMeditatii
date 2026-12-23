@@ -18,6 +18,7 @@ import 'statement_sheet.dart';
 import 'statement_text.dart';
 import 'ui_components.dart' show Pb, PbButton, PbVariant, PbSize;
 import 'workspace_screen.dart' show wsDialogShell;
+import 'home_kit.dart';
 
 // =============================================================================
 // HOMEWORK SHEET — the problems a teacher ticked in the list, set on A4 pages
@@ -36,9 +37,9 @@ Future<bool?> showHomeworkExport(
   bool canSend = false,
 }) =>
     showDialog<bool>(
-      context: context,
-      builder: (_) => _HomeworkExport(problems: problems, chapter: chapter, canSend: canSend),
-    );
+  context: context,
+  builder: (_) => _HomeworkExport(problems: problems, chapter: chapter, canSend: canSend),
+);
 
 // A4 at 96 px to the inch; drawn at twice that for the files.
 const double _pageW = 794;
@@ -534,66 +535,52 @@ class _HomeworkExportState extends State<_HomeworkExport> {
 
   // ---------------------------------------------------------------- settings
   Widget _label(String t) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Text(t.toUpperCase(), style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Pb.muted, letterSpacing: 0.5)),
-      );
+    padding: const EdgeInsets.only(bottom: 8),
+        child: Text(t, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Pb.text)),
+  );
 
   Widget _field(TextEditingController c, String hint, {int lines = 1, int max = 120}) => TextField(
-        controller: c,
-        minLines: lines,
-        maxLines: lines == 1 ? 1 : 6,
-        maxLength: max,
-        style: TextStyle(fontSize: 14.5, color: Pb.text),
-        cursorColor: Pb.primary,
-        decoration: Pb.input(hint: hint).copyWith(counterText: '', contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12)),
-      );
+    controller: c,
+    minLines: lines,
+    maxLines: lines == 1 ? 1 : 6,
+    maxLength: max,
+    style: TextStyle(fontSize: 14.5, color: Pb.text),
+    cursorColor: Pb.primary,
+    decoration: Pb.input(hint: hint).copyWith(counterText: '', contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12)),
+  );
 
   Widget _toggle(String text, bool v, ValueChanged<bool> onChanged, {String? sub}) => CkHover(
-        onTap: () => setState(() => onChanged(!v)),
-        builder: (h) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
-          decoration: BoxDecoration(color: h ? Pb.hoverBg : Colors.transparent, borderRadius: BorderRadius.circular(9)),
-          child: Row(
-            children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 120),
-                width: 18,
-                height: 18,
-                decoration: BoxDecoration(
-                  color: v ? Pb.primary : Colors.transparent,
-                  borderRadius: BorderRadius.circular(5),
-                  border: Border.all(color: v ? Pb.primary : Pb.inputBorder, width: 1.6),
-                ),
-                child: v ? const Icon(Icons.check, size: 12, color: Colors.white) : null,
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(text, style: TextStyle(fontSize: 14, color: Pb.text)),
-                    if (sub != null) Text(sub, style: TextStyle(fontSize: 12, color: Pb.muted)),
-                  ],
-                ),
-              ),
-            ],
+    onTap: () => setState(() => onChanged(!v)),
+    builder: (h) => Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+      decoration: BoxDecoration(color: h ? HomeInk.hover : Colors.transparent, borderRadius: BorderRadius.circular(10)),
+      child: Row(
+        children: [
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 120),
+            width: 18,
+            height: 18,
+            decoration: BoxDecoration(
+              color: v ? HomeInk.solid : Colors.transparent,
+              borderRadius: BorderRadius.circular(5),
+              border: Border.all(color: v ? HomeInk.solid : Pb.inputBorder, width: 1.6),
+            ),
+            child: v ? const Icon(Icons.check, size: 12, color: Colors.white) : null,
           ),
-        ),
-      );
-
-  Widget _seg(String text, bool sel, VoidCallback onTap) => CkHover(
-        onTap: onTap,
-        builder: (h) => AnimatedContainer(
-          duration: const Duration(milliseconds: 120),
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-          decoration: BoxDecoration(
-            color: sel ? Pb.primary : (h ? Pb.hoverBg : Colors.transparent),
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: sel ? Pb.primary : Pb.border),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(text, style: TextStyle(fontSize: 14, color: Pb.text)),
+                if (sub != null) Text(sub, style: TextStyle(fontSize: 13, color: Pb.muted)),
+              ],
+            ),
           ),
-          child: Text(text, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: sel ? Colors.white : Pb.text)),
-        ),
-      );
+        ],
+      ),
+    ),
+  );
 
   Widget _settings() {
     final answersAvailable = !_loading && _hasAnswers;
@@ -603,7 +590,7 @@ class _HomeworkExportState extends State<_HomeworkExport> {
         _label('Numele temei'),
         _field(_title, 'De ex. „Temă: Ecuații de gradul II”'),
         const SizedBox(height: 4),
-        Text('Numele fișierului și al temei trimise elevilor; pe fișă nu apare.', style: TextStyle(fontSize: 12, color: Pb.muted)),
+        Text('Numele fișierului și al temei trimise elevilor; pe fișă nu apare.', style: TextStyle(fontSize: 13, color: Pb.muted)),
         const SizedBox(height: 8),
         _field(_note, 'Cerința, pentru elevii cărora le-o trimiți (opțional)', lines: 2, max: 1000),
         const SizedBox(height: 16),
@@ -618,7 +605,7 @@ class _HomeworkExportState extends State<_HomeworkExport> {
           runSpacing: 6,
           children: [
             for (final (n, t) in const [(0, 'Deloc'), (4, '4 rânduri'), (8, '8 rânduri'), (14, '14 rânduri')])
-              _seg(t, _space == n, () => setState(() => _space = n)),
+              HomeChip(t, selected: _space == n, onTap: () => setState(() => _space = n)),
           ],
         ),
         const SizedBox(height: 18),
@@ -635,7 +622,7 @@ class _HomeworkExportState extends State<_HomeworkExport> {
                 key: ValueKey(p.progressKey),
                 margin: const EdgeInsets.only(bottom: 6),
                 padding: const EdgeInsets.fromLTRB(4, 4, 2, 4),
-                decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(10)),
+                decoration: BoxDecoration(color: HomeInk.inset, borderRadius: BorderRadius.circular(12)),
                 child: Row(
                   children: [
                     ReorderableDragStartListener(
@@ -643,15 +630,15 @@ class _HomeworkExportState extends State<_HomeworkExport> {
                       child: MouseRegion(
                         cursor: SystemMouseCursors.grab,
                         child: Padding(padding: const EdgeInsets.all(6), child: Icon(Icons.drag_indicator, size: 18, color: Pb.muted)),
+                        ),
                       ),
-                    ),
                     SizedBox(width: 22, child: Text('${i + 1}.', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Pb.muted))),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(p.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Pb.text)),
-                          Text('#${p.id} · ${gradeInline(p.grade)}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, color: Pb.muted)),
+                          Text('#${p.id}, ${gradeInline(p.grade)}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: Pb.muted)),
                         ],
                       ),
                     ),
@@ -684,7 +671,7 @@ class HomeworkPickBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Pb.surface,
+      color: HomeInk.card,
       elevation: 12,
       child: SafeArea(
         top: false,
@@ -693,7 +680,7 @@ class HomeworkPickBar extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 24, vertical: 10),
           child: Row(
             children: [
-              Icon(Icons.assignment_outlined, size: 20, color: Pb.primary),
+              Icon(Icons.assignment_outlined, size: 21, color: Pb.link),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
