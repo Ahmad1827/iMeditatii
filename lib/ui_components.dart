@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 import 'design_system.dart';
+import 'home_kit.dart';
 import 'theme_manager.dart';
 
 export 'design_system.dart';
@@ -258,50 +259,36 @@ _BtnColors _btnColors(PbVariant v, bool hover, bool down) {
   final dark = AppColors.isDark;
   Color shade(Color base, Color h, Color d) => down ? d : (hover ? h : base);
   final active = hover || down;
+  // Quiet buttons are a small card: solid, so they read on the sky too.
+  Color quiet(Color tint) => active ? Color.alphaBlend(tint, Pb.surface) : Pb.surface;
 
   switch (v) {
     case PbVariant.primary:
-      final c = shade(Pb.primary, const Color(0xFF166534), const Color(0xFF14532D));
-      return _BtnColors(c, Colors.white, c);
-    case PbVariant.secondary:
-      final c = shade(Pb.secondary, const Color(0xFF5C636A), const Color(0xFF565E64));
-      return _BtnColors(c, Colors.white, c);
     case PbVariant.success:
-      final c = shade(Pb.success, const Color(0xFF157347), const Color(0xFF146C43));
-      return _BtnColors(c, Colors.white, c);
+      return _BtnColors(shade(Pb.primary, const Color(0xFF126B33), const Color(0xFF0F5C2B)), Colors.white, const Color(0x33052E16));
+    case PbVariant.secondary:
+      return _BtnColors(active ? Color.alphaBlend(Pb.text.withOpacity(0.06), Pb.gray) : Pb.gray, Pb.text, Pb.border);
     case PbVariant.danger:
-      final c = shade(Pb.danger, const Color(0xFFBB2D3B), const Color(0xFFB02A37));
-      return _BtnColors(c, Colors.white, c);
+      return _BtnColors(shade(Pb.danger, const Color(0xFFBB2D3B), const Color(0xFFA32632)), Colors.white, const Color(0x334A0A10));
     case PbVariant.dark:
-      if (dark) {
-        final c = shade(const Color(0xFFF8F9FA), const Color(0xFFD3D4D5), const Color(0xFFC6C7C8));
-        return _BtnColors(c, Colors.black, c);
-      }
-      final c = shade(const Color(0xFF212529), const Color(0xFF424649), const Color(0xFF373B3E));
-      return _BtnColors(c, Colors.white, c);
+      final c = dark
+          ? shade(const Color(0xFFECEDF6), const Color(0xFFD6D8E8), const Color(0xFFC8CADD))
+          : shade(const Color(0xFF17231D), const Color(0xFF2B3A32), const Color(0xFF22302A));
+      return _BtnColors(c, dark ? const Color(0xFF17182A) : Colors.white, c);
     case PbVariant.light:
-      final c = shade(const Color(0xFFF8F9FA), const Color(0xFFD3D4D5), const Color(0xFFC6C7C8));
-      return _BtnColors(c, Colors.black, c);
+      final c = shade(Colors.white, const Color(0xFFECF1EE), const Color(0xFFE0E8E3));
+      return _BtnColors(c, const Color(0xFF17231D), c);
     case PbVariant.outlinePrimary:
-      return active
-          ? const _BtnColors(Pb.primary, Colors.white, Pb.primary)
-          : _BtnColors(Colors.transparent, Pb.link, Pb.link);
+      return _BtnColors(quiet(Pb.link.withOpacity(0.10)), Pb.link, Pb.link.withOpacity(active ? 0.55 : 0.35));
     case PbVariant.outlineSecondary:
-      final base = dark ? const Color(0xFFADB5BD) : Pb.secondary;
-      return active
-          ? const _BtnColors(Pb.secondary, Colors.white, Pb.secondary)
-          : _BtnColors(Colors.transparent, base, base);
+      return _BtnColors(quiet(Pb.text.withOpacity(0.06)), Pb.text, Pb.inputBorder);
     case PbVariant.outlineDanger:
-      final base = dark ? const Color(0xFFEA868F) : Pb.danger;
-      return active
-          ? const _BtnColors(Pb.danger, Colors.white, Pb.danger)
-          : _BtnColors(Colors.transparent, base, base);
+      final c = dark ? const Color(0xFFFFA6AB) : const Color(0xFFC22F3A);
+      return _BtnColors(quiet(c.withOpacity(0.10)), c, c.withOpacity(active ? 0.55 : 0.35));
     case PbVariant.outlineLight:
-      return active
-          ? const _BtnColors(Color(0xFFF8F9FA), Color(0xFF212529), Color(0xFFF8F9FA))
-          : const _BtnColors(Colors.transparent, Colors.white, Colors.white);
+      return _BtnColors(Colors.white.withOpacity(active ? 0.22 : 0.10), Colors.white, Colors.white.withOpacity(0.7));
     case PbVariant.link:
-      return _BtnColors(Colors.transparent, Pb.link, Colors.transparent);
+      return _BtnColors(active ? Pb.link.withOpacity(0.10) : Colors.transparent, Pb.link, Colors.transparent);
   }
 }
 
@@ -339,21 +326,15 @@ class _PbButtonState extends State<PbButton> {
     final disabled = widget.onPressed == null || widget.loading;
     final c = _btnColors(widget.variant, _hover && !disabled, _down && !disabled);
 
-    final double fs = widget.size == PbSize.sm ? 14 : (widget.size == PbSize.lg ? 18 : 16);
-    final EdgeInsets pad = widget.size == PbSize.sm
-        ? const EdgeInsets.symmetric(horizontal: 10, vertical: 5)
-        : (widget.size == PbSize.lg
-            ? const EdgeInsets.symmetric(horizontal: 18, vertical: 10)
-            : const EdgeInsets.symmetric(horizontal: 14, vertical: 8));
+    final (double fs, EdgeInsets pad, double r) = switch (widget.size) {
+      PbSize.sm => (14, const EdgeInsets.symmetric(horizontal: 12, vertical: 6.5), 10),
+      PbSize.md => (15.5, const EdgeInsets.symmetric(horizontal: 16, vertical: 9.5), 12),
+      PbSize.lg => (16.5, const EdgeInsets.symmetric(horizontal: 20, vertical: 12.5), 13),
+    };
 
     final label = Text(
       widget.text,
-      style: TextStyle(
-        fontSize: fs,
-        color: c.fg,
-        height: 1.25,
-        decoration: widget.variant == PbVariant.link && _hover ? TextDecoration.underline : null,
-      ),
+      style: TextStyle(fontSize: fs, fontWeight: FontWeight.w600, color: c.fg, height: 1.25),
     );
 
     final content = Row(
@@ -364,8 +345,8 @@ class _PbButtonState extends State<PbButton> {
           SizedBox(width: fs - 2, height: fs - 2, child: CircularProgressIndicator(strokeWidth: 2, color: c.fg)),
           const SizedBox(width: 8),
         ] else if (widget.icon != null) ...[
-          Icon(widget.icon, size: fs + 1, color: c.fg),
-          const SizedBox(width: 6),
+          Icon(widget.icon, size: fs + 2.5, color: c.fg),
+          SizedBox(width: widget.size == PbSize.sm ? 6 : 8),
         ],
         label,
       ],
@@ -384,17 +365,25 @@ class _PbButtonState extends State<PbButton> {
                 widget.onPressed!();
               },
         onTapCancel: () => setState(() => _down = false),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 120),
-          width: widget.fullWidth ? double.infinity : null,
-          alignment: widget.fullWidth ? Alignment.center : null,
-          padding: pad,
-          decoration: BoxDecoration(
-            color: c.bg,
-            borderRadius: Pb.radius,
-            border: Border.all(color: c.border),
+        child: AnimatedScale(
+          scale: _down && !disabled ? 0.97 : 1,
+          duration: const Duration(milliseconds: 130),
+          curve: homeEase,
+          child: Opacity(
+            opacity: widget.onPressed == null ? 0.55 : 1,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 120),
+              width: widget.fullWidth ? double.infinity : null,
+              alignment: widget.fullWidth ? Alignment.center : null,
+              padding: pad,
+              decoration: BoxDecoration(
+                color: c.bg,
+                borderRadius: BorderRadius.circular(r),
+                border: Border.all(color: c.border),
+              ),
+              child: content,
+            ),
           ),
-          child: Opacity(opacity: widget.onPressed == null ? 0.65 : 1, child: content),
         ),
       ),
     );
@@ -462,22 +451,18 @@ class PbCard extends StatelessWidget {
     this.header,
     required this.child,
     this.footer,
-    this.padding = const EdgeInsets.all(16),
+    this.padding = const EdgeInsets.all(20),
   });
 
   @override
   Widget build(BuildContext context) {
     AppStyle.of(context);
     final head = header ??
-        (title != null ? Text(title!, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Pb.text, height: 1.3)) : null);
+        (title != null ? Text(title!, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Pb.text, height: 1.3)) : null);
 
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: Pb.surface,
-        borderRadius: Pb.radius,
-        border: Border.all(color: Pb.border),
-      ),
+      decoration: HomeDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
@@ -485,7 +470,7 @@ class PbCard extends StatelessWidget {
           if (head != null) ...[
             Container(
               color: Pb.cardHeader,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
               child: head,
             ),
             Container(height: 1, color: Pb.border),
@@ -567,14 +552,14 @@ class PbAlert extends StatelessWidget {
     }
 
     final content = DefaultTextStyle.merge(
-      style: TextStyle(color: fg, fontSize: 16, height: 1.5),
+      style: TextStyle(color: fg, fontSize: 15, height: 1.5),
       child: child ?? Text(text ?? ''),
     );
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      decoration: BoxDecoration(color: bg, borderRadius: Pb.radius, border: Border.all(color: bd)),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(14), border: Border.all(color: bd)),
       child: icon == null
           ? content
           : Row(
@@ -774,7 +759,7 @@ class PbTabPanel extends StatelessWidget {
       decoration: BoxDecoration(
         color: Pb.surface,
         border: Border(left: side, right: side, bottom: side),
-        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(6)),
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(12)),
       ),
       child: child,
     );
@@ -1089,7 +1074,7 @@ class PbProgress extends StatelessWidget {
   Widget build(BuildContext context) {
     final v = value.clamp(0.0, 1.0).toDouble();
     return ClipRRect(
-      borderRadius: Pb.radius,
+      borderRadius: BorderRadius.circular(99),
       child: Container(
         height: 18,
         color: Pb.gray,
@@ -1121,36 +1106,41 @@ Future<T?> showPbModal<T>(
 }) {
   return showDialog<T>(
     context: context,
+    barrierColor: AppColors.isDark ? const Color(0xA6070812) : const Color(0x730F2A20),
     builder: (ctx) => Dialog(
-      backgroundColor: Pb.surface,
+      backgroundColor: Colors.transparent,
+      elevation: 0,
       insetPadding: const EdgeInsets.all(16),
-      shape: RoundedRectangleBorder(borderRadius: Pb.radius, side: BorderSide(color: Pb.border)),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 500),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-              child: Row(
-                children: [
-                  Expanded(child: Text(title, style: TextStyle(fontSize: 20, color: Pb.text))),
-                  IconButton(icon: Icon(Icons.close, color: Pb.muted), onPressed: () => Navigator.of(ctx).pop()),
-                ],
+        child: Container(
+          clipBehavior: Clip.antiAlias,
+          decoration: HomeDeco(),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(22, 14, 12, 4),
+                child: Row(
+                  children: [
+                    Expanded(child: Text(title, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: Pb.text, height: 1.3))),
+                    IconButton(tooltip: 'Închide', icon: Icon(Icons.close, size: 20, color: Pb.muted), onPressed: () => Navigator.of(ctx).pop()),
+                  ],
+                ),
               ),
-            ),
-            Container(height: 1, color: Pb.border),
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: DefaultTextStyle.merge(style: TextStyle(color: Pb.text, fontSize: 16, height: 1.5), child: body),
-            ),
-            Container(height: 1, color: Pb.border),
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Wrap(alignment: WrapAlignment.end, spacing: 8, runSpacing: 8, children: actions(ctx)),
-            ),
-          ],
+              Flexible(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(22, 6, 22, 20),
+                  child: DefaultTextStyle.merge(style: TextStyle(color: Pb.text, fontSize: 15.5, height: 1.5), child: body),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(22, 0, 22, 20),
+                child: Wrap(alignment: WrapAlignment.end, spacing: 10, runSpacing: 10, children: actions(ctx)),
+              ),
+            ],
+          ),
         ),
       ),
     ),
