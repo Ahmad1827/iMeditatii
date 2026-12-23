@@ -10,7 +10,8 @@ import 'app_colors.dart';
 // =============================================================================
 // THE LANDSCAPE BEHIND THE PAGES
 //   assets/images/background.jpg, coloured for the time of day: a deeper sky and
-//   a low sun in light, a violet-blue night with stars and a moon in dark.
+//   a low sun in light, a violet-blue night with stars in dark. What moves in it
+//   (the moon, clouds, birds, armies) is in sky_life.dart and home_ambient.dart.
 //
 //   All of it (picture, colours, stars, halos) is drawn once into a single image
 //   of the screen's size, so a frame costs one image copy, however much there is
@@ -142,9 +143,7 @@ class _SkyBackdropState extends State<SkyBackdrop> {
   }
 }
 
-/// Where the moon (or the sun) is, as a part of the screen: the moon where the
-/// home page leaves the sky open, between the greeting and the card next to it.
-Offset _nightMoon(Size s) => s.width < 900 ? const Offset(0.70, 0.045) : const Offset(0.575, 0.13);
+/// Where the sun is, as a part of the screen. (The moon moves: sky_life.dart.)
 const Offset _daySun = Offset(0.80, 0.10);
 
 void paintLandscape(Canvas canvas, Size size, ui.Image picture, {required bool dark}) {
@@ -205,9 +204,6 @@ void paintLandscape(Canvas canvas, Size size, ui.Image picture, {required bool d
     canvas.drawCircle(Offset(x, y), big > 0.94 ? 1.5 : (big > 0.7 ? 1.05 : 0.7), Paint()..color = color.withOpacity(light));
   }
 
-  final moon = _nightMoon(size);
-  _halo(canvas, size, moon, size.height * 0.34, const Color(0xFFA9B2F5), 0.30);
-  _moon(canvas, Offset(size.width * moon.dx, size.height * moon.dy), (size.shortestSide * 0.030).clamp(15, 27).toDouble());
 }
 
 void _halo(Canvas canvas, Size size, Offset at, double radius, Color color, double strength) {
@@ -223,12 +219,6 @@ void _halo(Canvas canvas, Size size, Offset at, double radius, Color color, doub
         const [0, 0.38, 1],
       ),
   );
-}
-
-void _moon(Canvas canvas, Offset c, double r) {
-  final disc = Path()..addOval(Rect.fromCircle(center: c, radius: r));
-  final bite = Path()..addOval(Rect.fromCircle(center: c + Offset(-r * 0.46, -r * 0.22), radius: r * 0.86));
-  canvas.drawPath(Path.combine(PathOperation.difference, disc, bite), Paint()..color = const Color(0xFFF1EFFF));
 }
 
 List<double> _saturation(double s) {
