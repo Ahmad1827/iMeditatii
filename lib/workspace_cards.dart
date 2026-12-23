@@ -6,6 +6,7 @@ import 'clean_kit.dart';
 import 'ui_components.dart' show Pb, PbButton, PbVariant, PbSize, PbLink;
 import 'workspace_models.dart';
 import 'workspace_screen.dart' show wsAgo, wsDocColor, wsDocIcon;
+import 'home_kit.dart';
 
 // =============================================================================
 // Dashboard cards for the Atelier.
@@ -16,17 +17,7 @@ const Color _blue = Color(0xFF3B82F6);
 const Color _green = Color(0xFF10B981);
 const Color _amber = Color(0xFFF59E0B);
 
-Widget _pill(String text, Color c, {IconData? icon}) => Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(color: c.withOpacity(0.13), borderRadius: BorderRadius.circular(999)),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (icon != null) ...[Icon(icon, size: 12, color: c), const SizedBox(width: 4)],
-          Text(text, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: c)),
-        ],
-      ),
-    );
+Widget _pill(String text, Color c, {IconData? icon}) => HomeTag(text, c, icon: icon, small: true);
 
 Widget _docTile(String type, String lang, {double size = 38}) {
   final c = wsDocColor(type, lang);
@@ -35,7 +26,7 @@ Widget _docTile(String type, String lang, {double size = 38}) {
     height: size,
     alignment: Alignment.center,
     decoration: BoxDecoration(color: c.withOpacity(0.13), borderRadius: BorderRadius.circular(size * 0.28)),
-    child: Icon(wsDocIcon(type), size: size * 0.5, color: c),
+    child: Icon(wsDocIcon(type), size: size * 0.5, color: Pb.ink(c)),
   );
 }
 
@@ -127,22 +118,21 @@ class _TeacherWorkspaceCardState extends State<TeacherWorkspaceCard> {
                     ),
                   ),
                   if (loading)
-                    const Padding(padding: EdgeInsets.all(18), child: Center(child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary))))
+                    Padding(padding: EdgeInsets.all(18), child: Center(child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link))))
                   else
                     for (final d in docs.take(4))
                       AppLink(to: '/atelier?doc=${d.id}', child: CkHover(
                         onTap: () => context.go('/atelier?doc=${d.id}'),
                         builder: (h) {
-                          final c = wsDocColor(d.type, d.lang);
                           final shares = byDoc[d.id] ?? const <WsShare>[];
                           final notSeen = shares.where((s) => !s.seen).length;
                           return AnimatedContainer(
                             duration: const Duration(milliseconds: 140),
                             decoration: BoxDecoration(
-                              color: h ? c.withOpacity(0.05) : Colors.transparent,
-                              border: Border(top: BorderSide(color: Pb.border), left: BorderSide(color: h ? c : Colors.transparent, width: 3)),
+                              color: h ? HomeInk.hover : HomeInk.hover.withOpacity(0),
+                              border: Border(top: BorderSide(color: Pb.border)),
                             ),
-                            padding: const EdgeInsets.fromLTRB(15, 10, 16, 10),
+                            padding: const EdgeInsets.fromLTRB(20, 11, 16, 11),
                             child: Row(
                               children: [
                                 _docTile(d.type, d.lang),
@@ -151,7 +141,7 @@ class _TeacherWorkspaceCardState extends State<TeacherWorkspaceCard> {
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Text(d.displayTitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: h ? c : Pb.text)),
+                                      Text(d.displayTitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: Pb.text)),
                                       const SizedBox(height: 2),
                                       Text(
                                         [
@@ -175,7 +165,7 @@ class _TeacherWorkspaceCardState extends State<TeacherWorkspaceCard> {
                                   ),
                                 ],
                                 const SizedBox(width: 6),
-                                Icon(Icons.chevron_right, size: 18, color: h ? c : Pb.border),
+                                Icon(Icons.chevron_right, size: 18, color: h ? Pb.text : Pb.inputBorder),
                               ],
                             ),
                           );
@@ -280,17 +270,16 @@ class _ReceivedMaterialsCardState extends State<ReceivedMaterialsCard> {
   }
 
   Widget _row(BuildContext context, WsShare s) {
-    final c = wsDocColor(s.type, s.lang);
     final preview = s.isCode ? _codeSummary(s.content, s.langLabel) : (s.isInk ? 'Pagină scrisă de mână' : NoteContent.preview(s.content, max: 90));
     return AppLink(to: '/material/${s.id}', child: CkHover(
       onTap: () => context.push('/material/${s.id}'),
       builder: (h) => AnimatedContainer(
         duration: const Duration(milliseconds: 140),
         decoration: BoxDecoration(
-          color: h ? c.withOpacity(0.05) : (s.seen ? Colors.transparent : _blue.withOpacity(0.04)),
-          border: Border(top: BorderSide(color: Pb.border), left: BorderSide(color: h ? c : (s.seen ? Colors.transparent : _blue), width: 3)),
+          color: h ? HomeInk.hover : (s.seen ? HomeInk.hover.withOpacity(0) : _blue.withOpacity(0.06)),
+          border: Border(top: BorderSide(color: Pb.border)),
         ),
-        padding: const EdgeInsets.fromLTRB(15, 11, 16, 11),
+        padding: const EdgeInsets.fromLTRB(20, 12, 16, 12),
         child: Row(
           children: [
             _docTile(s.type, s.lang, size: 42),
@@ -306,7 +295,7 @@ class _ReceivedMaterialsCardState extends State<ReceivedMaterialsCard> {
                           s.displayTitle,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 15, fontWeight: s.seen ? FontWeight.w600 : FontWeight.w700, color: h ? c : Pb.text),
+                          style: TextStyle(fontSize: 15, fontWeight: s.seen ? FontWeight.w600 : FontWeight.w700, color: Pb.text),
                         ),
                       ),
                       if (!s.seen) ...[const SizedBox(width: 8), _pill(s.version > 1 ? 'Actualizat' : 'Nou', _blue)],
@@ -329,7 +318,7 @@ class _ReceivedMaterialsCardState extends State<ReceivedMaterialsCard> {
               children: [
                 Text(wsAgo(s.sentAt), style: TextStyle(fontSize: 12.5, color: Pb.muted)),
                 const SizedBox(height: 4),
-                Icon(Icons.chevron_right, size: 18, color: h ? c : Pb.border),
+                Icon(Icons.chevron_right, size: 18, color: h ? Pb.text : Pb.inputBorder),
               ],
             ),
           ],

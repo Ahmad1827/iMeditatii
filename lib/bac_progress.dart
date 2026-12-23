@@ -12,6 +12,7 @@ import 'clean_kit.dart';
 import 'exercise_list_screen.dart' show ExerciseListScreen;
 import 'ui_components.dart' show Pb, PbButton, PbSize;
 import 'grade_label.dart';
+import 'home_kit.dart';
 
 // =============================================================================
 // Pregătirea pentru BAC: every chapter the exam covers, and how far the student
@@ -155,7 +156,7 @@ class _BacProgressCardState extends State<BacProgressCard> {
             for (final s in Bac.subjects) Padding(padding: const EdgeInsets.only(left: 6), child: _subjectChip(s)),
           ])),
           if (data == null)
-            const Padding(padding: EdgeInsets.all(20), child: Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary)))
+            Padding(padding: EdgeInsets.all(20), child: Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link)))
           else ...[
             Row(
               children: [
@@ -207,23 +208,8 @@ class _BacProgressCardState extends State<BacProgressCard> {
     );
   }
 
-  Widget _subjectChip(String s) {
-    final sel = s == _subject;
-    final c = ckSubjectColor(s);
-    return CkHover(
-      onTap: () => _pick(s),
-      builder: (hover) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-        decoration: BoxDecoration(
-          color: sel ? c.withOpacity(0.12) : (hover ? Pb.hoverBg : Colors.transparent),
-          borderRadius: BorderRadius.circular(99),
-          border: Border.all(color: sel ? c.withOpacity(0.5) : Pb.border),
-        ),
-        child: Text(s == 'Informatică' ? 'Info' : 'Mate',
-            style: TextStyle(fontSize: 12.5, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? c : Pb.muted)),
-      ),
-    );
-  }
+  Widget _subjectChip(String s) =>
+      HomeChip(s == 'Informatică' ? 'Info' : 'Mate', selected: s == _subject, onTap: () => _pick(s));
 
   Widget _topicChip(BacTopic t, Set<String> solved) {
     final status = t.status(solved);
@@ -247,12 +233,12 @@ class _BacProgressCardState extends State<BacProgressCard> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 15, color: color),
+              Icon(icon, size: 15, color: Pb.ink(color)),
               const SizedBox(width: 6),
-              Flexible(child: Text(t.name, style: TextStyle(fontSize: 13, color: Pb.text))),
+              Flexible(child: Text(t.name, style: TextStyle(fontSize: 13.5, color: Pb.text))),
               const SizedBox(width: 6),
               Text(status == BacStatus.covered ? '$n' : '$n/${t.target}',
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: status == BacStatus.notStarted ? Pb.muted : color)),
+                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: status == BacStatus.notStarted ? Pb.muted : Pb.ink(color))),
             ],
           ),
         ),

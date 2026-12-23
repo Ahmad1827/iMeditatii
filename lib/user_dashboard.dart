@@ -14,6 +14,7 @@ import 'custom_navbar.dart';
 import 'home_ambient.dart' show HomeSky, HomeScene;
 import 'sticky_footer.dart';
 import 'ui_components.dart' show StyleBuilder, Pb, PbButton, PbVariant, PbSize;
+import 'home_kit.dart';
 
 class RetroBlock extends StatelessWidget {
   final Widget child;
@@ -224,7 +225,7 @@ class _UserDashboardState extends State<UserDashboard> {
           });
           return Scaffold(
             backgroundColor: s.isClean ? Pb.page : AppColors.bg,
-            body: Center(child: CircularProgressIndicator(color: s.isClean ? Pb.primary : AppColors.sunset)),
+            body: Center(child: CircularProgressIndicator(color: s.isClean ? Pb.link : AppColors.sunset)),
           );
         }
         final w = MediaQuery.of(context).size.width;
@@ -237,8 +238,6 @@ class _UserDashboardState extends State<UserDashboard> {
   // CLEAN — "Panoul meu": greeting, searchable conversations and a progress
   // card with a level ring and per-subject bars. Dragon scene.
   // ===========================================================================
-  static const Color _cBlue = Color(0xFF3B82F6);
-  static const Color _cAmber = Color(0xFFF59E0B);
 
   String _when(Timestamp? t) {
     if (t == null) return '';
@@ -264,6 +263,7 @@ class _UserDashboardState extends State<UserDashboard> {
               onToggleCards: () => setState(() => _hidden = !_hidden),
               hideLabel: 'Ascunde panoul',
               showLabel: 'Arată panoul',
+              smallToggle: true,
               child: StreamBuilder<QuerySnapshot>(
                 stream: _chatsStream,
                 builder: (context, snap) {
@@ -273,10 +273,10 @@ class _UserDashboardState extends State<UserDashboard> {
                     controller: _scroll,
                     body: Center(
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 1040),
+                        constraints: const BoxConstraints(maxWidth: 1208),
                         child: Padding(
-                          padding: EdgeInsets.fromLTRB(isMobile ? 12 : 24, isMobile ? 20 : 36, isMobile ? 12 : 24, 0),
-                          child: KeyedSubtree(key: _mainKey, child: CkReveal(child: _cBody(docs, loading, isMobile))),
+                          padding: EdgeInsets.fromLTRB(isMobile ? 14 : 28, isMobile ? 56 : 44, isMobile ? 14 : 28, isMobile ? 20 : 32),
+                          child: KeyedSubtree(key: _mainKey, child: HomeReveal(child: _cBody(docs, loading, isMobile))),
                         ),
                       ),
                     ),
@@ -295,189 +295,120 @@ class _UserDashboardState extends State<UserDashboard> {
     final left = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (_uid.isNotEmpty) ...[ReceivedMaterialsCard(uid: _uid), const SizedBox(height: 14)],
-        if (_uid.isNotEmpty) ...[BacProgressCard(uid: _uid), const SizedBox(height: 14)],
+        if (_uid.isNotEmpty) ...[ReceivedMaterialsCard(uid: _uid), const SizedBox(height: 16)],
+        if (_uid.isNotEmpty) ...[BacProgressCard(uid: _uid), const SizedBox(height: 16)],
         _cChats(docs, loading),
       ],
     );
-    final right = _cProgress();
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _cHeader(docs.length, isMobile),
-        const SizedBox(height: 14),
-        if (isMobile) ...[right, const SizedBox(height: 14), left] else
+        _cHeader(isMobile),
+        SizedBox(height: isMobile ? 20 : 30),
+        if (isMobile) ...[if (_solved.isNotEmpty) ...[_cSubjects(), const SizedBox(height: 14)], left] else
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [Expanded(child: left), const SizedBox(width: 14), SizedBox(width: 310, child: right)],
+            children: [
+              Expanded(child: left),
+              if (_solved.isNotEmpty) ...[const SizedBox(width: 20), SizedBox(width: 330, child: _cSubjects())],
+            ],
           ),
       ],
     );
   }
 
-  Widget _cHeader(int chats, bool isMobile) {
-    Widget stat(IconData i, String v, String l, Color c) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(color: c.withOpacity(0.09), borderRadius: BorderRadius.circular(12)),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(i, size: 17, color: c),
-              const SizedBox(width: 8),
-              Text(v, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Pb.text)),
-              const SizedBox(width: 5),
-              Text(l, style: TextStyle(fontSize: 13.5, color: Pb.muted)),
-            ],
-          ),
+  /// The welcome and where to go next, straight on the sky; the level beside it.
+  Widget _cHeader(bool isMobile) {
+    Widget to(String text, String where, {bool primary = false}) =>
+        AppLink(to: where, child: HomeButton(text: text, primary: primary, onTap: () => context.go(where)));
+    return FutureBuilder<DocumentSnapshot>(
+      future: _userFuture,
+      builder: (context, snap) {
+        final data = (snap.data?.data() as Map<String, dynamic>?) ?? {};
+        final first = '${data['name'] ?? ''}'.trim().split(' ').first;
+        return HomeTitle(
+          narrow: isMobile,
+          title: first.isEmpty ? 'Bine ai revenit' : 'Bine ai revenit, $first',
+          text: 'Continuă de unde ai rămas: exersează, citește o lecție sau scrie unui profesor.',
+          actions: [
+            to('Exersează', '/exercitii', primary: true),
+            to('Temele mele', '/clase'),
+            to('Găsește profesori', '/materii'),
+            to('Profilul meu', '/elev/$_uid'),
+          ],
+          side: _cLevel(),
+          sideWidth: 330,
         );
+      },
+    );
+  }
 
-    return Container(
-      padding: EdgeInsets.all(isMobile ? 18 : 26),
-      decoration: ckDeco(),
+  /// Every 5 problems solved are a level.
+  Widget _cLevel() {
+    final level = _total ~/ 5 + 1;
+    final inLevel = _total % 5;
+    final rank = _total > 10 ? 'Avansat' : (_total > 3 ? 'Intermediar' : 'Începător');
+    return HomeCard(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Panoul meu', style: TextStyle(fontSize: 14, color: Pb.muted)),
-          const SizedBox(height: 2),
-          FutureBuilder<DocumentSnapshot>(
-            future: _userFuture,
-            builder: (context, snap) {
-              final data = (snap.data?.data() as Map<String, dynamic>?) ?? {};
-              final first = '${data['name'] ?? ''}'.trim().split(' ').first;
-              return Text(
-                first.isEmpty ? 'Bine ai revenit' : 'Bine ai revenit, $first',
-                style: TextStyle(fontSize: isMobile ? 26 : 32, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.5, height: 1.15),
-              );
-            },
-          ),
-          const SizedBox(height: 6),
-          Text('Continuă de unde ai rămas: exersează, citește o lecție sau scrie unui profesor.',
-              style: TextStyle(fontSize: 14.5, color: Pb.muted, height: 1.5)),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
+          Row(
             children: [
-              stat(Icons.emoji_events_outlined, '$_total', _total == 1 ? 'problemă rezolvată' : 'probleme rezolvate', Pb.primary),
-              stat(Icons.forum_outlined, '$chats', chats == 1 ? 'conversație' : 'conversații', _cBlue),
-              stat(Icons.bolt, '${_total * 50}', 'XP', _cAmber),
+              Expanded(child: Text(rank, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, color: Pb.text))),
+              Text('${_total * 50} XP', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Pb.muted)),
             ],
           ),
-          const SizedBox(height: 18),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              AppLink(to: '/exercitii', child: PbButton(text: 'Exersează', icon: Icons.play_arrow, onPressed: () => context.go('/exercitii'))),
-              AppLink(to: '/clase', child: PbButton(text: 'Temele mele', icon: Icons.assignment_outlined, variant: PbVariant.outlinePrimary, onPressed: () => context.go('/clase'))),
-              AppLink(to: '/materii', child: PbButton(text: 'Găsește profesori', icon: Icons.school_outlined, variant: PbVariant.outlinePrimary, onPressed: () => context.go('/materii'))),
-              AppLink(to: '/elev/$_uid', child: PbButton(text: 'Profilul meu', icon: Icons.person_outline, variant: PbVariant.outlineSecondary, onPressed: () => context.go('/elev/$_uid'))),
-            ],
+          const SizedBox(height: 4),
+          Text.rich(
+            TextSpan(children: [
+              TextSpan(text: '$_total', style: TextStyle(fontSize: 36, fontWeight: FontWeight.w700, letterSpacing: -1, color: Pb.text)),
+              TextSpan(text: _total == 1 ? '  problemă rezolvată' : '  ${_total >= 20 ? 'de ' : ''}probleme rezolvate', style: TextStyle(fontSize: 15, color: Pb.muted)),
+            ]),
           ),
+          const SizedBox(height: 10),
+          HomeProgress(inLevel / 5),
+          const SizedBox(height: 10),
+          Text('Nivelul $level. Mai ai ${5 - inLevel} până la nivelul ${level + 1}.', style: TextStyle(fontSize: 14, color: Pb.muted)),
         ],
       ),
     );
   }
 
-  /// Unique: level ring (every 5 problems = a level) + progress per subject.
-  Widget _cProgress() {
-    final level = _total ~/ 5 + 1;
-    final inLevel = _total % 5;
+  /// What was solved, subject by subject.
+  Widget _cSubjects() {
     final entries = _solved.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
-    final best = entries.isEmpty ? 1 : entries.first.value;
-    final rank = _total > 10 ? 'Avansat' : (_total > 3 ? 'Intermediar' : 'Începător');
-
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: ckDeco(),
+    final best = entries.first.value;
+    return HomeCard(
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ckCardTitle(Icons.trending_up, 'Progresul tău'),
-          Row(
-            children: [
-              SizedBox(
-                width: 84,
-                height: 84,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    TweenAnimationBuilder<double>(
-                      tween: Tween(begin: 0, end: inLevel / 5),
-                      duration: const Duration(milliseconds: 900),
-                      curve: Curves.easeOutCubic,
-                      builder: (_, v, __) => CircularProgressIndicator(
-                        value: v,
-                        strokeWidth: 8,
-                        strokeCap: StrokeCap.round,
-                        backgroundColor: Pb.gray,
-                        color: Pb.primary,
-                      ),
-                    ),
-                    Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text('$level', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: Pb.text, height: 1)),
-                          Text('nivel', style: TextStyle(fontSize: 11.5, color: Pb.muted)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+          ckCardTitle(Icons.trending_up, 'Pe materii'),
+          for (final e in entries.take(5))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Icon(ckSubjectIcon(e.key), size: 17, color: Pb.ink(ckSubjectColor(e.key))),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(e.key, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w500, color: Pb.text))),
+                      Text('${e.value}', style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: Pb.text)),
+                    ],
+                  ),
+                  const SizedBox(height: 7),
+                  HomeProgress(e.value / best, color: ckSubjectColor(e.key), height: 6),
+                ],
               ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(rank, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Pb.text)),
-                    const SizedBox(height: 3),
-                    Text('$inLevel din 5 spre nivelul ${level + 1}', style: TextStyle(fontSize: 13, color: Pb.muted, height: 1.4)),
-                  ],
-                ),
-              ),
-            ],
+            ),
+          const SizedBox(height: 2),
+          AppLink(
+            to: '/exercitii',
+            child: PbButton(text: 'Continuă să exersezi', variant: PbVariant.outlineSecondary, fullWidth: true, onPressed: () => context.go('/exercitii')),
           ),
-          const SizedBox(height: 18),
-          if (entries.isEmpty)
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(12)),
-              child: Text('Nu ai rezolvat nicio problemă încă. Prima te urcă deja în clasament.',
-                  style: TextStyle(fontSize: 13.5, color: Pb.muted, height: 1.45)),
-            )
-          else
-            for (final e in entries.take(5))
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(ckSubjectIcon(e.key), size: 15, color: ckSubjectColor(e.key)),
-                        const SizedBox(width: 7),
-                        Expanded(child: Text(e.key, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500, color: Pb.text))),
-                        Text('${e.value}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Pb.text)),
-                      ],
-                    ),
-                    const SizedBox(height: 5),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(99),
-                      child: TweenAnimationBuilder<double>(
-                        tween: Tween(begin: 0, end: e.value / best),
-                        duration: const Duration(milliseconds: 700),
-                        curve: Curves.easeOutCubic,
-                        builder: (_, v, __) => LinearProgressIndicator(value: v, minHeight: 6, color: ckSubjectColor(e.key), backgroundColor: Pb.gray),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-          const SizedBox(height: 4),
-          AppLink(to: '/exercitii', child: PbButton(text: 'Continuă să exersezi', icon: Icons.arrow_forward, size: PbSize.sm, fullWidth: true, onPressed: () => context.go('/exercitii'))),
         ],
       ),
     );
@@ -496,12 +427,11 @@ class _UserDashboardState extends State<UserDashboard> {
       onChanged: (v) => setState(() => _q = v),
       style: TextStyle(fontSize: 14.5, color: Pb.text),
       cursorColor: Pb.primary,
-      decoration: Pb.input(hint: 'Caută un profesor sau un mesaj').copyWith(
-        prefixIcon: Icon(Icons.search, size: 18, color: Pb.muted),
-        prefixIconConstraints: const BoxConstraints(minWidth: 38, minHeight: 38),
+      decoration: homeSearch('Caută un profesor sau un mesaj').copyWith(
         suffixIcon: _q.isEmpty
             ? null
             : IconButton(
+                tooltip: 'Șterge căutarea',
                 icon: Icon(Icons.close, size: 17, color: Pb.muted),
                 splashRadius: 16,
                 onPressed: () {
@@ -509,7 +439,6 @@ class _UserDashboardState extends State<UserDashboard> {
                   setState(() => _q = '');
                 },
               ),
-        contentPadding: const EdgeInsets.symmetric(vertical: 11, horizontal: 12),
       ),
     );
 
@@ -520,7 +449,7 @@ class _UserDashboardState extends State<UserDashboard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 12),
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -530,7 +459,7 @@ class _UserDashboardState extends State<UserDashboard> {
             ),
           ),
           if (loading)
-            const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary)))
+            Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link)))
           else if (list.isEmpty)
             Container(
               decoration: BoxDecoration(border: Border(top: BorderSide(color: Pb.border))),
@@ -546,7 +475,7 @@ class _UserDashboardState extends State<UserDashboard> {
                       textAlign: TextAlign.center, style: TextStyle(fontSize: 13.5, color: Pb.muted)),
                   if (docs.isEmpty) ...[
                     const SizedBox(height: 14),
-                    AppLink(to: '/materii', child: PbButton(text: 'Găsește un profesor', icon: Icons.school_outlined, size: PbSize.sm, onPressed: () => context.go('/materii'))),
+                    AppLink(to: '/materii', child: PbButton(text: 'Găsește un profesor', size: PbSize.sm, onPressed: () => context.go('/materii'))),
                   ],
                 ],
               ),
@@ -879,10 +808,10 @@ class _UdChatRowState extends State<_UdChatRow> {
           builder: (h) => AnimatedContainer(
             duration: const Duration(milliseconds: 140),
             decoration: BoxDecoration(
-              color: h ? c.withOpacity(0.05) : Colors.transparent,
-              border: Border(top: BorderSide(color: Pb.border), left: BorderSide(color: h ? c : Colors.transparent, width: 3)),
+              color: h ? HomeInk.hover : HomeInk.hover.withOpacity(0),
+              border: Border(top: BorderSide(color: Pb.border)),
             ),
-            padding: const EdgeInsets.fromLTRB(15, 12, 18, 12),
+            padding: const EdgeInsets.fromLTRB(20, 13, 16, 13),
             child: Row(
               children: [
                 CkAvatar(name: name, image: image, size: 42, color: c),
@@ -893,14 +822,10 @@ class _UdChatRowState extends State<_UdChatRow> {
                     children: [
                       Row(
                         children: [
-                          Flexible(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: h ? c : Pb.text))),
+                          Flexible(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Pb.text))),
                           if (subject.isNotEmpty) ...[
                             const SizedBox(width: 8),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
-                              decoration: BoxDecoration(color: c.withOpacity(0.12), borderRadius: BorderRadius.circular(999)),
-                              child: Text(subject, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: c)),
-                            ),
+                            HomeTag(subject, c, small: true),
                           ],
                         ],
                       ),
@@ -915,7 +840,7 @@ class _UdChatRowState extends State<_UdChatRow> {
                   children: [
                     Text(widget.when, style: TextStyle(fontSize: 12.5, color: Pb.muted)),
                     const SizedBox(height: 4),
-                    Icon(Icons.chevron_right, size: 18, color: h ? c : Pb.border),
+                    Icon(Icons.chevron_right, size: 18, color: h ? Pb.text : Pb.inputBorder),
                   ],
                 ),
               ],
