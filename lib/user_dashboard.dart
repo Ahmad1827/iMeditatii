@@ -3,7 +3,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_link.dart';
 import 'app_colors.dart';
@@ -11,6 +10,7 @@ import 'bac_progress.dart';
 import 'workspace_cards.dart';
 import 'clean_kit.dart';
 import 'custom_navbar.dart';
+import 'progress.dart';
 import 'home_ambient.dart' show HomeSky, HomeScene;
 import 'sticky_footer.dart';
 import 'ui_components.dart' show StyleBuilder, Pb, PbButton, PbVariant, PbSize;
@@ -171,9 +171,6 @@ class _UserDashboardState extends State<UserDashboard> {
   final GlobalKey _mainKey = GlobalKey();
   final GlobalKey _footKey = GlobalKey();
 
-  // keys look like "<materie>_<clasa>_<id>"
-  static final RegExp _progressKey = RegExp(r'^(.+?)_(\d+)_(.+)$');
-
   @override
   void initState() {
     super.initState();
@@ -187,19 +184,14 @@ class _UserDashboardState extends State<UserDashboard> {
     super.dispose();
   }
 
+  /// The same set the profile counts: what this device solved and what the account has.
   Future<void> _loadSolved() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final map = <String, int>{};
-      for (final k in prefs.getKeys()) {
-        final m = _progressKey.firstMatch(k);
-        if (m == null || prefs.get(k) != true) continue;
-        map[m.group(1)!] = (map[m.group(1)!] ?? 0) + 1;
-      }
-      if (mounted) setState(() => _solved = map);
-    } catch (e) {
-      debugPrint('Progres: $e');
+    final map = <String, int>{};
+    for (final k in await solvedKeys()) {
+      final m = progressKey.firstMatch(k);
+      if (m != null) map[m.group(1)!] = (map[m.group(1)!] ?? 0) + 1;
     }
+    if (mounted) setState(() => _solved = map);
   }
 
   String _getInitials(String name) {
