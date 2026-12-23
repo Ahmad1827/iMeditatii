@@ -12,7 +12,9 @@ import 'package:go_router/go_router.dart';
 import 'peer_call.dart';
 import 'theme_manager.dart';
 import 'app_colors.dart';
-import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbVariant, PbSize, showPbModal;
+import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbVariant, showPbModal;
+import 'home_kit.dart';
+import 'home_ambient.dart' show HomeSky;
 
 /// One whiteboard line. Points are fractions of the board, so both screens agree.
 class Stroke {
@@ -28,11 +30,11 @@ class Stroke {
   static double r(double v) => (v * 10000).round() / 10000;
 
   Map<String, dynamic> toMap() => {
-        'id': id,
-        'c': color,
-        'w': width,
+    'id': id,
+    'c': color,
+    'w': width,
         'p': [for (final o in points) ...[r(o.dx), r(o.dy)]],
-      };
+  };
 
   factory Stroke.fromMap(Map<String, dynamic> m) {
     final p = (m['p'] as List? ?? const []).cast<num>();
@@ -617,11 +619,11 @@ class _VideoCallScreenState extends State<VideoCallScreen> {
   }
 
   Widget _selfVideo() => RTCVideoView(
-        _call!.localView,
-        key: ValueKey(_isScreenShared),
-        mirror: !_isScreenShared,
-        objectFit: _isScreenShared ? RTCVideoViewObjectFit.RTCVideoViewObjectFitContain : RTCVideoViewObjectFit.RTCVideoViewObjectFitCover,
-      );
+    _call!.localView,
+    key: ValueKey(_isScreenShared),
+    mirror: !_isScreenShared,
+    objectFit: _isScreenShared ? RTCVideoViewObjectFit.RTCVideoViewObjectFitContain : RTCVideoViewObjectFit.RTCVideoViewObjectFitCover,
+  );
 
 
   @override
@@ -630,12 +632,14 @@ class _VideoCallScreenState extends State<VideoCallScreen> {
   }
 
   // ===========================================================================
-  // CLEAN — dark call room: live timer, mic/camera toggles, labelled dock,
-  // whiteboard with pen sizes + undo.
+  // CLEAN — until the other one comes in, the sky of the rest of the site; then
+  // the video on the whole screen. The controls are the night cards in both
+  // themes, so they do not change while the call starts: live timer, mic/camera
+  // toggles, labelled dock, whiteboard with pen sizes + undo.
   // ===========================================================================
-  static const Color _vBg = Color(0xFF0F1113);
-  static const Color _vPanel = Color(0xFF1C1F23);
-  static const Color _vLine = Color(0x22FFFFFF);
+  static const Color _vBg = Color(0xFF12132A);
+  static const Color _vPanel = Color(0xFF1E1F31);
+  static const Color _vLine = Color(0x1FFFFFFF);
   static const Color _vRed = Color(0xFFE5484D);
   static const Color _vGreen = Color(0xFF22C55E);
 
@@ -647,23 +651,27 @@ class _VideoCallScreenState extends State<VideoCallScreen> {
   }
 
   Widget _pill(Widget child) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-        decoration: BoxDecoration(color: _vPanel.withOpacity(0.85), borderRadius: BorderRadius.circular(999), border: Border.all(color: _vLine)),
-        child: child,
-      );
+    height: 42,
+    padding: const EdgeInsets.symmetric(horizontal: 14),
+        decoration: BoxDecoration(color: _vPanel, borderRadius: BorderRadius.circular(13), border: Border.all(color: _vLine)),
+    child: child,
+  );
 
   Widget _buildClean(BuildContext context) {
     if (!_isAuthorized) {
-      return const Scaffold(
-        backgroundColor: _vBg,
-        body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              CircularProgressIndicator(color: Pb.primary),
-              SizedBox(height: 16),
-              Text('Pregătim sala de lecție…', style: TextStyle(color: Colors.white70, fontSize: 14.5)),
-            ],
+      return Scaffold(
+        backgroundColor: Pb.page,
+        body: HomeSky(
+          armies: false,
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CircularProgressIndicator(color: Pb.link),
+                const SizedBox(height: 16),
+                Text('Pregătim sala de lecție…', style: TextStyle(color: HomeInk.text, fontSize: 16)),
+              ],
+            ),
           ),
         ),
       );
@@ -684,7 +692,7 @@ class _VideoCallScreenState extends State<VideoCallScreen> {
           if (_isWhiteboardOpen)
             Positioned.fill(
               child: Container(
-                color: const Color(0xEE15181B),
+                color: _vBg,
                 child: Stack(
                   children: [
                     LayoutBuilder(
@@ -693,8 +701,8 @@ class _VideoCallScreenState extends State<VideoCallScreen> {
                         onPanUpdate: (d) => _boardPoint(d.localPosition, c),
                         onPanEnd: (_) => _boardPoint(Offset.zero, c, end: true),
                         child: CustomPaint(painter: WhiteboardPainter(strokes: _strokes), size: Size(c.maxWidth, c.maxHeight)),
+                        ),
                       ),
-                    ),
                     Positioned(top: isMobile ? 64 : 76, left: 0, right: 0, child: Center(child: _cBoardTools())),
                   ],
                 ),
@@ -711,29 +719,29 @@ class _VideoCallScreenState extends State<VideoCallScreen> {
               child: Row(
                 children: [
                   _pill(Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
                             color: _call?.link == CallLink.reconnecting ? const Color(0xFFF59E0B) : (_localUserJoined ? _vRed : Colors.white38),
                             shape: BoxShape.circle),
-                      ),
-                      const SizedBox(width: 8),
+                        ),
+                        const SizedBox(width: 8),
                       Text(_call?.link == CallLink.reconnecting ? 'Se reconectează' : (_localUserJoined ? 'Live' : 'Se conectează'),
-                          style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
-                      const SizedBox(width: 10),
-                      Text(_elapsed, style: const TextStyle(color: Colors.white70, fontSize: 13, fontFeatures: [FontFeature.tabularFigures()])),
-                    ],
+                          style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
+                        const SizedBox(width: 10),
+                      Text(_elapsed, style: const TextStyle(color: Colors.white70, fontSize: 14, fontFeatures: [FontFeature.tabularFigures()])),
+                      ],
                   )),
                   const Spacer(),
                   _pill(Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(_peerHere ? Icons.people_alt_outlined : Icons.person_outline, size: 16, color: Colors.white70),
-                      const SizedBox(width: 6),
-                      Text(_peerHere ? '2 în apel' : 'Doar tu', style: const TextStyle(color: Colors.white, fontSize: 13)),
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(_peerHere ? Icons.people_alt_outlined : Icons.person_outline, size: 16, color: Colors.white70),
+                        const SizedBox(width: 6),
+                        Text(_peerHere ? '2 în apel' : 'Doar tu', style: const TextStyle(color: Colors.white, fontSize: 14)),
                       if (_peerHere && _call?.signal != null) ...[
                         const SizedBox(width: 10),
                         _signalIcon(_call!.signal!),
@@ -757,7 +765,7 @@ class _VideoCallScreenState extends State<VideoCallScreen> {
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
                   color: _vPanel,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(HomeCard.radius),
                   border: Border.all(color: _vLine),
                   boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.4), blurRadius: 20, offset: const Offset(0, 8))],
                 ),
@@ -773,12 +781,12 @@ class _VideoCallScreenState extends State<VideoCallScreen> {
                       bottom: 8,
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(999)),
+                        decoration: BoxDecoration(color: _vPanel, borderRadius: BorderRadius.circular(8)),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             if (_micOff) ...[const Icon(Icons.mic_off, size: 12, color: _vRed), const SizedBox(width: 4)],
-                            Text(_isScreenShared ? 'Ecranul tău' : 'Tu', style: const TextStyle(color: Colors.white, fontSize: 11.5)),
+                            Text(_isScreenShared ? 'Ecranul tău' : 'Tu', style: const TextStyle(color: Colors.white, fontSize: 12.5)),
                           ],
                         ),
                       ),
@@ -797,10 +805,10 @@ class _VideoCallScreenState extends State<VideoCallScreen> {
               top: false,
               child: Center(
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                   decoration: BoxDecoration(
-                    color: _vPanel.withOpacity(0.92),
-                    borderRadius: BorderRadius.circular(999),
+                    color: _vPanel,
+                    borderRadius: BorderRadius.circular(HomeCard.radius),
                     border: Border.all(color: _vLine),
                     boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.35), blurRadius: 24, offset: const Offset(0, 10))],
                   ),
@@ -820,7 +828,7 @@ class _VideoCallScreenState extends State<VideoCallScreen> {
                         icon: _isScreenShared ? Icons.stop_screen_share_outlined : Icons.screen_share_outlined,
                         label: _isScreenShared ? 'Oprește' : 'Ecran',
                         active: _isScreenShared,
-                        activeColor: Pb.primary,
+                        activeColor: const Color(0xFF4ADE80),
                         onTap: _toggleScreenShare,
                         compact: isMobile,
                       ),
@@ -860,7 +868,7 @@ class _VideoCallScreenState extends State<VideoCallScreen> {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(color: _vPanel, borderRadius: BorderRadius.circular(999), border: Border.all(color: _vLine)),
+      decoration: BoxDecoration(color: _vPanel, borderRadius: BorderRadius.circular(16), border: Border.all(color: _vLine)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -1153,12 +1161,12 @@ class _DockButtonState extends State<_DockButton> {
                   duration: const Duration(milliseconds: 150),
                   width: widget.filled != null ? size + 14 : size,
                   height: size,
-                  decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+                  decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(14)),
                   child: Icon(widget.icon, color: fg, size: 22),
                 ),
                 if (!widget.compact) ...[
                   const SizedBox(height: 4),
-                  Text(widget.label, style: const TextStyle(color: Colors.white60, fontSize: 11)),
+                  Text(widget.label, style: const TextStyle(color: Colors.white70, fontSize: 12.5)),
                 ],
               ],
             ),
@@ -1189,61 +1197,61 @@ class _WaitingRoomState extends State<_WaitingRoom> with SingleTickerProviderSta
 
   @override
   Widget build(BuildContext context) {
-    if (widget.failed) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
+    final failed = widget.failed;
+    final narrow = MediaQuery.of(context).size.width < 700;
+    return HomeSky(
+      armies: false,
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 80, 24, 140),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.link_off, color: Colors.white70, size: 44),
-              const SizedBox(height: 16),
-              const Text('Nu ne putem conecta direct',
-                  textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600)),
-              const SizedBox(height: 6),
+              if (failed)
+                Icon(Icons.link_off, color: HomeInk.skyMuted, size: 44)
+              else
+                SizedBox(
+                  width: 140,
+                  height: 140,
+                  child: AnimatedBuilder(
+                    animation: _c,
+                    builder: (_, child) => CustomPaint(painter: _PulsePainter(_c.value, HomeInk.card, HomeInk.green), child: child),
+                    child: Center(child: Icon(Icons.person_outline, color: HomeInk.muted, size: 36)),
+                  ),
+                ),
+              SizedBox(height: failed ? 16 : 18),
+              Text(
+                failed ? 'Nu ne putem conecta direct' : 'Mai așteptăm pe cineva',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: HomeInk.text, fontSize: narrow ? 26 : 32, fontWeight: FontWeight.w700, letterSpacing: -0.7, height: 1.2),
+              ),
+              const SizedBox(height: 10),
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 420),
+                constraints: const BoxConstraints(maxWidth: 480),
                 child: Text(
-                  'Rețeaua unuia dintre voi blochează apelurile directe (se întâmplă pe unele rețele mobile sau Wi-Fi de școală). Încercați alt Wi-Fi sau un hotspot.',
+                  failed
+                      ? 'Rețeaua unuia dintre voi blochează apelurile directe (se întâmplă pe unele rețele mobile sau Wi-Fi de școală). Încercați alt Wi-Fi sau un hotspot.'
+                      : 'Apelul începe singur când intră și celălalt participant. Până atunci poți porni tabla sau partaja ecranul.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white54, fontSize: 13.5),
+                  style: TextStyle(color: HomeInk.skyMuted, fontSize: 16, height: 1.5),
                 ),
               ),
-              const SizedBox(height: 18),
-              PbButton(text: 'Încearcă din nou', size: PbSize.sm, onPressed: widget.onRetry),
+              if (failed) ...[
+                const SizedBox(height: 20),
+                PbButton(text: 'Încearcă din nou', onPressed: widget.onRetry),
+              ],
             ],
           ),
         ),
-      );
-    }
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            width: 140,
-            height: 140,
-            child: AnimatedBuilder(
-              animation: _c,
-              builder: (_, __) => CustomPaint(painter: _PulsePainter(_c.value)),
-              child: const Center(child: Icon(Icons.person_outline, color: Colors.white70, size: 40)),
-            ),
-          ),
-          const SizedBox(height: 20),
-          const Text('Așteptăm să intre și celălalt participant',
-              textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600)),
-          const SizedBox(height: 6),
-          const Text('Poți porni tabla sau partaja ecranul între timp.',
-              textAlign: TextAlign.center, style: TextStyle(color: Colors.white54, fontSize: 13.5)),
-        ],
       ),
     );
   }
 }
 
 class _PulsePainter extends CustomPainter {
-  _PulsePainter(this.t);
+  _PulsePainter(this.t, this.card, this.ring);
   final double t;
+  final Color card, ring;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1254,14 +1262,14 @@ class _PulsePainter extends CustomPainter {
         c,
         34 + k * 36,
         Paint()
-          ..color = const Color(0xFF22C55E).withOpacity(0.35 * (1 - k))
+          ..color = ring.withOpacity(0.5 * (1 - k))
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2,
       );
     }
-    canvas.drawCircle(c, 34, Paint()..color = const Color(0xFF2A2E33));
+    canvas.drawCircle(c, 34, Paint()..color = card);
   }
 
   @override
-  bool shouldRepaint(covariant _PulsePainter old) => old.t != t;
+  bool shouldRepaint(covariant _PulsePainter old) => old.t != t || old.card != card;
 }
