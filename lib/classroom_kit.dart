@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'clean_kit.dart' show CkHover;
 import 'ui_components.dart' show Pb;
+import 'home_kit.dart' show HomeInk;
 
 // =============================================================================
 // CLASSROOM — the pieces that make the classes pages look like a classroom,
@@ -20,7 +21,7 @@ import 'ui_components.dart' show Pb;
 
 /// The ink everything is drawn with, and the paper it's drawn on.
 Color get inkColor => AppColors.isDark ? const Color(0xFFE4E1D9) : const Color(0xFF26262A);
-Color get paperColor => AppColors.isDark ? const Color(0xFF1F2022) : const Color(0xFFFCFBF7);
+Color get paperColor => AppColors.isDark ? HomeInk.card : const Color(0xFFFCFBF7);
 
 /// Watercolour, washed in under the ink: soft, a little off the lines.
 const Color wcWood = Color(0xFFDDBB8A);

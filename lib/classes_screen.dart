@@ -15,12 +15,13 @@ import 'classes_models.dart';
 import 'custom_navbar.dart' show CustomNavbar;
 import 'homework_composer.dart';
 import 'homework_dock.dart';
-import 'ui_components.dart' show Pb, PbButton, PbCodeBox, PbVariant, PbContainer, showPbModal;
+import 'ui_components.dart' show Pb, PbButton, PbCodeBox, PbSize, PbVariant, PbContainer, showPbModal;
 import 'workspace_models.dart';
 import 'workspace_screen.dart' show wsDialogShell;
 import 'home_ambient.dart' show HomeSky;
 import 'math_sheet.dart' show SheetReviewCard;
 import 'grade_label.dart';
+import 'home_kit.dart';
 
 part 'classroom_scene.dart';
 
@@ -79,20 +80,25 @@ class _MeadowState extends State<_Meadow> {
       );
 }
 
-Widget _spinner() => const Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary)));
+Widget _spinner() => Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link)));
 
-Widget _emptyBox(IconData icon, String title, String text, {Widget? action}) => Container(
-      padding: const EdgeInsets.all(22),
-      decoration: ckDeco(),
-      child: Column(
-        children: [
-          Icon(icon, size: 34, color: Pb.muted),
-          const SizedBox(height: 10),
-          Text(title, textAlign: TextAlign.center, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Pb.text)),
-          const SizedBox(height: 5),
-          Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: Pb.muted, height: 1.5)),
-          if (action != null) ...[const SizedBox(height: 14), action],
-        ],
+Widget _emptyBox(IconData icon, String title, String text, {Widget? action}) => Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 460),
+        child: HomeCard(
+          padding: const EdgeInsets.fromLTRB(28, 26, 28, 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 30, color: Pb.muted),
+              const SizedBox(height: 12),
+              Text(title, textAlign: TextAlign.center, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: Pb.text)),
+              const SizedBox(height: 6),
+              Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: Pb.muted, height: 1.5)),
+              if (action != null) ...[const SizedBox(height: 18), action],
+            ],
+          ),
+        ),
       ),
     );
 
@@ -235,7 +241,7 @@ class _ClassNameDialogState extends State<_ClassNameDialog> {
               ),
               if (_error != null) ...[
                 const SizedBox(height: 10),
-                Text(_error!, style: const TextStyle(fontSize: 13.5, color: hwRed, fontWeight: FontWeight.w600)),
+                Text(_error!, style: TextStyle(fontSize: 14, color: Pb.ink(hwRed), fontWeight: FontWeight.w600)),
               ],
             ],
           ),
@@ -375,7 +381,7 @@ class _ClassBodyState extends State<ClassBody> {
           padding: const EdgeInsets.only(top: 40),
           child: _emptyBox(
             Icons.school_outlined,
-            '${c.displayName} · ${c.teacherName}',
+            '${c.displayName}, cu ${c.teacherName}',
             'Linkul acesta e pentru elevi. Trimite-l elevilor tăi ca să intre în clasă.',
             action: PbButton(text: 'Copiază linkul', icon: Icons.link, onPressed: () => copyClassLink(context, c.id)),
           ),
@@ -395,66 +401,51 @@ class _ClassBodyState extends State<ClassBody> {
     return ClassroomView(uid: widget.uid, teacher: false, code: c.id);
   }
 
+  /// Logged out: which class it is, straight on the sky, and the two ways in on a card.
   Widget _invite(SchoolClass? c) {
-    final isMobile = MediaQuery.of(context).size.width < 600;
-    return ListView(
-      children: [
-        PbContainer(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
-              child: Container(
-                margin: EdgeInsets.only(top: isMobile ? 24 : 60, bottom: 40),
-                padding: EdgeInsets.all(isMobile ? 22 : 32),
-                decoration: ckDeco(),
-                child: Column(
-                  children: [
-                    Container(
-                      width: 64,
-                      height: 64,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(color: Pb.primary.withOpacity(0.12), borderRadius: BorderRadius.circular(18)),
-                      child: Icon(c == null || c.subject.isEmpty ? Icons.groups_outlined : ckSubjectIcon(c.subject), size: 32, color: Pb.primary),
-                    ),
-                    const SizedBox(height: 16),
-                    Text('Ai fost invitat într-o clasă', style: TextStyle(fontSize: 14, color: Pb.muted, fontWeight: FontWeight.w600)),
-                    const SizedBox(height: 6),
-                    Text(
-                      c?.displayName ?? 'Clasa $_code',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: isMobile ? 24 : 28, fontWeight: FontWeight.w800, color: Pb.text),
-                    ),
-                    if (c != null) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        [c.teacherName, if (c.subject.isNotEmpty) c.subject].join(' · '),
-                        style: TextStyle(fontSize: 15, color: Pb.muted),
-                      ),
-                    ],
-                    if (_missing && !_unreadable) ...[
-                      const SizedBox(height: 14),
-                      Text('Nu găsesc clasa. Verifică linkul primit.', style: const TextStyle(color: hwRed, fontWeight: FontWeight.w600)),
-                    ],
-                    const SizedBox(height: 18),
-                    Text(
-                      'Fă-ți cont sau intră în cel pe care îl ai. Rămâi în clasă și vezi temele de la profesor imediat ce ți le dă.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 15, color: Pb.text, height: 1.5),
-                    ),
-                    const SizedBox(height: 22),
-                    AppLink(to: '/inregistrare', child: PbButton(text: 'Creează cont', icon: Icons.person_add_alt, fullWidth: true, onPressed: () => context.go('/inregistrare'))),
-                    const SizedBox(height: 10),
-                    AppLink(to: '/login', child: PbButton(text: 'Am deja cont', icon: Icons.login, fullWidth: true, variant: PbVariant.outlinePrimary, onPressed: () => context.go('/login'))),
-                    const SizedBox(height: 14),
-                    Text('Codul clasei: $_code', style: TextStyle(fontSize: 12.5, color: Pb.muted, letterSpacing: 0.5)),
-                  ],
-                ),
-              ),
-            ),
+    final isMobile = MediaQuery.of(context).size.width < 800;
+    final title = HomeTitle(
+      narrow: isMobile,
+      title: c?.displayName ?? 'Clasa $_code',
+      text: c == null
+          ? 'Ai fost invitat într-o clasă pe iMeditații.'
+          : 'Ai fost invitat în clasă de ${c.teacherName}${c.subject.isEmpty ? '' : ', la ${c.subject.toLowerCase()}'}.',
+    );
+    final card = HomeCard(
+      padding: EdgeInsets.all(isMobile ? 20 : 28),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_missing && !_unreadable) ...[
+            Text('Nu găsesc clasa. Verifică linkul primit.', style: TextStyle(fontSize: 15, color: Pb.ink(hwRed), fontWeight: FontWeight.w600)),
+            const SizedBox(height: 14),
+          ],
+          Text(
+            'Fă-ți cont sau intră în cel pe care îl ai. Rămâi în clasă și vezi temele de la profesor imediat ce ți le dă.',
+            style: TextStyle(fontSize: 15.5, color: Pb.text, height: 1.55),
+          ),
+          const SizedBox(height: 22),
+          AppLink(to: '/inregistrare', child: PbButton(text: 'Creează cont', size: PbSize.lg, fullWidth: true, onPressed: () => context.go('/inregistrare'))),
+          const SizedBox(height: 10),
+          AppLink(to: '/login', child: PbButton(text: 'Am deja cont', size: PbSize.lg, fullWidth: true, variant: PbVariant.outlineSecondary, onPressed: () => context.go('/login'))),
+          const SizedBox(height: 16),
+          Text('Codul clasei: $_code', textAlign: TextAlign.center, style: TextStyle(fontSize: 13.5, color: Pb.muted, letterSpacing: 0.5)),
+        ],
+      ),
+    );
+    return Center(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: isMobile ? 14 : 28, vertical: isMobile ? 24 : 40),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: isMobile ? 520 : 1000),
+          child: HomeReveal(
+            child: isMobile
+                ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [title, const SizedBox(height: 18), card])
+                : Row(children: [Expanded(child: title), const SizedBox(width: 48), SizedBox(width: 420, child: card)]),
           ),
         ),
-      ],
+      ),
     );
   }
-}
 
+}

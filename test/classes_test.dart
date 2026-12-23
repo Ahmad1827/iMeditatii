@@ -211,7 +211,7 @@ void main() {
       final code = await Classes.create(teacherId: 't1', teacherName: 'Ana Pop', name: '9B Mate', subject: 'Matematică');
       await open(tester, ClassBody(uid: '', code: code.toLowerCase()));
       expect(find.text('9B Mate'), findsOneWidget);
-      expect(find.text('Ana Pop · Matematică'), findsOneWidget);
+      expect(find.text('Ai fost invitat în clasă de Ana Pop, la matematică.'), findsOneWidget);
       expect(await Classes.studentLanding(), '/clasa/$code');
       await tester.tap(find.text('Creează cont'));
       await tester.pumpAndSettle();
