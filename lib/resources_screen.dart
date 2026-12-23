@@ -11,6 +11,8 @@ import 'home_ambient.dart';
 import 'sticky_footer.dart';
 import 'resources_data.dart';
 import 'ui_components.dart';
+import 'clean_kit.dart' show CkHover, CkFooter;
+import 'home_kit.dart';
 
 // RetroBlock now comes from ui_components.dart (same retro look, and it also
 // adapts to Clean mode), so the local copy that used to live here is gone.
@@ -99,7 +101,6 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
   // ===========================================================================
   static const Color _cRose = Color(0xFFE5484D);
   static const Color _cBlue = Color(0xFF3B82F6);
-  static const Color _cGreen = Color(0xFF10B981);
   static const Color _cAmber = Color(0xFFF59E0B);
   static const Map<String, String> _roman = {'9': 'IX', '10': 'X', '11': 'XI', '12': 'XII'};
 
@@ -215,15 +216,6 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
     });
   }
 
-  BoxDecoration _cDeco({double r = 16}) => BoxDecoration(
-        color: Pb.surface,
-        borderRadius: BorderRadius.circular(r),
-        border: Border.all(color: Pb.border.withOpacity(0.7)),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(AppColors.isDark ? 0.3 : 0.06), blurRadius: 24, offset: const Offset(0, 8)),
-        ],
-      );
-
   Widget _buildClean(List<Map<String, dynamic>> all, bool isMobile) {
     final q = _cQuery.trim().toLowerCase();
     final inGrade = all.where((a) => '${a['grade']}' == _cGrade).toList();
@@ -243,10 +235,10 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
       _cKeys.putIfAbsent(m, () => GlobalKey());
     }
 
-    Widget box(double max, Widget child) => Center(
+    Widget box(Widget child) => Center(
           child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: max),
-            child: Padding(padding: EdgeInsets.symmetric(horizontal: isMobile ? 12 : 24), child: child),
+            constraints: const BoxConstraints(maxWidth: 1208),
+            child: Padding(padding: EdgeInsets.symmetric(horizontal: isMobile ? 14 : 28), child: child),
           ),
         );
 
@@ -312,33 +304,35 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
               onToggleCards: () => setState(() => _cHidden = !_cHidden),
               hideLabel: 'Ascunde lecțiile',
               showLabel: 'Arată lecțiile',
+              smallToggle: true,
               child: StickyFooterScroll(
                 controller: _scrollController,
                 body: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      SizedBox(height: isMobile ? 20 : 40),
+                      SizedBox(height: isMobile ? 56 : 44),
+                      box(KeyedSubtree(key: _cTopKey, child: HomeReveal(child: _cHero(all, isMobile)))),
+                      SizedBox(height: isMobile ? 20 : 28),
                       box(
-                        1180,
                         KeyedSubtree(
-                          key: _cTopKey,
-                          child: _RReveal(
+                          key: _cMainKey,
+                          child: HomeReveal(
+                            delayMs: 70,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                _cHero(all, isMobile),
-                                const SizedBox(height: 14),
-                                _cFilters(all, subjects, inGrade, isMobile),
+                                slide(1.6, _cFilters(all, subjects, inGrade, isMobile)),
+                                SizedBox(height: isMobile ? 14 : 20),
+                                body,
                               ],
                             ),
                           ),
                         ),
                       ),
-                      SizedBox(height: isMobile ? 16 : 22),
-                      box(1180, KeyedSubtree(key: _cMainKey, child: _RReveal(delayMs: 140, child: body))),
+                      SizedBox(height: isMobile ? 6 : 28),
                     ],
                   ),
-                footer: KeyedSubtree(key: _cFootKey, child: _cFooter(isMobile)),
+                footer: KeyedSubtree(key: _cFootKey, child: CkFooter(isMobile: isMobile)),
               ),
             ),
           ),
@@ -348,233 +342,80 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
   }
 
   // ---------------------------------------------------------------- hero
+  /// What the page is, straight on the sky, and the lesson of the day.
   Widget _cHero(List<Map<String, dynamic>> all, bool isMobile) {
     final total = all.length;
     final chapters = all.map((a) => '${a['grade']}|${a['module']}').toSet().length;
-    final minutes = all.fold<int>(0, (s, a) => s + _minutes(a));
     final read = all.where((a) => _cRead.contains('${a['id']}')).length;
-    final complete = all.where((a) => ResourcesData.curatedLectures.containsKey('${a['id']}')).length;
-    final ratio = total == 0 ? 0.0 : read / total;
-
-    Widget stat(IconData i, String v, String l, Color c) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(color: c.withOpacity(0.09), borderRadius: BorderRadius.circular(12)),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(i, size: 17, color: c),
-              const SizedBox(width: 8),
-              Text(v, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Pb.text)),
-              const SizedBox(width: 5),
-              Text(l, style: TextStyle(fontSize: 13.5, color: Pb.muted)),
-            ],
-          ),
-        );
-
-    final keyCap = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(6), border: Border.all(color: Pb.border)),
-      child: Text('/', style: Pb.mono(12.5, color: Pb.muted)),
-    );
-
-    final search = TextField(
-      controller: _cSearch,
-      focusNode: _cSearchFocus,
-      onChanged: (v) => setState(() => _cQuery = v),
-      style: TextStyle(fontSize: 15, color: Pb.text),
-      cursorColor: Pb.primary,
-      decoration: Pb.input(hint: 'Caută o lecție, un algoritm sau o formulă').copyWith(
-        prefixIcon: Icon(Icons.search, size: 19, color: Pb.muted),
-        prefixIconConstraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-        suffixIcon: _cQuery.isNotEmpty
-            ? IconButton(
-                icon: Icon(Icons.close, size: 18, color: Pb.muted),
-                splashRadius: 18,
-                onPressed: () {
-                  _cSearch.clear();
-                  setState(() => _cQuery = '');
-                },
-              )
-            : (isMobile ? null : Padding(padding: const EdgeInsets.only(right: 10), child: keyCap)),
-        suffixIconConstraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-        contentPadding: const EdgeInsets.symmetric(vertical: 13, horizontal: 12),
-      ),
-    );
-
-    final progress = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                read == 0 ? 'Încă n-ai deschis nicio lecție.' : 'Ai deschis $read din $total lecții',
-                style: TextStyle(fontSize: 13.5, color: Pb.muted),
-              ),
-            ),
-            Text('${(ratio * 100).round()}%', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Pb.text)),
-          ],
-        ),
-        const SizedBox(height: 6),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(99),
-          child: TweenAnimationBuilder<double>(
-            tween: Tween(begin: 0, end: ratio),
-            duration: const Duration(milliseconds: 900),
-            curve: Curves.easeOutCubic,
-            builder: (_, v, __) => LinearProgressIndicator(value: v, minHeight: 6, backgroundColor: Pb.gray, color: Pb.primary),
-          ),
-        ),
+    return HomeTitle(
+      narrow: isMobile,
+      title: 'Lecții pentru liceu',
+      text: '$total de lecții în $chapters de capitole, după programa claselor IX–XII, cu exemple de cod și greșelile care apar des la Bacalaureat.',
+      actions: [
+        if (read > 0) ...[
+          SizedBox(width: 160, child: HomeProgress(total == 0 ? 0 : read / total)),
+          Text('Ai deschis $read din $total', style: TextStyle(fontSize: 14.5, color: HomeInk.skyMuted)),
+        ],
       ],
-    );
-
-    final left = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text('Biblioteca iMeditații', style: TextStyle(fontSize: 14, color: Pb.muted)),
-        const SizedBox(height: 4),
-        Text(
-          'Lecții pentru liceu',
-          style: TextStyle(fontSize: isMobile ? 26 : 32, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.5, height: 1.15),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          'Teorie pe capitole, după programa claselor IX–XII, cu exemple de cod și greșelile care apar des la Bacalaureat.',
-          style: TextStyle(fontSize: 14.5, color: Pb.muted, height: 1.5),
-        ),
-        const SizedBox(height: 16),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            stat(Icons.menu_book_outlined, '$total', 'lecții', Pb.primary),
-            stat(Icons.view_list_outlined, '$chapters', 'capitole', _cBlue),
-            stat(Icons.schedule, '$minutes', 'minute de citit', _cAmber),
-            stat(Icons.verified_outlined, '$complete', 'lecții complete', _cGreen),
-          ],
-        ),
-        const SizedBox(height: 18),
-        search,
-        const SizedBox(height: 14),
-        progress,
-      ],
-    );
-
-    final daily = _cDaily(all);
-
-    return Container(
-      padding: EdgeInsets.all(isMobile ? 20 : 28),
-      decoration: _cDeco(r: 18),
-      child: isMobile
-          ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [left, const SizedBox(height: 20), daily])
-          : Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [Expanded(child: left), const SizedBox(width: 28), SizedBox(width: 320, child: daily)],
-            ),
+      side: _cDaily(all),
+      sideWidth: 340,
     );
   }
 
-  Widget _cDaily(List<Map<String, dynamic>> all) {
+  Widget? _cDaily(List<Map<String, dynamic>> all) {
     final curated = all.where((a) => ResourcesData.curatedLectures.containsKey('${a['id']}')).toList();
-    if (curated.isEmpty) return const SizedBox.shrink();
+    if (curated.isEmpty) return null;
     final now = DateTime.now();
     final a = curated[now.difference(DateTime(now.year)).inDays % curated.length];
-    final subj = _subj(a);
-    final c = _subjColor(subj);
     final read = _cRead.contains('${a['id']}');
+    final subject = _subjName(_subj(a));
 
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: c.withOpacity(0.07),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: c.withOpacity(0.25)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    return HomeCard(
+      child: HomeTap(
+        onTap: () => _cOpen(a),
+        builder: (h) => Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.auto_stories_outlined, size: 18, color: c),
-              const SizedBox(width: 8),
-              Expanded(child: Text('Lecția zilei', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Pb.text))),
-              if (read) const Icon(Icons.check_circle, size: 17, color: _cGreen),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text('${a['title']}', style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: Pb.text, height: 1.3)),
-          const SizedBox(height: 6),
-          Text(
-            '${a['desc'] ?? ''}',
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 13.5, color: Pb.muted, height: 1.45),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Container(width: 7, height: 7, decoration: BoxDecoration(color: c, shape: BoxShape.circle)),
-              const SizedBox(width: 7),
-              Flexible(
-                child: Text(
-                  '${_subjName(subj)}, clasa a ${_roman['${a['grade']}'] ?? a['grade']}-a, ${_minutes(a)} min',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 12.5, color: Pb.muted),
-                ),
+              Row(
+                children: [
+                  Expanded(child: Text('Lecția zilei', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: HomeInk.muted))),
+                  if (read) Icon(Icons.check_circle, size: 18, color: HomeInk.green),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text('${a['title']}', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: HomeInk.text, height: 1.3)),
+              const SizedBox(height: 5),
+              Text.rich(
+                TextSpan(children: [
+                  TextSpan(text: subject, style: TextStyle(color: HomeInk.subject(subject), fontWeight: FontWeight.w500)),
+                  TextSpan(text: '   Clasa a ${_roman['${a['grade']}'] ?? a['grade']}-a   ${_minutes(a)} min'),
+                ]),
+                style: TextStyle(fontSize: 13.5, color: HomeInk.muted),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(read ? 'Recitește' : 'Citește', style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: HomeInk.green)),
+                  AnimatedPadding(
+                    duration: const Duration(milliseconds: 160),
+                    curve: homeEase,
+                    padding: EdgeInsets.only(left: h ? 10 : 6),
+                    child: Icon(Icons.arrow_forward, size: 17, color: HomeInk.green),
+                  ),
+                ],
               ),
             ],
           ),
-          const SizedBox(height: 14),
-          PbButton(
-            text: read ? 'Recitește' : 'Citește',
-            icon: Icons.arrow_forward,
-            size: PbSize.sm,
-            onPressed: () => _cOpen(a),
-          ),
-        ],
+        ),
       ),
     );
   }
 
   // ---------------------------------------------------------------- filters
-  Widget _cChip(String label, bool sel, VoidCallback onTap, {int? count, Color? color, IconData? icon}) {
-    final accent = color ?? Pb.link;
-    return _RHover(
-      onTap: onTap,
-      builder: (h) => AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-        decoration: BoxDecoration(
-          color: sel ? accent.withOpacity(0.10) : (h ? Pb.hoverBg : Colors.transparent),
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: sel ? accent.withOpacity(0.6) : Pb.border),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (color != null) ...[
-              Container(width: 7, height: 7, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
-              const SizedBox(width: 6),
-            ],
-            if (icon != null) ...[
-              Icon(icon, size: 15, color: sel ? accent : Pb.muted),
-              const SizedBox(width: 5),
-            ],
-            Text(
-              label,
-              style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? accent : Pb.text),
-            ),
-            if (count != null) ...[
-              const SizedBox(width: 5),
-              Text('$count', style: TextStyle(fontSize: 12, color: Pb.muted)),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-
+  /// One card over the lessons: the classes, the search, then the subjects.
   Widget _cFilters(
     List<Map<String, dynamic>> all,
     List<String> subjects,
@@ -584,66 +425,85 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
     int countGrade(String g) => all.where((a) => '${a['grade']}' == g).length;
     int countSubj(String s) => inGrade.where((a) => _subj(a) == s).length;
 
-    Widget seg(String g) {
-      final sel = _cGrade == g;
-      return _RHover(
-        onTap: () => setState(() => _cGrade = g),
-        builder: (h) => AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
-          decoration: BoxDecoration(
-            color: sel ? Pb.surface : (h ? Pb.surface.withOpacity(0.5) : Colors.transparent),
-            borderRadius: BorderRadius.circular(8),
-            boxShadow: sel ? [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 4, offset: const Offset(0, 1))] : null,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'a ${_roman[g]}-a',
-                style: TextStyle(fontSize: 14, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? Pb.text : Pb.muted),
-              ),
-              const SizedBox(width: 6),
-              Text('${countGrade(g)}', style: TextStyle(fontSize: 12.5, color: Pb.muted)),
-            ],
-          ),
+    final tabs = PbLineTabs(children: [
+      for (final g in const ['9', '10', '11', '12'])
+        PbLineTab(
+          label: isMobile ? 'a ${_roman[g]}-a' : 'Clasa a ${_roman[g]}-a',
+          count: '${countGrade(g)}',
+          selected: _cGrade == g,
+          color: Pb.link,
+          onTap: () => setState(() => _cGrade = g),
         ),
-      );
-    }
+    ]);
 
-    final toggle = Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(color: Pb.gray, borderRadius: BorderRadius.circular(12)),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [for (final g in const ['9', '10', '11', '12']) seg(g)]),
+    final keyCap = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(6), border: Border.all(color: HomeInk.line)),
+      child: Text('/', style: Pb.mono(12.5, color: Pb.muted)),
+    );
+    final search = TextField(
+      controller: _cSearch,
+      focusNode: _cSearchFocus,
+      onChanged: (v) => setState(() => _cQuery = v),
+      style: TextStyle(fontSize: 14.5, color: Pb.text),
+      cursorColor: HomeInk.green,
+      decoration: homeSearch('Caută o lecție sau o formulă').copyWith(
+        suffixIcon: _cQuery.isNotEmpty
+            ? IconButton(
+                tooltip: 'Șterge căutarea',
+                icon: Icon(Icons.close, size: 17, color: Pb.muted),
+                splashRadius: 16,
+                onPressed: () {
+                  _cSearch.clear();
+                  setState(() => _cQuery = '');
+                },
+              )
+            : (isMobile ? null : Padding(padding: const EdgeInsets.only(right: 10), child: Center(widthFactor: 1, heightFactor: 1, child: keyCap))),
+        suffixIconConstraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+      ),
     );
 
     final chips = Wrap(
       spacing: 6,
       runSpacing: 6,
-      alignment: isMobile ? WrapAlignment.start : WrapAlignment.end,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        _cChip('Toate materiile', _cSubject == 'toate', () => setState(() => _cSubject = 'toate'), count: inGrade.length),
+        HomeChip('Toate materiile', selected: _cSubject == 'toate', count: inGrade.length, onTap: () => setState(() => _cSubject = 'toate')),
         for (final s in subjects)
-          _cChip(_subjName(s), _cSubject == s, () => setState(() => _cSubject = s), count: countSubj(s), color: _subjColor(s)),
-        Container(width: 1, height: 20, margin: const EdgeInsets.symmetric(horizontal: 4), color: Pb.border),
-        _cChip('Doar necitite', _cUnread, () => setState(() => _cUnread = !_cUnread), icon: Icons.mark_email_unread_outlined),
+          HomeChip(_subjName(s), selected: _cSubject == s, count: countSubj(s), color: _subjColor(s), onTap: () => setState(() => _cSubject = s)),
+        HomeChip('Doar necitite', selected: _cUnread, icon: Icons.mark_email_unread_outlined, onTap: () => setState(() => _cUnread = !_cUnread)),
       ],
     );
 
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: _cDeco(r: 14),
-      child: isMobile
-          ? Column(
+    final side = isMobile ? 12.0 : 18.0;
+    return HomeCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: HomeInk.line))),
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(isMobile ? 4 : 8, 8, side, 0),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: Align(alignment: Alignment.bottomLeft, heightFactor: 1, child: SingleChildScrollView(scrollDirection: Axis.horizontal, child: tabs)),
+                  ),
+                  if (!isMobile) SizedBox(width: 290, child: Padding(padding: const EdgeInsets.only(bottom: 8), child: search)),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(side, 12, side, 12),
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Align(alignment: Alignment.centerLeft, child: SingleChildScrollView(scrollDirection: Axis.horizontal, child: toggle)),
-                const SizedBox(height: 10),
-                chips,
-              ],
-            )
-          : Row(children: [toggle, const SizedBox(width: 16), Expanded(child: chips)]),
+              children: [if (isMobile) ...[search, const SizedBox(height: 12)], chips],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -652,46 +512,41 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
     final entries = groups.entries.toList();
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: _cDeco(r: 14),
+      decoration: HomeDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+            padding: const EdgeInsets.fromLTRB(20, 16, 16, 8),
             child: Row(
               children: [
-                Icon(Icons.toc, size: 19, color: Pb.muted),
-                const SizedBox(width: 8),
                 Expanded(child: Text('Cuprins', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: Pb.text))),
                 Text('Clasa a ${_roman[_cGrade]}-a', style: TextStyle(fontSize: 12.5, color: Pb.muted)),
               ],
             ),
           ),
           for (var i = 0; i < entries.length; i++)
-            _RHover(
+            CkHover(
               onTap: () => _cScrollTo(entries[i].key),
               builder: (h) {
                 final items = entries[i].value;
                 final done = items.every((a) => _cRead.contains('${a['id']}'));
                 final num = _chapterNum(entries[i].key) ?? '${i + 1}';
                 final c = _groupColor(items);
-                return AnimatedContainer(
-                  duration: const Duration(milliseconds: 140),
-                  decoration: BoxDecoration(
-                    color: h ? c.withOpacity(0.06) : Colors.transparent,
-                    border: Border(top: BorderSide(color: Pb.border)),
-                  ),
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                return Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
+                  decoration: BoxDecoration(color: h ? HomeInk.hover : null, borderRadius: BorderRadius.circular(12)),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
                   child: Row(
                     children: [
                       Container(
                         width: 22,
                         height: 22,
                         alignment: Alignment.center,
-                        decoration: BoxDecoration(color: done ? _cGreen : c.withOpacity(0.14), shape: BoxShape.circle),
+                        decoration: BoxDecoration(color: done ? Pb.primary : c.withOpacity(0.14), shape: BoxShape.circle),
                         child: done
                             ? const Icon(Icons.check, size: 13, color: Colors.white)
-                            : Text(num, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: c)),
+                            : Text(num, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Pb.ink(c))),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
@@ -699,7 +554,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                           _chapterName(entries[i].key),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 13.5, color: h ? c : Pb.text, height: 1.3),
+                          style: TextStyle(fontSize: 13.5, color: Pb.text, height: 1.3),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -710,8 +565,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
               },
             ),
           Container(
-            decoration: BoxDecoration(border: Border(top: BorderSide(color: Pb.border))),
-            padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
             child: Text(
               'Apasă pe un capitol ca să sari direct la el. Tasta / deschide căutarea.',
               style: TextStyle(fontSize: 12.5, color: Pb.muted, height: 1.4),
@@ -730,7 +584,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
           for (var i = 0; i < keys.length; i++)
             Padding(
               padding: const EdgeInsets.only(right: 6),
-              child: _cChip('${_chapterNum(keys[i]) ?? i + 1}. ${_chapterName(keys[i])}', false, () => _cScrollTo(keys[i])),
+              child: HomeChip('${_chapterNum(keys[i]) ?? i + 1}. ${_chapterName(keys[i])}', onSky: true, selected: false, onTap: () => _cScrollTo(keys[i])),
             ),
         ],
       ),
@@ -745,15 +599,15 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
     final mins = items.fold<int>(0, (s, a) => s + _minutes(a));
 
     final head = Padding(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      padding: EdgeInsets.fromLTRB(isMobile ? 14 : 20, 16, isMobile ? 14 : 20, 14),
       child: Row(
         children: [
           Container(
             width: 36,
             height: 36,
             alignment: Alignment.center,
-            decoration: BoxDecoration(color: c.withOpacity(0.12), borderRadius: BorderRadius.circular(10)),
-            child: Text(num, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: c)),
+            decoration: BoxDecoration(color: c.withOpacity(0.12), borderRadius: BorderRadius.circular(12)),
+            child: Text(num, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Pb.ink(c))),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -765,7 +619,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                   style: TextStyle(fontSize: 12.5, color: Pb.muted),
                 ),
                 const SizedBox(height: 2),
-                Text(_chapterName(key), style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: Pb.text)),
+                Text(_chapterName(key), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Pb.text, height: 1.3)),
               ],
             ),
           ),
@@ -778,15 +632,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                 const SizedBox(height: 6),
                 SizedBox(
                   width: 96,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(99),
-                    child: LinearProgressIndicator(
-                      value: items.isEmpty ? 0 : read / items.length,
-                      minHeight: 5,
-                      color: c,
-                      backgroundColor: Pb.gray,
-                    ),
-                  ),
+                  child: HomeProgress(items.isEmpty ? 0 : read / items.length, color: c, height: 6),
                 ),
               ],
             ),
@@ -798,7 +644,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
     return Container(
       key: _cKeys[key],
       clipBehavior: Clip.antiAlias,
-      decoration: _cDeco(r: 14),
+      decoration: HomeDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -816,31 +662,17 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
     final tag = _tagName('${a['tag'] ?? 'Lecție'}');
     final time = '${_minutes(a)} min';
 
-    final badge = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-      decoration: BoxDecoration(color: _cGreen.withOpacity(0.12), borderRadius: BorderRadius.circular(999)),
-      child: const Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.verified, size: 12, color: _cGreen),
-          SizedBox(width: 3),
-          Text('Completă', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: _cGreen)),
-        ],
-      ),
-    );
+    const badge = HomeTag('Completă', Pb.primary, icon: Icons.verified, small: true);
 
-    return _RHover(
+    return CkHover(
       onTap: () => _cOpen(a),
       builder: (h) => AnimatedContainer(
         duration: const Duration(milliseconds: 140),
         decoration: BoxDecoration(
-          color: h ? c.withOpacity(0.05) : Colors.transparent,
-          border: Border(
-            top: BorderSide(color: Pb.border),
-            left: BorderSide(color: h ? c : Colors.transparent, width: 3),
-          ),
+          color: h ? HomeInk.hover : Colors.transparent,
+          border: Border(top: BorderSide(color: Pb.border)),
         ),
-        padding: const EdgeInsets.fromLTRB(13, 12, 14, 12),
+        padding: EdgeInsets.fromLTRB(isMobile ? 14 : 20, 13, isMobile ? 10 : 16, 13),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -849,7 +681,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
               child: Padding(
                 padding: const EdgeInsets.only(top: 1),
                 child: read
-                    ? const Icon(Icons.check_circle, size: 18, color: _cGreen)
+                    ? Icon(Icons.check_circle, size: 18, color: Pb.link)
                     : Text('$index', style: TextStyle(fontSize: 13.5, color: Pb.muted)),
               ),
             ),
@@ -863,7 +695,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text('${a['title'] ?? ''}',
-                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: h ? c : Pb.text, height: 1.35)),
+                          style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, color: Pb.text, height: 1.35)),
                       if (complete) badge,
                     ],
                   ),
@@ -886,11 +718,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-                    decoration: BoxDecoration(color: c.withOpacity(0.12), borderRadius: BorderRadius.circular(999)),
-                    child: Text(tag, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c)),
-                  ),
+                  HomeTag(tag, c, small: true),
                   const SizedBox(height: 6),
                   Row(
                     mainAxisSize: MainAxisSize.min,
@@ -906,7 +734,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
             const SizedBox(width: 6),
             Padding(
               padding: const EdgeInsets.only(top: 2),
-              child: Icon(Icons.chevron_right, size: 18, color: h ? c : Pb.border),
+              child: Icon(Icons.chevron_right, size: 18, color: h ? Pb.text : Pb.inputBorder),
             ),
           ],
         ),
@@ -917,7 +745,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
   Widget _cEmpty() {
     return Container(
       padding: const EdgeInsets.all(28),
-      decoration: _cDeco(r: 14),
+      decoration: HomeDeco(),
       child: Column(
         children: [
           Icon(Icons.search_off, size: 34, color: Pb.muted),
@@ -932,28 +760,6 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
           const SizedBox(height: 14),
           PbButton(text: 'Resetează filtrele', variant: PbVariant.outlineSecondary, size: PbSize.sm, onPressed: _cReset),
         ],
-      ),
-    );
-  }
-
-  Widget _cFooter(bool isMobile) {
-    final links = [
-      AppLink(to: '/termeni-si-conditii', child: PbLink(text: 'Termeni și condiții', fontSize: 14, onTap: () => context.go('/termeni-si-conditii'))),
-      AppLink(to: '/politica-confidentialitate', child: PbLink(text: 'Politica de confidențialitate', fontSize: 14, onTap: () => context.go('/politica-confidentialitate'))),
-    ];
-    final copy = Text('© 2026 iMeditații', style: TextStyle(color: Pb.muted, fontSize: 14));
-
-    return Container(
-      decoration: BoxDecoration(color: Pb.surface, border: Border(top: BorderSide(color: Pb.border))),
-      padding: const EdgeInsets.symmetric(vertical: 22),
-      child: PbContainer(
-        child: isMobile
-            ? Column(children: [
-                copy,
-                const SizedBox(height: 10),
-                Wrap(spacing: 18, runSpacing: 8, alignment: WrapAlignment.center, children: links),
-              ])
-            : Row(children: [copy, const Spacer(), ...links.expand((l) => [const SizedBox(width: 22), l])]),
       ),
     );
   }
@@ -1584,71 +1390,3 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
 // =============================================================================
 // small helpers (Clean)
 // =============================================================================
-class _RHover extends StatefulWidget {
-  final Widget Function(bool hover) builder;
-  final VoidCallback? onTap;
-
-  const _RHover({required this.builder, this.onTap});
-
-  @override
-  State<_RHover> createState() => _RHoverState();
-}
-
-class _RHoverState extends State<_RHover> {
-  bool _hover = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: widget.onTap != null ? SystemMouseCursors.click : SystemMouseCursors.basic,
-      onEnter: (_) => setState(() => _hover = true),
-      onExit: (_) => setState(() => _hover = false),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: widget.onTap,
-        child: widget.builder(_hover),
-      ),
-    );
-  }
-}
-
-class _RReveal extends StatefulWidget {
-  final Widget child;
-  final int delayMs;
-
-  const _RReveal({required this.child, this.delayMs = 0});
-
-  @override
-  State<_RReveal> createState() => _RRevealState();
-}
-
-class _RRevealState extends State<_RReveal> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 520));
-  late final Animation<double> _a = CurvedAnimation(parent: _c, curve: Curves.easeOutCubic);
-
-  @override
-  void initState() {
-    super.initState();
-    Future.delayed(Duration(milliseconds: widget.delayMs), () {
-      if (mounted) _c.forward();
-    });
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (MediaQuery.of(context).disableAnimations) return widget.child;
-    return FadeTransition(
-      opacity: _a,
-      child: SlideTransition(
-        position: Tween(begin: const Offset(0, 0.03), end: Offset.zero).animate(_a),
-        child: widget.child,
-      ),
-    );
-  }
-}
