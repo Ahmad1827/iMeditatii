@@ -384,18 +384,18 @@ class _InkPadState extends State<_InkPad> {
   }
 
   Widget _btn(IconData icon, String tip, VoidCallback? onTap, {bool sel = false}) => Tooltip(
-        message: tip,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(7),
-          child: Container(
-            width: 30,
-            height: 30,
-            decoration: BoxDecoration(color: sel ? Pb.primary.withOpacity(0.14) : Colors.transparent, borderRadius: BorderRadius.circular(7)),
-            child: Icon(icon, size: 17, color: onTap == null ? Pb.muted.withOpacity(0.4) : (sel ? Pb.primary : Pb.muted)),
-          ),
-        ),
-      );
+    message: tip,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(7),
+      child: Container(
+        width: 30,
+        height: 30,
+        decoration: BoxDecoration(color: sel ? Pb.primary.withOpacity(0.14) : Colors.transparent, borderRadius: BorderRadius.circular(7)),
+        child: Icon(icon, size: 17, color: onTap == null ? Pb.muted.withOpacity(0.4) : (sel ? Pb.link : Pb.muted)),
+      ),
+    ),
+  );
 
   Widget _sep() => Container(width: 1, height: 18, margin: const EdgeInsets.symmetric(horizontal: 5), color: Pb.border);
 
@@ -450,7 +450,7 @@ class _InkPadState extends State<_InkPad> {
                   child: Container(
                     width: 4.0 + i * 3.5,
                     height: 4.0 + i * 3.5,
-                    decoration: BoxDecoration(color: _size == i ? Pb.primary : Pb.muted, shape: BoxShape.circle),
+                    decoration: BoxDecoration(color: _size == i ? Pb.link : Pb.muted, shape: BoxShape.circle),
                   ),
                 ),
               ),
@@ -1019,31 +1019,31 @@ class _NoteEditorState extends State<NoteEditor> {
 
   // ---------------------------------------------------------------- toolbar
   Widget _tb(IconData icon, String tip, VoidCallback onTap, {bool sel = false, String? label}) => Tooltip(
-        message: tip,
-        waitDuration: const Duration(milliseconds: 400),
-        child: InkWell(
-          onTap: onTap,
-          canRequestFocus: false,
-          borderRadius: BorderRadius.circular(7),
-          child: Container(
-            height: 32,
-            constraints: const BoxConstraints(minWidth: 32),
-            padding: EdgeInsets.symmetric(horizontal: label == null ? 0 : 8),
-            decoration: BoxDecoration(color: sel ? Pb.primary.withOpacity(0.13) : Colors.transparent, borderRadius: BorderRadius.circular(7)),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(icon, size: 18, color: sel ? Pb.primary : Pb.muted),
-                if (label != null) ...[
-                  const SizedBox(width: 6),
-                  Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: sel ? Pb.primary : Pb.text)),
-                ],
-              ],
-            ),
-          ),
+    message: tip,
+    waitDuration: const Duration(milliseconds: 400),
+    child: InkWell(
+      onTap: onTap,
+      canRequestFocus: false,
+      borderRadius: BorderRadius.circular(7),
+      child: Container(
+        height: 32,
+        constraints: const BoxConstraints(minWidth: 32),
+        padding: EdgeInsets.symmetric(horizontal: label == null ? 0 : 8),
+        decoration: BoxDecoration(color: sel ? Pb.primary.withOpacity(0.13) : Colors.transparent, borderRadius: BorderRadius.circular(7)),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 18, color: sel ? Pb.link : Pb.muted),
+            if (label != null) ...[
+              const SizedBox(width: 6),
+                  Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: sel ? Pb.link : Pb.text)),
+            ],
+          ],
         ),
-      );
+      ),
+    ),
+  );
 
   Widget _tsep() => Container(width: 1, height: 20, margin: const EdgeInsets.symmetric(horizontal: 6), color: Pb.border);
 
