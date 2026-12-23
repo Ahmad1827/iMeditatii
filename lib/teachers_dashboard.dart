@@ -355,7 +355,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _cHeader(names, chatIds, isMobile),
-        SizedBox(height: isMobile ? 20 : 30),
+        SizedBox(height: isMobile ? 14 : 20),
         if (_isAdmin) ...[_cTabs(), const SizedBox(height: 16)],
         if (showChats)
           if (isMobile || _uid.isEmpty) ...[
@@ -376,7 +376,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
     );
   }
 
-  /// The welcome and where to go next, straight on the sky; the students beside it.
+  /// The welcome and where to go next, on a card; the students beside it.
   Widget _cHeader(Map<String, String> names, Map<String, String> chatIds, bool isMobile) {
     Widget to(String text, String where, {bool primary = false}) =>
         AppLink(to: where, child: HomeButton(text: text, primary: primary, onTap: () => context.go(where)));
@@ -386,6 +386,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
         final data = (snap.data?.data() as Map<String, dynamic>?) ?? {};
         final first = '${data['name'] ?? ''}'.trim().split(' ').first;
         return HomeTitle(
+          card: true,
           narrow: isMobile,
           title: first.isEmpty ? 'Bine ai venit' : 'Bună, $first',
           text: _isAdmin
@@ -465,8 +466,9 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
   Widget _cStudents(Map<String, String> names, Map<String, String> chatIds) {
     final entries = names.entries.toList();
     return HomeCard(
-      padding: const EdgeInsets.fromLTRB(20, 16, 0, 12),
+      padding: const EdgeInsets.fromLTRB(20, 18, 0, 14),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween, // as tall as the card beside
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(entries.length == 1 ? 'Elevul tău' : 'Elevii tăi (${entries.length})', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: Pb.text)),

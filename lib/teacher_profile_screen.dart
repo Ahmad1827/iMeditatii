@@ -407,7 +407,7 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
   }
 
   // ===========================================================================
-  // CLEAN: who it is on the sky, the price and the way to write on a card beside,
+  // CLEAN: who it is on a card, the price and the way to write on another beside,
   // then what they say about themselves and what the students say
   // ===========================================================================
   static const Color _cAmber = Color(0xFFF59E0B);
@@ -501,9 +501,9 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
           '${years == 0 ? 'nou pe iMeditații' : '$years ${years == 1 ? 'an' : (years >= 20 ? 'de ani' : 'ani')} de experiență'}',
       tags: [
         isApproved
-            ? HomeTag('Profil verificat', Pb.primary, icon: Icons.verified, onSky: true)
-            : const HomeTag('În așteptare', _cAmber, icon: Icons.hourglass_top_rounded, onSky: true),
-        if (email.isNotEmpty) Text(email, style: TextStyle(fontSize: 14, color: HomeInk.skyMuted)),
+            ? HomeTag('Profil verificat', Pb.primary, icon: Icons.verified)
+            : const HomeTag('În așteptare', _cAmber, icon: Icons.hourglass_top_rounded),
+        if (email.isNotEmpty) Text(email, style: TextStyle(fontSize: 14, color: HomeInk.muted)),
       ],
       side: side,
     );
@@ -624,7 +624,7 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
           ),
         _cHero(name, email, image, subject, experience, isApproved, isMyProfile, uid, c, isMobile,
             side: _cBook(name, price, contact, _solvedOf(userData), isMyProfile, uid, isMobile)),
-        SizedBox(height: isMobile ? 16 : 28),
+        SizedBox(height: isMobile ? 14 : 20),
         if (isMobile) ...[
           about,
           const SizedBox(height: 14),
