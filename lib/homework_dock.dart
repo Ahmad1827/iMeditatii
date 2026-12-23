@@ -13,6 +13,7 @@ import 'classes_models.dart';
 import 'ui_components.dart' show Pb, PbButton, PbVariant, PbSize;
 import 'workspace_screen.dart' show wsDocColor, wsDialogShell;
 import 'grade_label.dart';
+import 'home_kit.dart';
 
 // =============================================================================
 // HOMEWORK — what a student sees.
@@ -58,19 +59,7 @@ Color hwDueColor(Homework h, {bool done = false}) {
   return hwBlue;
 }
 
-Widget hwPill(String text, Color c, {IconData? icon}) => Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(color: c.withOpacity(0.13), borderRadius: BorderRadius.circular(999)),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (icon != null) ...[Icon(icon, size: 12, color: c), const SizedBox(width: 4)],
-          Flexible(
-            child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: c)),
-          ),
-        ],
-      ),
-    );
+Widget hwPill(String text, Color c, {IconData? icon}) => HomeTag(text, c, icon: icon, small: true);
 
 /// Shows one homework in a dialog. [ctx] must be under the app's Navigator.
 Future<void> showHomeworkDialog(BuildContext ctx, Homework h, String uid) => showDialog(
@@ -204,12 +193,10 @@ class _HomeworkDetailsState extends State<HomeworkDetails> {
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-            decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(color: HomeInk.inset, borderRadius: BorderRadius.circular(16)),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(padding: const EdgeInsets.only(top: 2), child: Icon(Icons.format_quote_rounded, size: 18, color: Pb.muted)),
-                const SizedBox(width: 10),
                 Expanded(child: SelectableText(h.instructions.trim(), style: TextStyle(fontSize: 14.5, color: Pb.text, height: 1.5))),
               ],
             ),
@@ -220,27 +207,18 @@ class _HomeworkDetailsState extends State<HomeworkDetails> {
           Row(
             children: [
               Expanded(
-                child: Text('PAȘII TEMEI',
-                    maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Pb.muted, letterSpacing: 0.5)),
+                child: Text('Pașii temei', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Pb.text)),
               ),
               if (h.problems.isNotEmpty)
                 Text(
                   '$solvedCount/${h.problems.length} rezolvate',
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: allSolved ? hwGreen : Pb.muted),
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: allSolved ? Pb.ink(hwGreen) : Pb.muted),
                 ),
             ],
           ),
           if (h.problems.isNotEmpty) ...[
             const SizedBox(height: 7),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(99),
-              child: LinearProgressIndicator(
-                value: solvedCount / h.problems.length,
-                minHeight: 5,
-                backgroundColor: Pb.gray,
-                valueColor: AlwaysStoppedAnimation(allSolved ? hwGreen : Pb.primary),
-              ),
-            ),
+            HomeProgress(solvedCount / h.problems.length, height: 6),
           ],
           const SizedBox(height: 10),
           for (var i = 0; i < h.problems.length; i++) _problemStep(i + 1, h.problems[i], solved.contains(h.problems[i].progressKey)),
@@ -251,10 +229,10 @@ class _HomeworkDetailsState extends State<HomeworkDetails> {
           const SizedBox(height: 6),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            decoration: BoxDecoration(color: hwGreen.withOpacity(0.1), borderRadius: BorderRadius.circular(10)),
+            decoration: BoxDecoration(color: hwGreen.withOpacity(0.1), borderRadius: BorderRadius.circular(14)),
             child: Row(
               children: [
-                const Icon(Icons.emoji_events_outlined, size: 18, color: hwGreen),
+                Icon(Icons.emoji_events_outlined, size: 18, color: Pb.ink(hwGreen)),
                 const SizedBox(width: 9),
                 Expanded(
                   child: Text('Ai rezolvat toate problemele. Marchează tema ca terminată, ca să vadă și profesorul.',
@@ -305,7 +283,7 @@ class _HomeworkDetailsState extends State<HomeworkDetails> {
         ),
         child: ok
             ? const Icon(Icons.check_rounded, size: 16, color: Colors.white)
-            : Text('$n', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: c)),
+            : Text('$n', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Pb.ink(c))),
       );
 
   Widget _step({required int n, required bool ok, required Color color, required String title, required String sub, required Widget trailing, VoidCallback? onTap}) =>
@@ -314,11 +292,11 @@ class _HomeworkDetailsState extends State<HomeworkDetails> {
         builder: (hv) => AnimatedContainer(
           duration: const Duration(milliseconds: 120),
           margin: const EdgeInsets.only(bottom: 6),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
-            color: hv ? color.withOpacity(0.06) : Pb.surface,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: hv ? color.withOpacity(0.45) : Pb.border),
+            color: hv ? HomeInk.hover : HomeInk.hover.withOpacity(0),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: Pb.border),
           ),
           child: Row(
             children: [
@@ -332,13 +310,13 @@ class _HomeworkDetailsState extends State<HomeworkDetails> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 14.5,
                           fontWeight: FontWeight.w600,
                           color: ok ? Pb.muted : Pb.text,
                           decoration: ok ? TextDecoration.lineThrough : null,
                           decorationColor: Pb.muted,
                         )),
-                    if (sub.isNotEmpty) Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: Pb.muted)),
+                    if (sub.isNotEmpty) Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: Pb.muted)),
                   ],
                 ),
               ),
@@ -352,8 +330,8 @@ class _HomeworkDetailsState extends State<HomeworkDetails> {
   Widget _go2(String label, Color c) => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(label, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: c)),
-          Icon(Icons.chevron_right, size: 17, color: c),
+          Text(label, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Pb.ink(c))),
+          Icon(Icons.chevron_right, size: 17, color: Pb.ink(c)),
         ],
       );
 
@@ -539,7 +517,7 @@ class _HomeworkDockState extends State<HomeworkDock> {
 
   Widget _pillButton(List<Homework> visible, List<Homework> hidden, bool compact, bool fresh) {
     final next = visible.isEmpty ? null : visible.first;
-    final accent = visible.isEmpty ? Pb.muted : (next!.dueAt == null ? hwBlue : hwDueColor(next));
+    final accent = visible.isEmpty ? Pb.muted : Pb.ink(next!.dueAt == null ? hwBlue : hwDueColor(next));
     final n = visible.length;
     return CkHover(
       onTap: () => setState(() {
@@ -548,14 +526,13 @@ class _HomeworkDockState extends State<HomeworkDock> {
       }),
       builder: (h) => AnimatedContainer(
         duration: const Duration(milliseconds: 160),
-        height: 44,
-        constraints: BoxConstraints(minWidth: 44, maxWidth: compact ? 44 : 330),
-        padding: EdgeInsets.symmetric(horizontal: compact ? 0 : 14),
-        decoration: BoxDecoration(
-          color: Pb.surface,
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: _open || h || fresh ? accent : Pb.border, width: fresh ? 2 : 1.2),
-          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.16), blurRadius: 18, offset: const Offset(0, 6))],
+        height: 46,
+        constraints: BoxConstraints(minWidth: 46, maxWidth: compact ? 46 : 330),
+        padding: EdgeInsets.symmetric(horizontal: compact ? 0 : 15),
+        decoration: HomeDeco(
+          radius: 14,
+          color: h ? Color.alphaBlend(HomeInk.hover, HomeInk.card) : HomeInk.card,
+          edge: fresh ? accent : null,
         ),
         child: compact
             ? Stack(
@@ -570,7 +547,7 @@ class _HomeworkDockState extends State<HomeworkDock> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
                         decoration: BoxDecoration(color: accent, borderRadius: BorderRadius.circular(99)),
-                        child: Text('$n', style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: Colors.white)),
+                        child: Text('$n', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: HomeInk.card)),
                       ),
                     ),
                 ],
@@ -586,13 +563,13 @@ class _HomeworkDockState extends State<HomeworkDock> {
                         TextSpan(text: n == 1 ? '1 temă' : '$n teme', style: TextStyle(fontWeight: FontWeight.w700, color: Pb.text)),
                         if (next != null)
                           TextSpan(
-                            text: next.dueAt == null ? ' · ${next.displayTitle}' : ' · ${hwDueLabel(next.dueAt!)}',
-                            style: TextStyle(color: next.dueAt == null ? Pb.muted : accent, fontWeight: FontWeight.w600),
+                            text: next.dueAt == null ? '  ${next.displayTitle}' : '  ${hwDueLabel(next.dueAt!)}',
+                            style: TextStyle(color: next.dueAt == null ? Pb.muted : accent, fontWeight: FontWeight.w500),
                           ),
                       ]),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 13.5),
+                      style: const TextStyle(fontSize: 14.5),
                     ),
                   ),
                 ],
@@ -609,23 +586,16 @@ class _HomeworkDockState extends State<HomeworkDock> {
       width: w,
       constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.6),
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: Pb.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Pb.border),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.18), blurRadius: 30, offset: const Offset(0, 10))],
-      ),
+      decoration: HomeDeco(),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 13, 10, 11),
+            padding: const EdgeInsets.fromLTRB(20, 14, 14, 12),
             child: Row(
               children: [
-                Icon(Icons.assignment_outlined, size: 18, color: Pb.muted),
-                const SizedBox(width: 8),
-                Expanded(child: Text('Teme de făcut', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: Pb.text))),
+                Expanded(child: Text('Teme de făcut', style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: Pb.text))),
                 _TextBtn(
                   text: 'Toate temele',
                   onTap: () {
@@ -673,16 +643,16 @@ class _HomeworkDockState extends State<HomeworkDock> {
 
   Widget _row(Homework h, String uid) {
     final isHidden = h.isHidden(uid);
-    final c = hwDueColor(h);
+    final c = Pb.ink(hwDueColor(h));
     return CkHover(
       onTap: () => _openDetails(h),
       builder: (hv) => AnimatedContainer(
         duration: const Duration(milliseconds: 120),
         decoration: BoxDecoration(
-          color: hv ? Pb.hoverBg : Colors.transparent,
-          border: Border(left: BorderSide(color: isHidden ? Colors.transparent : c, width: 3), bottom: BorderSide(color: Pb.border)),
+          color: hv ? HomeInk.hover : HomeInk.hover.withOpacity(0),
+          border: Border(bottom: BorderSide(color: Pb.border)),
         ),
-        padding: const EdgeInsets.fromLTRB(13, 10, 8, 10),
+        padding: const EdgeInsets.fromLTRB(20, 11, 12, 11),
         child: Row(
           children: [
             Expanded(
@@ -691,17 +661,17 @@ class _HomeworkDockState extends State<HomeworkDock> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(h.displayTitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: Pb.text)),
+                    Text(h.displayTitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Pb.text)),
                     const SizedBox(height: 2),
                     Text.rich(
                       TextSpan(children: [
                         if (h.dueAt != null)
-                          TextSpan(text: '${h.overdue ? 'Întârziată · ' : ''}${hwDueLabel(h.dueAt!)} · ', style: TextStyle(color: c, fontWeight: FontWeight.w600)),
+                          TextSpan(text: '${h.overdue ? 'Întârziată, ' : ''}${hwDueLabel(h.dueAt!)}  ', style: TextStyle(color: c, fontWeight: FontWeight.w600)),
                         TextSpan(text: h.teacherName),
                       ]),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12.5, color: Pb.muted),
+                      style: TextStyle(fontSize: 13.5, color: Pb.muted),
                     ),
                   ],
                 ),
@@ -761,7 +731,7 @@ class _IconBtn extends StatelessWidget {
             height: 34,
             alignment: Alignment.center,
             decoration: BoxDecoration(color: h ? (color ?? Pb.muted).withOpacity(0.12) : Colors.transparent, borderRadius: BorderRadius.circular(9)),
-            child: Icon(icon, size: 19, color: h ? (color ?? Pb.text) : Pb.muted),
+            child: Icon(icon, size: 19, color: h ? (color == null ? Pb.text : Pb.ink(color!)) : Pb.muted),
           ),
         ),
       );

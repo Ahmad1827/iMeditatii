@@ -10,6 +10,7 @@ import 'ui_components.dart' show Pb, PbButton, PbVariant, PbSize;
 import 'workspace_models.dart';
 import 'workspace_screen.dart' show wsDialogShell, wsDocColor, wsDocIcon;
 import 'grade_label.dart';
+import 'home_kit.dart';
 
 // =============================================================================
 // HOMEWORK COMPOSER — one dialog: who gets it, what to do, until when, and
@@ -215,7 +216,7 @@ class _ComposerState extends State<_Composer> {
 
   Widget _label(String t) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
-        child: Text(t.toUpperCase(), style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Pb.muted, letterSpacing: 0.5)),
+        child: Text(t, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: Pb.text)),
       );
 
   Widget _chip(String text, bool sel, VoidCallback onTap, {IconData? icon, String? sub}) => CkHover(
@@ -224,19 +225,19 @@ class _ComposerState extends State<_Composer> {
           duration: const Duration(milliseconds: 120),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
           decoration: BoxDecoration(
-            color: sel ? Pb.primary.withOpacity(0.10) : (h ? Pb.hoverBg : Pb.surface),
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: sel ? Pb.primary : Pb.inputBorder, width: sel ? 1.5 : 1),
+            color: sel ? HomeInk.green.withOpacity(0.13) : (h ? HomeInk.hover : HomeInk.hover.withOpacity(0)),
+            borderRadius: BorderRadius.circular(11),
+            border: Border.all(color: sel ? HomeInk.green.withOpacity(0.55) : HomeInk.line),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(sel ? Icons.check : (icon ?? Icons.add), size: 15, color: sel ? Pb.primary : Pb.muted),
+              Icon(sel ? Icons.check : (icon ?? Icons.add), size: 15, color: sel ? Pb.link : Pb.muted),
               const SizedBox(width: 6),
-              Text(text, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: sel ? Pb.primary : Pb.text)),
+              Text(text, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: sel ? Pb.link : Pb.text)),
               if (sub != null) ...[
                 const SizedBox(width: 5),
-                Text(sub, style: TextStyle(fontSize: 12.5, color: Pb.muted)),
+                Text(sub, style: TextStyle(fontSize: 13, color: Pb.muted)),
               ],
             ],
           ),
@@ -300,7 +301,7 @@ class _ComposerState extends State<_Composer> {
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxHeight: 220),
                   child: students == null
-                      ? const Padding(padding: EdgeInsets.all(16), child: Center(child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary))))
+                      ? Padding(padding: EdgeInsets.all(16), child: Center(child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link))))
                       : (shown.isEmpty
                           ? Padding(
                               padding: const EdgeInsets.all(16),
@@ -334,8 +335,8 @@ class _ComposerState extends State<_Composer> {
       builder: (h) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         decoration: BoxDecoration(
-          color: sel ? Pb.primary.withOpacity(0.07) : (h ? Pb.hoverBg : Colors.transparent),
-          borderRadius: BorderRadius.circular(10),
+          color: sel ? HomeInk.green.withOpacity(0.09) : (h ? HomeInk.hover : HomeInk.hover.withOpacity(0)),
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           children: [
@@ -344,7 +345,7 @@ class _ComposerState extends State<_Composer> {
             CkAvatar(name: s.name, image: '', size: 30),
             const SizedBox(width: 10),
             Expanded(child: Text(s.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Pb.text))),
-            if (viaClass.isNotEmpty) Text('deja prin ${viaClass.first}', style: TextStyle(fontSize: 12, color: Pb.muted)),
+            if (viaClass.isNotEmpty) Text('deja prin ${viaClass.first}', style: TextStyle(fontSize: 13, color: Pb.muted)),
           ],
         ),
       ),
@@ -566,7 +567,7 @@ class _ProblemPickerState extends State<_ProblemPicker> {
     final bank = _bank;
     Widget body;
     if (bank == null) {
-      body = const Padding(padding: EdgeInsets.all(30), child: Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary)));
+      body = Padding(padding: EdgeInsets.all(30), child: Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link)));
     } else if (bank.isEmpty) {
       body = Padding(padding: const EdgeInsets.all(24), child: Text('Nu am putut încărca banca de probleme.', style: TextStyle(color: Pb.muted)));
     } else {
@@ -597,8 +598,8 @@ class _ProblemPickerState extends State<_ProblemPicker> {
             builder: (h) => Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
               decoration: BoxDecoration(
-                color: sel ? Pb.primary.withOpacity(0.07) : (h && !had ? Pb.hoverBg : Colors.transparent),
-                borderRadius: BorderRadius.circular(9),
+                color: sel ? HomeInk.green.withOpacity(0.09) : (h && !had ? HomeInk.hover : HomeInk.hover.withOpacity(0)),
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Opacity(
                 opacity: had ? 0.5 : 1,
@@ -695,19 +696,8 @@ class _ProblemPickerState extends State<_ProblemPicker> {
     );
   }
 
-  Widget _seg(String text, bool sel, VoidCallback onTap) => CkHover(
-        onTap: onTap,
-        builder: (h) => AnimatedContainer(
-          duration: const Duration(milliseconds: 120),
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-          decoration: BoxDecoration(
-            color: sel ? Pb.primary : (h ? Pb.hoverBg : Colors.transparent),
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: sel ? Pb.primary : Pb.border),
-          ),
-          child: Text(text, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: sel ? Colors.white : Pb.text)),
-        ),
-      );
+  Widget _seg(String text, bool sel, VoidCallback onTap) => HomeChip(text, selected: sel, onTap: onTap);
+
 }
 
 // ----------------------------------------------------------------- atelier picker

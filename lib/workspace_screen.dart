@@ -13,6 +13,7 @@ import 'ink_page.dart';
 import 'note_editor.dart';
 import 'ui_components.dart' show Pb, PbButton, PbVariant, PbSize, showPbModal;
 import 'workspace_models.dart';
+import 'home_kit.dart';
 
 // =============================================================================
 // ATELIER — the teacher's workspace: notebook pages and code files in one
@@ -1265,18 +1266,21 @@ class _TabState extends State<_Tab> {
 // =============================================================================
 Widget wsDialogShell({required String title, String? subtitle, required Widget body, required List<Widget> actions, double maxWidth = 520}) {
   return Dialog(
-    backgroundColor: Pb.surface,
+    backgroundColor: Colors.transparent,
+    elevation: 0,
     insetPadding: const EdgeInsets.all(16),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: Pb.border)),
     child: Builder(
       builder: (ctx) => ConstrainedBox(
         constraints: BoxConstraints(maxWidth: maxWidth, maxHeight: MediaQuery.of(ctx).size.height * 0.86),
-        child: Column(
+        child: Container(
+          clipBehavior: Clip.antiAlias,
+          decoration: HomeDeco(),
+          child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 10, 12),
+              padding: const EdgeInsets.fromLTRB(20, 14, 12, 12),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1287,12 +1291,12 @@ Widget wsDialogShell({required String title, String? subtitle, required Widget b
                         Text(title, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: Pb.text)),
                         if (subtitle != null) ...[
                           const SizedBox(height: 3),
-                          Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.5, color: Pb.muted)),
+                          Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, color: Pb.muted)),
                         ],
                       ],
                     ),
                   ),
-                  IconButton(icon: Icon(Icons.close, color: Pb.muted, size: 20), splashRadius: 18, onPressed: () => Navigator.of(ctx).pop()),
+                  IconButton(tooltip: 'Închide', icon: Icon(Icons.close, color: Pb.muted, size: 20), splashRadius: 18, onPressed: () => Navigator.of(ctx).pop()),
                 ],
               ),
             ),
@@ -1300,10 +1304,11 @@ Widget wsDialogShell({required String title, String? subtitle, required Widget b
             Flexible(child: body),
             Container(height: 1, color: Pb.border),
             Padding(
-              padding: const EdgeInsets.all(12),
-              child: Wrap(alignment: WrapAlignment.end, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 8, children: actions),
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
+              child: Wrap(alignment: WrapAlignment.end, crossAxisAlignment: WrapCrossAlignment.center, spacing: 10, runSpacing: 10, children: actions),
             ),
           ],
+        ),
         ),
       ),
     ),
