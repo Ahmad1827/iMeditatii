@@ -1,4 +1,4 @@
-"""Renders the walking companies and the dragon of the landscape as sprite grids.
+"""Renders the walking companies of the landscape as sprite grids.
 
     blender -b --factory-startup -P tool/characters/render.py -- MODELS OUT [unit ...]
 
@@ -14,8 +14,6 @@ MODELS, OUT, ONLY = args[0], args[1], args[2:]
 SEAT = 0.34     # the saddle, behind the middle of the horse
 STEPS = int(os.environ.get('STEPS', '16'))      # frames in a walking cycle (fewer for a quick look)
 FALL = 8
-DRAGON = {'Main': 'body', 'Wings': 'wing', 'Belly': 'belly', 'Claws': 'dark'}     # material of the model -> body, wing, belly, dark or a colour
-NECK = (('Neck', -20), ('Head', -26))
 ARM_R = ('upperarm.r', 'lowerarm.r', 'wrist.r', 'hand.r')
 ARM_L = ('upperarm.l', 'lowerarm.l', 'wrist.l', 'hand.l')
 
@@ -34,9 +32,6 @@ UNITS = {
     'flag_viking': dict(flag=((0.09, 0.22, 0.42), (0.90, 0.84, 0.70))),
     'flag_ranger': dict(flag=((0.06, 0.32, 0.17), (0.85, 0.62, 0.20))),
     'flag_wizard': dict(flag=((0.24, 0.13, 0.46), (0.85, 0.62, 0.20))),
-    'dragon_green': dict(dragon=dict(body=(0.05, 0.20, 0.14), wing=(0.26, 0.36, 0.13), belly=(0.62, 0.54, 0.30))),
-    'dragon_red': dict(dragon=dict(body=(0.29, 0.045, 0.04), wing=(0.56, 0.22, 0.08), belly=(0.66, 0.52, 0.30))),
-    'dragon_blue': dict(dragon=dict(body=(0.07, 0.11, 0.30), wing=(0.22, 0.25, 0.52), belly=(0.58, 0.58, 0.66))),
 }
 
 # What the rangers do with their arms: where the upper arm and the forearm point, for the
@@ -357,33 +352,6 @@ def build(unit, spec):
     rows, info = [], {}
     if spec.get('flag'):
         return [[[flag(i / STEPS, *spec['flag'])] for i in range(STEPS)]], info
-    if spec.get('dragon'):
-        arm, meshes = load('dragon')
-        paint(meshes)
-        print('BONES', [b.name for b in arm.pose.bones])
-        for m in {s.material for o in meshes for s in o.material_slots if s.material}:
-            b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
-            was = [round(c, 3) for c in b.inputs['Base Color'].default_value[:3]]
-            print('MAT', m.name, was, bool(b.inputs['Base Color'].links))
-            for key, name in DRAGON.items():
-                if m.name.split('.')[0] == key:
-                    c = spec['dragon'][name] if name in spec['dragon'] else name
-                    if name == 'dark':
-                        c = [v * 0.45 for v in spec['dragon']['body']]
-                    b.inputs['Base Color'].default_value = (*c, 1)
-        lean = Matrix.Rotation(math.radians(46), 4, 'X')       # it flies lying on the air
-        rows.append([])
-        for i in range(STEPS):
-            wear(arm, pose(arm, 'DragonArmature|Dragon_Flying', i / STEPS))
-            for bone, by in NECK:
-                if bone in arm.pose.bones:
-                    turn(arm, bone, by)
-            cell = freeze(meshes, 'f')
-            for o in cell:
-                o.data.transform(lean)
-            rows[0].append(cell)
-        return rows, info
-
     arm, meshes = load(spec['who'])
     weapons = [o for o in meshes if not o.name.startswith(spec['who'].split('_')[0] + '_') or 'Shield' in o.name or 'Hat' in o.name or 'Helmet' in o.name or 'Cape' in o.name]
     for o in weapons:
