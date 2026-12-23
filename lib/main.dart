@@ -11,6 +11,7 @@ import 'firebase_options.dart';
 
 import 'app_link.dart' show rootNavigatorKey;
 import 'theme_manager.dart';
+import 'day_night.dart';
 import 'design_system.dart' show AppStyle, AppStyleScope;
 import 'app_colors.dart';
 
@@ -63,6 +64,7 @@ void main() async {
   // none of them stops the others, or the app, if it fails.
   await Future.wait([_loadEnv(), _startFirebase(), _loadTheme()]);
 
+  ThemeManager.beforeChange = DayNight.begin;
   runApp(const IMeditatiiApp());
 }
 
@@ -423,7 +425,7 @@ class IMeditatiiApp extends StatelessWidget {
 
             return Stack(
               children: [
-                AppStyleScope(child: child ?? const SizedBox()),
+                ThemeFade(aroundSky: true, child: AppStyleScope(child: child ?? const SizedBox())),
                 if (!focus) HomeworkDock(router: _router),
                 const OfflineBanner(),
                 if (!focus)
@@ -443,7 +445,8 @@ class IMeditatiiApp extends StatelessWidget {
                             child: Semantics(
                               button: true,
                               label: deck ? 'Ascunde butoanele de temă' : 'Arată butoanele de temă',
-                              child: Container(
+                              child: AnimatedContainer(
+                              duration: DayNight.soft,
                                 width: 22,
                                 height: isMobile ? 40 : 36,
                                 decoration: BoxDecoration(
@@ -489,7 +492,8 @@ class IMeditatiiApp extends StatelessWidget {
                           cursor: SystemMouseCursors.click,
                           child: GestureDetector(
                             onTap: () => ThemeManager.toggleTheme(),
-                            child: Container(
+                            child: AnimatedContainer(
+                              duration: DayNight.soft,
                               width: isMobile ? 40 : null,
                               height: isMobile ? 40 : null,
                               padding: isMobile ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -545,7 +549,8 @@ class IMeditatiiApp extends StatelessWidget {
                           cursor: SystemMouseCursors.click,
                           child: GestureDetector(
                             onTap: () => ThemeManager.toggleStyle(),
-                            child: Container(
+                            child: AnimatedContainer(
+                              duration: DayNight.soft,
                               width: isMobile ? 40 : null,
                               height: isMobile ? 40 : null,
                               padding: isMobile ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -605,7 +610,8 @@ class IMeditatiiApp extends StatelessWidget {
                             child: Semantics(
                               button: true,
                               label: motion ? 'Oprește animațiile din fundal' : 'Pornește animațiile din fundal',
-                              child: Container(
+                              child: AnimatedContainer(
+                              duration: DayNight.soft,
                                 width: isMobile ? 40 : null,
                                 height: isMobile ? 40 : null,
                                 padding: isMobile ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
