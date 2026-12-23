@@ -477,7 +477,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
     final card = Container(
       key: _cardKey,
       padding: EdgeInsets.all(isMobile ? 18 : 28),
-      decoration: ckDeco(r: 20),
+      decoration: ckDeco(),
       child: isMobile
           ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [form, const SizedBox(height: 18), preview])
           : Row(

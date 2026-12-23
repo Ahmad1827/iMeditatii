@@ -384,7 +384,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
 
     return Container(
       padding: EdgeInsets.all(isMobile ? 18 : 26),
-      decoration: ckDeco(r: 18),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -530,7 +530,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
     final entries = names.entries.toList();
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -610,7 +610,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
 
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -704,7 +704,7 @@ class _TeachersDashboardState extends State<TeachersDashboard> {
 
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

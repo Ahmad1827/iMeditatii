@@ -232,7 +232,7 @@ class _ChooseRoleScreenState extends State<ChooseRoleScreen> {
     final card = Container(
       key: _cardKey,
       padding: EdgeInsets.all(isMobile ? 18 : 30),
-      decoration: ckDeco(r: 20),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

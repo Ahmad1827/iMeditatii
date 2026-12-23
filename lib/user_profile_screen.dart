@@ -469,7 +469,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
 
     Widget tile(IconData i, String label, String value, String sub, Color col) => Container(
           padding: EdgeInsets.all(isMobile ? 12 : 16),
-          decoration: ckDeco(r: 14),
+          decoration: ckDeco(r: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -505,7 +505,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
 
     final achievements = Container(
       padding: const EdgeInsets.all(20),
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -519,7 +519,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
     final best = entries.isEmpty ? 1 : entries.first.value;
     final progress = Container(
       padding: const EdgeInsets.all(20),
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -569,7 +569,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
 
     final about = Container(
       padding: const EdgeInsets.all(20),
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -598,7 +598,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
 
     final security = Container(
       padding: const EdgeInsets.all(20),
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

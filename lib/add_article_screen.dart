@@ -243,7 +243,7 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
 
     final meta = Container(
       padding: const EdgeInsets.all(20),
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -463,7 +463,7 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -567,7 +567,7 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
 
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

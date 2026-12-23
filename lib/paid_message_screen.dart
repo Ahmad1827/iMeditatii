@@ -416,7 +416,7 @@ class _PaidMessageScreenState extends State<PaidMessageScreen> {
     final card = Container(
       key: _cardKey,
       padding: EdgeInsets.all(isMobile ? 18 : 28),
-      decoration: ckDeco(r: 20),
+      decoration: ckDeco(),
       child: isMobile
           ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [composer, const SizedBox(height: 18), receipt])
           : Row(

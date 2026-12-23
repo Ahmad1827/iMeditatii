@@ -2,21 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'app_link.dart';
-import 'app_colors.dart';
+import 'home_kit.dart';
 import 'ui_components.dart' show Pb, PbLink, PbContainer;
 
 // =============================================================================
 // Small shared pieces for the Clean screens (dashboards + profiles).
 // =============================================================================
 
-BoxDecoration ckDeco({double r = 16}) => BoxDecoration(
-      color: Pb.surface,
-      borderRadius: BorderRadius.circular(r),
-      border: Border.all(color: Pb.border.withOpacity(0.7)),
-      boxShadow: [
-        BoxShadow(color: Colors.black.withOpacity(AppColors.isDark ? 0.3 : 0.06), blurRadius: 24, offset: const Offset(0, 8)),
-      ],
-    );
+/// A card, the same as on the home page.
+Decoration ckDeco({double r = HomeCard.radius, Color? edge}) => HomeDeco(radius: r, edge: edge);
 
 String ckInitials(String name) {
   final parts = name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).take(2);
@@ -79,7 +73,10 @@ Widget ckCardTitle(IconData icon, String title, {Widget? trailing}) => Padding(
 class CkHover extends StatefulWidget {
   final Widget Function(bool hover) builder;
   final VoidCallback? onTap;
-  const CkHover({super.key, required this.builder, this.onTap});
+
+  /// How much it gives under the finger (0.97 for cards and chips); 1 for wide rows.
+  final double press;
+  const CkHover({super.key, required this.builder, this.onTap, this.press = 1});
 
   @override
   State<CkHover> createState() => _CkHoverState();
@@ -87,53 +84,42 @@ class CkHover extends StatefulWidget {
 
 class _CkHoverState extends State<CkHover> {
   bool _hover = false;
+  bool _down = false;
+
+  void _press(bool down) {
+    if (widget.press != 1 && widget.onTap != null && down != _down) setState(() => _down = down);
+  }
 
   @override
   Widget build(BuildContext context) {
+    var child = widget.builder(_hover);
+    if (widget.press != 1) {
+      child = AnimatedScale(scale: _down ? widget.press : 1, duration: const Duration(milliseconds: 130), curve: homeEase, child: child);
+    }
     return MouseRegion(
       cursor: widget.onTap != null ? SystemMouseCursors.click : SystemMouseCursors.basic,
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
-      child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: widget.onTap, child: widget.builder(_hover)),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onTap,
+        onTapDown: widget.onTap == null ? null : (_) => _press(true),
+        onTapUp: widget.onTap == null ? null : (_) => _press(false),
+        onTapCancel: () => _press(false),
+        child: child,
+      ),
     );
   }
 }
 
-class CkReveal extends StatefulWidget {
+/// How a page arrives, once: the home page's [HomeReveal].
+class CkReveal extends StatelessWidget {
   final Widget child;
   final int delayMs;
   const CkReveal({super.key, required this.child, this.delayMs = 0});
 
   @override
-  State<CkReveal> createState() => _CkRevealState();
-}
-
-class _CkRevealState extends State<CkReveal> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 520));
-  late final Animation<double> _a = CurvedAnimation(parent: _c, curve: Curves.easeOutCubic);
-
-  @override
-  void initState() {
-    super.initState();
-    Future.delayed(Duration(milliseconds: widget.delayMs), () {
-      if (mounted) _c.forward();
-    });
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (MediaQuery.of(context).disableAnimations) return widget.child;
-    return FadeTransition(
-      opacity: _a,
-      child: SlideTransition(position: Tween(begin: const Offset(0, 0.03), end: Offset.zero).animate(_a), child: widget.child),
-    );
-  }
+  Widget build(BuildContext context) => HomeReveal(delayMs: delayMs, child: child);
 }
 
 // ----------------------------------------------------------------- avatar
@@ -154,7 +140,7 @@ class CkAvatar extends StatelessWidget {
         backgroundColor: c.withOpacity(0.15),
         backgroundImage: image.isNotEmpty ? NetworkImage(image) : null,
         onBackgroundImageError: image.isNotEmpty ? (_, __) {} : null,
-        child: image.isEmpty ? Text(ckInitials(name), style: TextStyle(fontSize: size * 0.34, fontWeight: FontWeight.w700, color: c)) : null,
+        child: image.isEmpty ? Text(ckInitials(name), style: TextStyle(fontSize: size * 0.34, fontWeight: FontWeight.w700, color: Pb.ink(c))) : null,
       ),
     );
   }
@@ -251,7 +237,7 @@ class CkCover extends StatelessWidget {
                         backgroundImage: image.isNotEmpty ? NetworkImage(image) : null,
                         onBackgroundImageError: image.isNotEmpty ? (_, __) {} : null,
                         child: image.isEmpty
-                            ? Text(ckInitials(name), style: TextStyle(fontSize: avatar * 0.3, fontWeight: FontWeight.w700, color: color))
+                            ? Text(ckInitials(name), style: TextStyle(fontSize: avatar * 0.3, fontWeight: FontWeight.w700, color: Pb.ink(color)))
                             : null,
                       ),
                     ),
@@ -336,7 +322,7 @@ class CkBadgeGrid extends StatelessWidget {
                           color: a.earned ? a.color.withOpacity(0.18) : Pb.gray,
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(a.earned ? a.icon : Icons.lock_outline, size: 17, color: a.earned ? a.color : Pb.muted),
+                        child: Icon(a.earned ? a.icon : Icons.lock_outline, size: 17, color: a.earned ? Pb.ink(a.color) : Pb.muted),
                       ),
                       const Spacer(),
                       if (a.earned) Icon(Icons.check_circle, size: 16, color: a.color),

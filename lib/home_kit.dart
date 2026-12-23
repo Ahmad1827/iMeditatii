@@ -60,42 +60,72 @@ class HomeCard extends StatelessWidget {
   static const double radius = 20;
 
   @override
-  Widget build(BuildContext context) {
-    final fill = color ?? HomeInk.card;
-    return RepaintBoundary(
-      child: CustomPaint(
-        painter: _CardShadow(AppColors.isDark),
+  Widget build(BuildContext context) => RepaintBoundary(
         child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: fill,
-            borderRadius: BorderRadius.circular(radius),
-            border: Border.all(color: HomeInk.line),
-          ),
+          decoration: HomeDeco(color: color),
           child: Padding(padding: padding, child: child),
         ),
-      ),
-    );
-  }
+      );
 }
 
-/// The shadow of every card, blurred once per theme and then drawn as nine
-/// parts (corners as they are, sides stretched): a blur the size of a card, on
-/// every frame of a scroll, is the most expensive thing a page like this has.
-class _CardShadow extends CustomPainter {
-  final bool dark;
+/// The look of a card, for any Container: solid, a thin edge, a soft shadow.
+///
+/// The shadow is blurred once per theme and then drawn as nine parts (corners
+/// as they are, sides stretched): a blur the size of a card, on every frame of
+/// a scroll, is the most expensive thing a page like this has.
+class HomeDeco extends Decoration {
+  final double radius;
+  final Color color;
+  final Color edge;
+  final bool shadow;
+  final bool _dark;
 
-  const _CardShadow(this.dark);
+  HomeDeco({this.radius = HomeCard.radius, Color? color, Color? edge, this.shadow = true})
+      : color = color ?? HomeInk.card,
+        edge = edge ?? HomeInk.line,
+        _dark = AppColors.isDark;
 
-  static const double _pad = 72; // how far it reaches past the card
-  static const double _core = 164; // the card it is drawn for
-  static final Map<bool, ui.Image> _images = {};
+  RRect _box(Rect r) => RRect.fromRectAndRadius(r, Radius.circular(radius));
 
-  static ui.Image _image(bool dark) => _images[dark] ??= () {
+  @override
+  EdgeInsetsGeometry get padding => const EdgeInsets.all(1);
+
+  @override
+  Path getClipPath(Rect rect, TextDirection textDirection) => Path()..addRRect(_box(rect));
+
+  @override
+  bool hitTest(Size size, Offset position, {TextDirection? textDirection}) => _box(Offset.zero & size).contains(position);
+
+  @override
+  BoxPainter createBoxPainter([VoidCallback? onChanged]) => _HomeDecoPainter(this);
+
+  @override
+  bool operator ==(Object other) =>
+      other is HomeDeco && other.radius == radius && other.color == color && other.edge == edge && other.shadow == shadow && other._dark == _dark;
+
+  @override
+  int get hashCode => Object.hash(radius, color, edge, shadow, _dark);
+}
+
+class _HomeDecoPainter extends BoxPainter {
+  final HomeDeco deco;
+
+  _HomeDecoPainter(this.deco);
+
+  // A stretched shadow needs a card at least as big as the one it was drawn for
+  // (its corners would shrink and show past the edges), so a row or a small tile
+  // has a smaller one of its own.
+  static const double _pad = 72, _core = 164; // how far it reaches past the card, and that card
+  static const double _smallPad = 32, _smallCore = 44;
+  static final Map<(bool, bool), ui.Image> _images = {};
+
+  static ui.Image _image(bool dark, bool small) => _images[(dark, small)] ??= () {
+        final pad = small ? _smallPad : _pad, core = small ? _smallCore : _core;
         final rec = ui.PictureRecorder();
         final c = Canvas(rec);
         final card = RRect.fromRectAndRadius(
-          const Rect.fromLTWH(_pad, _pad, _core, _core),
-          const Radius.circular(HomeCard.radius),
+          Rect.fromLTWH(pad, pad, core, core),
+          Radius.circular(small ? 14 : HomeCard.radius),
         );
         final tint = dark ? const Color(0xFF05050F) : const Color(0xFF1B3D3A);
         void layer(double y, double sigma, double opacity, [double spread = 0]) => c.drawRRect(
@@ -104,26 +134,121 @@ class _CardShadow extends CustomPainter {
                 ..color = tint.withOpacity(opacity)
                 ..maskFilter = MaskFilter.blur(BlurStyle.normal, sigma),
             );
-        layer(18, 17, dark ? 0.42 : 0.13, -6);
-        layer(5, 5, dark ? 0.26 : 0.06, -1);
+        if (small) {
+          layer(7, 7, dark ? 0.36 : 0.11, -3);
+          layer(2, 2, dark ? 0.24 : 0.05, -1);
+        } else {
+          layer(18, 17, dark ? 0.42 : 0.13, -6);
+          layer(5, 5, dark ? 0.26 : 0.06, -1);
+        }
         layer(1, 1, dark ? 0.30 : 0.06);
-        const side = _pad * 2 + _core;
-        return rec.endRecording().toImageSync(side.round(), side.round());
+        final side = (pad * 2 + core).round();
+        return rec.endRecording().toImageSync(side, side);
       }();
 
   @override
-  void paint(Canvas canvas, Size size) {
-    const middle = _pad + _core / 2;
-    canvas.drawImageNine(
-      _image(dark),
-      Rect.fromCenter(center: const Offset(middle, middle), width: 4, height: 4),
-      (Offset.zero & size).inflate(_pad),
-      Paint()..filterQuality = FilterQuality.low,
-    );
+  void paint(Canvas canvas, Offset offset, ImageConfiguration configuration) {
+    final rect = offset & configuration.size!;
+    if (deco.shadow && rect.shortestSide >= _smallCore) {
+      final small = rect.shortestSide < _core;
+      final pad = small ? _smallPad : _pad, middle = pad + (small ? _smallCore : _core) / 2;
+      canvas.drawImageNine(
+        _image(deco._dark, small),
+        Rect.fromCenter(center: Offset(middle, middle), width: 4, height: 4),
+        rect.inflate(pad),
+        Paint()..filterQuality = FilterQuality.low,
+      );
+    }
+    final box = deco._box(rect);
+    canvas.drawRRect(box, Paint()..color = deco.color);
+    canvas.drawDRRect(box, box.deflate(1), Paint()..color = deco.edge);
   }
+}
+
+// ----------------------------------------------------------------- TITLE
+/// The top of a page: its name straight on the sky, a line under it, what can
+/// be done there, and at most one small card on the right. The same on every
+/// screen, a step smaller than the greeting of the home page.
+class HomeTitle extends StatelessWidget {
+  final String title;
+  final String? text;
+  final Widget? above; // a way back, or where the page is
+  final List<Widget> actions;
+  final Widget? side;
+  final double sideWidth;
+  final bool narrow;
+
+  const HomeTitle({
+    super.key,
+    required this.title,
+    required this.narrow,
+    this.text,
+    this.above,
+    this.actions = const [],
+    this.side,
+    this.sideWidth = 320,
+  });
 
   @override
-  bool shouldRepaint(_CardShadow old) => old.dark != dark;
+  Widget build(BuildContext context) {
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (above != null) ...[above!, SizedBox(height: narrow ? 10 : 12)],
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            style: TextStyle(
+              fontSize: narrow ? 30 : 42,
+              fontWeight: FontWeight.w700,
+              letterSpacing: narrow ? -0.7 : -1.2,
+              height: 1.12,
+              color: HomeInk.skyText,
+            ),
+          ),
+        ),
+        if (text != null) ...[
+          SizedBox(height: narrow ? 8 : 10),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Text(text!, style: TextStyle(fontSize: narrow ? 15.5 : 17, color: HomeInk.skyMuted, height: 1.5)),
+          ),
+        ],
+        if (actions.isNotEmpty) ...[
+          SizedBox(height: narrow ? 16 : 20),
+          Wrap(spacing: 10, runSpacing: 10, crossAxisAlignment: WrapCrossAlignment.center, children: actions),
+        ],
+      ],
+    );
+    if (side == null) return words;
+    return narrow
+        ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [words, const SizedBox(height: 20), side!])
+        : Row(children: [Expanded(child: words), const SizedBox(width: 36), SizedBox(width: sideWidth, child: side)]);
+  }
+}
+
+/// A quiet way back, straight on the sky.
+class HomeBack extends StatelessWidget {
+  final String text;
+  final VoidCallback onTap;
+
+  const HomeBack({super.key, required this.text, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => HomeTap(
+        onTap: onTap,
+        press: 0.97,
+        builder: (h) => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.arrow_back, size: 17, color: h ? HomeInk.skyText : HomeInk.skyMuted),
+            const SizedBox(width: 7),
+            Text(text, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: h ? HomeInk.skyText : HomeInk.skyMuted, height: 1.3)),
+          ],
+        ),
+      );
 }
 
 // ----------------------------------------------------------------- TAP

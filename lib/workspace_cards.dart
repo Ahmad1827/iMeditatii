@@ -61,7 +61,7 @@ class _TeacherWorkspaceCardState extends State<TeacherWorkspaceCard> {
   Widget build(BuildContext context) {
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: StreamBuilder<List<WsShare>>(
         stream: _sent,
         builder: (context, sentSnap) {
@@ -221,7 +221,7 @@ class _ReceivedMaterialsCardState extends State<ReceivedMaterialsCard> {
 
         return Container(
           clipBehavior: Clip.antiAlias,
-          decoration: ckDeco(r: 16),
+          decoration: ckDeco(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

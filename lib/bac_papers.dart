@@ -113,7 +113,6 @@ class _BacPapersViewState extends State<BacPapersView> {
     final papers = _papers;
     if (papers == null) {
       return GlassBox(
-        radius: 14,
         padding: const EdgeInsets.all(28),
         child: Row(children: [
           const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary)),
@@ -129,7 +128,6 @@ class _BacPapersViewState extends State<BacPapersView> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         GlassBox(
-          radius: 14,
           padding: EdgeInsets.all(widget.isMobile ? 14 : 18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -167,7 +165,6 @@ class _BacPapersViewState extends State<BacPapersView> {
   }
 
   Widget _yearCard(int year, List<BacPaper> papers) => GlassBox(
-        radius: 14,
         padding: EdgeInsets.fromLTRB(widget.isMobile ? 14 : 18, 14, widget.isMobile ? 14 : 18, 6),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -187,7 +184,6 @@ class _BacPapersViewState extends State<BacPapersView> {
       );
 
   Widget _practiceCard() => GlassBox(
-        radius: 14,
         padding: EdgeInsets.fromLTRB(widget.isMobile ? 14 : 18, 14, widget.isMobile ? 14 : 18, 6),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
