@@ -559,7 +559,6 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
       body = slide(1.6, BacPapersView(problems: allExercises, onOpenProblem: _openFromPaper, isMobile: isMobile));
     } else if (isLoading) {
       body = GlassBox(
-        radius: 14,
         padding: const EdgeInsets.all(28),
         child: Row(
           children: [
@@ -850,7 +849,6 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
     );
 
     return GlassBox(
-      radius: 18,
       padding: EdgeInsets.all(isMobile ? 18 : 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -926,7 +924,6 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> with SingleTick
     int doneIn(Iterable<Map<String, dynamic>> l) => l.where(_isSolved).length;
 
     return GlassBox(
-      radius: 14,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

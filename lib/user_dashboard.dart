@@ -334,7 +334,7 @@ class _UserDashboardState extends State<UserDashboard> {
 
     return Container(
       padding: EdgeInsets.all(isMobile ? 18 : 26),
-      decoration: ckDeco(r: 18),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -390,7 +390,7 @@ class _UserDashboardState extends State<UserDashboard> {
 
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -515,7 +515,7 @@ class _UserDashboardState extends State<UserDashboard> {
 
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

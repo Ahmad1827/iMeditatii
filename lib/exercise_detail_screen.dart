@@ -1441,7 +1441,6 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
 
     if (isMobile) {
       return GlassBox(
-        radius: 14,
         padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1457,7 +1456,6 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       );
     }
     return GlassBox(
-      radius: 14,
       padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
       child: Row(
         children: [
@@ -1763,7 +1761,6 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
   }
 
   Widget _cCard({Widget? header, required Widget child, bool fill = false, bool frost = true}) => GlassBox(
-        radius: 14,
         dense: true,
         frost: frost,
         child: Column(
@@ -1855,7 +1852,6 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           );
 
     return GlassBox(
-      radius: 14,
       padding: EdgeInsets.fromLTRB(isMobile ? 14 : 20, 14, isMobile ? 14 : 20, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

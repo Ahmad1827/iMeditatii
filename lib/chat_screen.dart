@@ -14,6 +14,7 @@ import 'app_link.dart';
 import 'theme_manager.dart';
 import 'app_colors.dart';
 import 'clean_kit.dart';
+import 'home_kit.dart' show HomeCard;
 import 'home_ambient.dart' show HomeSky;
 import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbVariant, PbSize, showPbModal;
 
@@ -985,7 +986,7 @@ class _ChatScreenState extends State<ChatScreen> {
     final card = Container(
       key: _cardKey,
       clipBehavior: Clip.antiAlias,
-      decoration: ckDeco(r: isMobile ? 0 : 18),
+      decoration: ckDeco(r: isMobile ? 0 : HomeCard.radius),
       child: Column(
         children: [
           header,

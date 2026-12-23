@@ -434,7 +434,7 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
   Widget _section(int n, String title, List<Widget> children) => Container(
         margin: const EdgeInsets.only(bottom: 14),
         padding: const EdgeInsets.all(20),
-        decoration: ckDeco(r: 16),
+        decoration: ckDeco(),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -958,7 +958,7 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
 
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: ckDeco(r: 16).copyWith(border: Border.all(color: c.withOpacity(0.35))),
+      decoration: ckDeco(edge: c.withOpacity(0.35)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

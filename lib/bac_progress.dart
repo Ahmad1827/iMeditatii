@@ -147,7 +147,7 @@ class _BacProgressCardState extends State<BacProgressCard> {
 
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

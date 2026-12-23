@@ -165,7 +165,7 @@ class _AllReviewsScreenState extends State<AllReviewsScreen> {
 
     final header = Container(
       padding: EdgeInsets.all(isMobile ? 18 : 26),
-      decoration: ckDeco(r: 18),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -314,7 +314,7 @@ class _AllReviewsScreenState extends State<AllReviewsScreen> {
     final items = shown.isEmpty
         ? Container(
             padding: const EdgeInsets.all(26),
-            decoration: ckDeco(r: 14),
+            decoration: ckDeco(r: 16),
             child: Column(
               children: [
                 Icon(all.isEmpty ? Icons.star_outline_rounded : Icons.filter_alt_off_outlined, size: 32, color: Pb.muted),
@@ -480,7 +480,7 @@ class _ReviewCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(16),
-      decoration: ckDeco(r: 14),
+      decoration: ckDeco(r: 16),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

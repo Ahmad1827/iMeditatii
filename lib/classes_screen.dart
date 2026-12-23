@@ -83,7 +83,7 @@ Widget _spinner() => const Center(child: SizedBox(width: 22, height: 22, child: 
 
 Widget _emptyBox(IconData icon, String title, String text, {Widget? action}) => Container(
       padding: const EdgeInsets.all(22),
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: Column(
         children: [
           Icon(icon, size: 34, color: Pb.muted),
@@ -406,7 +406,7 @@ class _ClassBodyState extends State<ClassBody> {
               child: Container(
                 margin: EdgeInsets.only(top: isMobile ? 24 : 60, bottom: 40),
                 padding: EdgeInsets.all(isMobile ? 22 : 32),
-                decoration: ckDeco(r: 20),
+                decoration: ckDeco(),
                 child: Column(
                   children: [
                     Container(

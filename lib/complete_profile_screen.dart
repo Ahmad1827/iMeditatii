@@ -511,7 +511,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     final card = Container(
       key: _cardKey,
       padding: EdgeInsets.all(isMobile ? 20 : 30),
-      decoration: ckDeco(r: 20),
+      decoration: ckDeco(),
       child: isMobile
           ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [meter, const SizedBox(height: 20), form])
           : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: form), const SizedBox(width: 28), SizedBox(width: 250, child: meter)]),

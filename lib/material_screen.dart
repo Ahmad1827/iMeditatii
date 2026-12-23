@@ -345,7 +345,7 @@ class _MaterialBodyState extends State<MaterialBody> {
               ],
               Container(
                 padding: EdgeInsets.fromLTRB(isMobile ? 16 : 40, isMobile ? 18 : 34, isMobile ? 16 : 40, isMobile ? 24 : 44),
-                decoration: ckDeco(r: 16),
+                decoration: ckDeco(),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -507,7 +507,7 @@ class _MaterialBodyState extends State<MaterialBody> {
               clipBehavior: Clip.antiAlias,
               decoration: isMobile
                   ? BoxDecoration(color: Pb.surface, border: Border(top: BorderSide(color: Pb.border)))
-                  : ckDeco(r: 14),
+                  : ckDeco(r: 16),
               child: CodeWorkbench(
                 key: ValueKey('wb-$_resetCount-$showOriginal'),
                 initialCode: code,

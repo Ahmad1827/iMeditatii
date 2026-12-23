@@ -278,7 +278,6 @@ class _GrileViewState extends State<GrileView> {
     final sets = _sets;
     if (sets == null) {
       return GlassBox(
-        radius: 14,
         padding: const EdgeInsets.all(28),
         child: Row(children: [
           const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary)),
@@ -298,7 +297,6 @@ class _GrileViewState extends State<GrileView> {
     }
     if (sets.isEmpty) {
       return GlassBox(
-        radius: 14,
         padding: const EdgeInsets.all(24),
         child: Text('Nu sunt încă grile pentru ${widget.subject}.', style: TextStyle(fontSize: 14.5, color: Pb.muted)),
       );
@@ -310,7 +308,6 @@ class _GrileViewState extends State<GrileView> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         GlassBox(
-          radius: 14,
           padding: EdgeInsets.all(pad),
           child: Text(
             'Grile pe capitole: întrebări cu patru variante, dintre care una singură e corectă. Alegi un test, '
@@ -336,7 +333,6 @@ class _GrileViewState extends State<GrileView> {
     final where = isSchoolGrade(s.grade) ? 'Clasa ${gradeShort(s.grade)} · ${s.chapter}' : s.chapter;
 
     return GlassBox(
-      radius: 14,
       padding: EdgeInsets.fromLTRB(pad, pad, pad, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -600,7 +596,6 @@ class _GrileViewState extends State<GrileView> {
 
     final last = run.i == n - 1;
     return GlassBox(
-      radius: 14,
       padding: EdgeInsets.all(pad),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -671,7 +666,6 @@ class _GrileViewState extends State<GrileView> {
     final color = pct >= 80 ? Pb.success : (pct >= 50 ? const Color(0xFFD97706) : Pb.danger);
 
     return GlassBox(
-      radius: 14,
       padding: EdgeInsets.all(pad),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

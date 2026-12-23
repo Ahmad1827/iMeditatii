@@ -235,7 +235,7 @@ class _ClassSelectionScreenState extends State<ClassSelectionScreen> {
     final card = Container(
       key: _cardKey,
       padding: EdgeInsets.all(isMobile ? 18 : 28),
-      decoration: ckDeco(r: 20),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

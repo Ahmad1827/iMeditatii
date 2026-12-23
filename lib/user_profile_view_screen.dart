@@ -313,7 +313,7 @@ class _UserProfileViewScreenState extends State<UserProfileViewScreen> {
                   } else if (!snap.hasData || snap.data == null) {
                     body = Container(
                       padding: const EdgeInsets.all(30),
-                      decoration: ckDeco(r: 16),
+                      decoration: ckDeco(),
                       child: Column(
                         children: [
                           Icon(Icons.person_off_outlined, size: 36, color: Pb.muted),
@@ -372,7 +372,7 @@ class _UserProfileViewScreenState extends State<UserProfileViewScreen> {
 
     Widget tile(IconData i, String label, String value, Color col, {Widget? trailing}) => Container(
           padding: const EdgeInsets.all(16),
-          decoration: ckDeco(r: 14),
+          decoration: ckDeco(r: 16),
           child: Row(
             children: [
               Container(
@@ -451,7 +451,7 @@ class _UserProfileViewScreenState extends State<UserProfileViewScreen> {
         Widget t(IconData i, String l, String v, String s, Color c) => Expanded(
               child: Container(
                 padding: EdgeInsets.all(isMobile ? 12 : 16),
-                decoration: ckDeco(r: 14),
+                decoration: ckDeco(r: 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -489,7 +489,7 @@ class _UserProfileViewScreenState extends State<UserProfileViewScreen> {
 
     final achievements = Container(
       padding: const EdgeInsets.all(20),
-      decoration: ckDeco(r: 16),
+      decoration: ckDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

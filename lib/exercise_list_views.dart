@@ -363,7 +363,6 @@ extension _Views on _ExerciseListScreenState {
             );
 
     return GlassBox(
-      radius: 14,
       padding: EdgeInsets.fromLTRB(isMobile ? 14 : 18, 14, isMobile ? 14 : 18, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -514,7 +513,6 @@ extension _Views on _ExerciseListScreenState {
             );
 
     return GlassBox(
-      radius: 14,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
