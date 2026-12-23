@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:iMeditatii/day_night.dart';
@@ -134,18 +135,123 @@ void main() {
       expect(down.dy - sunRadius(size), greaterThan(skylineAt(size, down.dx)), reason: '$size');
       expect(sunAt(size, 0).dy, lessThan(size.height * 0.2));
       for (final u in const [0.05, moonAtRest, 0.95]) {
-        final from = moonRise(size, u, 0);
-        expect(from.dy - moonRadius(size), greaterThan(skylineAt(size, from.dx)), reason: '$size $u');
-        expect(moonRise(size, u, 1), moonAt(size, u));
-        expect((moonRise(size, u, 0.999) - moonAt(size, u)).distance, lessThan(2));
+        for (final morning in const [false, true]) {
+          final from = moonRise(size, u, 0, morning: morning);
+          expect(from.dy - moonRadius(size), greaterThan(skylineAt(size, from.dx)), reason: '$size $u');
+          expect(moonRise(size, u, 1, morning: morning), moonAt(size, u));
+          expect((moonRise(size, u, 0.999, morning: morning) - moonAt(size, u)).distance, lessThan(4));
+        }
       }
+      final up = sunAt(size, 1, morning: true);
+      expect(up.dy - sunRadius(size), greaterThan(skylineAt(size, up.dx)), reason: '$size');
+      expect(sunAt(size, 0, morning: true), sunAt(size, 0));
       for (var x = 0.0; x <= size.width; x += 20) {
         expect(skylineAt(size, x), lessThan(ridgeAt(size, x)), reason: '$size at $x');
       }
       final now = DateTime(2026, 12, 23, 21);
       moonRises(size, now);
-      expect(moonProgress(size, now), closeTo(moonAtRest, 0.001));
+      expect(moonProgress(size, now), closeTo(moonRisen, 0.001));
     }
+  });
+
+  test('the sun and the moon are never on the same side while one follows the other', () {
+    for (final size in const [Size(390, 784), Size(820, 1100), Size(1440, 840), Size(1920, 1000), Size(2560, 1300)]) {
+      // in the evening the sun sets on the right and the moon comes up on the left
+      for (var n = 0.0; n <= 1; n += 0.05) {
+        final sun = sunAt(size, n), moon = moonRise(size, moonRisen, span(n, 0.42, 1));
+        expect(sun.dx, greaterThan(size.width * 0.75), reason: '$size $n');
+        expect(moon.dx, lessThan(size.width * 0.3), reason: '$size $n');
+      }
+      // in the morning the moon sets on the right, from wherever it is, before the sun,
+      // up on the left, is over the hills
+      for (final u in const [0.05, moonRisen, 0.5, 0.75, 0.95]) {
+        for (var n = 1.0; n >= 0; n -= 0.05) {
+          final sun = sunAt(size, n, morning: true), moon = moonRise(size, u, span(n, 0.5, 1), morning: true);
+          bool seen(Offset at, double r) => at.dy - r < skylineAt(size, at.dx);
+          if (n < 0.42 || !seen(sun, sunRadius(size)) || !seen(moon, moonRadius(size))) continue;
+          expect(moon.dx - sun.dx, greaterThan(size.width * 0.5), reason: '$size $u $n');
+        }
+      }
+    }
+  });
+
+  testWidgets('a change knows if it is an evening or a morning, also when it is turned back', (t) async {
+    await t.pumpWidget(MaterialApp(home: page()));
+    await t.pump(const Duration(milliseconds: 100));
+    Future<void> wait(int ms) async {
+      for (var i = 0; i < ms; i += 50) {
+        await t.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    ThemeManager.toggleTheme(); // evening
+    await wait(1300);
+    expect(DayNight.morning, isFalse);
+    ThemeManager.toggleTheme(); // no: back over the same way
+    expect(DayNight.morning, isFalse);
+    await wait(2800);
+    ThemeManager.toggleTheme();
+    await wait(2800);
+    expect(DayNight.night.value, 1);
+    ThemeManager.toggleTheme(); // morning
+    expect(DayNight.morning, isTrue);
+    await wait(1300);
+    ThemeManager.toggleTheme();
+    expect(DayNight.morning, isTrue);
+    await wait(2800);
+    expect(DayNight.night.value, 1);
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('with the animations off there is a moon too, wherever it was when they stopped', (t) async {
+    t.view.physicalSize = const Size(1440, 840);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    const size = Size(1440, 840);
+    // a moment when the moon is out of the sky, at the edge of its way
+    var now = DateTime(2026, 12, 23, 21);
+    while (moonProgress(size, now) > 0.01) {
+      now = now.add(const Duration(seconds: 1));
+    }
+    HomeSky.clock = () => now;
+    addTearDown(() => HomeSky.clock = DateTime.now);
+    final edge = GlobalKey();
+    await t.pumpWidget(MaterialApp(
+      home: RepaintBoundary(
+        key: edge,
+        child: ValueListenableBuilder(valueListenable: ThemeManager.themeNotifier, builder: (_, __, ___) => HomeSky(cardsHidden: true, child: const SizedBox())),
+      ),
+    ));
+    for (var i = 0; i < 40 && SkyPictures.moon == null; i++) {
+      await t.runAsync(() => Future.delayed(const Duration(milliseconds: 50)));
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    expect(SkyPictures.moon, isNotNull);
+
+    Future<int> light(Offset at) async => (await t.runAsync(() async {
+          final image = await (edge.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage();
+          final bytes = (await image.toByteData())!;
+          var sum = 0;
+          for (var dy = -8; dy <= 8; dy += 4) {
+            for (var dx = -8; dx <= 8; dx += 4) {
+              sum += bytes.getUint8(((at.dy + dy).round() * image.width + (at.dx + dx).round()) * 4 + 1);
+            }
+          }
+          image.dispose();
+          return sum ~/ 25;
+        }))!;
+
+    ThemeManager.motionNotifier.value = false; // at the edge
+    await t.pump();
+    ThemeManager.toggleTheme();
+    for (var ms = 0; ms < 700; ms += 50) {
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    expect(DayNight.night.value, 1);
+    expect(await light(moonAt(size, moonRisen)), greaterThan(100));
+    expect(await light(moonAt(size, 0.8)), lessThan(80));
+    await t.pumpWidget(const SizedBox());
   });
 
   test('every figure has its atlas, and every frame is inside it', () async {

@@ -11,7 +11,8 @@ from PIL import Image
 SRC, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
 WIDTH, PAD = 1024, 3
-cast = {}
+listing = os.path.join(OUT, 'cast.json')
+cast = json.load(open(listing)) if os.path.exists(listing) else {}     # the units not rendered again stay
 for path in sorted(glob.glob(os.path.join(SRC, '*.json'))):
     unit = os.path.basename(path)[:-5]
     info = json.load(open(path))
@@ -40,5 +41,6 @@ for path in sorted(glob.glob(os.path.join(SRC, '*.json'))):
     atlas.save(os.path.join(OUT, unit + '.webp'), quality=82, alpha_quality=88, method=6)
     cast[unit] = dict(px=info['px'], stride=info.get('stride', 0), rows=rows)
     print(unit, atlas.size, os.path.getsize(os.path.join(OUT, unit + '.webp')) // 1024, 'KB', 'stride', info.get('stride'))
-json.dump(cast, open(os.path.join(OUT, 'cast.json'), 'w'), separators=(',', ':'))
+cast = {u: cast[u] for u in sorted(cast)}
+json.dump(cast, open(listing, 'w'), separators=(',', ':'))
 print('cast.json', os.path.getsize(os.path.join(OUT, 'cast.json')) // 1024, 'KB')

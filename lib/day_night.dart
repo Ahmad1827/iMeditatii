@@ -13,7 +13,8 @@ import 'theme_manager.dart';
 //   makes it an evening (or a morning) instead:
 //
 //   * the sky goes through it for real: the sun sets behind the hills, the
-//     horizon burns, the stars come out and the moon rises. All of that is
+//     horizon burns, the stars come out and the moon rises on the other side (and
+//     in the morning the moon sets where the sun did). All of that is
 //     painted from one number, DayNight.night (sky_backdrop, home_ambient);
 //   * everything else (cards, texts, the bar) melts from one look into the
 //     other: a ThemeFade keeps a picture of its child as it was and lets it fade
@@ -30,6 +31,11 @@ class DayNight {
   static final ValueNotifier<double> fade = ValueNotifier(1);
 
   static final ValueNotifier<bool> changing = ValueNotifier(false);
+
+  /// Which of the two is on the way: the sky turns to the right in both, so what
+  /// sets does it on the right and what rises does it on the left. Turned back half
+  /// way, a change goes back over its own way.
+  static bool morning = false;
 
   /// Without the animations of the background, the sky changes its colours too,
   /// but nothing travels across it.
@@ -82,6 +88,7 @@ class DayNight {
     _clock = null;
     _from = night.value;
     _to = ThemeManager.isDark ? 0 : 1;
+    if (_from == 0 || _from == 1) morning = _from == 1;
     final way = (_to - _from).abs().clamp(0.35, 1.0);
     _length = (calm ? still : (sky ? full : plain)) * way;
     fade.value = 0;

@@ -12,7 +12,7 @@ from mathutils import Matrix, Vector
 args = sys.argv[sys.argv.index('--') + 1:]
 MODELS, OUT, ONLY = args[0], args[1], args[2:]
 SEAT = 0.34     # the saddle, behind the middle of the horse
-STEPS = 16      # frames in a walking cycle
+STEPS = int(os.environ.get('STEPS', '16'))      # frames in a walking cycle (fewer for a quick look)
 FALL = 8
 DRAGON = {'Main': 'body', 'Wings': 'wing', 'Belly': 'belly', 'Claws': 'dark'}     # material of the model -> body, wing, belly, dark or a colour
 NECK = (('Neck', -20), ('Head', -26))
@@ -24,11 +24,12 @@ UNITS = {
     'knight2': dict(who='Knight', keep=['2H_Sword', 'Knight_Helmet', 'Knight_Cape']),
     'viking': dict(who='Barbarian', keep=['1H_Axe', 'Barbarian_Round_Shield', 'Barbarian_Hat', 'Barbarian_Cape']),
     'viking2': dict(who='Barbarian', keep=['2H_Axe', 'Barbarian_Cape'], hue=0.45),
-    'ranger': dict(who='Rogue_Hooded', keep=['1H_Crossbow', 'Rogue_Cape']),
+    'ranger': dict(who='Rogue_Hooded', keep=['Rogue_Cape'], hold='bow'),
+    'ranger2': dict(who='Rogue_Hooded', keep=['Rogue_Cape'], hold='sword'),
     'wizard': dict(who='Mage', keep=['2H_Staff', 'Mage_Hat', 'Mage_Cape']),
     'wizard2': dict(who='Mage', keep=['1H_Wand', 'Spellbook_open', 'Mage_Hat', 'Mage_Cape'], hue=0.36),
     'knight_rider': dict(who='Knight', keep=['1H_Sword', 'Badge_Shield', 'Knight_Helmet', 'Knight_Cape'], horse='horse_white', cloth=(0.33, 0.045, 0.04)),
-    'ranger_rider': dict(who='Rogue_Hooded', keep=['1H_Crossbow', 'Rogue_Cape'], horse='horse_brown', cloth=(0.045, 0.19, 0.10)),
+    'ranger_rider': dict(who='Rogue_Hooded', keep=['Rogue_Cape'], hold='bow', horse='horse_brown', cloth=(0.045, 0.19, 0.10)),
     'flag_knight': dict(flag=((0.36, 0.045, 0.04), (0.90, 0.84, 0.70))),
     'flag_viking': dict(flag=((0.09, 0.22, 0.42), (0.90, 0.84, 0.70))),
     'flag_ranger': dict(flag=((0.06, 0.32, 0.17), (0.85, 0.62, 0.20))),
@@ -37,6 +38,28 @@ UNITS = {
     'dragon_red': dict(dragon=dict(body=(0.29, 0.045, 0.04), wing=(0.56, 0.22, 0.08), belly=(0.66, 0.52, 0.30))),
     'dragon_blue': dict(dragon=dict(body=(0.07, 0.11, 0.30), wing=(0.22, 0.25, 0.52), belly=(0.58, 0.58, 0.66))),
 }
+
+# What the rangers do with their arms: where the upper arm and the forearm point, for the
+# arm with the weapon and for the other one, then where the weapon points. x is out from
+# the body, -y ahead, z up. Elbows stay bent and no arm is ever raised straight ahead: from
+# far away that is a salute, whatever is in the hand.
+HOLD = {
+    'bow': {
+        'walk': ((0.35, -0.45, -0.82), (-0.10, -0.97, 0.20), (0.30, 0.10, -0.95), (-0.05, -0.55, -0.83), (0, -0.20, 0.98)),
+        'point': ((0.15, -0.98, -0.10), (-0.10, -0.99, 0.02), (0.75, 0.62, 0.10), (-0.42, -0.88, 0.22), (0, -0.06, 1.0)),
+        'cheer': ((0.55, -0.62, 0.05), (0.05, -0.30, 0.95), (0.70, 0.25, -0.65), (-0.75, -0.55, 0.30), (0, -0.22, 0.97)),
+        'guard': ((0.25, -0.72, -0.62), (-0.10, -0.97, -0.10), (0.75, 0.50, -0.42), (-0.45, -0.85, 0.05), (0, -0.52, 0.85)),
+    },
+    'sword': {
+        'walk': ((0.50, 0.00, -0.86), (0.05, -0.98, -0.02), (0.30, 0.10, -0.95), (-0.05, -0.55, -0.83), (0, -0.62, 0.78)),
+        'point': ((0.45, -0.35, -0.82), (0.05, -0.98, 0.12), (0.55, 0.45, -0.70), (-0.20, -0.80, -0.30), (0, -0.97, 0.24)),
+        'cheer': ((0.90, 0.05, 0.05), (0.18, -0.12, 0.97), (0.70, 0.25, -0.65), (-0.75, -0.55, 0.30), (0, -0.10, 1.0)),
+        'guard': ((0.45, -0.55, -0.70), (-0.20, -0.95, 0.25), (0.45, -0.40, -0.80), (-0.55, -0.80, 0.25), (0, -0.28, 0.96)),
+    },
+}
+# the hand of the weapon: the far one reaches out in front of the body, where a bow is
+# seen whole and the near arm pulls the string; a sword is seen best in the near one
+HAND = {'bow': ('r', 'l'), 'sword': ('l', 'r')}
 
 EYE = Vector((0.86, -0.50, 0.16)).normalized()      # they go to the left and a little towards us
 RIGHT = Vector((0, 0, 1)).cross(EYE).normalized()
@@ -229,6 +252,106 @@ def turn(arm, bone, degrees):
     bpy.context.view_layer.update()
 
 
+def along(arm, bone, to):
+    """Turns a bone to point somewhere in the world, the shortest way."""
+    b, world = arm.pose.bones[bone], arm.matrix_world.to_3x3().normalized()
+    by = (world @ (b.tail - b.head)).normalized().rotation_difference(Vector(to).normalized())
+    at = Matrix.Translation(b.head)
+    b.matrix = at @ (world.inverted() @ by.to_matrix() @ world).to_4x4() @ at.inverted() @ b.matrix
+    bpy.context.view_layer.update()
+
+
+def hold(arm, how, kind, t):
+    """The arms of a ranger at a moment of an action; gives where the weapon points."""
+    up, low, up2, low2, weapon = [Vector(v) for v in HOLD[how][kind]]
+    wave = math.sin(t * 2 * math.pi)
+    if kind == 'walk':
+        up.y += 0.10 * wave
+        up2.y -= 0.42 * wave
+        low2.y -= 0.30 * wave
+        weapon.y += 0.05 * wave
+    elif kind == 'cheer':       # up and down, as at a match
+        up.z += 0.30 * wave
+        weapon.y += 0.07 * wave
+    for side, up, low in zip(HAND[how], (up, up2), (low, low2)):
+        if side == 'r':
+            up.x, low.x = -up.x, -low.x
+        for b in ('upperarm.', 'lowerarm.', 'wrist.', 'hand.'):
+            arm.pose.bones[b + side].matrix_basis = Matrix()
+        bpy.context.view_layer.update()
+        along(arm, 'upperarm.' + side, up)
+        along(arm, 'lowerarm.' + side, low)
+    return weapon.normalized()
+
+
+def at_bone(arm, bone):
+    return arm.matrix_world @ arm.pose.bones[bone].head
+
+
+def tube(points, radii, mat, sides=8):
+    """A rod through some points, as thick at each of them as it is told."""
+    vs, fs = [], []
+    for i, p in enumerate(points):
+        way = (points[min(i + 1, len(points) - 1)] - points[max(i - 1, 0)]).normalized()
+        a = way.orthogonal().normalized() if i == 0 else (a - way * a.dot(way)).normalized()
+        b = way.cross(a)
+        for k in range(sides):
+            g = 2 * math.pi * k / sides
+            vs.append(p + (a * math.cos(g) + b * math.sin(g)) * radii[i])
+    for i in range(len(points) - 1):
+        for k in range(sides):
+            n = (k + 1) % sides
+            fs.append((i * sides + k, i * sides + n, (i + 1) * sides + n, (i + 1) * sides + k))
+    fs += [tuple(range(sides))[::-1], tuple(range((len(points) - 1) * sides, len(points) * sides))]
+    me = bpy.data.meshes.new('rod')
+    me.from_pydata(vs, [], fs)
+    me.materials.append(mat)
+    me.shade_smooth()
+    return bpy.data.objects.new('rod', me)
+
+
+def bow(grip, up, ahead, stuff, nock=None):
+    """A long bow, made larger than life so it is seen from far away; with [nock] (the
+    hand on the string) it is drawn, with an arrow on it."""
+    ahead = (ahead - up * ahead.dot(up)).normalized()
+    wood, dark, string, shaft, white = stuff
+    tall, deep = (0.98, 0.50) if nock else (1.08, 0.34)
+    N, points, radii = 12, [], []
+    for i in range(-N, N + 1):
+        s = i / N
+        tip = max(0, abs(s) - 0.78) / 0.22       # the ends curl ahead
+        points.append(grip + up * (tall * s) + ahead * (-deep * abs(s) ** 1.7 + 0.12 * tip ** 1.5))
+        radii.append(0.078 - 0.040 * abs(s))
+    out = [tube(points, radii, wood), tube([grip - up * 0.17, grip + up * 0.17], [0.098, 0.098], dark)]
+    ends = [points[0], points[-1]]
+    if nock is None:
+        return out + [tube(ends, [0.016, 0.016], string, 5)]
+    out += [tube([e, nock], [0.016, 0.016], string, 5) for e in ends]
+    way = (grip + up * 0.06 - nock).normalized()
+    tip = grip + up * 0.06 + way * 0.42
+    out.append(tube([nock, tip], [0.026, 0.026], shaft, 6))
+    out.append(tube([tip - way * 0.02, tip + way * 0.20], [0.070, 0.004], dark, 6))
+    out.append(tube([nock + way * 0.05, nock + way * 0.24], [0.066, 0.030], white, 4))
+    return out
+
+
+def moved(thing, m):
+    me = thing.data.copy()
+    me.transform(m)
+    return bpy.data.objects.new(thing.name, me)
+
+
+def prop(name):
+    """A thing of the pack on its own (it is hidden; its copies are drawn)."""
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(MODELS, name + '.gltf'))
+    new = next(o for o in bpy.data.objects if o not in before and o.type == 'MESH')
+    new.data.transform(new.matrix_world)
+    new.matrix_world = Matrix()
+    paint([new])
+    return new
+
+
 def build(unit, spec):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     rows, info = [], {}
@@ -279,6 +402,30 @@ def build(unit, spec):
         sit = pose(arm, 'Sit_Chair_Idle', 0)
         cloth, covered = colour('saddle', spec['cloth']), saddle_faces(hm[0])
 
+    how = spec.get('hold')
+    if how:
+        quiver = prop('quiver')
+        sword = prop('sword_1handed') if how == 'sword' else None
+        stuff = [colour(n, c) for n, c in (('bow', (0.42, 0.17, 0.05)), ('grip', (0.10, 0.05, 0.03)), ('string', (0.86, 0.82, 0.70)),
+                                           ('shaft', (0.62, 0.42, 0.20)), ('feathers', (0.92, 0.90, 0.84)))]
+
+    def carried(kind, axis):
+        """The weapon in its hand and, for the archers, the quiver on the back."""
+        side, other = HAND[how]
+        hand = at_bone(arm, 'handslot.' + side)
+        slot = (arm.matrix_world @ arm.pose.bones['handslot.' + side].matrix).to_3x3().normalized()
+        reach = (arm.matrix_world.to_3x3() @ arm.pose.bones['hand.' + side].y_axis).normalized()
+        axis = axis or slot.col[1].normalized()
+        if how == 'sword':
+            wide = axis.cross(EYE).normalized()       # its flat side towards us
+            return [moved(sword, Matrix.Translation(hand) @ Matrix((wide, axis.cross(wide), axis)).transposed().to_4x4())]
+        chest = arm.pose.bones['chest']
+        back = arm.matrix_world @ chest.matrix @ chest.bone.matrix_local.inverted()
+        sling = Matrix.Translation((0.20, 0.44, 1.12)) @ Matrix.Rotation(math.radians(-24), 4, 'X') @ Matrix.Scale(1.15, 4)
+        nock = at_bone(arm, 'handslot.' + other) if kind in ('point', 'guard') else None
+        ahead = reach if kind in ('point', 'guard', 'fall') else Vector((0, -1, 0))
+        return bow(hand, axis, ahead, stuff, nock) + [moved(quiver, back @ sling)]
+
     aim = pose(arm, '1H_Melee_Attack_Stab', 0.40)
     block = pose(arm, 'Blocking', 0.5)
     feet = []
@@ -287,7 +434,9 @@ def build(unit, spec):
         for i in range(STEPS):
             t = i / STEPS
             got = dict(sit) if horse else pose(arm, 'Walking_A', t)
-            if kind == 'point':
+            if how:
+                pass        # the arms are set below, on the posed body
+            elif kind == 'point':
                 got.update({b: aim[b] for b in ARM_R})
             elif kind == 'cheer':
                 c = pose(arm, 'Spellcast_Raise', 0.48 + 0.14 * math.sin(t * 2 * math.pi))
@@ -314,18 +463,20 @@ def build(unit, spec):
                 bpy.context.view_layer.update()
                 if kind == 'walk':
                     feet.append(foot(hm[0], feet))
-                row.append(freeze(meshes + hm, 'f') + [saddle(hm[0], covered, cloth)])
+                extra = carried(kind, hold(arm, how, kind, t)) if how else []
+                row.append(freeze(meshes + hm, 'f') + [saddle(hm[0], covered, cloth)] + extra)
             else:
                 wear(arm, got)
                 if kind == 'walk':
                     feet.append(foot(next(o for o in meshes if 'LegLeft' in o.name), feet))
-                row.append(freeze(meshes, 'f'))
+                extra = carried(kind, hold(arm, how, kind, t)) if how else []
+                row.append(freeze(meshes, 'f') + extra)
         rows.append(row)
     if horse is None:
         row = []
         for i in range(FALL):
             wear(arm, pose(arm, 'Death_A', i / (FALL - 1)))
-            row.append(freeze(meshes, 'f'))
+            row.append(freeze(meshes, 'f') + (carried('fall', None) if how else []))
         rows.append(row)
     info['stride'] = round(travel(feet), 3)
     info['feet'] = [[round(p.y, 2), round(p.z, 2)] for p in feet]

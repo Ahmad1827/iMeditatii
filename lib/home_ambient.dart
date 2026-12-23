@@ -173,7 +173,7 @@ class _Muster {
 const Map<_Company, _Muster> _musters = {
   _Company.knights: _Muster('flag_knight', ['knight', 'knight', 'knight2'], rider: 'knight_rider', shields: true),
   _Company.vikings: _Muster('flag_viking', ['viking', 'viking', 'viking2'], shields: true),
-  _Company.rangers: _Muster('flag_ranger', ['ranger'], rider: 'ranger_rider'),
+  _Company.rangers: _Muster('flag_ranger', ['ranger', 'ranger2'], rider: 'ranger_rider'),
   _Company.wizards: _Muster('flag_wizard', ['wizard', 'wizard2']),
 };
 
@@ -299,7 +299,10 @@ class _HomeSkyState extends State<HomeSky> {
   void _onDayNight() {
     if (_where() == null || _size == Size.zero) return;
     if (DayNight.changing.value) {
-      if (DayNight.night.value == 0) moonRises(_size, HomeSky.clock());
+      if (DayNight.night.value == 0) {
+        moonRises(_size, HomeSky.clock());
+        _moon = moonRisen; // also when nothing moves and no tick will say it
+      }
     } else if (!ThemeManager.isDark && _birds.isEmpty) {
       _nextFlock = math.min(_nextFlock, _now + 0.4);
     }
@@ -316,6 +319,8 @@ class _HomeSkyState extends State<HomeSky> {
         _t0 = _now;
         _ticker.stop();
       }
+      final u = _moon;
+      if (u != null && (u < 0.1 || u > 0.9)) _moon = null; // it doesn't stay out of the sky
       _birds.clear();
       _dragons.clear();
       _drops.clear();
@@ -1113,7 +1118,15 @@ class _SkyPainter extends CustomPainter {
       if (DayNight.calm && night < 1) {
         paintMoon(canvas, size, s._moon ?? moonAtRest, fade: fade * night);
       } else if (night > 0.42) {
-        paintMoon(canvas, size, s._moon ?? moonAtRest, fade: fade * span(night, 0.42, 0.6), rise: night == 1 ? 1 : span(night, 0.42, 1));
+        final morning = DayNight.morning;
+        paintMoon(
+          canvas,
+          size,
+          s._moon ?? moonAtRest,
+          fade: fade * span(night, 0.42, 0.6),
+          rise: night == 1 ? 1 : span(night, morning ? 0.5 : 0.42, 1),
+          morning: morning,
+        );
       }
     }
 
