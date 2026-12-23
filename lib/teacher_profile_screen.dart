@@ -15,7 +15,7 @@ import 'app_colors.dart';
 import 'custom_navbar.dart';
 import 'home_ambient.dart' show HomeSky;
 import 'sticky_footer.dart';
-import 'clean_kit.dart' show CkAvatar, CkFooter, ckCardTitle, ckSubjectColor;
+import 'clean_kit.dart' show CkFooter, ckCardTitle, ckSubjectColor;
 import 'home_kit.dart';
 import 'ui_components.dart'
     show StyleBuilder, AppStyle, Pb, PbButton, PbVariant, PbSize, PbLink, PbAlert, PbAlertType;
