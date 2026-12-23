@@ -26,6 +26,10 @@ void main() {
       'Subiectul III.1 · Subprograme',
       'Subiectul III.2 · Șiruri și matrice',
       'Subiectul III.3 · Fișiere și algoritmi eficienți',
+      // the harder ones count too
+      'Probleme grele · în stilul Subiectului III',
+      'Subiectul III · un pas peste BAC',
+      'Subiectul III · doi pași peste BAC',
     ]);
   });
 
