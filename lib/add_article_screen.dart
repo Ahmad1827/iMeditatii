@@ -4,10 +4,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 
 import 'app_colors.dart';
-import 'clean_kit.dart';
 import 'custom_navbar.dart';
 import 'home_ambient.dart' show HomeSky;
-import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbVariant, PbSize, PbAlert, PbAlertType;
+import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbAlert, PbAlertType;
+import 'home_kit.dart';
 
 class AddArticleScreen extends StatefulWidget {
   const AddArticleScreen({super.key});
@@ -196,64 +196,43 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
   static const _subjects = ["PYTHON", "C++", "MATEMATICĂ"];
   static const _grades = ["9", "10", "11", "12"];
 
-  Color get _sc => _selectedSubject == 'MATEMATICĂ' ? const Color(0xFFE5484D) : (_selectedSubject == 'C++' ? const Color(0xFF3B82F6) : Pb.primary);
+  Color get _sc => _selectedSubject == 'MATEMATICĂ' ? const Color(0xFFE5484D) : (_selectedSubject == 'C++' ? const Color(0xFF3B82F6) : HomeInk.green);
 
   InputDecoration _dec(String hint) => Pb.input(hint: hint).copyWith(contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12));
 
   Widget _label(String t, {String? hint}) => Padding(
-        padding: const EdgeInsets.only(bottom: 6),
-        child: Row(
-          children: [
+    padding: const EdgeInsets.only(bottom: 6),
+    child: Row(
+      children: [
             Text(t, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Pb.text)),
             if (hint != null) ...[const SizedBox(width: 6), Flexible(child: Text(hint, style: TextStyle(fontSize: 12.5, color: Pb.muted)))],
-          ],
-        ),
-      );
+      ],
+    ),
+  );
 
-  Widget _seg(List<String> values, String current, String Function(String) label, void Function(String) onPick) => Container(
-        padding: const EdgeInsets.all(3),
-        decoration: BoxDecoration(color: Pb.gray, borderRadius: BorderRadius.circular(10)),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final v in values)
-              CkHover(
-                onTap: () => setState(() => onPick(v)),
-                builder: (h) {
-                  final sel = v == current;
-                  return AnimatedContainer(
-                    duration: const Duration(milliseconds: 140),
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: sel ? Pb.surface : Colors.transparent,
-                      borderRadius: BorderRadius.circular(8),
-                      boxShadow: sel ? [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 4, offset: const Offset(0, 1))] : null,
-                    ),
-                    child: Text(label(v), style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? Pb.text : Pb.muted)),
-                  );
-                },
-              ),
-          ],
-        ),
-      );
+  Widget _seg(List<String> values, String current, String Function(String) label, void Function(String) onPick, {bool onSky = false}) => HomeSegments(
+    labels: [for (final v in values) label(v)],
+    selected: values.indexOf(current),
+    onSky: onSky,
+    onPick: (i) => setState(() => onPick(values[i])),
+  );
 
   Widget _buildClean(BuildContext context) {
     final w = MediaQuery.of(context).size.width;
     final isMobile = w < 1000;
 
-    final meta = Container(
-      padding: const EdgeInsets.all(20),
-      decoration: ckDeco(),
+    final meta = HomeCard(
+      padding: EdgeInsets.all(isMobile ? 18 : 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Wrap(
-            spacing: 14,
-            runSpacing: 12,
+            spacing: 20,
+            runSpacing: 14,
             children: [
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _label('Materia'),
-                _seg(_subjects, _selectedSubject, (s) => s == 'MATEMATICĂ' ? 'Matematică' : (s == 'PYTHON' ? 'Python' : s), (s) => _selectedSubject = s),
+                  _label('Materia'),
+                  _seg(_subjects, _selectedSubject, (s) => s == 'MATEMATICĂ' ? 'Matematică' : (s == 'PYTHON' ? 'Python' : s), (s) => _selectedSubject = s),
               ]),
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 _label('Clasa'),
@@ -299,23 +278,21 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (var i = 0; i < _sections.length; i++) _cSectionEditor(i),
-        CkHover(
+        HomeTap(
           onTap: _addSection,
-          builder: (h) => AnimatedContainer(
-            duration: const Duration(milliseconds: 140),
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            decoration: BoxDecoration(
-              color: h ? Pb.primary.withOpacity(0.06) : Pb.surface.withOpacity(0.7),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: h ? Pb.primary : Pb.border, width: 1.4),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.add, size: 18, color: h ? Pb.link : Pb.muted),
-                const SizedBox(width: 6),
-                Text('Adaugă o secțiune', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: h ? Pb.link : Pb.muted)),
-              ],
+          press: 0.99,
+          builder: (h) => DecoratedBox(
+            decoration: HomeDeco(edge: h ? HomeInk.green : null),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 17),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.add, size: 19, color: Pb.link),
+                  const SizedBox(width: 7),
+                  Text('Adaugă o secțiune', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Pb.link)),
+                ],
+              ),
             ),
           ),
         ),
@@ -331,7 +308,6 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
         ],
         PbButton(
           text: _isAdmin ? 'Publică acum' : 'Trimite spre aprobare',
-          icon: _isAdmin ? Icons.publish : Icons.send_outlined,
           fullWidth: true,
           loading: _isSaving,
           onPressed: _isSaving ? null : _submitArticle,
@@ -347,59 +323,24 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
       ),
     );
 
-    final stats = Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
+    final head = HomeTitle(
+      narrow: isMobile,
+      above: HomeBack(text: 'Înapoi', onTap: () => context.canPop() ? context.pop() : context.go('/panou-profesor')),
+      title: 'Lecție nouă',
+      text: _isAdmin
+          ? 'Scrie lecția pe secțiuni; se publică imediat ce o trimiți.'
+          : 'Scrie lecția pe secțiuni; un administrator o verifică înainte să apară pe site.',
+      actions: [
         for (final s in [
-          (Icons.schedule, '$_readMinutes min de citit'),
-          (Icons.notes, '$_words cuvinte'),
-          (Icons.view_agenda_outlined, '${_sections.length} ${_sections.length == 1 ? 'secțiune' : 'secțiuni'}'),
-          if (_codeLines > 0) (Icons.code, '$_codeLines linii de cod'),
+          '$_readMinutes min de citit',
+          _words == 1 ? 'un cuvânt' : '$_words ${_words % 100 >= 20 || (_words > 0 && _words % 100 == 0) ? 'de cuvinte' : 'cuvinte'}',
+          _sections.length == 1 ? 'o secțiune' : '${_sections.length} secțiuni',
+          if (_codeLines > 0) _codeLines == 1 ? 'o linie de cod' : '$_codeLines ${_codeLines % 100 >= 20 || _codeLines % 100 == 0 ? 'de linii' : 'linii'} de cod',
         ])
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(color: Pb.surface, borderRadius: BorderRadius.circular(999), border: Border.all(color: Pb.border)),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(s.$1, size: 14, color: Pb.muted),
-              const SizedBox(width: 5),
-              Text(s.$2, style: TextStyle(fontSize: 12.5, color: Pb.text)),
-            ]),
-          ),
+          HomeTag(s, Pb.muted, onSky: true),
       ],
     );
-
-    final head = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            PbButton(
-              text: 'Înapoi',
-              icon: Icons.arrow_back,
-              variant: PbVariant.outlineSecondary,
-              size: PbSize.sm,
-              onPressed: () => context.canPop() ? context.pop() : context.go('/panou-profesor'),
-            ),
-            const Spacer(),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: (_isAdmin ? const Color(0xFF3B82F6) : const Color(0xFFF59E0B)).withOpacity(0.12),
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Text(_isAdmin ? 'Publicare directă (admin)' : 'Necesită aprobare',
-                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: _isAdmin ? const Color(0xFF3B82F6) : const Color(0xFFB45309))),
-            ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        Text('Lecție nouă', style: TextStyle(fontSize: isMobile ? 26 : 32, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.5)),
-        const SizedBox(height: 10),
-        stats,
-        const SizedBox(height: 18),
-      ],
-    );
+    final gap = SizedBox(height: isMobile ? 20 : 28);
 
     Widget content;
     if (isMobile) {
@@ -407,10 +348,11 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           head,
+          gap,
           Align(
             alignment: Alignment.centerLeft,
             child: _seg(['edit', 'preview'], _previewOnMobile ? 'preview' : 'edit', (v) => v == 'edit' ? 'Editează' : 'Previzualizare',
-                (v) => _previewOnMobile = v == 'preview'),
+                (v) => _previewOnMobile = v == 'preview', onSky: true),
           ),
           const SizedBox(height: 12),
           // keep the form mounted so validation still works
@@ -424,9 +366,10 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           head,
+          gap,
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [Expanded(flex: 11, child: editor), const SizedBox(width: 18), Expanded(flex: 10, child: _cPreview())],
+            children: [Expanded(flex: 11, child: editor), const SizedBox(width: 20), Expanded(flex: 10, child: _cPreview())],
           ),
           const SizedBox(height: 40),
         ],
@@ -440,13 +383,14 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
           const CustomNavbar(),
           Expanded(
             child: HomeSky(
+              smallToggle: true,
               blockers: [_mainKey],
               child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(isMobile ? 12 : 24, isMobile ? 20 : 32, isMobile ? 12 : 24, 0),
+                padding: EdgeInsets.fromLTRB(isMobile ? 14 : 28, isMobile ? 56 : 40, isMobile ? 14 : 28, 0),
                 child: Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1240),
-                    child: KeyedSubtree(key: _mainKey, child: CkReveal(child: content)),
+                    constraints: const BoxConstraints(maxWidth: 1208),
+                    child: KeyedSubtree(key: _mainKey, child: HomeReveal(child: content)),
                   ),
                 ),
               ),
@@ -461,9 +405,9 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
     final s = _sections[i];
     final c = _sc;
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
-      decoration: ckDeco(),
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+      decoration: HomeDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -474,7 +418,7 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
                 height: 26,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(color: c.withOpacity(0.13), borderRadius: BorderRadius.circular(8)),
-                child: Text('${i + 1}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: c)),
+                child: Text('${i + 1}', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Pb.ink(c))),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -484,28 +428,11 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
                   decoration: const InputDecoration(border: InputBorder.none, isDense: true, hintText: 'Titlul secțiunii'),
                 ),
               ),
-              IconButton(
-                tooltip: 'Mută mai sus',
-                splashRadius: 16,
-                visualDensity: VisualDensity.compact,
-                icon: Icon(Icons.arrow_upward, size: 18, color: i == 0 ? Pb.border : Pb.muted),
-                onPressed: i == 0 ? null : () => _moveSection(i, -1),
-              ),
-              IconButton(
-                tooltip: 'Mută mai jos',
-                splashRadius: 16,
-                visualDensity: VisualDensity.compact,
-                icon: Icon(Icons.arrow_downward, size: 18, color: i == _sections.length - 1 ? Pb.border : Pb.muted),
-                onPressed: i == _sections.length - 1 ? null : () => _moveSection(i, 1),
-              ),
+              HomeIcon(Icons.arrow_upward, tip: 'Mută mai sus', color: i == 0 ? Pb.border : null, onTap: i == 0 ? null : () => _moveSection(i, -1)),
+              HomeIcon(Icons.arrow_downward,
+                  tip: 'Mută mai jos', color: i == _sections.length - 1 ? Pb.border : null, onTap: i == _sections.length - 1 ? null : () => _moveSection(i, 1)),
               if (_sections.length > 1)
-                IconButton(
-                  tooltip: 'Șterge secțiunea',
-                  splashRadius: 16,
-                  visualDensity: VisualDensity.compact,
-                  icon: const Icon(Icons.delete_outline, size: 18, color: Color(0xFFE5484D)),
-                  onPressed: () => _removeSection(i),
-                ),
+                HomeIcon(Icons.delete_outline, tip: 'Șterge secțiunea', color: Pb.ink(const Color(0xFFE5484D)), onTap: () => _removeSection(i)),
             ],
           ),
           const SizedBox(height: 8),
@@ -520,7 +447,7 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
           const SizedBox(height: 10),
           _label('Cod', hint: 'opțional'),
           Container(
-            decoration: BoxDecoration(color: const Color(0xFF1E1E1E), borderRadius: BorderRadius.circular(10)),
+            decoration: BoxDecoration(color: const Color(0xFF1E1E1E), borderRadius: BorderRadius.circular(12)),
             child: TextFormField(
               controller: s["code"],
               maxLines: 5,
@@ -565,15 +492,12 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
       return const Color(0xFFF59E0B);
     }
 
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: ckDeco(),
+    return HomeCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(height: 5, color: c),
           Padding(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.fromLTRB(24, 18, 24, 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -581,7 +505,7 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
                   children: [
                     Icon(Icons.visibility_outlined, size: 15, color: Pb.muted),
                     const SizedBox(width: 6),
-                    Text('Previzualizare', style: TextStyle(fontSize: 12.5, color: Pb.muted)),
+                    Text('Așa o vede elevul', style: TextStyle(fontSize: 13.5, color: Pb.muted)),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -610,7 +534,7 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
                         height: 26,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(color: c.withOpacity(0.13), borderRadius: BorderRadius.circular(8)),
-                        child: Text('${i + 1}', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: c)),
+                        child: Text('${i + 1}', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Pb.ink(c))),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
@@ -638,25 +562,21 @@ class _AddArticleScreenState extends State<AddArticleScreen> {
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(color: const Color(0xFF1E1E1E), borderRadius: BorderRadius.circular(10)),
+                      decoration: BoxDecoration(color: const Color(0xFF1E1E1E), borderRadius: BorderRadius.circular(12)),
                       child: Text(_sections[i]["code"]!.text, style: const TextStyle(fontFamily: 'monospace', fontSize: 13, color: Color(0xFFD4D4D4), height: 1.5)),
                     ),
                   ],
                   if (_sections[i]["callout"]!.text.trim().isNotEmpty)
                     Builder(builder: (context) {
-                      final t = _sections[i]["callout"]!.text.trim();
-                      final cc = calloutColor(t);
-                      return Container(
-                        width: double.infinity,
-                        margin: const EdgeInsets.only(top: 10),
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: cc.withOpacity(0.08),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border(left: BorderSide(color: cc, width: 3)),
-                        ),
-                        child: Text(t, style: TextStyle(fontSize: 14, color: Pb.text, height: 1.5)),
-                      );
+                        final t = _sections[i]["callout"]!.text.trim();
+                        final cc = calloutColor(t);
+                        return Container(
+                          width: double.infinity,
+                          margin: const EdgeInsets.only(top: 10),
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(color: cc.withOpacity(0.1), borderRadius: BorderRadius.circular(12)),
+                          child: Text(t, style: TextStyle(fontSize: 14, color: Pb.text, height: 1.5)),
+                        );
                     }),
                 ],
               ],
