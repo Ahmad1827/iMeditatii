@@ -29,7 +29,7 @@ import 'home_kit.dart';
 import 'submission_log.dart';
 import 'workspace_screen.dart' show wsAgo;
 import 'custom_navbar.dart';
-import 'home_ambient.dart' show HomeSky, HomeScene;
+import 'home_ambient.dart' show HomeSky;
 import 'ui_components.dart';
 import 'grade_label.dart';
 import 'problem_author.dart';
@@ -1066,7 +1066,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
   bool _whyOpen = false; // why the problem is at its level: it gives the idea away, so it waits for a tap
   bool _cShowSol = false;
   final List<Map<String, dynamic>> _cSubmissions = [];
-  int _cCheer = 0; // bump -> the army cheers, dragons breathe fire
+  int _cCheer = 0; // bump -> the army cheers
   bool _cHidden = false; // panes slid out to show the scene
   bool _cFocus = false; // focus mode: the editor alone, the statement and the terminal at hand
   bool _fStatement = false; // focus: the statement open beside the code
@@ -1179,7 +1179,6 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
             Expanded(
               child: sky
                   ? HomeSky(
-                      scene: HomeScene.fantasy,
                       cheerSignal: _cCheer,
                       blockers: [_cHeadKey, _cLeftKey, _cRightKey],
                       cardsHidden: _cHidden,

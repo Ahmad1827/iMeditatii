@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'theme_manager.dart';
 import 'app_colors.dart';
 import 'clean_kit.dart';
-import 'home_ambient.dart' show HomeSky, HomeScene;
+import 'home_ambient.dart' show HomeSky;
 import 'ui_components.dart' show StyleBuilder, Pb, PbButton, PbVariant, PbSize;
 
 class RetroBlock extends StatelessWidget {
@@ -222,7 +222,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
 
   // ===========================================================================
   // CLEAN — searchable chapter list grouped A–Z with problem counts and a
-  // size bar for each chapter. Dragon scene.
+  // size bar for each chapter.
   // ===========================================================================
   Widget _buildClean(BuildContext context) {
     final isMobile = MediaQuery.of(context).size.width < 700;
@@ -363,7 +363,6 @@ class _CategoryScreenState extends State<CategoryScreen> {
     return Scaffold(
       backgroundColor: Pb.page,
       body: HomeSky(
-        scene: HomeScene.fantasy,
         blockers: [_cardKey],
         child: Center(
           child: SingleChildScrollView(

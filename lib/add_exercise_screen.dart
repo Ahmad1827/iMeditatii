@@ -8,7 +8,7 @@ import 'app_colors.dart';
 import 'auth_kit.dart' show AuthPick;
 import 'clean_kit.dart';
 import 'custom_navbar.dart';
-import 'home_ambient.dart' show HomeSky, HomeScene;
+import 'home_ambient.dart' show HomeSky;
 import 'math_sheet.dart' show isMathSubject;
 import 'problem_quiz.dart' show QuizQuestion;
 import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbVariant, PbSize, PbAlert, PbAlertType;
@@ -413,7 +413,6 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
   // ===========================================================================
   // CLEAN — form in 3 cards + a LIVE PREVIEW of exactly what the student will
   // see. Multiple choice: click the circle to mark the correct option.
-  // Dragon scene (same as the problem pages).
   // ===========================================================================
   static const _diffs = {'usoara': ('Ușoară', Color(0xFF10B981)), 'medie': ('Medie', Color(0xFFF59E0B)), 'grea': ('Grea', Color(0xFFE5484D))};
 
@@ -596,7 +595,6 @@ class _AddExerciseScreenState extends State<AddExerciseScreen> {
           const CustomNavbar(),
           Expanded(
             child: HomeSky(
-              scene: HomeScene.fantasy,
               smallToggle: true,
               blockers: [_mainKey],
               child: SingleChildScrollView(

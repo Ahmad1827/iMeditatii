@@ -11,7 +11,7 @@ import 'app_link.dart';
 import 'app_colors.dart';
 import 'clean_kit.dart';
 import 'custom_navbar.dart';
-import 'home_ambient.dart' show HomeSky, HomeScene;
+import 'home_ambient.dart' show HomeSky;
 import 'sticky_footer.dart';
 import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbLink, PbVariant, PbAlert, PbAlertType;
 import 'home_kit.dart';
@@ -403,7 +403,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
 
   // ===========================================================================
   // CLEAN — cover banner, stat tiles, ACHIEVEMENTS, progress per subject.
-  // Works for your own profile and for other players. Dragon scene.
+  // Works for your own profile and for other players.
   // ===========================================================================
   static const Color _cBlue = Color(0xFF3B82F6);
 
@@ -428,7 +428,6 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
           const CustomNavbar(),
           Expanded(
             child: HomeSky(
-              scene: HomeScene.fantasy,
               blockers: [_mainKey, _footKey],
               cardsHidden: _hidden,
               onToggleCards: () => setState(() => _hidden = !_hidden),

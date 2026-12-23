@@ -1,6 +1,6 @@
 # Personajele din peisaj
 
-Cavalerii, vikingii, arcașii, vrăjitorii, steagurile și dragonii din fundal sunt modele 3D,
+Cavalerii, vikingii, arcașii, vrăjitorii și steagurile din fundal sunt modele 3D,
 randate cadru cu cadru și împachetate câte un atlas mic pentru fiecare
 (`assets/images/cast/*.webp` + `cast.json`). Le desenează `lib/sky_cast.dart`.
 
@@ -12,7 +12,6 @@ randate cadru cu cadru și împachetate câte un atlas mic pentru fiecare
 | `quiver.gltf`, `sword_1handed.gltf` (cu `.bin`-urile lor, `rogue_texture.png` și `knight_texture.png`) | același pachet KayKit, `Assets/gltf` |
 | `horse_white.glb` | Quaternius — poly.pizza/m/bEdE4rmZy9 |
 | `horse_brown.glb` | Quaternius — poly.pizza/m/qvTrSG9pZF |
-| `dragon.glb` | Quaternius — poly.pizza/m/VBvzjFIYws |
 
 ## Cum se refac
 

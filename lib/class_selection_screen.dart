@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'theme_manager.dart';
 import 'app_colors.dart';
 import 'clean_kit.dart';
-import 'home_ambient.dart' show HomeSky, HomeScene;
+import 'home_ambient.dart' show HomeSky;
 import 'ui_components.dart' show StyleBuilder, Pb, PbButton, PbVariant, PbSize;
 
 class RetroBlock extends StatelessWidget {
@@ -187,7 +187,7 @@ class _ClassSelectionScreenState extends State<ClassSelectionScreen> {
 
   // ===========================================================================
   // CLEAN — grades grouped into Gimnaziu / Liceu, exam-year badges (EN, Bac)
-  // and your solved count per grade. Dragon scene.
+  // and your solved count per grade.
   // ===========================================================================
   Widget _buildClean(BuildContext context) {
     final isMobile = MediaQuery.of(context).size.width < 700;
@@ -283,7 +283,6 @@ class _ClassSelectionScreenState extends State<ClassSelectionScreen> {
     return Scaffold(
       backgroundColor: Pb.page,
       body: HomeSky(
-        scene: HomeScene.fantasy,
         blockers: [_cardKey],
         child: Center(
           child: SingleChildScrollView(

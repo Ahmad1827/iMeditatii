@@ -7,7 +7,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'custom_navbar.dart' show CustomNavbar;
-import 'home_ambient.dart' show HomeSky, HomeScene;
+import 'home_ambient.dart' show HomeSky;
 import 'home_kit.dart';
 import 'ui_components.dart' show Pb;
 
@@ -102,7 +102,6 @@ class _AuthPageState extends State<AuthPage> {
     );
 
     final page = HomeSky(
-      scene: HomeScene.fantasy,
       blockers: [_words, _card],
       child: LayoutBuilder(
         builder: (context, vp) => SingleChildScrollView(

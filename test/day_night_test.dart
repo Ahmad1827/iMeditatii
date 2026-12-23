@@ -327,7 +327,7 @@ void main() {
       final unit = cast[name] as Map<String, dynamic>, rows = unit['rows'] as List;
       final codec = await ui.instantiateImageCodec(File('$folder/$name.webp').readAsBytesSync());
       final image = (await codec.getNextFrame()).image;
-      expect(rows.length, name.startsWith('flag') || name.startsWith('dragon') ? 1 : (name.endsWith('rider') ? 4 : 5), reason: name);
+      expect(rows.length, name.startsWith('flag') ? 1 : (name.endsWith('rider') ? 4 : 5), reason: name);
       if (rows.length > 1) expect(unit['stride'], greaterThan(0.5), reason: name);
       for (final (r, row) in rows.indexed) {
         expect((row as List).length, r == 4 ? 8 : 16, reason: '$name row $r');
