@@ -44,7 +44,7 @@ class DayNight {
   /// The skies on the screen: each says where it is (null: not seen now).
   static final Set<Rect? Function()> skies = {};
 
-  static const Duration full = Duration(milliseconds: 2600);
+  static const Duration full = Duration(milliseconds: 3200);
   static const Duration plain = Duration(milliseconds: 700); // pages without a sky
   static const Duration still = Duration(milliseconds: 450); // animations off
 
