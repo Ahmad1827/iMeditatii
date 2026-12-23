@@ -447,12 +447,7 @@ class _MathSheetPanelState extends State<MathSheetPanel> {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  Expanded(
-                    child: Text(
-                      _dirty && sheet != null ? 'Ai modificat rezolvarea de când ai trimis-o.' : '',
-                      style: TextStyle(fontSize: 13, color: Pb.muted),
-                    ),
-                  ),
+                  // on the left: the homework button floats over the right corner
                   PbButton(
                     text: sheet == null ? 'Trimite la verificare' : 'Trimite din nou',
                     icon: Icons.send_outlined,
@@ -460,6 +455,14 @@ class _MathSheetPanelState extends State<MathSheetPanel> {
                     loading: _sending,
                     onPressed: canSend ? _send : null,
                   ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      _dirty && sheet != null ? 'Ai modificat rezolvarea de când ai trimis-o.' : '',
+                      style: TextStyle(fontSize: 13, color: Pb.muted),
+                    ),
+                  ),
+                  if (MediaQuery.sizeOf(context).width >= 700) const SizedBox(width: 56),
                 ],
               ),
             ],
