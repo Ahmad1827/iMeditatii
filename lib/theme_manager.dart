@@ -23,6 +23,10 @@ class ThemeManager {
   static final ValueNotifier<AcsStyle> acsStyleNotifier = ValueNotifier(AcsStyle.terminal);
   static bool _motionChosen = false;
 
+  /// Called just before the visitor changes the theme, while the page still has
+  /// its old colours (day_night.dart turns the change into an evening).
+  static void Function()? beforeChange;
+
   static bool get isDark => themeNotifier.value == ThemeMode.dark;
   static bool get isRetro => styleNotifier.value == AppStyleMode.retro;
   static bool get isClean => styleNotifier.value == AppStyleMode.clean;
@@ -63,14 +67,11 @@ class ThemeManager {
 
   // Toggle Light / Dark mode
   static Future<void> toggleTheme() async {
+    beforeChange?.call();
+    final dark = !isDark;
+    themeNotifier.value = dark ? ThemeMode.dark : ThemeMode.light;
     final prefs = await SharedPreferences.getInstance();
-    if (themeNotifier.value == ThemeMode.light) {
-      themeNotifier.value = ThemeMode.dark;
-      await prefs.setBool('is_dark_mode', true);
-    } else {
-      themeNotifier.value = ThemeMode.light;
-      await prefs.setBool('is_dark_mode', false);
-    }
+    await prefs.setBool('is_dark_mode', dark);
   }
 
   // Toggle Retro / Clean mode

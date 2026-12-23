@@ -127,6 +127,7 @@ flutter:
     - assets/icons/
     - .env
     - assets/images/
+    - assets/images/cast/
     - assets/bac/
     - assets/acadnet/
     - assets/olimpiade/

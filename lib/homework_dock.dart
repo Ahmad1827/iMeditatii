@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 
 import 'app_link.dart';
 import 'clean_kit.dart';
+import 'day_night.dart';
 import 'classes_models.dart';
 import 'ui_components.dart' show Pb, PbButton, PbVariant, PbSize;
 import 'workspace_screen.dart' show wsDocColor, wsDialogShell;
@@ -516,7 +517,7 @@ class _HomeworkDockState extends State<HomeworkDock> {
     return Positioned(
       right: isMobile ? 14 : 20,
       bottom: (isMobile ? 14 : 20) + mq.padding.bottom,
-      child: Material(
+      child: ThemeFade(child: Material(
         color: Colors.transparent,
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -532,7 +533,7 @@ class _HomeworkDockState extends State<HomeworkDock> {
             _pillButton(visible, hidden, compact, fresh),
           ],
         ),
-      ),
+      )),
     );
   }
 

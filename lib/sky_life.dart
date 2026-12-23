@@ -3,6 +3,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import 'day_night.dart' show span;
+
 // =============================================================================
 // WHAT LIVES IN THE LANDSCAPE
 //   The moon and its way over the sky, twinkling and falling stars, birds,
@@ -55,31 +57,36 @@ class SkyPictures {
   }
 }
 
-double _ease(double t) {
-  final k = t.clamp(0.0, 1.0).toDouble();
-  return k * k * (3 - 2 * k);
-}
+double _ease(double t) => span(t, 0, 1);
 
 // ----------------------------------------------------------------- THE MOON
 /// How wide the moon is drawn (its radius), and its way over the sky: a shallow
 /// arc along the top, above the greeting of the home page, never behind it.
-double moonRadius(Size s) => (s.shortestSide * 0.044).clamp(17, s.width < 900 ? 22 : 38).toDouble();
+double moonRadius(Size s) => math.min(s.shortestSide * 0.044, (_greeting(s) - 16) / 2).clamp(17, 38).toDouble();
 
 Offset moonAt(Size s, double u) {
-  final r = moonRadius(s);
-  final narrow = s.width < 900; // the greeting starts higher there
-  final top = narrow ? r + 10 : math.max(r + 9, s.height * 0.075);
+  final r = moonRadius(s), room = _greeting(s) - 2 * r - 8;
   final side = 2 * u - 1;
-  return Offset(-r + u * (s.width + 2 * r), top + (narrow ? 4 : s.height * 0.045) * side * side);
+  return Offset(-r + u * (s.width + 2 * r), r + 6 + room * (0.35 + 0.6 * side * side));
 }
+
+/// How far down the greeting of the home page begins (home_screen centres it in
+/// about half of the screen; under 1000 px it wraps and starts right at the top).
+double _greeting(Size s) => s.width < 1000 ? 60 : 52 + math.max(0, ((s.height * 0.52).clamp(360, 560) - 301) / 2);
 
 /// Where on its way it is (0 left, 1 right) at this time of the day. It follows
 /// the clock, not the page, so it goes on from the same place on the next page.
 double moonProgress(Size s, DateTime now) {
   const speed = 7.0; // pixels a second: as slow as the clouds
   final way = s.width + 2 * moonRadius(s);
-  return (now.millisecondsSinceEpoch / 1000 * speed / way) % 1.0;
+  return (now.millisecondsSinceEpoch / 1000 * speed / way + _moonShift) % 1.0;
 }
+
+double _moonShift = 0;
+
+/// A night that begins on the screen (day_night.dart) has its moon rise where it
+/// is seen, and go on from there.
+void moonRises(Size s, DateTime now) => _moonShift = (_moonShift + moonAtRest - moonProgress(s, now)) % 1.0;
 
 /// Where it stands when the animations are off.
 const double moonAtRest = 0.585;
@@ -87,7 +94,17 @@ const double moonAtRest = 0.585;
 ui.Shader? _haloShader;
 double _haloRadius = 0;
 
-void paintMoon(Canvas canvas, Size size, double u, {double fade = 1}) {
+/// Where the moon is while the night comes: up from behind the hills on the left
+/// of its place ([rise] 0), then over to it (1).
+Offset moonRise(Size s, double u, double rise) {
+  final to = moonAt(s, u);
+  if (rise >= 1) return to;
+  final a = rise * math.pi / 2, x = to.dx - math.min(s.width * 0.16, 260);
+  final y = skylineAt(s, x) + moonRadius(s) * 1.6;
+  return Offset(x + (to.dx - x) * (1 - math.cos(a)), y + (to.dy - y) * math.sin(a));
+}
+
+void paintMoon(Canvas canvas, Size size, double u, {double fade = 1, double rise = 1}) {
   final picture = SkyPictures.moon;
   if (picture == null) return;
   final show = fade * _ease(math.min(u, 1 - u) / 0.06); // comes and goes at the edges
@@ -104,8 +121,9 @@ void paintMoon(Canvas canvas, Size size, double u, {double fade = 1}) {
       const [0, 0.24, 0.6, 1],
     );
   }
-  final at = moonAt(size, u);
+  final at = moonRise(size, u, rise);
   canvas.save();
+  if (rise < 1) canvas.clipPath(skyAbove(size));
   canvas.translate(at.dx, at.dy);
   canvas.drawCircle(
     Offset.zero,
@@ -141,7 +159,7 @@ final math.Random _starSeed = math.Random(5);
 final List<_Star> _twinkling = List.generate(24, (_) => _Star(_starSeed));
 
 /// A few of the stars (the others are painted on the sky) shine and fade.
-void paintTwinkles(Canvas canvas, Size size, double now) {
+void paintTwinkles(Canvas canvas, Size size, double now, {double strength = 1}) {
   final dot = Paint();
   final ray = Paint()..strokeWidth = 0.8;
   final narrow = size.width < 900;
@@ -149,7 +167,7 @@ void paintTwinkles(Canvas canvas, Size size, double now) {
     // not among the letters of the greeting, where a star reads as an accent
     if (narrow ? (s.y > 0.07 && s.y < 0.31) : (s.x > 0.08 && s.x < 0.48 && s.y > 0.12)) continue;
     final wave = 0.5 + 0.5 * math.sin(now * s.pace + s.phase);
-    final light = 0.18 + 0.78 * wave * wave;
+    final light = (0.18 + 0.78 * wave * wave) * strength;
     final at = Offset(s.x * size.width, s.y * size.height);
     dot.color = const Color(0xFFF3F1FF).withOpacity(light);
     canvas.drawCircle(at, s.size, dot);
@@ -220,7 +238,7 @@ void paintGlow(Canvas canvas, Offset at, double radius, Color color) => canvas.d
     );
 
 /// Night: fireflies over the grass, each on its own slow loop, lit in turns.
-void paintFireflies(Canvas canvas, Size size, double now) {
+void paintFireflies(Canvas canvas, Size size, double now, {double strength = 1}) {
   final r = math.Random(41);
   final count = (size.width / 80).round().clamp(6, 22).toInt();
   for (var i = 0; i < count; i++) {
@@ -228,7 +246,7 @@ void paintFireflies(Canvas canvas, Size size, double now) {
     final p = r.nextDouble() * math.pi * 2, q = 0.7 + r.nextDouble() * 0.6;
     final wave = math.sin(now * 0.9 * q + p * 3);
     if (wave <= 0) continue;
-    final light = _ease(wave * 1.3);
+    final light = _ease(wave * 1.3) * strength;
     final at = Offset(
       x + 44 * math.sin(now * 0.21 * q + p) + 13 * math.sin(now * 0.63 + p * 2),
       y + 17 * math.sin(now * 0.34 * q + p * 1.7) + 6 * math.cos(now * 0.8 + p),
@@ -239,7 +257,7 @@ void paintFireflies(Canvas canvas, Size size, double now) {
 }
 
 /// Day: dandelion seeds carried over the grass by the same wind as the clouds.
-void paintSeeds(Canvas canvas, Size size, double now) {
+void paintSeeds(Canvas canvas, Size size, double now, {double strength = 1}) {
   final r = math.Random(17);
   final count = (size.width / 150).round().clamp(3, 11).toInt();
   final tufts = <Offset>[], stems = <Offset>[];
@@ -265,7 +283,7 @@ void paintSeeds(Canvas canvas, Size size, double now) {
     ui.PointMode.lines,
     stems,
     Paint()
-      ..color = const Color(0xB3667A4E)
+      ..color = const Color(0xFF667A4E).withOpacity(0.70 * strength)
       ..strokeWidth = 1.1
       ..strokeCap = StrokeCap.round,
   );
@@ -273,7 +291,7 @@ void paintSeeds(Canvas canvas, Size size, double now) {
     ui.PointMode.lines,
     tufts,
     Paint()
-      ..color = const Color(0xE6FFFFFF)
+      ..color = Colors.white.withOpacity(0.90 * strength)
       ..strokeWidth = 0.9
       ..strokeCap = StrokeCap.round,
   );
@@ -323,24 +341,53 @@ const List<double> _ridge = [
   0.7385, 0.7350, 0.7317, 0.7360, 0.7386, 0.7414, 0.7442, 0.7478, 0.7567, 0.7654, 0.7736, //
   0.7793, 0.7831, 0.7861, 0.7837, 0.7788, 0.7731, 0.7666, 0.7581, 0.7490, 0.7442, 0.7426,
 ];
+
+/// The first crest, where the sky ends: the sun and the moon go behind it.
+const List<double> _skyline = [
+  0.6795, 0.6732, 0.6741, 0.6804, 0.6867, 0.6876, 0.6893, 0.6849, 0.6831, 0.6786, 0.6777, //
+  0.6786, 0.6840, 0.6876, 0.6876, 0.6876, 0.6858, 0.6876, 0.6867, 0.6849, 0.6804, 0.6741, //
+  0.6723, 0.6723, 0.6697, 0.6688, 0.6679, 0.6661, 0.6679, 0.6688, 0.6679, 0.6679, 0.6697,
+];
 const Size _painting = Size(2048, 1117);
 
 /// The height of the ridge on the screen at [x], with the picture laid out as
 /// SkyBackdrop does (cover, kept at the bottom).
-double ridgeAt(Size size, double x) {
+double ridgeAt(Size size, double x) => _crestAt(_ridge, size, x);
+
+/// The same for the skyline.
+double skylineAt(Size size, double x) => _crestAt(_skyline, size, x);
+
+double _crestAt(List<double> crest, Size size, double x) {
   final k = math.max(size.width / _painting.width, size.height / _painting.height);
-  final u = ((x - size.width / 2) / k / _painting.width + 0.5).clamp(0.0, 1.0) * (_ridge.length - 1);
-  final i = math.min(u.floor(), _ridge.length - 2);
+  final u = ((x - size.width / 2) / k / _painting.width + 0.5).clamp(0.0, 1.0) * (crest.length - 1);
+  final i = math.min(u.floor(), crest.length - 2);
   final f = _ease(u - i);
-  final y = _ridge[i] * (1 - f) + _ridge[i + 1] * f;
+  final y = crest[i] * (1 - f) + crest[i + 1] * f;
   return size.height - (1 - y) * _painting.height * k;
+}
+
+/// The sky without the hills, to draw in what goes behind them.
+Path skyAbove(Size size) {
+  final p = Path()
+    ..moveTo(-size.width, -size.height)
+    ..lineTo(-size.width, skylineAt(size, 0));
+  for (var i = 0; i <= 48; i++) {
+    final x = size.width * i / 48;
+    p.lineTo(x, skylineAt(size, x));
+  }
+  return p
+    ..lineTo(size.width * 2, skylineAt(size, size.width))
+    ..lineTo(size.width * 2, -size.height)
+    ..close();
 }
 
 /// Pulls the colours of what is drawn towards those of the hills, light for
 /// light and dark for dark: figures seen through the same air as the landscape.
-ColorFilter hillAir(bool dark, double k) {
-  final lo = dark ? const [12, 17, 36] : const [30, 66, 50];
-  final hi = dark ? const [92, 104, 160] : const [214, 232, 180];
+/// [night] goes from 0 (day) to 1.
+ColorFilter hillAir(double night, double k) {
+  double mix(List<double> day, List<double> dark, int i) => day[i] + (dark[i] - day[i]) * night;
+  final lo = [for (var i = 0; i < 3; i++) mix(const [30, 66, 50], const [12, 17, 36], i)];
+  final hi = [for (var i = 0; i < 3; i++) mix(const [214, 232, 180], const [92, 104, 160], i)];
   const w = [0.2126, 0.7152, 0.0722];
   return ColorFilter.matrix([
     for (var row = 0; row < 3; row++) ...[
