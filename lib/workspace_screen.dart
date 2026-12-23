@@ -14,6 +14,7 @@ import 'note_editor.dart';
 import 'ui_components.dart' show Pb, PbButton, PbVariant, PbSize, showPbModal;
 import 'workspace_models.dart';
 import 'home_kit.dart';
+import 'home_ambient.dart' show HomeSky;
 
 // =============================================================================
 // ATELIER — the teacher's workspace: notebook pages and code files in one
@@ -61,13 +62,13 @@ class _Session {
   int rev = 0;
 
   _Session(WsDoc d)
-      : id = d.id,
-        type = d.type,
-        initialContent = d.content,
-        title = TextEditingController(text: d.title),
-        code = d.content,
-        lang = d.lang,
-        stdin = d.stdin;
+    : id = d.id,
+      type = d.type,
+      initialContent = d.content,
+      title = TextEditingController(text: d.title),
+      code = d.content,
+      lang = d.lang,
+      stdin = d.stdin;
 
   bool get isCode => type == WsDoc.code;
   bool get isInk => type == WsDoc.ink;
@@ -97,12 +98,28 @@ class WorkspaceScreen extends StatelessWidget {
         children: [
           const CustomNavbar(),
           Expanded(
-            child: WorkspaceBody(uid: FirebaseAuth.instance.currentUser?.uid ?? '', openDocId: openDocId, create: create),
+            child: _WorkspaceSky(child: WorkspaceBody(uid: FirebaseAuth.instance.currentUser?.uid ?? '', openDocId: openDocId, create: create)),
           ),
         ],
       ),
     );
   }
+}
+
+class _WorkspaceSky extends StatefulWidget {
+  final Widget child;
+  const _WorkspaceSky({required this.child});
+
+  @override
+  State<_WorkspaceSky> createState() => _WorkspaceSkyState();
+}
+
+class _WorkspaceSkyState extends State<_WorkspaceSky> {
+  final _content = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) =>
+      HomeSky(armies: false, blockers: [_content], child: KeyedSubtree(key: _content, child: widget.child));
 }
 
 /// Everything below the navbar. Takes the user id as a parameter so it does
@@ -464,75 +481,96 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
 
     Widget body;
     if (_uid.isEmpty) {
-      body = _centerMessage(
-        Icons.lock_outline,
-        'Intră în cont ca să-ți deschizi atelierul.',
-        action: AppLink(to: '/login', child: PbButton(text: 'Autentificare', onPressed: () => context.go('/login'))),
+      body = Center(
+        child: HomeCard(
+          padding: const EdgeInsets.all(8),
+          child: SizedBox(
+            width: 380,
+            child: _centerMessage(
+              Icons.lock_outline,
+              'Intră în cont ca să-ți deschizi atelierul.',
+              action: AppLink(to: '/login', child: PbButton(text: 'Autentificare', onPressed: () => context.go('/login'))),
+            ),
+          ),
+        ),
       );
     } else if (isMobile) {
       body = _mobileList || _active == null ? _sidebarPanel(isMobile: true) : _main(isMobile: true);
     } else {
-      body = Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            curve: Curves.easeOut,
-            width: _sidebar ? 296 : 0,
-            child: ClipRect(
-              child: OverflowBox(
-                alignment: Alignment.centerLeft,
-                minWidth: 296,
-                maxWidth: 296,
-                child: _sidebarPanel(isMobile: false),
+      body = Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              curve: Curves.easeOut,
+              width: _sidebar ? 316 : 0,
+              // no clip while it is open: the card's shadow and corners stay whole
+              clipBehavior: Clip.none,
+              child: ExcludeFocus(
+                excluding: !_sidebar,
+                child: AnimatedOpacity(
+                  duration: const Duration(milliseconds: 140),
+                  opacity: _sidebar ? 1 : 0,
+                  child: IgnorePointer(
+                    ignoring: !_sidebar,
+                    child: OverflowBox(
+                      alignment: Alignment.centerRight,
+                      minWidth: 316,
+                      maxWidth: 316,
+                      child: Padding(padding: const EdgeInsets.only(right: 16), child: _sidebarPanel(isMobile: false)),
+                    ),
+                  ),
+                ),
               ),
             ),
-          ),
-          Expanded(child: _main(isMobile: false)),
-        ],
+            Expanded(child: _main(isMobile: false)),
+          ],
+        ),
       );
     }
 
-    return ColoredBox(color: Pb.page, child: body);
+    return body;
   }
 
   Widget _centerMessage(IconData icon, String text, {Widget? action}) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 34, color: Pb.muted),
-              const SizedBox(height: 10),
+    child: Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 34, color: Pb.muted),
+          const SizedBox(height: 10),
               Text(text, textAlign: TextAlign.center, style: TextStyle(fontSize: 15.5, color: Pb.text)),
-              if (action != null) ...[const SizedBox(height: 14), action],
-            ],
-          ),
-        ),
-      );
+          if (action != null) ...[const SizedBox(height: 14), action],
+        ],
+      ),
+    ),
+  );
 
   // ---------------------------------------------------------------- sidebar
   List<PopupMenuEntry<WsTemplate>> _newMenu() {
     PopupMenuItem<WsTemplate> item(WsTemplate t, IconData icon, Color c, String label, {String? sub}) => PopupMenuItem(
-          value: t,
-          height: sub == null ? 40 : 50,
-          child: Row(
-            children: [
-              Icon(icon, size: 18, color: c),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(label, style: TextStyle(fontSize: 14, color: Pb.text)),
-                    if (sub != null) Text(sub, style: TextStyle(fontSize: 12, color: Pb.muted)),
-                  ],
-                ),
-              ),
-            ],
+      value: t,
+      height: sub == null ? 40 : 50,
+      child: Row(
+        children: [
+          Icon(icon, size: 18, color: c),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(label, style: TextStyle(fontSize: 14, color: Pb.text)),
+                if (sub != null) Text(sub, style: TextStyle(fontSize: 12, color: Pb.muted)),
+              ],
+            ),
           ),
-        );
+        ],
+      ),
+    );
     final t = WsTemplate.all;
     return [
       item(WsTemplate.mathPage, Icons.draw_outlined, _inkColor, 'Caiet de matematică', sub: 'Scrii de mână pe toată pagina'),
@@ -562,50 +600,14 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
     final pinned = list.where((d) => d.pinned).toList();
     final rest = list.where((d) => !d.pinned).toList();
 
-    Widget seg(String v, String label) {
-      final sel = _filter == v;
-      return Expanded(
-        child: CkHover(
-          onTap: () => setState(() => _filter = v),
-          builder: (h) => AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: sel ? Pb.surface : (h ? Pb.surface.withOpacity(0.5) : Colors.transparent),
-              borderRadius: BorderRadius.circular(7),
-              boxShadow: sel ? [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 4, offset: const Offset(0, 1))] : null,
-            ),
-            child: Text(label, style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? Pb.text : Pb.muted)),
-          ),
-        ),
-      );
-    }
-
-    Widget chip(String? value, String label) {
-      final sel = _section == value;
-      return CkHover(
-        onTap: () => setState(() => _section = value),
-        builder: (h) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(
-            color: sel ? Pb.link.withOpacity(0.10) : (h ? Pb.hoverBg : Colors.transparent),
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: sel ? Pb.link.withOpacity(0.6) : Pb.border),
-          ),
-          child: Text(label, style: TextStyle(fontSize: 12.5, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? Pb.link : Pb.text)),
-        ),
-      );
-    }
-
     Widget groupLabel(String t) => Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-          child: Text(t.toUpperCase(), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Pb.muted, letterSpacing: 0.6)),
-        );
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+          child: Text(t, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Pb.muted)),
+    );
 
     Widget content;
     if (_loading) {
-      content = const Center(child: Padding(padding: EdgeInsets.all(30), child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary)));
+      content = Center(child: Padding(padding: EdgeInsets.all(30), child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link)));
     } else if (_loadError != null) {
       content = _centerMessage(Icons.cloud_off_outlined, 'Nu am putut încărca documentele. Reîncarcă pagina.');
     } else if (_docs.isEmpty) {
@@ -625,7 +627,11 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
     }
 
     return Container(
-      decoration: BoxDecoration(color: Pb.surface, border: isMobile ? null : Border(right: BorderSide(color: Pb.border))),
+      margin: isMobile ? const EdgeInsets.only(top: 14) : EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      decoration: isMobile
+          ? BoxDecoration(color: HomeInk.card, borderRadius: const BorderRadius.vertical(top: Radius.circular(HomeCard.radius)))
+          : HomeDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -633,15 +639,9 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
             padding: const EdgeInsets.fromLTRB(14, 14, 12, 10),
             child: Row(
               children: [
-                AppLink(to: '/panou-profesor', child: IconButton(
-                  tooltip: 'Înapoi la panou',
-                  icon: Icon(Icons.arrow_back, size: 19, color: Pb.muted),
-                  splashRadius: 18,
-                  visualDensity: VisualDensity.compact,
-                  onPressed: () => context.go('/panou-profesor'),
-                )),
-                const SizedBox(width: 2),
-                Expanded(child: Text('Atelier', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.3))),
+                AppLink(to: '/panou-profesor', child: HomeIcon(Icons.arrow_back, tip: 'Înapoi la panou', onTap: () => context.go('/panou-profesor'))),
+                const SizedBox(width: 8),
+                Expanded(child: Text('Atelier', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.3))),
                 PopupMenuButton<WsTemplate>(
                   tooltip: 'Document nou',
                   color: Pb.surface,
@@ -649,14 +649,14 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
                   onSelected: _create,
                   itemBuilder: (_) => _newMenu(),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-                    decoration: BoxDecoration(color: Pb.primary, borderRadius: BorderRadius.circular(9)),
+                    padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+                    decoration: BoxDecoration(color: HomeInk.solid, borderRadius: BorderRadius.circular(11)),
                     child: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(Icons.add, size: 17, color: Colors.white),
                         SizedBox(width: 4),
-                        Text('Nou', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Colors.white)),
+                        Text('Nou', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white)),
                       ],
                     ),
                   ),
@@ -671,32 +671,31 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
               onChanged: (v) => setState(() => _q = v),
               style: TextStyle(fontSize: 14, color: Pb.text),
               cursorColor: Pb.primary,
-              decoration: Pb.input(hint: 'Caută în atelier').copyWith(
-                hintStyle: TextStyle(fontSize: 14, color: Pb.muted),
-                prefixIcon: Icon(Icons.search, size: 17, color: Pb.muted),
-                prefixIconConstraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                contentPadding: const EdgeInsets.symmetric(vertical: 9, horizontal: 10),
-              ),
+              decoration: homeSearch('Caută în atelier'),
             ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
-            child: Container(
-              padding: const EdgeInsets.all(3),
-              decoration: BoxDecoration(color: Pb.gray, borderRadius: BorderRadius.circular(10)),
-              child: Row(children: [seg('all', 'Toate'), seg(WsDoc.note, 'Caiet'), seg(WsDoc.code, 'Cod')]),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: HomeSegments(
+                labels: const ['Toate', 'Caiet', 'Cod'],
+                selected: const ['all', WsDoc.note, WsDoc.code].indexOf(_filter),
+                onPick: (i) => setState(() => _filter = const ['all', WsDoc.note, WsDoc.code][i]),
+              ),
             ),
           ),
           if (sections.isNotEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
               child: SizedBox(
-                height: 28,
+                height: 34,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   children: [
-                    chip(null, 'Toate secțiunile'),
-                    for (final s in sections) Padding(padding: const EdgeInsets.only(left: 6), child: chip(s, s)),
+                    HomeChip('Toate secțiunile', selected: _section == null, onTap: () => setState(() => _section = null)),
+                    for (final s in sections)
+                      Padding(padding: const EdgeInsets.only(left: 6), child: HomeChip(s, selected: _section == s, onTap: () => setState(() => _section = s))),
                   ],
                 ),
               ),
@@ -721,7 +720,7 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
       if (d.isCode) (s?.lang ?? d.lang) == 'python' ? 'Python' : 'C++',
       if (d.isInk) 'Scris de mână',
       wsAgo(d.updatedAt),
-    ].join(' · ');
+    ].join(', ');
 
     return CkHover(
       onTap: () => _openDoc(d),
@@ -729,8 +728,8 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
         margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
         padding: const EdgeInsets.fromLTRB(8, 8, 2, 8),
         decoration: BoxDecoration(
-          color: sel ? color.withOpacity(0.10) : (h ? Pb.hoverBg : Colors.transparent),
-          borderRadius: BorderRadius.circular(10),
+          color: sel ? color.withOpacity(0.11) : (h ? HomeInk.hover : HomeInk.hover.withOpacity(0)),
+          borderRadius: BorderRadius.circular(13),
         ),
         child: Row(
           children: [
@@ -739,7 +738,7 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
               height: 32,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: color.withOpacity(0.13), borderRadius: BorderRadius.circular(9)),
-              child: Icon(wsDocIcon(d.type), size: 17, color: color),
+              child: Icon(wsDocIcon(d.type), size: 17, color: Pb.ink(color)),
             ),
             const SizedBox(width: 10),
             Expanded(
@@ -754,31 +753,22 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
                           title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 14, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: Pb.text),
+                          style: TextStyle(fontSize: 14.5, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: Pb.text),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 1),
-                  Text(meta, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: Pb.muted)),
+                  Text(meta, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: Pb.muted)),
                 ],
               ),
             ),
             if (sent > 0)
               Tooltip(
                 message: unseen == 0 ? 'Trimis la $sent, văzut de toți' : 'Trimis la $sent, $unseen încă nu ${unseen == 1 ? 'l-a' : 'l-au'} deschis',
-                child: Container(
-                  margin: const EdgeInsets.only(left: 6),
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(color: (unseen == 0 ? _green : _noteColor).withOpacity(0.13), borderRadius: BorderRadius.circular(999)),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(unseen == 0 ? Icons.done_all : Icons.send, size: 11, color: unseen == 0 ? _green : _noteColor),
-                      const SizedBox(width: 3),
-                      Text('$sent', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: unseen == 0 ? _green : _noteColor)),
-                    ],
-                  ),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 6),
+                  child: HomeTag('$sent', unseen == 0 ? _green : _noteColor, icon: unseen == 0 ? Icons.done_all : Icons.send, small: true),
                 ),
               ),
             _docMenu(d, visible: h || sel),
@@ -790,12 +780,12 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
 
   Widget _docMenu(WsDoc d, {bool visible = true, IconData icon = Icons.more_vert}) {
     Widget mi(IconData i, String t, {bool danger = false}) => Row(
-          children: [
-            Icon(i, size: 17, color: danger ? Pb.danger : Pb.muted),
-            const SizedBox(width: 10),
-            Text(t, style: TextStyle(fontSize: 13.5, color: danger ? Pb.danger : Pb.text)),
-          ],
-        );
+      children: [
+        Icon(i, size: 17, color: danger ? Pb.ink(Pb.danger) : Pb.muted),
+        const SizedBox(width: 10),
+        Text(t, style: TextStyle(fontSize: 14.5, color: danger ? Pb.ink(Pb.danger) : Pb.text)),
+      ],
+    );
     final sent = _sent[d.id]?.length ?? 0;
     return Opacity(
       opacity: visible ? 1 : 0,
@@ -845,23 +835,26 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
   // ---------------------------------------------------------------- main area
   Widget _main({required bool isMobile}) {
     final active = _active == null ? null : _sessions[_active];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _topBar(active, isMobile),
-        Container(height: 1, color: Pb.border),
-        Expanded(
-          child: active == null
-              ? _welcome(isMobile)
-              : ColoredBox(
-                  color: Pb.surface,
-                  child: IndexedStack(
-                    index: _open.indexOf(active.id),
-                    children: [for (final id in _open) _editorFor(_sessions[id]!, isMobile)],
-                  ),
-                ),
-        ),
-      ],
+    if (active == null) return _welcome(isMobile);
+    return Container(
+      margin: isMobile ? const EdgeInsets.only(top: 14) : EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      decoration: isMobile
+          ? BoxDecoration(color: HomeInk.card, borderRadius: const BorderRadius.vertical(top: Radius.circular(HomeCard.radius)))
+          : HomeDeco(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _topBar(active, isMobile),
+          Container(height: 1, color: Pb.border),
+          Expanded(
+            child: IndexedStack(
+              index: _open.indexOf(active.id),
+              children: [for (final id in _open) _editorFor(_sessions[id]!, isMobile)],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -883,28 +876,19 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
     );
 
     return Container(
-      height: 46,
-      color: Pb.surface,
+      height: 54,
+      padding: const EdgeInsets.only(left: 9),
       child: Row(
         children: [
           if (isMobile)
-            IconButton(
-              tooltip: 'Toate documentele',
-              icon: Icon(Icons.arrow_back, size: 20, color: Pb.muted),
-              splashRadius: 18,
-              onPressed: () => setState(() => _mobileList = true),
-            )
+            HomeIcon(Icons.arrow_back, tip: 'Toate documentele', onTap: () => setState(() => _mobileList = true))
           else
-            IconButton(
-              tooltip: _sidebar ? 'Ascunde lista' : 'Arată lista',
-              icon: Icon(_sidebar ? Icons.menu_open : Icons.menu, size: 20, color: Pb.muted),
-              splashRadius: 18,
-              onPressed: () => setState(() => _sidebar = !_sidebar),
-            ),
+            HomeIcon(_sidebar ? Icons.menu_open : Icons.menu, tip: _sidebar ? 'Ascunde lista' : 'Arată lista', onTap: () => setState(() => _sidebar = !_sidebar)),
+          const SizedBox(width: 8),
           Expanded(
             child: isMobile
                 ? (active == null
-                    ? const SizedBox.shrink()
+                      ? const SizedBox.shrink()
                     : Text(active.displayTitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Pb.text)))
                 : tabs,
           ),
@@ -954,13 +938,13 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
       case _Save.error:
         icon = Icons.cloud_off_outlined;
         text = 'Nesalvat';
-        color = _red;
+        color = Pb.ink(_red);
         tip = 'Nu am putut salva. Se reîncearcă la următoarea modificare.';
         break;
       case _Save.tooLarge:
         icon = Icons.warning_amber_rounded;
         text = 'Pagină prea mare';
-        color = _red;
+        color = Pb.ink(_red);
         tip = 'Pagina a depășit limita de mărime. Șterge din ce ai scris ca să poată fi salvată.';
         break;
     }
@@ -968,9 +952,9 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(icon, size: 16, color: color),
-        if (!compact || color == _red) ...[
+        if (!compact || tip != null) ...[
           const SizedBox(width: 5),
-          Text(text, style: TextStyle(fontSize: 12.5, color: color)),
+          Text(text, style: TextStyle(fontSize: 13.5, color: color)),
         ],
       ],
     );
@@ -1002,8 +986,8 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
           ),
           const SizedBox(height: 6),
           Text(
-            [if (section.isNotEmpty) section, 'modificat ${wsAgo(doc?.updatedAt)}'].join('  ·  '),
-            style: TextStyle(fontSize: 12.5, color: Pb.muted),
+            [if (section.isNotEmpty) section, 'modificat ${wsAgo(doc?.updatedAt)}'].join(', '),
+            style: TextStyle(fontSize: 14, color: Pb.muted),
           ),
         ],
       );
@@ -1023,11 +1007,11 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
+          padding: const EdgeInsets.fromLTRB(18, 10, 14, 10),
           decoration: BoxDecoration(border: Border(bottom: BorderSide(color: Pb.border))),
           child: Row(
             children: [
-              Icon(s.isInk ? Icons.draw_outlined : Icons.insert_drive_file_outlined, size: 17, color: color),
+              Icon(s.isInk ? Icons.draw_outlined : Icons.insert_drive_file_outlined, size: 18, color: Pb.ink(color)),
               const SizedBox(width: 8),
               Expanded(
                 child: TextField(
@@ -1048,11 +1032,7 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
               ),
               if (section.isNotEmpty) ...[
                 const SizedBox(width: 10),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-                  decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(999)),
-                  child: Text(section, style: TextStyle(fontSize: 12, color: Pb.muted)),
-                ),
+                HomeTag(section, Pb.muted, small: true),
               ],
             ],
           ),
@@ -1062,64 +1042,58 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
             child: InkPage(initialContent: s.initialContent, handle: s.ink, compact: isMobile, onDirty: () => _touch(s)),
           ),
         if (!s.isInk) Expanded(
-          child: CodeWorkbench(
-            initialCode: s.initialContent,
-            initialLang: s.lang,
-            initialStdin: s.stdin,
-            compact: isMobile,
-            onCodeChanged: (v) {
-              s.code = v;
-              _touch(s);
-            },
-            onLangChanged: (v) {
-              s.lang = v;
-              _touch(s);
-              setState(() {});
-            },
-            onStdinChanged: (v) {
-              s.stdin = v;
-              _touch(s);
-            },
+            child: CodeWorkbench(
+              initialCode: s.initialContent,
+              initialLang: s.lang,
+              initialStdin: s.stdin,
+              compact: isMobile,
+              onCodeChanged: (v) {
+                s.code = v;
+                _touch(s);
+              },
+              onLangChanged: (v) {
+                s.lang = v;
+                _touch(s);
+                setState(() {});
+              },
+              onStdinChanged: (v) {
+                s.stdin = v;
+                _touch(s);
+              },
+            ),
           ),
-        ),
       ],
     );
   }
 
   // ---------------------------------------------------------------- welcome
+  /// Nothing open: what to start, straight on the sky, on one card per kind.
   Widget _welcome(bool isMobile) {
-    Widget card(WsTemplate t, IconData icon) {
+    Widget start(WsTemplate t, IconData icon) {
       final color = wsDocColor(t.type, t.lang);
       return CkHover(
+        press: 0.985,
         onTap: () => _create(t),
-        builder: (h) => AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          transform: Matrix4.translationValues(0, h ? -2 : 0, 0),
-          width: isMobile ? double.infinity : 250,
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: Pb.surface,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: h ? color.withOpacity(0.55) : Pb.border),
-            boxShadow: [BoxShadow(color: (h ? color : Colors.black).withOpacity(h ? 0.14 : 0.04), blurRadius: 18, offset: const Offset(0, 6))],
-          ),
+        builder: (h) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+          decoration: BoxDecoration(color: h ? HomeInk.hover : HomeInk.hover.withOpacity(0), borderRadius: BorderRadius.circular(14)),
           child: Row(
             children: [
               Container(
-                width: 40,
-                height: 40,
+                width: 38,
+                height: 38,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(color: color.withOpacity(0.13), borderRadius: BorderRadius.circular(11)),
-                child: Icon(icon, size: 20, color: color),
+                child: Icon(icon, size: 20, color: Pb.ink(color)),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 13),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(t.name, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: Pb.text)),
-                    const SizedBox(height: 2),
-                    Text(t.desc, style: TextStyle(fontSize: 12.5, color: Pb.muted, height: 1.35)),
+                    Text(t.name, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Pb.text)),
+                    const SizedBox(height: 1),
+                    Text(t.desc, style: TextStyle(fontSize: 13.5, color: Pb.muted, height: 1.4)),
                   ],
                 ),
               ),
@@ -1130,58 +1104,71 @@ class _WorkspaceBodyState extends State<WorkspaceBody> {
     }
 
     final t = WsTemplate.all;
-    Widget group(String title, List<Widget> cards) => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Pb.muted, letterSpacing: 0.3)),
-            const SizedBox(height: 10),
-            Wrap(spacing: 12, runSpacing: 12, children: cards),
-          ],
-        );
-
-    return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(isMobile ? 16 : 40, isMobile ? 22 : 44, isMobile ? 16 : 40, 120),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 800),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Atelierul tău', style: TextStyle(fontSize: isMobile ? 26 : 32, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.5)),
-              const SizedBox(height: 8),
-              Text(
-                'Scrie de mână pe o pagină întreagă, ca într-un caiet, sau deschide un fișier de cod și rulează-l pe loc. '
-                'Totul se salvează singur. Când e gata, trimite-l elevilor și îl găsesc în panoul lor.',
-                style: TextStyle(fontSize: 15, color: Pb.muted, height: 1.55),
-              ),
-              const SizedBox(height: 28),
-              group('SCRIS DE MÂNĂ', [
-                card(t[5], Icons.draw_outlined),
-                card(t[6], Icons.draw_outlined),
-                card(t[7], Icons.draw_outlined),
-              ]),
-              const SizedBox(height: 26),
-              group('PAGINI DE TEXT', [
-                card(t[0], Icons.sticky_note_2_outlined),
-                card(t[1], Icons.event_note_outlined),
-                card(t[2], Icons.assignment_outlined),
-              ]),
-              const SizedBox(height: 26),
-              group('COD', [card(t[3], Icons.code), card(t[4], Icons.code)]),
-              if (_docs.isNotEmpty && !isMobile) ...[
-                const SizedBox(height: 30),
-                Row(
-                  children: [
-                    Icon(Icons.west, size: 16, color: Pb.muted),
-                    const SizedBox(width: 8),
-                    Text('Sau deschide un document din listă.', style: TextStyle(fontSize: 13.5, color: Pb.muted)),
-                  ],
-                ),
-              ],
-            ],
+    Widget group(String title, List<Widget> rows) => HomeCard(
+      padding: const EdgeInsets.fromLTRB(8, 16, 8, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
+            child: Text(title, style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: Pb.text)),
           ),
-        ),
+          ...rows,
+        ],
       ),
+    );
+    final groups = [
+      group('Scris de mână', [start(t[5], Icons.draw_outlined), start(t[6], Icons.draw_outlined), start(t[7], Icons.draw_outlined)]),
+      group('Pagini de text', [start(t[0], Icons.sticky_note_2_outlined), start(t[1], Icons.event_note_outlined), start(t[2], Icons.assignment_outlined)]),
+      group('Cod', [start(t[3], Icons.code), start(t[4], Icons.code)]),
+    ];
+
+    return LayoutBuilder(
+      builder: (context, box) {
+        final columns = box.maxWidth >= 1040 ? 3 : (box.maxWidth >= 720 ? 2 : 1);
+        return SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(isMobile ? 14 : 24, isMobile ? 22 : 28, isMobile ? 14 : 24, 120),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: columns == 3 ? 1120 : 900),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  HomeTitle(
+                    narrow: isMobile,
+                    title: 'Atelierul tău',
+                    text: 'Scrie de mână pe o pagină întreagă, ca într-un caiet, sau deschide un fișier de cod și rulează-l pe loc. '
+                        'Totul se salvează singur. Când e gata, trimite-l elevilor și îl găsesc în panoul lor.',
+                    actions: [
+                      if (!isMobile && !_sidebar)
+                        HomeButton(text: 'Arată lista', icon: Icons.menu, primary: false, onTap: () => setState(() => _sidebar = true)),
+                    ],
+                  ),
+                  SizedBox(height: isMobile ? 20 : 26),
+                  if (columns == 3)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (final (i, g) in groups.indexed) ...[if (i > 0) const SizedBox(width: 16), Expanded(child: g)],
+                      ],
+                    )
+                  else if (columns == 2)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: groups[0]),
+                        const SizedBox(width: 16),
+                        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [groups[1], const SizedBox(height: 16), groups[2]])),
+                      ],
+                    )
+                  else
+                    for (var i = 0; i < 3; i++) Padding(padding: EdgeInsets.only(top: i == 0 ? 0 : 14), child: groups[i]),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -1217,18 +1204,16 @@ class _TabState extends State<_Tab> {
         onTertiaryTapUp: (_) => widget.onClose(),
         child: Container(
           constraints: const BoxConstraints(maxWidth: 210),
+          margin: const EdgeInsets.fromLTRB(0, 9, 4, 9),
           padding: const EdgeInsets.only(left: 12, right: 4),
           decoration: BoxDecoration(
-            color: sel ? Pb.page : (_hover ? Pb.hoverBg : Colors.transparent),
-            border: Border(
-              left: BorderSide(color: Pb.border),
-              bottom: BorderSide(color: sel ? color : Colors.transparent, width: 2),
-            ),
+            color: sel ? color.withOpacity(0.13) : (_hover ? HomeInk.hover : HomeInk.hover.withOpacity(0)),
+            borderRadius: BorderRadius.circular(11),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(wsDocIcon(s.type), size: 15, color: color),
+              Icon(wsDocIcon(s.type), size: 16, color: Pb.ink(color)),
               const SizedBox(width: 7),
               Flexible(
                 child: ValueListenableBuilder<TextEditingValue>(
@@ -1237,7 +1222,7 @@ class _TabState extends State<_Tab> {
                     s.displayTitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 13.5, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? Pb.text : Pb.muted),
+                    style: TextStyle(fontSize: 14, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? Pb.text : Pb.muted),
                   ),
                 ),
               ),
@@ -1276,8 +1261,8 @@ Widget wsDialogShell({required String title, String? subtitle, required Widget b
           clipBehavior: Clip.antiAlias,
           decoration: HomeDeco(),
           child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 14, 12, 12),
@@ -1379,12 +1364,7 @@ class _SendDialogState extends State<_SendDialog> {
                     onChanged: (v) => setState(() => _q = v),
                     style: TextStyle(fontSize: 14, color: Pb.text),
                     cursorColor: Pb.primary,
-                    decoration: Pb.input(hint: 'Caută un elev').copyWith(
-                      hintStyle: TextStyle(fontSize: 14, color: Pb.muted),
-                      prefixIcon: Icon(Icons.search, size: 17, color: Pb.muted),
-                      prefixIconConstraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                      contentPadding: const EdgeInsets.symmetric(vertical: 9, horizontal: 10),
-                    ),
+                    decoration: homeSearch('Caută un elev'),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -1395,12 +1375,12 @@ class _SendDialogState extends State<_SendDialog> {
                   onPressed: list.isEmpty
                       ? null
                       : () => setState(() {
-                            if (allSel) {
-                              _sel.removeAll(list.map((s) => s.id));
-                            } else {
-                              _sel.addAll(list.map((s) => s.id));
-                            }
-                          }),
+                          if (allSel) {
+                            _sel.removeAll(list.map((s) => s.id));
+                          } else {
+                            _sel.addAll(list.map((s) => s.id));
+                          }
+                        }),
                 ),
               ],
             ),
@@ -1421,8 +1401,8 @@ class _SendDialogState extends State<_SendDialog> {
                       return Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
                         decoration: BoxDecoration(
-                          color: sel ? Pb.primary.withOpacity(0.07) : (h ? Pb.hoverBg : Colors.transparent),
-                          borderRadius: BorderRadius.circular(10),
+                          color: sel ? HomeInk.green.withOpacity(0.09) : (h ? HomeInk.hover : HomeInk.hover.withOpacity(0)),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                         child: Row(
                           children: [
@@ -1450,7 +1430,7 @@ class _SendDialogState extends State<_SendDialog> {
                                       'Are deja o versiune, trimisă ${wsAgo(prev.sentAt)}. Va fi înlocuită.',
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(fontSize: 12, color: Pb.muted),
+                                      style: TextStyle(fontSize: 13, color: Pb.muted),
                                     ),
                                 ],
                               ),
@@ -1513,18 +1493,7 @@ class _SentDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final seen = shares.where((s) => s.seen).length;
 
-    Widget pill(String t, Color c, IconData i) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-          decoration: BoxDecoration(color: c.withOpacity(0.13), borderRadius: BorderRadius.circular(999)),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(i, size: 12, color: c),
-              const SizedBox(width: 4),
-              Text(t, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c)),
-            ],
-          ),
-        );
+    Widget pill(String t, Color c, IconData i) => HomeTag(t, c, icon: i, small: true);
 
     return wsDialogShell(
       title: 'Cui i-am trimis',
@@ -1556,7 +1525,7 @@ class _SentDialog extends StatelessWidget {
                                 runSpacing: 4,
                                 crossAxisAlignment: WrapCrossAlignment.center,
                                 children: [
-                                  Text('trimis ${wsAgo(s.sentAt)}', style: TextStyle(fontSize: 12, color: Pb.muted)),
+                                  Text('trimis ${wsAgo(s.sentAt)}', style: TextStyle(fontSize: 13, color: Pb.muted)),
                                   s.seen ? pill('Văzut', _green, Icons.done_all) : pill('Nedeschis', Pb.muted, Icons.schedule),
                                   if (s.studentEdited) pill('A lucrat pe el', _noteColor, Icons.edit_outlined),
                                 ],
@@ -1565,14 +1534,14 @@ class _SentDialog extends StatelessWidget {
                           ),
                         ),
                         AppLink(to: '/material/${s.id}', child: IconButton(
-                          tooltip: s.studentEdited ? 'Vezi ce a lucrat elevul' : 'Vezi ce are elevul',
-                          icon: Icon(Icons.open_in_new, size: 18, color: Pb.muted),
-                          splashRadius: 17,
-                          onPressed: () => onOpen(s),
+                            tooltip: s.studentEdited ? 'Vezi ce a lucrat elevul' : 'Vezi ce are elevul',
+                            icon: Icon(Icons.open_in_new, size: 18, color: Pb.muted),
+                            splashRadius: 17,
+                            onPressed: () => onOpen(s),
                         )),
                         IconButton(
                           tooltip: 'Retrage de la acest elev',
-                          icon: const Icon(Icons.undo, size: 18, color: _red),
+                          icon: Icon(Icons.undo, size: 18, color: Pb.ink(_red)),
                           splashRadius: 17,
                           onPressed: () => onUnsend(s),
                         ),
@@ -1636,21 +1605,7 @@ class _SectionDialogState extends State<_SectionDialog> {
                 runSpacing: 6,
                 children: [
                   for (final s in widget.sections)
-                    CkHover(
-                      onTap: () => setState(() => _c.text = s),
-                      builder: (h) {
-                        final sel = _c.text.trim() == s;
-                        return Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-                          decoration: BoxDecoration(
-                            color: sel ? Pb.link.withOpacity(0.10) : (h ? Pb.hoverBg : Colors.transparent),
-                            borderRadius: BorderRadius.circular(999),
-                            border: Border.all(color: sel ? Pb.link.withOpacity(0.6) : Pb.border),
-                          ),
-                          child: Text(s, style: TextStyle(fontSize: 13, color: sel ? Pb.link : Pb.text)),
-                        );
-                      },
-                    ),
+                    HomeChip(s, selected: _c.text.trim() == s, onTap: () => setState(() => _c.text = s)),
                 ],
               ),
             ],
