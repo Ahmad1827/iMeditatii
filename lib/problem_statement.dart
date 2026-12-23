@@ -7,6 +7,7 @@ import 'statement_sheet.dart';
 import 'statement_text.dart';
 import 'ui_components.dart';
 import 'zoom_view.dart';
+import 'home_kit.dart';
 
 // =============================================================================
 // A PROBLEM'S WHOLE STATEMENT, AS THE STUDENT READS IT
@@ -185,22 +186,22 @@ class _ProblemStatementState extends State<ProblemStatement> {
                 children: [
                   Icon(Icons.picture_as_pdf_outlined, size: 20, color: Pb.link),
                   const SizedBox(width: 10),
-                  Flexible(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                         Text('Rezolvarea pe puncte', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Pb.text)),
-                        const SizedBox(height: 2),
-                        Text(
-                          'O soluție pentru fiecare punctaj, de la primul subtask la 100 de puncte, explicată linie cu linie.',
-                          style: TextStyle(fontSize: 13, color: Pb.muted, height: 1.4),
-                        ),
-                      ],
+                    const SizedBox(height: 2),
+                    Text(
+                      'O soluție pentru fiecare punctaj, de la primul subtask la 100 de puncte, explicată linie cu linie.',
+                      style: TextStyle(fontSize: 13, color: Pb.muted, height: 1.4),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
+            ],
+          ),
+        ),
             PbButton(
               text: 'Deschide PDF-ul',
               icon: Icons.open_in_new,
@@ -208,81 +209,81 @@ class _ProblemStatementState extends State<ProblemStatement> {
               size: PbSize.sm,
               onPressed: () => launchInNewTab(path),
             ),
-          ],
-        ),
-      );
+      ],
+    ),
+  );
 
   /// A problem with no picture of a paper: its own statement, set like one.
   Widget _cSheetButton() => PbButton(
-        text: 'Pe foaie',
-        icon: Icons.description_outlined,
-        variant: PbVariant.outlineSecondary,
-        size: PbSize.sm,
-        onPressed: () => showStatementSheet(context, widget.problem),
-      );
+    text: 'Pe foaie',
+    icon: Icons.description_outlined,
+    variant: PbVariant.outlineSecondary,
+    size: PbSize.sm,
+    onPressed: () => showStatementSheet(context, widget.problem),
+  );
 
   void _showOriginal(List<String> pictures, String? source) => showDialog<void>(
-        context: context,
-        barrierColor: Colors.black87,
-        builder: (d) => Dialog(
-          backgroundColor: Pb.surface,
-          insetPadding: const EdgeInsets.all(16),
-          clipBehavior: Clip.antiAlias,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 980),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(18, 10, 6, 10),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(source ?? 'Subiectul original', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Pb.text)),
-                      ),
-                      IconButton(tooltip: 'Închide', icon: Icon(Icons.close, color: Pb.muted), onPressed: () => Navigator.of(d).pop()),
-                    ],
+    context: context,
+    barrierColor: Colors.black87,
+    builder: (d) => Dialog(
+      backgroundColor: HomeInk.card,
+      insetPadding: const EdgeInsets.all(16),
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(HomeCard.radius)),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 980),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 12, 12),
+              child: Row(
+                children: [
+                  Expanded(
+                        child: Text(source ?? 'Subiectul original', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Pb.text)),
                   ),
-                ),
-                Container(height: 1, color: Pb.border),
-                Flexible(
-                  child: ZoomView(
-                    child: Container(
-                      color: Colors.white, // the paper is white in the dark theme too
-                      padding: const EdgeInsets.all(8),
-                      child: Column(children: [for (final p in pictures) Image.asset(p, fit: BoxFit.fitWidth, width: double.infinity)]),
-                    ),
-                  ),
-                ),
-                Container(height: 1, color: Pb.border),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(18, 8, 18, 12),
-                  child: Text(
-                      '${source != null && source.startsWith('BAC') ? 'Din varianta oficială a Ministerului Educației. ' : ''}$zoomHelp',
-                      style: TextStyle(fontSize: 12.5, color: Pb.muted)),
-                ),
-              ],
+                  HomeIcon(Icons.close, tip: 'Închide', onTap: () => Navigator.of(d).pop()),
+                ],
+              ),
             ),
-          ),
+            Container(height: 1, color: Pb.border),
+            Flexible(
+              child: ZoomView(
+                child: Container(
+                  color: Colors.white, // the paper is white in the dark theme too
+                  padding: const EdgeInsets.all(8),
+                      child: Column(children: [for (final p in pictures) Image.asset(p, fit: BoxFit.fitWidth, width: double.infinity)]),
+                ),
+              ),
+            ),
+            Container(height: 1, color: Pb.border),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 8, 18, 12),
+              child: Text(
+                '${source != null && source.startsWith('BAC') ? 'Din varianta oficială a Ministerului Educației. ' : ''}$zoomHelp',
+                      style: TextStyle(fontSize: 12.5, color: Pb.muted)),
+            ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 
   /// What was different at the exam (a file instead of the keyboard, the
   /// algorithm described in words), so the task above it can say only what to do here.
   Widget _cExamNote(String note) => Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
           Padding(padding: const EdgeInsets.only(top: 2), child: Icon(Icons.info_outline, size: 16, color: Pb.muted)),
-          const SizedBox(width: 8),
-          Expanded(child: StatementText(note, fontSize: 13.5, height: 1.5, color: Pb.muted)),
-        ],
-      );
+      const SizedBox(width: 8),
+      Expanded(child: StatementText(note, fontSize: 13.5, height: 1.5, color: Pb.muted)),
+    ],
+  );
 
   /// The story and the definitions: what the words of the task mean.
   Widget _cContext(List<String> paragraphs) => Container(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+    padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
         decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(12)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
