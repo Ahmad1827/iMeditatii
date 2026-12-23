@@ -15,8 +15,10 @@ import 'app_colors.dart';
 import 'custom_navbar.dart';
 import 'home_ambient.dart' show HomeSky;
 import 'sticky_footer.dart';
+import 'clean_kit.dart' show CkAvatar, CkFooter, ckCardTitle, ckSubjectColor;
+import 'home_kit.dart';
 import 'ui_components.dart'
-    show StyleBuilder, AppStyle, Pb, PbButton, PbVariant, PbSize, PbLink, PbContainer, PbAlert, PbAlertType;
+    show StyleBuilder, AppStyle, Pb, PbButton, PbVariant, PbSize, PbLink, PbAlert, PbAlertType;
 
 class RetroBlock extends StatelessWidget {
   final Widget child;
@@ -318,7 +320,7 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
           ),
           backgroundColor: isError ? const Color(0xFFB4232A) : const Color(0xFF212529),
           behavior: SnackBarBehavior.floating,
-          shape: const RoundedRectangleBorder(borderRadius: Pb.radius),
+          shape: RoundedRectangleBorder(borderRadius: Pb.radius),
         ),
       );
       return;
@@ -404,48 +406,11 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
   }
 
   // ===========================================================================
-  // CLEAN — cover banner profile, stat tiles, rating distribution, Stripe card
+  // CLEAN: who it is on the sky, the price and the way to write on a card beside,
+  // then what they say about themselves and what the students say
   // ===========================================================================
-  static const Color _cGreen = Color(0xFF10B981);
   static const Color _cAmber = Color(0xFFF59E0B);
-  static const Color _cRose = Color(0xFFE5484D);
   static const Color _cBlue = Color(0xFF3B82F6);
-
-  Color _subjectColor(String s) {
-    final l = s.toLowerCase();
-    if (l.contains('matemat')) return _cRose;
-    if (l.contains('info')) return Pb.primary;
-    if (l.contains('fizic')) return const Color(0xFF8B5CF6);
-    if (l.contains('chim')) return const Color(0xFF14B8A6);
-    if (l.contains('bio')) return const Color(0xFF22A06B);
-    if (l.contains('român')) return _cBlue;
-    if (l.contains('englez')) return _cAmber;
-    if (l.contains('francez')) return const Color(0xFF6366F1);
-    if (l.contains('istorie')) return const Color(0xFFD97706);
-    if (l.contains('geograf')) return const Color(0xFF0EA5E9);
-    return Pb.primary;
-  }
-
-  BoxDecoration _deco({double r = 16}) => BoxDecoration(
-        color: Pb.surface,
-        borderRadius: BorderRadius.circular(r),
-        border: Border.all(color: Pb.border.withOpacity(0.7)),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(AppColors.isDark ? 0.3 : 0.06), blurRadius: 24, offset: const Offset(0, 8)),
-        ],
-      );
-
-  Widget _cardTitle(IconData i, String t, {Widget? trailing}) => Padding(
-        padding: const EdgeInsets.only(bottom: 14),
-        child: Row(
-          children: [
-            Icon(i, size: 19, color: Pb.muted),
-            const SizedBox(width: 9),
-            Expanded(child: Text(t, style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: Pb.text))),
-            if (trailing != null) trailing,
-          ],
-        ),
-      );
 
   Widget _buildClean(bool isMobile) {
     final currentUserId = _auth.currentUser?.uid;
@@ -463,16 +428,17 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
               onToggleCards: () => setState(() => _cHidden = !_cHidden),
               hideLabel: 'Ascunde profilul',
               showLabel: 'Arată profilul',
+              smallToggle: true,
               child: StreamBuilder<DocumentSnapshot>(
                 stream: _fire.collection('users').doc(widget.teacherId).snapshots(),
                 builder: (context, userSnap) {
                   Widget body;
                   if (!userSnap.hasData) {
-                    body = const Padding(padding: EdgeInsets.all(60), child: Center(child: CircularProgressIndicator(color: Pb.primary)));
+                    body = Padding(padding: EdgeInsets.all(60), child: Center(child: CircularProgressIndicator(color: Pb.link)));
                   } else if (!userSnap.data!.exists) {
                     body = Container(
                       padding: const EdgeInsets.all(30),
-                      decoration: _deco(r: 14),
+                      decoration: HomeDeco(),
                       child: Column(
                         children: [
                           Icon(Icons.person_off_outlined, size: 36, color: Pb.muted),
@@ -502,19 +468,170 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
                     controller: _scrollController,
                     body: Center(
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 1140),
+                        constraints: const BoxConstraints(maxWidth: 1208),
                         child: Padding(
-                          padding: EdgeInsets.fromLTRB(isMobile ? 12 : 24, isMobile ? 20 : 36, isMobile ? 12 : 24, 0),
-                          child: KeyedSubtree(key: _cMainKey, child: _PrReveal(child: body)),
+                          padding: EdgeInsets.fromLTRB(isMobile ? 14 : 28, isMobile ? 56 : 40, isMobile ? 14 : 28, isMobile ? 20 : 32),
+                          child: KeyedSubtree(key: _cMainKey, child: HomeReveal(child: body)),
                         ),
                       ),
                     ),
-                    footer: KeyedSubtree(key: _cFootKey, child: _cFooter(isMobile)),
+                    footer: KeyedSubtree(key: _cFootKey, child: CkFooter(isMobile: isMobile)),
                   );
                 },
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+
+  /// The face and the name straight on the sky, with what they teach.
+  Widget _cHero(String name, String email, String image, String subject, String experience, bool isApproved, bool isMyProfile, String uid,
+      Color c, bool isMobile, {required Widget side}) {
+    final years = int.tryParse(experience) ?? 0;
+    final size = isMobile ? 76.0 : 108.0;
+
+    final face = Stack(
+      alignment: Alignment.bottomRight,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(4),
+          decoration: BoxDecoration(color: HomeInk.card, shape: BoxShape.circle),
+          child: CkAvatar(name: name, image: image, size: size, color: c),
+        ),
+        if (isMyProfile)
+          Tooltip(
+            message: 'Schimbă poza',
+            child: HomeTap(
+              label: 'Schimbă poza',
+              press: 0.94,
+              onTap: () {
+                if (!_uploading) _changePhoto(uid);
+              },
+              builder: (h) => Container(
+                width: 34,
+                height: 34,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: Pb.primary, shape: BoxShape.circle, border: Border.all(color: HomeInk.card, width: 3)),
+                child: _uploading
+                    ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                    : const Icon(Icons.photo_camera_outlined, color: Colors.white, size: 16),
+              ),
+            ),
+          ),
+      ],
+    );
+
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            name,
+            style: TextStyle(fontSize: isMobile ? 26 : 38, fontWeight: FontWeight.w700, letterSpacing: isMobile ? -0.6 : -1, height: 1.12, color: HomeInk.skyText),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          'Profesor de ${subject.isEmpty ? 'meditații' : subject[0].toLowerCase() + subject.substring(1)}, '
+          '${years == 0 ? 'nou pe iMeditații' : '$years ${years == 1 ? 'an' : (years >= 20 ? 'de ani' : 'ani')} de experiență'}',
+          style: TextStyle(fontSize: isMobile ? 15 : 17, color: HomeInk.skyMuted, height: 1.45),
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            isApproved
+                ? HomeTag('Profil verificat', Pb.primary, icon: Icons.verified, onSky: true)
+                : const HomeTag('În așteptare', _cAmber, icon: Icons.hourglass_top_rounded, onSky: true),
+            if (email.isNotEmpty) Text(email, style: TextStyle(fontSize: 14, color: HomeInk.skyMuted)),
+          ],
+        ),
+      ],
+    );
+
+    final who = Row(children: [face, SizedBox(width: isMobile ? 14 : 24), Expanded(child: words)]);
+    if (isMobile) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [who, const SizedBox(height: 20), side]);
+    return Row(children: [Expanded(child: who), const SizedBox(width: 36), SizedBox(width: 340, child: side)]);
+  }
+
+  /// What an hour costs, how the students rate it, and the way to write.
+  Widget _cBook(String name, String price, String contact, int solved, bool isMyProfile, String uid, bool isMobile) {
+    final phone = contact.isEmpty || contact == 'N/A' ? null : contact;
+    Widget line(String label, Widget value) => Padding(
+          padding: const EdgeInsets.only(top: 7),
+          child: Row(children: [Expanded(child: Text(label, style: TextStyle(fontSize: 14, color: Pb.muted))), value]),
+        );
+    Widget strong(String t) => Text(t, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Pb.text));
+
+    return HomeCard(
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text.rich(
+            TextSpan(children: [
+              TextSpan(text: price, style: TextStyle(fontSize: 34, fontWeight: FontWeight.w700, letterSpacing: -1, color: Pb.text)),
+              TextSpan(text: '  RON pe oră', style: TextStyle(fontSize: 14.5, color: Pb.muted)),
+            ]),
+          ),
+          StreamBuilder<QuerySnapshot>(
+            stream: _fire.collection('teachers').doc(widget.teacherId).collection('reviews').snapshots(),
+            builder: (context, snap) {
+              final ratings = (snap.data?.docs ?? []).map((d) => ((d.data() as Map)['rating'] as num?)?.toDouble() ?? 0).toList();
+              if (ratings.isEmpty) return line('Recenzii', strong('Încă niciuna'));
+              final avg = ratings.reduce((a, b) => a + b) / ratings.length;
+              return line(
+                ratings.length == 1 ? 'O recenzie' : '${ratings.length} recenzii',
+                Row(children: [const Icon(Icons.star_rounded, size: 17, color: _cAmber), const SizedBox(width: 4), strong(avg.toStringAsFixed(1))]),
+              );
+            },
+          ),
+          line('Probleme rezolvate', strong('$solved')),
+          line(
+            'Telefon',
+            phone == null
+                ? strong('Nespecificat')
+                : Tooltip(
+                    message: 'Copiază numărul',
+                    child: HomeTap(
+                      label: 'Copiază numărul $phone',
+                      onTap: () {
+                        Clipboard.setData(ClipboardData(text: phone));
+                        _showToast('Copiat.', friendly: 'Numărul a fost copiat.');
+                      },
+                      builder: (h) => Row(
+                        children: [strong(phone), const SizedBox(width: 6), Icon(Icons.copy_rounded, size: 15, color: h ? Pb.text : Pb.muted)],
+                      ),
+                    ),
+                  ),
+          ),
+          const SizedBox(height: 16),
+          if (isMyProfile)
+            PbButton(text: 'Editează profilul', icon: Icons.edit_outlined, variant: PbVariant.outlineSecondary, fullWidth: true, onPressed: () => _openEditDialog(uid, isMobile))
+          else
+            PbButton(
+              text: 'Scrie un mesaj',
+              icon: Icons.chat_bubble_outline,
+              fullWidth: true,
+              loading: _cOpening,
+              onPressed: _cOpening
+                  ? null
+                  : () async {
+                      setState(() => _cOpening = true);
+                      try {
+                        final chatId = await _openOrCreateChat(context, widget.teacherId, name);
+                        if (mounted && chatId.isNotEmpty) context.push('/chat/$chatId', extra: name);
+                      } finally {
+                        if (mounted) setState(() => _cOpening = false);
+                      }
+                    },
+            ),
         ],
       ),
     );
@@ -534,26 +651,18 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
         ? 'Mentor dedicat pregătirii interactive și aprofundate. Sesiuni 1 la 1 personalizate, cu tablă interactivă live.'
         : '${t['bio']}'.trim();
     final bool isApproved = t['active'] == true;
-    final c = _subjectColor(subject);
+    final c = ckSubjectColor(subject);
 
-    final right = <Widget>[
-      _cStats(price, experience, _solvedOf(userData), c, isMobile),
-      const SizedBox(height: 16),
-      _cAbout(bio, c),
-      const SizedBox(height: 16),
-      if (isMyProfile) ...[
-        _cStripe(hasStripeId, isStripeReady, email, isMobile),
-        const SizedBox(height: 16),
-      ],
-      _cReviews(c),
-    ];
+    final about = _cAbout(bio);
+    final reviews = _cReviews(c);
+    final pay = isMyProfile ? _cStripe(hasStripeId, isStripeReady, email, isMobile) : null;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (isOwner) _cAdmin(),
         if (isMyProfile && !isApproved)
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(bottom: 16),
             child: PbAlert(
               type: PbAlertType.warning,
@@ -564,203 +673,31 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
               ),
             ),
           ),
-        if (!isMobile)
+        _cHero(name, email, image, subject, experience, isApproved, isMyProfile, uid, c, isMobile,
+            side: _cBook(name, price, contact, _solvedOf(userData), isMyProfile, uid, isMobile)),
+        SizedBox(height: isMobile ? 16 : 28),
+        if (isMobile) ...[
+          about,
+          const SizedBox(height: 14),
+          if (pay != null) ...[pay, const SizedBox(height: 14)],
+          reviews,
+        ] else
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(width: 340, child: _cIdentity(name, email, image, subject, contact, isApproved, isMyProfile, uid, c, isMobile)),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [about, if (pay != null) ...[const SizedBox(height: 16), pay]],
+                ),
+              ),
               const SizedBox(width: 20),
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: right)),
+              Expanded(child: reviews),
             ],
-          )
-        else ...[
-          _cIdentity(name, email, image, subject, contact, isApproved, isMyProfile, uid, c, isMobile),
-          const SizedBox(height: 16),
-          ...right,
-        ],
+          ),
       ],
     );
   }
-
-  Widget _cIdentity(String name, String email, String image, String subject, String contact, bool isApproved, bool isMyProfile,
-      String uid, Color c, bool isMobile) {
-    final parts = name.trim().split(RegExp(r'\s+')).where((w) => w.isNotEmpty).take(2);
-    final initials = parts.isEmpty ? '?' : parts.map((w) => w[0].toUpperCase()).join();
-    const avatar = 108.0;
-
-    Widget chip(String label, Color col, {IconData? icon}) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(color: col.withOpacity(0.12), borderRadius: BorderRadius.circular(999)),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[Icon(icon, size: 13, color: col), const SizedBox(width: 4)],
-              Text(label, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: col)),
-            ],
-          ),
-        );
-
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: _deco(r: 18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Stack(
-            clipBehavior: Clip.none,
-            alignment: Alignment.topCenter,
-            children: [
-              Container(
-                height: 104,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [c.withOpacity(0.85), Color.lerp(c, _cBlue, 0.45)!.withOpacity(0.7)],
-                  ),
-                ),
-                child: Align(
-                  alignment: Alignment.topRight,
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Icon(_getSubjectIcon(subject), size: 26, color: Colors.white.withOpacity(0.7)),
-                  ),
-                ),
-              ),
-              Positioned(
-                bottom: -avatar / 2,
-                child: Stack(
-                  alignment: Alignment.bottomRight,
-                  children: [
-                    Container(
-                      width: avatar,
-                      height: avatar,
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(color: Pb.surface, shape: BoxShape.circle),
-                      child: CircleAvatar(
-                        backgroundColor: c.withOpacity(0.15),
-                        backgroundImage: image.isNotEmpty ? CachedNetworkImageProvider(image) : null,
-                        child: image.isEmpty
-                            ? Text(initials, style: TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: c))
-                            : null,
-                      ),
-                    ),
-                    if (isMyProfile)
-                      MouseRegion(
-                        cursor: SystemMouseCursors.click,
-                        child: GestureDetector(
-                          onTap: _uploading ? null : () => _changePhoto(uid),
-                          child: Container(
-                            width: 34,
-                            height: 34,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: Pb.primary,
-                              shape: BoxShape.circle,
-                              border: Border.all(color: Pb.surface, width: 3),
-                            ),
-                            child: _uploading
-                                ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                                : const Icon(Icons.photo_camera_outlined, color: Colors.white, size: 16),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: avatar / 2 + 12),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-            child: Column(
-              children: [
-                Text(name,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.3)),
-                if (email.isNotEmpty) ...[
-                  const SizedBox(height: 3),
-                  Text(email, textAlign: TextAlign.center, style: TextStyle(fontSize: 13.5, color: Pb.muted)),
-                ],
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  alignment: WrapAlignment.center,
-                  children: [
-                    chip(subject, c),
-                    isApproved
-                        ? chip('Verificat', _cGreen, icon: Icons.verified)
-                        : chip('În așteptare', _cAmber, icon: Icons.hourglass_top_rounded),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
-                  decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(12)),
-                  child: Row(
-                    children: [
-                      Icon(Icons.phone_outlined, size: 18, color: Pb.muted),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          contact.isEmpty || contact == 'N/A' ? 'Telefon nespecificat' : contact,
-                          style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: Pb.text),
-                        ),
-                      ),
-                      if (contact.isNotEmpty && contact != 'N/A')
-                        IconButton(
-                          tooltip: 'Copiază',
-                          splashRadius: 18,
-                          icon: Icon(Icons.copy_rounded, size: 17, color: Pb.muted),
-                          onPressed: () {
-                            Clipboard.setData(ClipboardData(text: contact));
-                            _showToast('Copiat.', friendly: 'Numărul a fost copiat.');
-                          },
-                        )
-                      else
-                        const SizedBox(height: 40),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-                if (isMyProfile)
-                  PbButton(
-                    text: 'Editează profilul',
-                    icon: Icons.edit_outlined,
-                    variant: PbVariant.outlineSecondary,
-                    fullWidth: true,
-                    onPressed: () => _openEditDialog(uid, isMobile),
-                  )
-                else
-                  PbButton(
-                    text: 'Scrie un mesaj',
-                    icon: Icons.chat_bubble_outline,
-                    fullWidth: true,
-                    loading: _cOpening,
-                    onPressed: _cOpening
-                        ? null
-                        : () async {
-                            setState(() => _cOpening = true);
-                            try {
-                              final chatId = await _openOrCreateChat(context, widget.teacherId, name);
-                              if (mounted && chatId.isNotEmpty) context.push('/chat/$chatId', extra: name);
-                            } finally {
-                              if (mounted) setState(() => _cOpening = false);
-                            }
-                          },
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // problems solved, counted on the user document as for a student
-  static int _solvedOf(Map<String, dynamic> userData) =>
-      (userData['solvedCount'] as num?)?.toInt() ?? ((userData['solvedIds'] as List?) ?? const []).length;
 
   // four stat tiles: one row on a wide screen, two rows of two on a phone
   Widget _statRows(List<Widget> tiles, double gap, bool isMobile) {
@@ -771,94 +708,37 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
     return Column(children: [row(tiles.sublist(0, 2)), SizedBox(height: gap), row(tiles.sublist(2))]);
   }
 
-  Widget _cStats(String price, String exp, int solved, Color c, bool isMobile) {
-    return StreamBuilder<QuerySnapshot>(
-      stream: _fire.collection('teachers').doc(widget.teacherId).collection('reviews').snapshots(),
-      builder: (context, snap) {
-        final docs = snap.data?.docs ?? [];
-        final ratings = docs.map((d) => ((d.data() as Map)['rating'] as num?)?.toDouble() ?? 0).toList();
-        final avg = ratings.isEmpty ? 0.0 : ratings.reduce((a, b) => a + b) / ratings.length;
-        final expN = int.tryParse(exp) ?? 0;
+  // problems solved, counted on the user document as for a student
+  static int _solvedOf(Map<String, dynamic> userData) =>
+      (userData['solvedCount'] as num?)?.toInt() ?? ((userData['solvedIds'] as List?) ?? const []).length;
 
-        Widget tile(IconData i, String label, String value, String sub, Color col) => Container(
-              padding: EdgeInsets.all(isMobile ? 12 : 16),
-              decoration: _deco(r: 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        width: 30,
-                        height: 30,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(color: col.withOpacity(0.12), borderRadius: BorderRadius.circular(9)),
-                        child: Icon(i, size: 16, color: col),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: Pb.muted)),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Text(value,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: isMobile ? 17 : 21, fontWeight: FontWeight.w700, color: Pb.text)),
-                  Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: Pb.muted)),
-                ],
-              ),
-            );
-
-        return _statRows([
-          tile(Icons.payments_outlined, 'Tarif', '$price RON', 'pe oră', Pb.primary),
-          tile(Icons.military_tech_outlined, 'Experiență', expN == 0 ? 'Nou' : '$expN ${expN == 1 ? 'an' : 'ani'}', 'de predare', _cAmber),
-          tile(
-            Icons.star_rounded,
-            'Rating',
-            ratings.isEmpty ? '–' : avg.toStringAsFixed(1),
-            ratings.isEmpty ? 'fără recenzii' : '${ratings.length} ${ratings.length == 1 ? 'recenzie' : 'recenzii'}',
-            _cRose,
-          ),
-          tile(Icons.check_circle_outline, 'Rezolvate', '$solved', solved == 1 ? 'problemă' : 'probleme', _cBlue),
-        ], isMobile ? 8 : 12, isMobile);
-      },
-    );
-  }
-
-  Widget _cAbout(String bio, Color c) {
-    final features = [
-      (Icons.draw_outlined, 'Tablă interactivă live', _cBlue),
-      (Icons.school_outlined, 'Pregătire pentru Bac', Pb.primary),
-      (Icons.quiz_outlined, 'Teme și probleme', _cAmber),
-      (Icons.forum_outlined, 'Feedback 1 la 1', _cRose),
+  Widget _cAbout(String bio) {
+    const features = [
+      (Icons.draw_outlined, 'Tablă interactivă live'),
+      (Icons.school_outlined, 'Pregătire pentru Bac'),
+      (Icons.quiz_outlined, 'Teme și probleme'),
+      (Icons.forum_outlined, 'Feedback 1 la 1'),
     ];
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: _deco(r: 16),
+    return HomeCard(
+      padding: const EdgeInsets.fromLTRB(22, 18, 22, 22),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _cardTitle(Icons.person_outline, 'Despre'),
-          Text(bio, style: TextStyle(fontSize: 15, color: Pb.text, height: 1.65)),
+          ckCardTitle(Icons.person_outline, 'Despre'),
+          Text(bio, style: TextStyle(fontSize: 15.5, color: Pb.text, height: 1.65)),
           const SizedBox(height: 16),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: 18,
+            runSpacing: 10,
             children: [
-              for (final f in features)
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-                  decoration: BoxDecoration(color: f.$3.withOpacity(0.08), borderRadius: BorderRadius.circular(10)),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(f.$1, size: 16, color: f.$3),
-                      const SizedBox(width: 7),
-                      Text(f.$2, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: Pb.text)),
-                    ],
-                  ),
+              for (final (icon, t) in features)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(icon, size: 18, color: Pb.link),
+                    const SizedBox(width: 8),
+                    Text(t, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Pb.text)),
+                  ],
                 ),
             ],
           ),
@@ -891,15 +771,15 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
 
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: _deco(r: 16),
+      decoration: HomeDeco(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _cardTitle(
+          ckCardTitle(
             Icons.account_balance_wallet_outlined,
             'Plăți',
             trailing: _isCheckingStatus
-                ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary))
+                ? SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link))
                 : Text('prin Stripe', style: TextStyle(fontSize: 12.5, color: Pb.muted)),
           ),
           PbAlert(
@@ -999,11 +879,11 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
 
         return Container(
           padding: const EdgeInsets.all(20),
-          decoration: _deco(r: 16),
+          decoration: HomeDeco(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _cardTitle(
+              ckCardTitle(
                 Icons.reviews_outlined,
                 'Recenzii',
                 trailing: docs.length > 3
@@ -1011,7 +891,7 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
                     : null,
               ),
               if (!snap.hasData)
-                const Padding(padding: EdgeInsets.all(12), child: Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary)))
+                Padding(padding: EdgeInsets.all(12), child: Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link)))
               else if (docs.isEmpty)
                 Container(
                   padding: const EdgeInsets.all(18),
@@ -1047,7 +927,7 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
                             radius: 16,
                             backgroundColor: c.withOpacity(0.14),
                             child: Text(author.isEmpty ? '?' : author[0].toUpperCase(),
-                                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: c)),
+                                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Pb.ink(c))),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -1096,18 +976,14 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
         return Container(
           margin: const EdgeInsets.only(bottom: 16),
           padding: const EdgeInsets.all(18),
-          decoration: _deco(r: 16).copyWith(border: Border.all(color: _cBlue.withOpacity(0.45))),
+          decoration: HomeDeco(edge: _cBlue.withOpacity(0.45)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _cardTitle(
+              ckCardTitle(
                 Icons.admin_panel_settings_outlined,
                 'Profesori în așteptare',
-                trailing: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
-                  decoration: BoxDecoration(color: _cBlue.withOpacity(0.12), borderRadius: BorderRadius.circular(999)),
-                  child: Text('${pending.length}', style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: _cBlue)),
-                ),
+                trailing: HomeTag('${pending.length}', _cBlue),
               ),
               for (final doc in pending)
                 Builder(builder: (context) {
@@ -1181,7 +1057,7 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
         builder: (ctx, setLocal) => Dialog(
           backgroundColor: Pb.surface,
           insetPadding: const EdgeInsets.all(16),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: Pb.border)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: Pb.border)),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 540),
             child: Column(
@@ -1251,27 +1127,6 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _cFooter(bool isMobile) {
-    final links = [
-      AppLink(to: '/termeni-si-conditii', child: PbLink(text: 'Termeni și condiții', fontSize: 14, onTap: () => context.go('/termeni-si-conditii'))),
-      AppLink(to: '/politica-confidentialitate', child: PbLink(text: 'Politica de confidențialitate', fontSize: 14, onTap: () => context.go('/politica-confidentialitate'))),
-    ];
-    final copy = Text('© 2026 iMeditații', style: TextStyle(color: Pb.muted, fontSize: 14));
-    return Container(
-      decoration: BoxDecoration(color: Pb.surface, border: Border(top: BorderSide(color: Pb.border))),
-      padding: const EdgeInsets.symmetric(vertical: 22),
-      child: PbContainer(
-        child: isMobile
-            ? Column(children: [
-                copy,
-                const SizedBox(height: 10),
-                Wrap(spacing: 18, runSpacing: 8, alignment: WrapAlignment.center, children: links),
-              ])
-            : Row(children: [copy, const Spacer(), ...links.expand((l) => [const SizedBox(width: 22), l])]),
       ),
     );
   }
@@ -2016,34 +1871,6 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
           focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.zero, borderSide: BorderSide(color: AppColors.sky, width: 2.5)),
         ),
       ),
-    );
-  }
-}
-
-class _PrReveal extends StatefulWidget {
-  final Widget child;
-  const _PrReveal({required this.child});
-
-  @override
-  State<_PrReveal> createState() => _PrRevealState();
-}
-
-class _PrRevealState extends State<_PrReveal> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 520))..forward();
-  late final Animation<double> _a = CurvedAnimation(parent: _c, curve: Curves.easeOutCubic);
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (MediaQuery.of(context).disableAnimations) return widget.child;
-    return FadeTransition(
-      opacity: _a,
-      child: SlideTransition(position: Tween(begin: const Offset(0, 0.03), end: Offset.zero).animate(_a), child: widget.child),
     );
   }
 }
