@@ -4,21 +4,21 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 
 import 'app_link.dart';
-import 'brand_mark.dart';
 import 'custom_navbar.dart' show CustomNavbar;
 import 'ui_components.dart' show StyleBuilder, Pb, PbButton, PbVariant;
+import 'home_kit.dart';
+import 'home_ambient.dart' show HomeSky;
 
 // =============================================================================
 // Legal pages: Termeni și condiții + Politica de confidențialitate
 //
 // Retro  - unchanged ("USER AGREEMENT" / "DATA DIRECTIVE" documents).
-// Clean  - a reader layout:
-//            * reading-progress bar under the navbar
+// Clean  - a reader layout on the sky, like a lesson:
+//            * title, intro and the switch between the two documents on the sky
 //            * table of contents that follows the scroll and jumps on click
-//              (side panel on desktop, chip strip on phones)
+//              (side card on desktop, chip strip on phones)
 //            * "Pe scurt" card with the three things that matter most
-//            * numbered section cards, each with its own colour
-//            * switch between the two documents without leaving the page
+//            * the whole text on one card, in numbered sections
 //
 // The legal text itself is the same in both styles and lives in one place
 // (_termsDoc / _privacyDoc at the bottom of this file).
@@ -90,11 +90,6 @@ const String _updatedClean = '1 noiembrie 2024';
 
 const Color _lGreen = Color(0xFF10B981);
 const Color _lBlue = Color(0xFF3B82F6);
-const Color _lViolet = Color(0xFF8B5CF6);
-const Color _lAmber = Color(0xFFF59E0B);
-const Color _lRose = Color(0xFFE5484D);
-const Color _lTeal = Color(0xFF14B8A6);
-const List<Color> _lCycle = [_lGreen, _lBlue, _lViolet, _lAmber, _lRose, _lTeal];
 
 // =============================================================================
 // SCREENS
@@ -126,6 +121,7 @@ class _LegalPageState extends State<_LegalPage> {
   final ScrollController _scroll = ScrollController();
   final ScrollController _chipScroll = ScrollController();
   final GlobalKey _viewportKey = GlobalKey();
+  final GlobalKey _mainKey = GlobalKey();
   late final List<GlobalKey> _keys = [for (final _ in widget.doc.sections) GlobalKey()];
   late final List<GlobalKey> _chipKeys = [for (final _ in widget.doc.sections) GlobalKey()];
 
@@ -212,8 +208,6 @@ class _LegalPageState extends State<_LegalPage> {
 
   String _fix(String s) => s.replaceAll('iMeditatii', 'iMeditații');
 
-  bool get _dark => Pb.page.computeLuminance() < 0.5;
-
   @override
   Widget build(BuildContext context) {
     return StyleBuilder(
@@ -228,24 +222,16 @@ class _LegalPageState extends State<_LegalPage> {
     final content = SingleChildScrollView(
       key: _viewportKey,
       controller: _scroll,
-      padding: EdgeInsets.fromLTRB(isMobile ? 14 : 8, isMobile ? 18 : 30, isMobile ? 14 : 24, 40),
+      padding: EdgeInsets.fromLTRB(isMobile ? 14 : 0, isMobile ? 20 : 44, isMobile ? 14 : 28, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _cHeader(isMobile),
-          const SizedBox(height: 18),
+          SizedBox(height: isMobile ? 20 : 28),
           _cSummary(isMobile),
-          const SizedBox(height: 22),
-          for (var i = 0; i < doc.sections.length; i++)
-            Padding(
-              key: _keys[i],
-              padding: const EdgeInsets.only(bottom: 14),
-              child: _cSection(i, isMobile),
-            ),
-          const SizedBox(height: 8),
-          _cEnd(isMobile),
-          const SizedBox(height: 26),
-          Center(child: Text('© 2026 iMeditații', style: TextStyle(fontSize: 13, color: Pb.muted))),
+          const SizedBox(height: 16),
+          _cText(isMobile),
+          SizedBox(height: isMobile ? 24 : 40),
         ],
       ),
     );
@@ -255,20 +241,25 @@ class _LegalPageState extends State<_LegalPage> {
       body: Column(
         children: [
           const CustomNavbar(),
-          _cProgressBar(),
-          if (isMobile) _cChipStrip(),
           Expanded(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1120),
+            child: HomeSky(
+              armies: false,
+              blockers: [_mainKey],
+              child: KeyedSubtree(
+                key: _mainKey,
                 child: isMobile
-                    ? content
-                    : Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(width: 290, child: _cSidePanel()),
-                          Expanded(child: Scrollbar(controller: _scroll, child: content)),
-                        ],
+                    ? Column(children: [_cChipStrip(), Expanded(child: content)])
+                    : Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 1180),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(width: 320, child: _cSidePanel()),
+                              Expanded(child: content),
+                            ],
+                          ),
+                        ),
                       ),
               ),
             ),
@@ -278,265 +269,62 @@ class _LegalPageState extends State<_LegalPage> {
     );
   }
 
-  BoxDecoration _cCard({Color? tint, bool hover = false, double r = 16}) => BoxDecoration(
-        color: Pb.surface,
-        borderRadius: BorderRadius.circular(r),
-        border: Border.all(color: tint != null && hover ? tint.withOpacity(0.5) : Pb.border.withOpacity(0.7)),
-        boxShadow: [
-          BoxShadow(
-            color: tint != null && hover
-                ? tint.withOpacity(_dark ? 0.2 : 0.15)
-                : Colors.black.withOpacity(_dark ? 0.3 : 0.06),
-            blurRadius: hover ? 30 : 22,
-            offset: Offset(0, hover ? 10 : 7),
-          ),
-        ],
-      );
-
-  Widget _cProgressBar() => Container(
-        height: 3,
-        color: Pb.border.withOpacity(0.5),
-        alignment: Alignment.centerLeft,
-        child: AnimatedFractionallySizedBox(
-          duration: const Duration(milliseconds: 120),
-          alignment: Alignment.centerLeft,
-          widthFactor: _progress.clamp(0.0, 1.0),
-          heightFactor: 1,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [doc.accent, _lTeal]),
-              borderRadius: const BorderRadius.horizontal(right: Radius.circular(3)),
-            ),
-          ),
-        ),
-      );
-
   // ------------------------------------------------------------------ header
-  Widget _cDocSwitch() {
-    Widget tab(String label, IconData icon, bool sel, Color c, VoidCallback onTap) => _LHover(
-          onTap: sel ? null : onTap,
-          builder: (h) => AnimatedContainer(
-            duration: const Duration(milliseconds: 160),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-            decoration: BoxDecoration(
-              color: sel ? Pb.surface : (h ? Pb.surface.withOpacity(0.6) : Colors.transparent),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: sel ? c.withOpacity(0.4) : Colors.transparent),
-              boxShadow: sel ? [BoxShadow(color: c.withOpacity(0.2), blurRadius: 8, offset: const Offset(0, 2))] : null,
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon, size: 16, color: sel || h ? c : Pb.muted),
-                const SizedBox(width: 6),
-                Text(label,
-                    style: TextStyle(
-                        fontSize: 13.5, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel || h ? Pb.text : Pb.muted)),
-              ],
-            ),
+  /// Which document it is and how long, straight on the sky.
+  Widget _cHeader(bool isMobile) => HomeTitle(
+        narrow: isMobile,
+        above: isMobile ? HomeBack(text: 'Înapoi', onTap: _goBack) : null,
+        title: doc.title,
+        text: '${doc.intro} Actualizat la $_updatedClean, cam $_readMinutes min de citit.',
+        actions: [
+          HomeSegments(
+            labels: const ['Termeni', 'Confidențialitate'],
+            selected: doc.route == _termsDoc.route ? 0 : 1,
+            onSky: true,
+            onPick: (i) => context.go(i == 0 ? _termsDoc.route : _privacyDoc.route),
           ),
-        );
-
-    final terms = doc.route == _termsDoc.route;
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(color: Pb.gray, borderRadius: BorderRadius.circular(12)),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          AppLink(to: _termsDoc.route, child: tab('Termeni', Icons.description_outlined, terms, _termsDoc.accent, () => context.go(_termsDoc.route))),
-          AppLink(to: _privacyDoc.route, child: tab('Confidențialitate', Icons.shield_outlined, !terms, _privacyDoc.accent, () => context.go(_privacyDoc.route))),
-        ],
-      ),
-    );
-  }
-
-  Widget _cMeta(IconData icon, String text) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 15, color: Pb.muted),
-          const SizedBox(width: 5),
-          Text(text, style: TextStyle(fontSize: 13.5, color: Pb.muted)),
+          HomeIcon(_copied ? Icons.check : Icons.link, tip: _copied ? 'Link copiat' : 'Copiază linkul', onTap: _copyLink, onSky: true, size: 42),
         ],
       );
-
-  Widget _cHeader(bool isMobile) {
-    final c = doc.accent;
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: _cCard(r: 20).copyWith(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color.alphaBlend(c.withOpacity(0.12), Pb.surface), Pb.surface],
-          stops: const [0, 0.65],
-        ),
-      ),
-      child: Stack(
-        children: [
-          // Big faded icon in the corner.
-          Positioned(
-            right: -18,
-            top: -22,
-            child: IgnorePointer(child: Icon(doc.badgeIcon, size: 170, color: c.withOpacity(_dark ? 0.08 : 0.07))),
-          ),
-          Padding(
-            padding: EdgeInsets.all(isMobile ? 20 : 28),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 10,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    _cDocSwitch(),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                      decoration: BoxDecoration(color: c.withOpacity(0.14), borderRadius: BorderRadius.circular(999)),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(doc.badgeIcon, size: 14, color: c),
-                          const SizedBox(width: 5),
-                          Text(doc.badge, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: c)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 18),
-                Text(
-                  doc.title,
-                  style: TextStyle(
-                      fontSize: isMobile ? 27 : 36, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.8, height: 1.12),
-                ),
-                const SizedBox(height: 10),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 620),
-                  child: Text(doc.intro, style: TextStyle(fontSize: 15.5, color: Pb.muted, height: 1.55)),
-                ),
-                const SizedBox(height: 16),
-                Wrap(
-                  spacing: 16,
-                  runSpacing: 8,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    _cMeta(Icons.event_outlined, 'Actualizat la $_updatedClean'),
-                    _cMeta(Icons.schedule, 'Aproximativ $_readMinutes min de citit'),
-                    _cMeta(Icons.format_list_numbered, '${doc.sections.length} secțiuni'),
-                    _LHover(
-                      onTap: _copyLink,
-                      builder: (h) => Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(_copied ? Icons.check : Icons.link, size: 15, color: _copied ? _lGreen : (h ? c : Pb.muted)),
-                          const SizedBox(width: 5),
-                          Text(
-                            _copied ? 'Link copiat' : 'Copiază linkul',
-                            style: TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w500,
-                              color: _copied ? _lGreen : (h ? c : Pb.muted),
-                              decoration: h && !_copied ? TextDecoration.underline : null,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
   // ------------------------------------------------------------------ summary
   Widget _cSummary(bool isMobile) {
-    Widget point(int i) {
-      final (icon, text) = doc.summary[i];
-      final c = _lCycle[i % _lCycle.length];
-      return _LHover(
-        builder: (h) => AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: h ? c.withOpacity(0.10) : Pb.hoverBg,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: h ? c.withOpacity(0.45) : Colors.transparent),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                width: 32,
-                height: 32,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(color: h ? c : c.withOpacity(0.16), borderRadius: BorderRadius.circular(9)),
-                child: Icon(icon, size: 17, color: h ? Colors.white : c),
-              ),
-              const SizedBox(width: 11),
-              Expanded(
-                child: Text(text, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Pb.text, height: 1.45)),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: _cCard(),
+    Widget point((IconData, String) p) => Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(padding: const EdgeInsets.only(top: 1), child: Icon(p.$1, size: 20, color: Pb.link)),
+            const SizedBox(width: 11),
+            Expanded(child: Text(p.$2, style: TextStyle(fontSize: 14.5, color: Pb.text, height: 1.5))),
+          ],
+        );
+    return HomeCard(
+      padding: EdgeInsets.fromLTRB(isMobile ? 18 : 28, 18, isMobile ? 18 : 28, 22),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              const Icon(Icons.bolt, size: 18, color: _lAmber),
-              const SizedBox(width: 6),
-              Text('Pe scurt', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Pb.text)),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text('Rezumat orientativ; textul complet de mai jos este cel care contează.',
-                    maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: Pb.muted)),
-              ),
-            ],
-          ),
+          Text('Pe scurt', style: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, color: Pb.text)),
           const SizedBox(height: 12),
           if (isMobile)
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (var i = 0; i < doc.summary.length; i++) ...[if (i > 0) const SizedBox(height: 8), point(i)],
-              ],
-            )
+            for (final (i, p) in doc.summary.indexed) Padding(padding: EdgeInsets.only(top: i == 0 ? 0 : 12), child: point(p))
           else
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (var i = 0; i < doc.summary.length; i++) ...[
-                    if (i > 0) const SizedBox(width: 10),
-                    Expanded(child: point(i)),
-                  ],
-                ],
-              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final (i, p) in doc.summary.indexed) ...[if (i > 0) const SizedBox(width: 24), Expanded(child: point(p))],
+              ],
             ),
+          const SizedBox(height: 14),
+          Text('Rezumat orientativ; textul complet de mai jos este cel care contează.', style: TextStyle(fontSize: 13.5, color: Pb.muted)),
         ],
       ),
     );
   }
 
-  // ------------------------------------------------------------------ sections
+  // ------------------------------------------------------------------ the text
   // Body text: plain paragraphs, plus "• Label: text" lines shown as a list.
-  List<Widget> _cBody(String body, Color c) {
+  List<Widget> _cBody(String body) {
     final out = <Widget>[];
-    final style = TextStyle(fontSize: 15.5, color: Pb.text, height: 1.68);
+    final style = TextStyle(fontSize: 16, color: Pb.text, height: 1.68);
     for (final raw in _fix(body).split('\n')) {
       final line = raw.trim();
       if (line.isEmpty) {
@@ -550,8 +338,8 @@ class _LegalPageState extends State<_LegalPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.only(top: 5, right: 10),
-                child: Icon(Icons.check_circle, size: 16, color: c),
+                padding: const EdgeInsets.only(top: 11, right: 12, left: 4),
+                child: Container(width: 6, height: 6, decoration: BoxDecoration(color: Pb.link, shape: BoxShape.circle)),
               ),
               Expanded(
                 child: SelectableText.rich(
@@ -576,171 +364,90 @@ class _LegalPageState extends State<_LegalPage> {
     return out;
   }
 
-  Widget _cSection(int i, bool isMobile) {
-    final s = doc.sections[i];
-    final c = _lCycle[i % _lCycle.length];
-    final active = i == _active;
+  Widget _cNumber(int i, {double size = 30, bool on = false}) => Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: on ? HomeInk.solid : HomeInk.green.withOpacity(0.13), borderRadius: BorderRadius.circular(size * 0.32)),
+        child: Text('${i + 1}', style: TextStyle(fontSize: size * 0.48, fontWeight: FontWeight.w700, color: on ? Colors.white : Pb.link)),
+      );
 
-    return _LHover(
-      builder: (h) => AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        clipBehavior: Clip.antiAlias,
-        decoration: _cCard(tint: c, hover: h || active),
-        child: Stack(
-            children: [
-              // Colour strip down the left edge.
-              Positioned(
-                left: 0,
-                top: 0,
-                bottom: 0,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  width: 4,
-                  color: h || active ? c : c.withOpacity(0.25),
-                ),
-              ),
-              SizedBox(
-                width: double.infinity,
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(isMobile ? 18 : 24, 18, isMobile ? 16 : 24, 20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            width: 38,
-                            height: 38,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: h ? c : c.withOpacity(0.14),
-                              borderRadius: BorderRadius.circular(11),
-                            ),
-                            child: Icon(s.icon, size: 20, color: h ? Colors.white : c),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text('Secțiunea ${i + 1}',
-                                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c, letterSpacing: 0.3)),
-                                const SizedBox(height: 1),
-                                Text(s.title,
-                                    style: TextStyle(
-                                        fontSize: isMobile ? 18 : 20,
-                                        fontWeight: FontWeight.w700,
-                                        color: Pb.text,
-                                        letterSpacing: -0.3,
-                                        height: 1.2)),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 14),
-                      ..._cBody(s.body, c),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-      ),
-    );
-  }
-
-  // ------------------------------------------------------------------ end card
-  Widget _cEnd(bool isMobile) {
-    final buttons = [
-      PbButton(text: 'Am înțeles', icon: Icons.check, onPressed: _goBack),
-      AppLink(to: doc.otherRoute, child: PbButton(
-        text: doc.otherTitle,
-        icon: Icons.arrow_forward,
-        variant: PbVariant.outlineSecondary,
-        onPressed: () => context.go(doc.otherRoute),
-      )),
-    ];
-
-    return Container(
-      padding: EdgeInsets.all(isMobile ? 18 : 22),
-      decoration: _cCard(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const BrandMark(size: 38, glow: true),
-              const SizedBox(width: 14),
-              Expanded(
+  /// The whole document on one card, the way a lesson is.
+  Widget _cText(bool isMobile) => HomeCard(
+        padding: EdgeInsets.fromLTRB(isMobile ? 18 : 36, isMobile ? 20 : 32, isMobile ? 18 : 36, isMobile ? 22 : 32),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, s) in doc.sections.indexed)
+              Padding(
+                key: _keys[i],
+                padding: const EdgeInsets.only(bottom: 34),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Ai ajuns la final', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Pb.text)),
-                    const SizedBox(height: 3),
-                    Text(
-                      'Dacă ceva nu e clar, scrie-ne la adresa de suport afișată pe platformă.',
-                      style: TextStyle(fontSize: 14, color: Pb.muted, height: 1.5),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _cNumber(i),
+                        const SizedBox(width: 13),
+                        Expanded(
+                          child: Semantics(
+                            header: true,
+                            child: Text(
+                              s.title,
+                              style: TextStyle(fontSize: isMobile ? 20 : 23, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.4, height: 1.3),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
+                    const SizedBox(height: 12),
+                    ..._cBody(s.body),
                   ],
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Wrap(spacing: 10, runSpacing: 10, children: buttons),
-        ],
-      ),
-    );
-  }
+            Container(height: 1, color: Pb.border),
+            const SizedBox(height: 22),
+            Text('Dacă ceva nu e clar, scrie-ne la adresa de suport afișată pe platformă.', style: TextStyle(fontSize: 15, color: Pb.muted, height: 1.5)),
+            const SizedBox(height: 16),
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                PbButton(text: 'Am înțeles', onPressed: _goBack),
+                AppLink(
+                  to: doc.otherRoute,
+                  child: PbButton(text: doc.otherTitle, variant: PbVariant.outlineSecondary, onPressed: () => context.go(doc.otherRoute)),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
 
   // ------------------------------------------------------------------ contents (desktop)
   Widget _cTocRow(int i) {
-    final c = _lCycle[i % _lCycle.length];
     final active = i == _active;
-    final done = i < _active;
-    return _LHover(
+    return HomeTap(
       onTap: () => _jumpTo(i),
-      builder: (h) => AnimatedContainer(
-        duration: const Duration(milliseconds: 170),
-        margin: const EdgeInsets.only(bottom: 3),
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
+      builder: (h) => Container(
+        margin: const EdgeInsets.only(bottom: 2),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
         decoration: BoxDecoration(
-          color: active ? c.withOpacity(0.12) : (h ? Pb.hoverBg : Colors.transparent),
-          borderRadius: BorderRadius.circular(10),
+          color: active ? HomeInk.green.withOpacity(0.12) : (h ? HomeInk.hover : HomeInk.hover.withOpacity(0)),
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 170),
+            SizedBox(
               width: 24,
-              height: 24,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: active ? c : (done ? c.withOpacity(0.16) : Colors.transparent),
-                shape: BoxShape.circle,
-                border: Border.all(color: active || done ? Colors.transparent : (h ? c : Pb.border), width: 1.5),
-              ),
-              child: done
-                  ? Icon(Icons.check, size: 14, color: c)
-                  : Text('${i + 1}',
-                      style: TextStyle(
-                          fontSize: 12, fontWeight: FontWeight.w700, color: active ? Colors.white : (h ? c : Pb.muted))),
+              child: Text('${i + 1}', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, height: 1.35, color: active ? Pb.link : Pb.muted)),
             ),
-            const SizedBox(width: 10),
             Expanded(
               child: Text(
                 doc.sections[i].title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 14,
-                  height: 1.25,
-                  fontWeight: active ? FontWeight.w600 : FontWeight.w500,
-                  color: active ? c : (h ? Pb.text : Pb.muted),
-                ),
+                style: TextStyle(fontSize: 14.5, height: 1.35, fontWeight: active ? FontWeight.w600 : FontWeight.w500, color: active || h ? Pb.text : Pb.muted),
               ),
             ),
           ],
@@ -752,59 +459,28 @@ class _LegalPageState extends State<_LegalPage> {
   Widget _cSidePanel() {
     final pct = (_progress * 100).round();
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 30, 16, 30),
+      padding: const EdgeInsets.fromLTRB(28, 48, 20, 30),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _LHover(
-            onTap: _goBack,
-            builder: (h) => Row(
-              children: [
-                AnimatedSlide(
-                  offset: Offset(h ? -0.2 : 0, 0),
-                  duration: const Duration(milliseconds: 170),
-                  child: Icon(Icons.arrow_back, size: 17, color: h ? Pb.link : Pb.muted),
-                ),
-                const SizedBox(width: 7),
-                Text('Înapoi', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: h ? Pb.link : Pb.muted)),
-              ],
-            ),
-          ),
+          Align(alignment: Alignment.centerLeft, child: HomeBack(text: 'Înapoi', onTap: _goBack)),
           const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.fromLTRB(10, 14, 10, 12),
-            decoration: _cCard(),
+          HomeCard(
+            padding: const EdgeInsets.fromLTRB(10, 16, 10, 18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 0, 8, 10),
-                  child: Text('CUPRINS',
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Pb.muted, letterSpacing: 0.6)),
-                ),
-                for (var i = 0; i < doc.sections.length; i++) _cTocRow(i),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 12, 8, 2),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                  padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
+                  child: Row(
                     children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(99),
-                        child: LinearProgressIndicator(
-                          value: _progress.clamp(0.0, 1.0),
-                          minHeight: 6,
-                          backgroundColor: Pb.gray,
-                          color: doc.accent,
-                        ),
-                      ),
-                      const SizedBox(height: 7),
-                      Text(
-                        pct >= 100 ? 'Ai citit tot documentul' : 'Ai parcurs $pct%',
-                        style: TextStyle(fontSize: 12.5, color: pct >= 100 ? doc.accent : Pb.muted, fontWeight: FontWeight.w500),
-                      ),
+                      Expanded(child: Text('Cuprins', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Pb.text))),
+                      Text('$pct%', style: TextStyle(fontSize: 13.5, color: Pb.muted)),
                     ],
                   ),
                 ),
+                for (var i = 0; i < doc.sections.length; i++) _cTocRow(i),
+                Padding(padding: const EdgeInsets.fromLTRB(10, 10, 10, 0), child: HomeProgress(_progress.clamp(0.0, 1.0), height: 6)),
               ],
             ),
           ),
@@ -814,42 +490,19 @@ class _LegalPageState extends State<_LegalPage> {
   }
 
   // ------------------------------------------------------------------ contents (phone)
-  Widget _cChipStrip() => Container(
-        decoration: BoxDecoration(color: Pb.surface, border: Border(bottom: BorderSide(color: Pb.border))),
-        child: SingleChildScrollView(
-          controller: _chipScroll,
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Row(
-            children: [
-              for (var i = 0; i < doc.sections.length; i++)
-                Padding(
-                  key: _chipKeys[i],
-                  padding: const EdgeInsets.only(right: 6),
-                  child: Builder(builder: (context) {
-                    final c = _lCycle[i % _lCycle.length];
-                    final active = i == _active;
-                    return _LHover(
-                      onTap: () => _jumpTo(i),
-                      builder: (h) => AnimatedContainer(
-                        duration: const Duration(milliseconds: 170),
-                        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: active ? c.withOpacity(0.14) : (h ? Pb.hoverBg : Colors.transparent),
-                          borderRadius: BorderRadius.circular(999),
-                          border: Border.all(color: active ? c.withOpacity(0.6) : Pb.border),
-                        ),
-                        child: Text(
-                          '${i + 1}. ${doc.sections[i].title}',
-                          style: TextStyle(
-                              fontSize: 13, fontWeight: active ? FontWeight.w600 : FontWeight.w500, color: active ? c : Pb.text),
-                        ),
-                      ),
-                    );
-                  }),
-                ),
-            ],
-          ),
+  Widget _cChipStrip() => SingleChildScrollView(
+        controller: _chipScroll,
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.fromLTRB(14, 12, 6, 4),
+        child: Row(
+          children: [
+            for (var i = 0; i < doc.sections.length; i++)
+              Padding(
+                key: _chipKeys[i],
+                padding: const EdgeInsets.only(right: 8),
+                child: HomeChip('${i + 1}. ${doc.sections[i].title}', selected: i == _active, onSky: true, onTap: () => _jumpTo(i)),
+              ),
+          ],
         ),
       );
 
