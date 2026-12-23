@@ -8,7 +8,8 @@ import 'clean_kit.dart';
 import 'custom_navbar.dart';
 import 'home_ambient.dart' show HomeSky;
 import 'sticky_footer.dart';
-import 'ui_components.dart' show StyleBuilder, Pb, PbButton, PbVariant, PbSize;
+import 'ui_components.dart' show StyleBuilder, Pb, PbButton, PbVariant;
+import 'home_kit.dart';
 
 class RetroBlock extends StatelessWidget {
   final Widget child;
@@ -88,8 +89,8 @@ class _AllReviewsScreenState extends State<AllReviewsScreen> {
   }
 
   // ===========================================================================
-  // CLEAN — summary with clickable star bars (tap a bar to filter), sort,
-  // "only with comments", most-mentioned tags. Meadow scene.
+  // CLEAN: the teacher on the sky, the stars on a card beside (a tap on a bar
+  // filters), then the reviews.
   // ===========================================================================
   static const Color _amber = Color(0xFFF59E0B);
 
@@ -117,16 +118,17 @@ class _AllReviewsScreenState extends State<AllReviewsScreen> {
               onToggleCards: () => setState(() => _hidden = !_hidden),
               hideLabel: 'Ascunde recenziile',
               showLabel: 'Arată recenziile',
+              smallToggle: true,
               child: StreamBuilder<QuerySnapshot>(
                 stream: _reviews,
                 builder: (context, snap) => StickyFooterScroll(
                   controller: _scroll,
                   body: Center(
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 960),
+                      constraints: const BoxConstraints(maxWidth: 1056),
                       child: Padding(
-                        padding: EdgeInsets.fromLTRB(isMobile ? 12 : 24, isMobile ? 20 : 36, isMobile ? 12 : 24, 0),
-                        child: KeyedSubtree(key: _mainKey, child: CkReveal(child: _cBody(snap, isMobile))),
+                        padding: EdgeInsets.fromLTRB(isMobile ? 14 : 28, isMobile ? 56 : 40, isMobile ? 14 : 28, isMobile ? 20 : 32),
+                        child: KeyedSubtree(key: _mainKey, child: HomeReveal(child: _cBody(snap, isMobile))),
                       ),
                     ),
                   ),
@@ -142,7 +144,7 @@ class _AllReviewsScreenState extends State<AllReviewsScreen> {
 
   Widget _cBody(AsyncSnapshot<QuerySnapshot> snap, bool isMobile) {
     if (!snap.hasData) {
-      return const Padding(padding: EdgeInsets.all(60), child: Center(child: CircularProgressIndicator(color: Pb.primary)));
+      return Padding(padding: EdgeInsets.all(60), child: Center(child: CircularProgressIndicator(color: Pb.link)));
     }
     final all = snap.data!.docs.map((d) => d.data() as Map<String, dynamic>).toList();
     final ratings = all.map(_rOf).toList();
@@ -163,52 +165,16 @@ class _AllReviewsScreenState extends State<AllReviewsScreen> {
     if (_sort == 'slabe') list.sort((a, b) => _rOf(a).compareTo(_rOf(b)));
     final shown = list.take(_limit).toList();
 
-    final header = Container(
-      padding: EdgeInsets.all(isMobile ? 18 : 26),
-      decoration: ckDeco(),
+    final stats = HomeCard(
+      padding: const EdgeInsets.fromLTRB(20, 16, 16, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              PbButton(
-                text: 'Înapoi la profil',
-                icon: Icons.arrow_back,
-                variant: PbVariant.outlineSecondary,
-                size: PbSize.sm,
-                onPressed: () => context.canPop() ? context.pop() : context.go('/profesor/${widget.teacherId}'),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          FutureBuilder<DocumentSnapshot>(
-            future: _teacher,
-            builder: (context, t) {
-              final d = (t.data?.data() as Map<String, dynamic>?) ?? {};
-              return Row(
-                children: [
-                  CkAvatar(name: '${d['name'] ?? ''}', image: '${d['image'] ?? ''}', size: 48, color: ckSubjectColor('${d['subject'] ?? ''}')),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Recenzii', style: TextStyle(fontSize: 13.5, color: Pb.muted)),
-                        Text('${d['name'] ?? 'Profesor'}',
-                            style: TextStyle(fontSize: isMobile ? 22 : 26, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.4)),
-                      ],
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
-          const SizedBox(height: 20),
-          Row(
-            children: [
               Column(
                 children: [
-                  Text(ratings.isEmpty ? '–' : avg.toStringAsFixed(1), style: TextStyle(fontSize: 44, fontWeight: FontWeight.w700, color: Pb.text, height: 1)),
+                  Text(ratings.isEmpty ? '–' : avg.toStringAsFixed(1), style: TextStyle(fontSize: 42, fontWeight: FontWeight.w700, color: Pb.text, height: 1, letterSpacing: -1)),
                   const SizedBox(height: 6),
                   _stars0(avg),
                   const SizedBox(height: 4),
@@ -263,19 +229,15 @@ class _AllReviewsScreenState extends State<AllReviewsScreen> {
             ],
           ),
           if (topTags.isNotEmpty) ...[
-            const SizedBox(height: 18),
-            Text('Ce spun elevii cel mai des', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Pb.text)),
+            const SizedBox(height: 14),
+            Text('Ce spun elevii cel mai des', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Pb.text)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 6,
               runSpacing: 6,
               children: [
                 for (final t in topTags.take(6))
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(color: Pb.primary.withOpacity(0.09), borderRadius: BorderRadius.circular(999)),
-                    child: Text('${t.key} · ${t.value}', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: Pb.link)),
-                  ),
+                  HomeTag('${t.key}  ${t.value}', Pb.primary, small: true),
               ],
             ),
           ],
@@ -283,19 +245,23 @@ class _AllReviewsScreenState extends State<AllReviewsScreen> {
       ),
     );
 
-    Widget chip(String label, bool sel, VoidCallback onTap) => CkHover(
-          onTap: onTap,
-          builder: (h) => AnimatedContainer(
-            duration: const Duration(milliseconds: 140),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: sel ? Pb.link.withOpacity(0.1) : (h ? Pb.hoverBg : Pb.surface),
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: sel ? Pb.link.withOpacity(0.6) : Pb.border),
-            ),
-            child: Text(label, style: TextStyle(fontSize: 13, fontWeight: sel ? FontWeight.w600 : FontWeight.w500, color: sel ? Pb.link : Pb.text)),
-          ),
+    final header = FutureBuilder<DocumentSnapshot>(
+      future: _teacher,
+      builder: (context, t) {
+        final d = (t.data?.data() as Map<String, dynamic>?) ?? {};
+        final n = ratings.length;
+        return HomeTitle(
+          narrow: isMobile,
+          above: HomeBack(text: 'Înapoi la profil', onTap: () => context.canPop() ? context.pop() : context.go('/profesor/${widget.teacherId}')),
+          title: '${d['name'] ?? 'Profesor'}',
+          text: n == 0 ? 'Încă nu există recenzii.' : 'Ce spun elevii după lecții: ${n == 1 ? 'o recenzie' : '$n${n >= 20 ? ' de' : ''} recenzii'}.',
+          side: n == 0 ? null : stats,
+          sideWidth: 400,
         );
+      },
+    );
+
+    Widget chip(String label, bool sel, VoidCallback onTap, {IconData? icon}) => HomeChip(label, selected: sel, onTap: onTap, icon: icon, onSky: true);
 
     final controls = Wrap(
       spacing: 6,
@@ -307,14 +273,14 @@ class _AllReviewsScreenState extends State<AllReviewsScreen> {
         chip('Cele mai slabe', _sort == 'slabe', () => setState(() => _sort = 'slabe')),
         const SizedBox(width: 6),
         chip('Doar cu comentariu', _withText, () => setState(() => _withText = !_withText)),
-        if (_stars != null) chip('$_stars stele  ✕', true, () => setState(() => _stars = null)),
+        if (_stars != null) chip(_stars == 1 ? 'O stea' : '$_stars stele', true, () => setState(() => _stars = null), icon: Icons.close),
       ],
     );
 
     final items = shown.isEmpty
         ? Container(
             padding: const EdgeInsets.all(26),
-            decoration: ckDeco(r: 16),
+            decoration: HomeDeco(),
             child: Column(
               children: [
                 Icon(all.isEmpty ? Icons.star_outline_rounded : Icons.filter_alt_off_outlined, size: 32, color: Pb.muted),
@@ -343,7 +309,7 @@ class _AllReviewsScreenState extends State<AllReviewsScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         header,
-        const SizedBox(height: 14),
+        SizedBox(height: isMobile ? 18 : 26),
         if (all.isNotEmpty) ...[controls, const SizedBox(height: 12)],
         items,
       ],
@@ -478,9 +444,9 @@ class _ReviewCard extends StatelessWidget {
     final c = ckColorFor(author);
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(16),
-      decoration: ckDeco(r: 16),
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+      decoration: HomeDeco(),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -506,12 +472,7 @@ class _ReviewCard extends StatelessWidget {
                     spacing: 4,
                     runSpacing: 4,
                     children: [
-                      for (final t in tags)
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(999), border: Border.all(color: Pb.border)),
-                          child: Text(t, style: TextStyle(fontSize: 11.5, color: Pb.text)),
-                        ),
+                      for (final t in tags) HomeTag(t, Pb.muted, small: true),
                     ],
                   ),
                 ],
