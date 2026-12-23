@@ -14,7 +14,7 @@ import 'app_link.dart';
 import 'theme_manager.dart';
 import 'app_colors.dart';
 import 'clean_kit.dart';
-import 'home_kit.dart' show HomeCard;
+import 'home_kit.dart';
 import 'home_ambient.dart' show HomeSky;
 import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbVariant, PbSize, showPbModal;
 
@@ -188,6 +188,7 @@ class _ChatScreenState extends State<ChatScreen> {
       .orderBy('createdAt', descending: true)
       .snapshots();
   final GlobalKey _cardKey = GlobalKey();
+  final _headKey = GlobalKey();
 
   @override
   void initState() {
@@ -656,20 +657,14 @@ class _ChatScreenState extends State<ChatScreen> {
 
   Widget _cBanner({required Color color, required IconData icon, required String text, Widget? action}) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
-      decoration: BoxDecoration(color: color.withOpacity(0.08), border: Border(bottom: BorderSide(color: Pb.border))),
+      padding: const EdgeInsets.fromLTRB(18, 12, 14, 12),
+      decoration: BoxDecoration(color: Color.alphaBlend(color.withOpacity(0.09), HomeInk.card), border: Border(bottom: BorderSide(color: Pb.border))),
       child: Row(
         children: [
-          Container(
-            width: 30,
-            height: 30,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: color.withOpacity(0.15), shape: BoxShape.circle),
-            child: Icon(icon, size: 16, color: color),
-          ),
-          const SizedBox(width: 10),
-          Expanded(child: Text(text, style: TextStyle(fontSize: 13.5, color: Pb.text, height: 1.35))),
-          if (action != null) ...[const SizedBox(width: 10), action],
+          Icon(icon, size: 20, color: Pb.ink(color)),
+          const SizedBox(width: 12),
+          Expanded(child: Text(text, style: TextStyle(fontSize: 14, color: Pb.text, height: 1.4))),
+          if (action != null) ...[const SizedBox(width: 12), action],
         ],
       ),
     );
@@ -683,36 +678,52 @@ class _ChatScreenState extends State<ChatScreen> {
         ? 'Lecție plătită, poți intra în apel'
         : (isTeacher ? (isStudentAccepted ? 'Elev acceptat' : 'Cerere nouă') : (isStudentAccepted ? 'Cerere acceptată' : 'Așteaptă acceptarea'));
 
-    final header = Container(
-      padding: const EdgeInsets.fromLTRB(6, 8, 10, 8),
-      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: Pb.border))),
-      child: Row(
-        children: [
-          IconButton(tooltip: 'Înapoi', icon: Icon(Icons.arrow_back, color: Pb.muted), onPressed: _goBack),
-          Expanded(
-            child: AppLink(to: _otherProfilePath, child: CkHover(
+    // who you talk to, straight on the sky
+    final header = Row(
+      children: [
+        HomeIcon(Icons.arrow_back, tip: 'Înapoi', onTap: _goBack, onSky: true, size: 42),
+        SizedBox(width: isMobile ? 10 : 14),
+        Expanded(
+          child: AppLink(
+            to: _otherProfilePath,
+            child: CkHover(
               onTap: _openOtherProfile,
               builder: (h) => Row(
                 children: [
-                  CkAvatar(name: widget.teacherName, image: '', size: 40),
-                  const SizedBox(width: 10),
+                  Container(
+                    padding: const EdgeInsets.all(3),
+                    decoration: BoxDecoration(color: HomeInk.card, shape: BoxShape.circle),
+                    child: CkAvatar(name: widget.teacherName, image: '', size: isMobile ? 38 : 46),
+                  ),
+                  SizedBox(width: isMobile ? 10 : 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          widget.teacherName.isNotEmpty ? widget.teacherName : 'Conversație',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: h ? Pb.link : Pb.text),
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            widget.teacherName.isNotEmpty ? widget.teacherName : 'Conversație',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: isMobile ? 19 : 26,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: isMobile ? -0.3 : -0.6,
+                              height: 1.2,
+                              color: HomeInk.skyText,
+                              decoration: h ? TextDecoration.underline : null,
+                              decorationColor: HomeInk.skyText,
+                            ),
+                          ),
                         ),
-                        const SizedBox(height: 1),
+                        const SizedBox(height: 2),
                         Row(
                           children: [
-                            Container(width: 7, height: 7, decoration: BoxDecoration(color: statusColor, shape: BoxShape.circle)),
-                            const SizedBox(width: 6),
+                            Container(width: 8, height: 8, decoration: BoxDecoration(color: Pb.ink(statusColor), shape: BoxShape.circle)),
+                            const SizedBox(width: 7),
                             Flexible(
-                              child: Text(statusText, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: Pb.muted)),
+                              child: Text(statusText, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: isMobile ? 13 : 14.5, color: HomeInk.skyMuted)),
                             ),
                           ],
                         ),
@@ -721,28 +732,24 @@ class _ChatScreenState extends State<ChatScreen> {
                   ),
                 ],
               ),
-            )),
-          ),
-          if (isOwner && !isSessionPaid)
-            IconButton(
-              tooltip: 'Deblochează sesiunea (admin)',
-              icon: const Icon(Icons.lock_open_outlined, color: _cBlue),
-              onPressed: _unlockSessionByOwner,
-            ),
-          const SizedBox(width: 4),
-          Tooltip(
-            message: canCall ? 'Pornește apelul video' : 'Plătește lecția ca să intri în apel',
-            child: PbButton(
-              text: isMobile ? '' : (canCall ? 'Apel video' : 'Plătește $_teacherPrice RON'),
-              icon: Icons.videocam_outlined,
-              size: PbSize.sm,
-              variant: canCall ? PbVariant.primary : PbVariant.outlinePrimary,
-              loading: _isLoadingPayment,
-              onPressed: _isLoadingPayment ? null : _startOrJoinCall,
             ),
           ),
+        ),
+        const SizedBox(width: 10),
+        if (isOwner && !isSessionPaid) ...[
+          HomeIcon(Icons.lock_open_outlined, tip: 'Deblochează sesiunea (admin)', onTap: _unlockSessionByOwner, onSky: true, size: 42),
+          const SizedBox(width: 8),
         ],
-      ),
+        Tooltip(
+          message: canCall ? 'Pornește apelul video' : 'Plătește lecția ca să intri în apel',
+          child: PbButton(
+            text: isMobile ? '' : (canCall ? 'Apel video' : 'Plătește $_teacherPrice RON'),
+            icon: Icons.videocam_outlined,
+            loading: _isLoadingPayment,
+            onPressed: _isLoadingPayment ? null : _startOrJoinCall,
+          ),
+        ),
+      ],
     );
 
     final banners = <Widget>[
@@ -788,7 +795,7 @@ class _ChatScreenState extends State<ChatScreen> {
     final list = StreamBuilder<QuerySnapshot>(
       stream: _messages,
       builder: (context, snapshot) {
-        if (!snapshot.hasData) return const Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary));
+        if (!snapshot.hasData) return Center(child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link));
         final all = _mergeMessages(snapshot.data!);
 
         if (all.isEmpty) {
@@ -798,17 +805,9 @@ class _ChatScreenState extends State<ChatScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 64,
-                    height: 64,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(color: Pb.primary.withOpacity(0.1), shape: BoxShape.circle),
-                    child: const Icon(Icons.waving_hand_outlined, size: 30, color: Pb.primary),
-                  ),
-                  const SizedBox(height: 12),
-                  Text('Începe conversația', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Pb.text)),
+                  Text('Începe conversația', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: Pb.text)),
                   const SizedBox(height: 4),
-                  Text('Scrie un mesaj sau trimite o poză cu tema.', textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: Pb.muted)),
+                  Text('Scrie un mesaj sau trimite o poză cu tema.', textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: Pb.muted)),
                 ],
               ),
             ),
@@ -817,7 +816,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
         return ListView.builder(
           controller: _chatScrollController,
-          padding: const EdgeInsets.fromLTRB(14, 16, 14, 8),
+          padding: EdgeInsets.fromLTRB(isMobile ? 14 : 22, 18, isMobile ? 14 : 22, 10),
           reverse: true,
           itemCount: all.length,
           itemBuilder: (context, index) {
@@ -830,9 +829,7 @@ class _ChatScreenState extends State<ChatScreen> {
             Widget dateChip() => Center(
                   child: Container(
                     margin: const EdgeInsets.symmetric(vertical: 14),
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                    decoration: BoxDecoration(color: Pb.gray, borderRadius: BorderRadius.circular(999)),
-                    child: Text(_cDateLabel(date), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Pb.muted)),
+                    child: Text(_cDateLabel(date), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Pb.muted)),
                   ),
                 );
 
@@ -844,13 +841,13 @@ class _ChatScreenState extends State<ChatScreen> {
                     child: Container(
                       margin: const EdgeInsets.symmetric(vertical: 8),
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                      decoration: BoxDecoration(color: _cAmber.withOpacity(0.12), borderRadius: BorderRadius.circular(999)),
+                      decoration: BoxDecoration(color: _cAmber.withOpacity(0.12), borderRadius: BorderRadius.circular(12)),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.info_outline, size: 15, color: Color(0xFFB45309)),
+                          Icon(Icons.info_outline, size: 16, color: Pb.ink(_cAmber)),
                           const SizedBox(width: 6),
-                          Flexible(child: Text('${msg['text']}', style: const TextStyle(fontSize: 13, color: Color(0xFFB45309)))),
+                          Flexible(child: Text('${msg['text']}', style: TextStyle(fontSize: 13.5, color: Pb.ink(_cAmber)))),
                         ],
                       ),
                     ),
@@ -894,28 +891,21 @@ class _ChatScreenState extends State<ChatScreen> {
     final canWrite = isTeacher || isOwner || isStudentAccepted;
     final quick = _messageController.text.isEmpty && canWrite && !isChatEnded
         ? SizedBox(
-            height: 40,
+            height: 52,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+              padding: EdgeInsets.symmetric(horizontal: isMobile ? 14 : 22),
               itemCount: _quickReplies.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 6),
-              itemBuilder: (context, i) => CkHover(
-                onTap: () {
-                  final t = _quickReplies[i];
-                  _messageController.text = t;
-                  _messageController.selection = TextSelection.collapsed(offset: t.length);
-                },
-                builder: (h) => AnimatedContainer(
-                  duration: const Duration(milliseconds: 140),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: h ? Pb.primary.withOpacity(0.08) : Pb.surface,
-                    borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: h ? Pb.primary.withOpacity(0.5) : Pb.border),
-                  ),
-                  child: Text(_quickReplies[i], style: TextStyle(fontSize: 12.5, color: h ? Pb.link : Pb.text)),
+              separatorBuilder: (_, __) => const SizedBox(width: 8),
+              itemBuilder: (context, i) => Center(
+                child: HomeChip(
+                  _quickReplies[i],
+                  selected: false,
+                  onTap: () {
+                    final t = _quickReplies[i];
+                    _messageController.text = t;
+                    _messageController.selection = TextSelection.collapsed(offset: t.length);
+                  },
                 ),
               ),
             ),
@@ -924,7 +914,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
     final hasText = _messageController.text.trim().isNotEmpty;
     final composer = Container(
-      padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
       decoration: BoxDecoration(border: Border(top: BorderSide(color: Pb.border))),
       child: isChatEnded
           ? Padding(
@@ -937,7 +927,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 IconButton(
                   tooltip: 'Trimite o poză',
                   icon: _isUploadingImage
-                      ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary))
+                      ? SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link))
                       : Icon(Icons.add_photo_alternate_outlined, color: Pb.muted),
                   onPressed: _isUploadingImage ? null : _pickAndSendImage,
                 ),
@@ -954,10 +944,10 @@ class _ChatScreenState extends State<ChatScreen> {
                       hintText: canWrite ? 'Scrie un mesaj…' : 'Aștepți acceptarea profesorului…',
                       hintStyle: TextStyle(color: Pb.muted),
                       filled: true,
-                      fillColor: Pb.hoverBg,
+                      fillColor: HomeInk.inset,
                       isDense: true,
                       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(22), borderSide: BorderSide.none),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
                     ),
                   ),
                 ),
@@ -966,10 +956,10 @@ class _ChatScreenState extends State<ChatScreen> {
                   duration: const Duration(milliseconds: 150),
                   scale: hasText ? 1 : 0.9,
                   child: Material(
-                    color: hasText ? Pb.primary : Pb.gray,
-                    shape: const CircleBorder(),
+                    color: hasText ? HomeInk.solid : HomeInk.inset,
+                    borderRadius: BorderRadius.circular(14),
                     child: InkWell(
-                      customBorder: const CircleBorder(),
+                      borderRadius: BorderRadius.circular(14),
                       onTap: hasText ? sendMessage : null,
                       child: SizedBox(
                         width: 44,
@@ -986,10 +976,11 @@ class _ChatScreenState extends State<ChatScreen> {
     final card = Container(
       key: _cardKey,
       clipBehavior: Clip.antiAlias,
-      decoration: ckDeco(r: isMobile ? 0 : HomeCard.radius),
+      decoration: isMobile
+          ? BoxDecoration(color: HomeInk.card, borderRadius: const BorderRadius.vertical(top: Radius.circular(HomeCard.radius)))
+          : HomeDeco(),
       child: Column(
         children: [
-          header,
           ...banners,
           Expanded(child: list),
           quick,
@@ -1001,14 +992,19 @@ class _ChatScreenState extends State<ChatScreen> {
     return Scaffold(
       backgroundColor: Pb.page,
       body: HomeSky(
-        blockers: [_cardKey],
+        blockers: [_headKey, _cardKey],
         child: SafeArea(
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 880),
+              constraints: const BoxConstraints(maxWidth: 936),
               child: Padding(
-                padding: isMobile ? EdgeInsets.zero : const EdgeInsets.fromLTRB(20, 20, 20, 20),
-                child: card,
+                padding: isMobile ? EdgeInsets.zero : const EdgeInsets.fromLTRB(28, 24, 28, 28),
+                child: Column(
+                  children: [
+                    Padding(padding: isMobile ? const EdgeInsets.fromLTRB(12, 12, 12, 14) : const EdgeInsets.only(bottom: 20), child: KeyedSubtree(key: _headKey, child: header)),
+                    Expanded(child: card),
+                  ],
+                ),
               ),
             ),
           ),
@@ -1592,14 +1588,14 @@ class _CBubble extends StatelessWidget {
       topRight: isMe && !firstOfGroup ? tight : r,
       bottomRight: isMe && !lastOfGroup ? tight : r,
     );
-    final bg = isMe ? Pb.primary : Pb.hoverBg;
+    final bg = isMe ? HomeInk.solid : HomeInk.inset;
     final fg = isMe ? Colors.white : Pb.text;
     final meta = isMe ? Colors.white70 : Pb.muted;
 
     final bubble = Container(
       constraints: BoxConstraints(maxWidth: maxW),
       padding: EdgeInsets.all(imageUrl.isNotEmpty ? 4 : 0),
-      decoration: BoxDecoration(color: bg, borderRadius: radius, border: isMe ? null : Border.all(color: Pb.border)),
+      decoration: BoxDecoration(color: bg, borderRadius: radius),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         mainAxisSize: MainAxisSize.min,
@@ -1622,7 +1618,7 @@ class _CBubble extends StatelessWidget {
                             height: 180,
                             color: Pb.gray,
                             alignment: Alignment.center,
-                            child: const CircularProgressIndicator(strokeWidth: 2, color: Pb.primary),
+                            child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link),
                           ),
                     errorBuilder: (_, __, ___) => Container(
                       width: 240,
@@ -1646,7 +1642,7 @@ class _CBubble extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(time, style: TextStyle(fontSize: 11, color: meta)),
+                    Text(time, style: TextStyle(fontSize: 12, color: meta)),
                     if (isMe) ...[
                       const SizedBox(width: 3),
                       Icon(Icons.done_all, size: 14, color: isRead ? const Color(0xFFBFDBFE) : Colors.white60),
