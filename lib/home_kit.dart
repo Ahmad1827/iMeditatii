@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'clean_kit.dart' show CkAvatar;
 import 'design_system.dart' show Pb;
 
 // =============================================================================
@@ -713,6 +714,112 @@ class _HomeRevealState extends State<HomeReveal> with SingleTickerProviderStateM
         child: widget.child,
         builder: (_, child) => Transform.translate(offset: Offset(0, 14 * (1 - _a.value)), child: child),
       ),
+    );
+  }
+}
+
+/// Someone's photo and name straight on the sky, with one small card beside them.
+class HomeWho extends StatelessWidget {
+  final String name;
+  final String image;
+  final Color color;
+  final String? text;
+  final List<Widget> tags;
+  final List<Widget> actions;
+  final Widget? above;
+  final Widget? side;
+  final double sideWidth;
+  final bool narrow;
+  final VoidCallback? onPhoto; // their own photo, that they can change
+  final bool uploading;
+
+  const HomeWho({
+    super.key,
+    required this.name,
+    required this.image,
+    required this.color,
+    required this.narrow,
+    this.text,
+    this.tags = const [],
+    this.actions = const [],
+    this.above,
+    this.side,
+    this.sideWidth = 340,
+    this.onPhoto,
+    this.uploading = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final face = Stack(
+      alignment: Alignment.bottomRight,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(4),
+          decoration: BoxDecoration(color: HomeInk.card, shape: BoxShape.circle),
+          child: CkAvatar(name: name, image: image, size: narrow ? 76 : 108, color: color),
+        ),
+        if (onPhoto != null)
+          Tooltip(
+            message: 'Schimbă poza',
+            child: HomeTap(
+              label: 'Schimbă poza',
+              press: 0.94,
+              onTap: () {
+                if (!uploading) onPhoto!();
+              },
+              builder: (h) => Container(
+                width: 34,
+                height: 34,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: HomeInk.solid, shape: BoxShape.circle, border: Border.all(color: HomeInk.card, width: 3)),
+                child: uploading
+                    ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                    : const Icon(Icons.photo_camera_outlined, color: Colors.white, size: 16),
+              ),
+            ),
+          ),
+      ],
+    );
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            name,
+            style: TextStyle(fontSize: narrow ? 26 : 38, fontWeight: FontWeight.w700, letterSpacing: narrow ? -0.6 : -1, height: 1.12, color: HomeInk.skyText),
+          ),
+        ),
+        if (text != null && text!.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Text(text!, style: TextStyle(fontSize: narrow ? 15 : 17, color: HomeInk.skyMuted, height: 1.45)),
+          ),
+        ],
+        if (tags.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: tags),
+        ],
+        if (actions.isNotEmpty && !narrow) ...[const SizedBox(height: 16), Wrap(spacing: 10, runSpacing: 10, children: actions)],
+      ],
+    );
+    final who = Row(children: [face, SizedBox(width: narrow ? 14 : 24), Expanded(child: words)]);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (above != null) ...[Align(alignment: Alignment.centerLeft, child: above!), SizedBox(height: narrow ? 12 : 16)],
+        if (narrow) ...[
+          who,
+          if (actions.isNotEmpty) ...[const SizedBox(height: 14), Wrap(spacing: 10, runSpacing: 10, children: actions)],
+          if (side != null) ...[const SizedBox(height: 20), side!],
+        ] else if (side == null)
+          who
+        else
+          Row(children: [Expanded(child: who), const SizedBox(width: 36), SizedBox(width: sideWidth, child: side)]),
+      ],
     );
   }
 }
