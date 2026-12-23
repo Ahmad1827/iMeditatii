@@ -295,7 +295,7 @@ class _UserDashboardState extends State<UserDashboard> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _cHeader(isMobile),
-        SizedBox(height: isMobile ? 20 : 30),
+        SizedBox(height: isMobile ? 14 : 20),
         if (isMobile) ...[if (_solved.isNotEmpty) ...[_cSubjects(), const SizedBox(height: 14)], left] else
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -308,7 +308,7 @@ class _UserDashboardState extends State<UserDashboard> {
     );
   }
 
-  /// The welcome and where to go next, straight on the sky; the level beside it.
+  /// The welcome and where to go next, on a card; the level beside it.
   Widget _cHeader(bool isMobile) {
     Widget to(String text, String where, {bool primary = false}) =>
         AppLink(to: where, child: HomeButton(text: text, primary: primary, onTap: () => context.go(where)));
@@ -318,6 +318,7 @@ class _UserDashboardState extends State<UserDashboard> {
         final data = (snap.data?.data() as Map<String, dynamic>?) ?? {};
         final first = '${data['name'] ?? ''}'.trim().split(' ').first;
         return HomeTitle(
+          card: true,
           narrow: isMobile,
           title: first.isEmpty ? 'Bine ai revenit' : 'Bine ai revenit, $first',
           text: 'Continuă de unde ai rămas: exersează, citește o lecție sau scrie unui profesor.',
@@ -342,6 +343,7 @@ class _UserDashboardState extends State<UserDashboard> {
     return HomeCard(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween, // as tall as the card beside
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
