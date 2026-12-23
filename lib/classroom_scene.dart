@@ -314,7 +314,7 @@ class _ClassroomViewState extends State<ClassroomView> with SingleTickerProvider
                     icon: Icons.edit_outlined,
                     onTap: () => showDialog<String>(context: context, builder: (_) => _ClassNameDialog(uid: widget.uid, teacherName: c.teacherName, existing: c)),
                   ),
-                  ChalkButton(text: 'Șterge clasa', icon: Icons.delete_outline, color: hwRed, onTap: () => _deleteClass(c)),
+                  ChalkButton(text: 'Șterge clasa', icon: Icons.delete_outline, color: Pb.ink(hwRed), onTap: () => _deleteClass(c)),
                 ],
               ),
             ],
@@ -1086,7 +1086,7 @@ class _Notebook extends StatelessWidget {
             if (sol != null && sol.isSheet && !ok) ...[
               sol.pending
                   ? Text('De verificat', style: TextStyle(fontSize: small, fontWeight: FontWeight.w700, color: const Color(0xFFB45309)))
-                  : Text('Respinsă', style: TextStyle(fontSize: small, fontWeight: FontWeight.w700, color: hwRed)),
+                  : Text('Respinsă', style: TextStyle(fontSize: small, fontWeight: FontWeight.w700, color: Pb.ink(hwRed))),
               const SizedBox(width: 10),
             ],
             if (sol != null)
