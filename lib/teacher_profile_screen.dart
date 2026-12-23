@@ -19,6 +19,7 @@ import 'clean_kit.dart' show CkFooter, ckCardTitle, ckSubjectColor;
 import 'home_kit.dart';
 import 'ui_components.dart'
     show StyleBuilder, AppStyle, Pb, PbButton, PbVariant, PbSize, PbLink, PbAlert, PbAlertType;
+import 'workspace_screen.dart' show wsDialogShell;
 
 class RetroBlock extends StatelessWidget {
   final Widget child;
@@ -977,103 +978,72 @@ class _TeacherProfileScreenState extends State<TeacherProfileScreen> {
     var saving = false;
 
     Widget field(String key, String label, IconData icon, {TextInputType? type, int lines = 1, String? suffix}) => Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
               Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Pb.text)),
-              const SizedBox(height: 5),
-              TextField(
-                controller: c[key],
-                keyboardType: type,
-                maxLines: lines,
-                style: TextStyle(fontSize: 15, color: Pb.text),
-                cursorColor: Pb.primary,
-                decoration: Pb.input().copyWith(
-                  prefixIcon: lines == 1 ? Icon(icon, size: 18, color: Pb.muted) : null,
-                  suffixText: suffix,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-                ),
-              ),
-            ],
+          const SizedBox(height: 5),
+          TextField(
+            controller: c[key],
+            keyboardType: type,
+            maxLines: lines,
+            style: TextStyle(fontSize: 15, color: Pb.text),
+            cursorColor: Pb.primary,
+            decoration: Pb.input().copyWith(
+              prefixIcon: lines == 1 ? Icon(icon, size: 18, color: Pb.muted) : null,
+              suffixText: suffix,
+              contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+            ),
           ),
-        );
+        ],
+      ),
+    );
 
     await showDialog(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setLocal) => Dialog(
-          backgroundColor: Pb.surface,
-          insetPadding: const EdgeInsets.all(16),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: Pb.border)),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 540),
+        builder: (ctx, setLocal) => wsDialogShell(
+          title: 'Editează profilul',
+          maxWidth: 540,
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
             child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 14, 8, 10),
-                  child: Row(
-                    children: [
-                      Expanded(child: Text('Editează profilul', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: Pb.text))),
-                      IconButton(icon: Icon(Icons.close, color: Pb.muted), onPressed: () => Navigator.of(ctx).pop()),
-                    ],
-                  ),
-                ),
-                Container(height: 1, color: Pb.border),
-                Flexible(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 6),
-                    child: Column(
-                      children: [
-                        field('name', 'Nume complet', Icons.person_outline),
-                        field('subject', 'Materia', Icons.auto_stories_outlined),
-                        Row(
-                          children: [
+                field('name', 'Nume complet', Icons.person_outline),
+                field('subject', 'Materia', Icons.auto_stories_outlined),
+                Row(
+                  children: [
                             Expanded(child: field('exp', 'Experiență', Icons.military_tech_outlined, type: TextInputType.number, suffix: 'ani')),
-                            const SizedBox(width: 12),
+                    const SizedBox(width: 12),
                             Expanded(child: field('price', 'Tarif', Icons.payments_outlined, type: TextInputType.number, suffix: 'RON/oră')),
-                          ],
-                        ),
-                        field('contact', 'Telefon', Icons.phone_outlined, type: TextInputType.phone),
-                        field('bio', 'Despre tine', Icons.notes, lines: 4),
-                      ],
-                    ),
-                  ),
+                  ],
                 ),
-                Container(height: 1, color: Pb.border),
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      PbButton(text: 'Renunță', variant: PbVariant.secondary, onPressed: () => Navigator.of(ctx).pop()),
-                      const SizedBox(width: 8),
-                      PbButton(
-                        text: 'Salvează',
-                        icon: Icons.check,
-                        loading: saving,
-                        onPressed: saving
-                            ? null
-                            : () async {
-                                setLocal(() => saving = true);
-                                try {
-                                  await _saveProfile(uid, c);
-                                  if (ctx.mounted) Navigator.of(ctx).pop();
-                                  _showToast('Saved.', friendly: 'Profilul a fost actualizat.');
-                                } catch (e) {
-                                  setLocal(() => saving = false);
-                                  _showToast('Eroare: $e', isError: true);
-                                }
-                              },
-                      ),
-                    ],
-                  ),
-                ),
+                field('contact', 'Telefon', Icons.phone_outlined, type: TextInputType.phone),
+                field('bio', 'Despre tine', Icons.notes, lines: 4),
               ],
             ),
           ),
+          actions: [
+            PbButton(text: 'Renunță', variant: PbVariant.outlineSecondary, onPressed: () => Navigator.of(ctx).pop()),
+            PbButton(
+              text: 'Salvează',
+              loading: saving,
+              onPressed: saving
+                  ? null
+                  : () async {
+                      setLocal(() => saving = true);
+                      try {
+                        await _saveProfile(uid, c);
+                        if (ctx.mounted) Navigator.of(ctx).pop();
+                        _showToast('Saved.', friendly: 'Profilul a fost actualizat.');
+                      } catch (e) {
+                        setLocal(() => saving = false);
+                        _showToast('Eroare: $e', isError: true);
+                      }
+                    },
+            ),
+          ],
         ),
       ),
     );
