@@ -21,7 +21,7 @@ import 'ui_components.dart';
 //
 // scene: HomeScene.meadow  -> păsări (pagina principală, lecții)
 //        HomeScene.fantasy -> dragoni (probleme, autentificare)
-// peste tot: noaptea luna, stelele și licuricii, ziua puful de păpădie (sky_life.dart)
+// peste tot: soarele, noaptea luna, stelele și licuricii, ziua puful de păpădie (sky_life.dart)
 //
 // `blockers`    = zonele cu conținut (carduri); acolo click-urile merg normal.
 // `cardsHidden` = true -> tot conținutul (child) coboară și dispare,
@@ -63,9 +63,12 @@ class HomeSky extends StatefulWidget {
   static void noteTyping() => _typedAt = DateTime.now().millisecondsSinceEpoch;
   static int _typedAt = 0;
 
-  /// The time the moon follows; the tests set their own.
+  /// The time the sun and the moon follow; the tests set their own.
   @visibleForTesting
   static DateTime Function() clock = DateTime.now;
+  /// What the clouds, the birds and the armies are drawn by lot with; the same.
+  @visibleForTesting
+  static math.Random Function() dice = math.Random.new;
   static bool get typing => DateTime.now().millisecondsSinceEpoch - _typedAt < 700;
 
   @override
@@ -215,7 +218,7 @@ class _HomeSkyState extends State<HomeSky> {
   static const double _armySpeed = 32;
   static const double _armyGap = 9;
   static const double _cheerLen = 1.8;
-  final _rnd = math.Random();
+  final _rnd = HomeSky.dice();
   final ValueNotifier<int> _frame = ValueNotifier(0);
   final ValueNotifier<int> _fxFrame = ValueNotifier(0); // the weapon layer, only while it has something to draw
   late final PacedTicker _ticker;
@@ -246,7 +249,8 @@ class _HomeSkyState extends State<HomeSky> {
   final List<_Shot> _shots = [];
   final List<_Spark> _sparks = [];
   double _nextFlock = 4;
-  double? _moon; // where on its way the moon is; null: it hasn't moved yet
+  double? _moon, _sun; // where on their way they are; null: not moved yet
+  double _sunNow() => _sun ?? risen;
 
   final List<_Dragon> _dragons = [];
   double _nextDragon = 3;
@@ -295,13 +299,16 @@ class _HomeSkyState extends State<HomeSky> {
     return box is RenderBox && box.attached && box.hasSize ? box.localToGlobal(Offset.zero) & box.size : null;
   }
 
-  /// A night that begins here brings its moon; the morning wakes the birds.
+  /// A night that begins here brings its moon, a day its sun; the morning wakes the birds.
   void _onDayNight() {
     if (_where() == null || _size == Size.zero) return;
     if (DayNight.changing.value) {
       if (DayNight.night.value == 0) {
         moonRises(_size, HomeSky.clock());
-        _moon = moonRisen; // also when nothing moves and no tick will say it
+        _moon = risen; // also when nothing moves and no tick will say it
+      } else if (DayNight.night.value == 1) {
+        sunRises(_size, HomeSky.clock());
+        _sun = risen;
       }
     } else if (!ThemeManager.isDark && _birds.isEmpty) {
       _nextFlock = math.min(_nextFlock, _now + 0.4);
@@ -319,8 +326,10 @@ class _HomeSkyState extends State<HomeSky> {
         _t0 = _now;
         _ticker.stop();
       }
-      final u = _moon;
-      if (u != null && (u < 0.1 || u > 0.9)) _moon = null; // it doesn't stay out of the sky
+      // neither of them stays out of the sky
+      bool out(double? u) => u != null && (u < 0.1 || u > 0.9);
+      if (out(_moon)) _moon = null;
+      if (out(_sun)) _sun = null;
       _birds.clear();
       _dragons.clear();
       _drops.clear();
@@ -514,6 +523,7 @@ class _HomeSkyState extends State<HomeSky> {
     _ensureClouds();
 
     _moon = moonProgress(_size, HomeSky.clock());
+    _sun = sunProgress(_size, HomeSky.clock());
     final drift = _reduce ? 0.0 : 1.0;
     final decay = math.pow(0.15, dt).toDouble();
 
@@ -1050,7 +1060,7 @@ class _HomeSkyState extends State<HomeSky> {
           onPointerHover: still ? null : _onHover,
           child: Stack(
             children: [
-              const Positioned.fill(child: RepaintBoundary(child: SkyBackdrop())),
+              Positioned.fill(child: RepaintBoundary(child: SkyBackdrop(sun: _sunNow))),
               Positioned.fill(
                 child: IgnorePointer(
                   child: RepaintBoundary(child: CustomPaint(painter: _SkyPainter(this, Listenable.merge([_frame, SkyPictures.arrived, DayNight.night])))),
@@ -1111,18 +1121,22 @@ class _SkyPainter extends CustomPainter {
 
     final night = DayNight.night.value; // 0 by day, 1 by night
 
+    if (night < 1) {
+      final calm = DayNight.calm && night > 0;
+      paintSun(canvas, size, s._sunNow(), now, night: calm ? 0 : night, morning: DayNight.morning, fade: calm ? fade * (1 - night) : fade);
+    }
     if (night > 0) {
       final stars = span(night, 0.6, 1);
       if (stars > 0) paintTwinkles(canvas, size, now, strength: stars);
       if (!s._still && night == 1) paintFallingStar(canvas, size, now);
       if (DayNight.calm && night < 1) {
-        paintMoon(canvas, size, s._moon ?? moonAtRest, fade: fade * night);
+        paintMoon(canvas, size, s._moon ?? risen, fade: fade * night);
       } else if (night > 0.42) {
         final morning = DayNight.morning;
         paintMoon(
           canvas,
           size,
-          s._moon ?? moonAtRest,
+          s._moon ?? risen,
           fade: fade * span(night, 0.42, 0.6),
           rise: night == 1 ? 1 : span(night, morning ? 0.5 : 0.42, 1),
           morning: morning,

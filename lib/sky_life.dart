@@ -7,13 +7,13 @@ import 'day_night.dart' show span;
 
 // =============================================================================
 // WHAT LIVES IN THE LANDSCAPE
-//   The moon and its way over the sky, twinkling and falling stars, birds,
+//   The sun, the moon and their way over the sky, twinkling and falling stars, birds,
 //   fireflies at night and floating seeds by day, and the ridge of the painting
 //   the armies walk on. HomeSky (home_ambient.dart) moves and draws them.
 //
 //   Most of it is a function of the time alone, with nothing to keep or update,
-//   and nothing here blurs while the page runs: the moon and the clouds are
-//   pictures (tool/sky/moon.py, tool/sky/clouds.py), a glow is one small image.
+//   and nothing here blurs while the page runs: the sun, the moon and the clouds
+//   are pictures (tool/sky/*.py), a glow is one small image.
 // =============================================================================
 
 /// The painted pictures of the sky, loaded once for all the pages.
@@ -21,7 +21,10 @@ class SkyPictures {
   static const String moonAsset = 'assets/images/moon.webp';
   static const String cloudsAsset = 'assets/images/clouds.webp';
 
+  static const String sunAsset = 'assets/images/sun.webp';
+
   static ui.Image? moon;
+  static ui.Image? sun;
   static ui.Image? clouds;
 
   /// Changes when one of them arrives.
@@ -35,6 +38,7 @@ class SkyPictures {
     _asked = true;
     _one(cloudsAsset, (i) => clouds = i);
     _one(moonAsset, (i) => moon = i);
+    _one(sunAsset, (i) => sun = i);
   }
 
   /// 0 to 1 after they arrive, so they come into the sky instead of popping up.
@@ -74,49 +78,130 @@ Offset moonAt(Size s, double u) {
 /// about half of the screen; under 1000 px it wraps and starts right at the top).
 double _greeting(Size s) => s.width < 1000 ? 60 : 52 + math.max(0, ((s.height * 0.52).clamp(360, 560) - 301) / 2);
 
-/// Where on its way it is (0 left, 1 right) at this time of the day. It follows
-/// the clock, not the page, so it goes on from the same place on the next page.
-double moonProgress(Size s, DateTime now) {
+/// The sun and the moon go the same way: up from behind the hills on the left, over the
+/// sky, down behind them on the right. Where on it each of them is (0 left, 1 right)
+/// follows the clock, not the page, so it goes on from the same place on the next page.
+double moonProgress(Size s, DateTime now) => _onWay(s, now, _moonShift ??= risen - _onWay(s, now, 0));
+double sunProgress(Size s, DateTime now) => _onWay(s, now, _sunShift ??= risen - _onWay(s, now, 0));
+
+double _onWay(Size s, DateTime now, double shift) {
   const speed = 7.0; // pixels a second: as slow as the clouds
   final way = s.width + 2 * moonRadius(s);
-  return (now.millisecondsSinceEpoch / 1000 * speed / way + _moonShift) % 1.0;
+  return (now.millisecondsSinceEpoch / 1000 * speed / way + shift) % 1.0;
 }
 
-double _moonShift = 0;
+double? _moonShift, _sunShift;
 
-/// A night that begins on the screen (day_night.dart) has its moon rise where it
-/// is seen, and go on from there.
-void moonRises(Size s, DateTime now) => _moonShift = (_moonShift + moonRisen - moonProgress(s, now)) % 1.0;
+/// A night (or a day) that begins on the screen (day_night.dart) has its moon (its sun)
+/// rise where it is seen, and go on from there.
+void moonRises(Size s, DateTime now) => _moonShift = risen - _onWay(s, now, 0);
+void sunRises(Size s, DateTime now) => _sunShift = risen - _onWay(s, now, 0);
 
-/// Where on its way a moon that has just risen is: on the left, the sun has set on
-/// the right.
-const double moonRisen = 0.24;
-
-/// Where it stands when the animations are off.
-const double moonAtRest = 0.585;
-
-ui.Shader? _haloShader;
-double _haloRadius = 0;
+/// Where on its way one that has just risen is: at the top, on the left. It also stands
+/// there when the animations are off.
+const double risen = 0.24;
 
 /// Where things come up from behind the hills, and where they go down, as parts of
 /// the width.
 const double riseSide = 0.07, setSide = 0.92;
 
-/// Where the moon is while the night comes: up from behind the hills on the left
-/// ([rise] 0), then over to its place (1). In the [morning] it goes from its place (1)
-/// over to the right and down behind them (0).
-Offset moonRise(Size s, double u, double rise, {bool morning = false}) {
+/// The way between the hills ([up] 0) and the place in the sky (1): on the left for one
+/// that rises, on the right for one that is [setting].
+Offset skyWay(Size s, double u, double up, {required bool setting}) {
   final to = moonAt(s, u);
-  if (rise >= 1) return to;
-  final a = rise * math.pi / 2, x = s.width * (morning ? setSide : riseSide);
+  if (up >= 1) return to;
+  final a = up * math.pi / 2, x = s.width * (setting ? setSide : riseSide);
   final y = skylineAt(s, x) + moonRadius(s) * 1.6;
   return Offset(x + (to.dx - x) * (1 - math.cos(a)), y + (to.dy - y) * math.sin(a));
 }
 
+/// Where the moon is while the night comes ([rise] 0 to 1), or, in the [morning], goes.
+Offset moonRise(Size s, double u, double rise, {bool morning = false}) => skyWay(s, u, rise, setting: morning);
+
+/// Where the sun is: by day ([night] 0) at its place, down on the right by the time the
+/// night is there, up from the left in the [morning].
+Offset sunAt(Size s, double u, double night, {bool morning = false}) =>
+    skyWay(s, u, 1 - span(night, 0, morning ? 0.70 : 0.62), setting: !morning);
+
+/// They come into the sky and leave it at its edges.
+double _inSky(Size s, Offset at) {
+  final r = moonRadius(s), u = (at.dx + r) / (s.width + 2 * r);
+  return _ease(math.min(u, 1 - u) / 0.06);
+}
+
+ui.Shader? _dayShader;
+double _dayRadius = 0;
+
+/// How far the rays reach in the picture of the sun (tool/sky/sun.py), in its radii.
+const double sunReach = 3.2;
+
+/// The sun, the same all the time: only its light turns to orange, little by little, all
+/// the way down to the hills. [now] turns its rays, slowly.
+void paintSun(Canvas canvas, Size size, double u, double now, {double night = 0, bool morning = false, double fade = 1}) {
+  final at = sunAt(size, u, night, morning: morning);
+  final r = moonRadius(size), line = skylineAt(size, at.dx);
+  final show = fade * _inSky(size, at);
+  if (show <= 0) return;
+
+  // the light around it, which the night puts out
+  final light = show * (1 - span(night, 0.26, 0.62));
+  if (light > 0) {
+    final wide = size.height * 0.62;
+    if (_dayShader == null || _dayRadius != wide) {
+      _dayRadius = wide;
+      const c = Color(0xFFFFF4D2);
+      _dayShader = ui.Gradient.radial(Offset.zero, wide, [c.withOpacity(0.85), c.withOpacity(0.272), c.withOpacity(0)], const [0, 0.38, 1]);
+    }
+    canvas.save();
+    canvas.translate(at.dx, at.dy);
+    canvas.drawCircle(
+      Offset.zero,
+      wide,
+      Paint()
+        ..shader = _dayShader
+        ..color = Colors.white.withOpacity(light),
+    );
+    canvas.restore();
+  }
+
+  final picture = SkyPictures.sun;
+  if (picture == null || at.dy - r * 1.1 > line) return;
+  final low = span(night, 0, 0.58);
+  Paint tinted(Color evening) => Paint()
+    ..filterQuality = FilterQuality.medium
+    ..color = Colors.white.withOpacity(show)
+    ..colorFilter = low == 0 ? null : ColorFilter.mode(Color.lerp(Colors.white, evening, low)!, BlendMode.modulate);
+  // in the picture: the corona, and to the right of it the disc
+  final cell = picture.height.toDouble(), disc = picture.width - cell;
+  canvas.save();
+  if (night > 0) canvas.clipPath(skyAbove(size));
+  canvas.translate(at.dx, at.dy);
+  canvas.save();
+  canvas.rotate(now * 0.035);
+  canvas.drawImageRect(
+    picture,
+    Rect.fromLTWH(0, 0, cell, cell),
+    Rect.fromCircle(center: Offset.zero, radius: r * sunReach),
+    tinted(const Color(0xFFFFB07A))..blendMode = BlendMode.screen,
+  );
+  canvas.restore();
+  canvas.drawImageRect(
+    picture,
+    Rect.fromLTWH(cell, 0, disc, disc),
+    Rect.fromCircle(center: Offset.zero, radius: r * sunReach * disc / cell),
+    tinted(const Color(0xFFFFAE78)),
+  );
+  canvas.restore();
+}
+
+ui.Shader? _haloShader;
+double _haloRadius = 0;
+
 void paintMoon(Canvas canvas, Size size, double u, {double fade = 1, double rise = 1, bool morning = false}) {
   final picture = SkyPictures.moon;
   if (picture == null) return;
-  final show = fade * _ease(math.min(u, 1 - u) / 0.06); // comes and goes at the edges
+  final at = moonRise(size, u, rise, morning: morning);
+  final show = fade * _inSky(size, at);
   if (show <= 0) return;
   final r = moonRadius(size);
   final halo = size.height * 0.34;
@@ -130,7 +215,6 @@ void paintMoon(Canvas canvas, Size size, double u, {double fade = 1, double rise
       const [0, 0.24, 0.6, 1],
     );
   }
-  final at = moonRise(size, u, rise, morning: morning);
   canvas.save();
   if (rise < 1) canvas.clipPath(skyAbove(size));
   canvas.translate(at.dx, at.dy);
