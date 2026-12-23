@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -8,10 +6,8 @@ import 'app_link.dart';
 import 'classes_models.dart';
 
 import 'app_colors.dart';
-import 'brand_mark.dart';
-import 'custom_navbar.dart' show CustomNavbar;
-import 'home_ambient.dart' show HomeSky, HomeScene;
-import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbVariant, PbSize, PbLink, PbAlert, PbAlertType;
+import 'ui_components.dart' show StyleBuilder, AppStyle, Pb, PbButton, PbSize, PbLink, PbAlert, PbAlertType;
+import 'auth_kit.dart';
 
 class RetroBlock extends StatelessWidget {
   final Widget child;
@@ -223,7 +219,6 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
   String? _error;
   String? _info;
   final FocusNode _passFocus = FocusNode();
-  final GlobalKey _cardKey = GlobalKey();
   late final AnimationController _shake = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
 
   @override
@@ -407,191 +402,22 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
   }
 
   // ===========================================================================
-  // CLEAN — "porțile castelului": split card over the fantasy scene
+  // CLEAN: the welcome on the sky, the form on its card
   // ===========================================================================
-  static const Color _cBlue = Color(0xFF3B82F6);
-  static const Color _cAmber = Color(0xFFF59E0B);
-
-  static const List<String> _facts = [
-    'Algoritmul lui Euclid are peste 2.000 de ani și încă rulează în criptografia de azi.',
-    'Primul „bug” documentat a fost o molie reală, găsită într-un calculator în 1947.',
-    'Căutarea binară găsește un element printre un milion în cel mult 20 de pași.',
-    'Python își ia numele de la Monty Python, nu de la șarpe.',
-  ];
-
-  InputDecoration _dec(String hint, IconData icon, {Widget? suffix}) => Pb.input(hint: hint).copyWith(
-        prefixIcon: Icon(icon, size: 18, color: Pb.muted),
-        prefixIconConstraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-        suffixIcon: suffix,
-        contentPadding: const EdgeInsets.symmetric(vertical: 13, horizontal: 12),
-      );
-
-  Widget _label(String t) => Padding(
-        padding: const EdgeInsets.only(bottom: 6),
-        child: Text(t, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: Pb.text)),
-      );
-
-  Widget _brand() => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const BrandMark(size: 34, glow: true),
-          const SizedBox(width: 10),
-          BrandWordmark(color: Pb.text, accent: Pb.link, fontSize: 18),
+  Widget _buildClean(bool isMobile) => AuthPage(
+        narrow: isMobile,
+        shake: _shake,
+        title: 'Bine ai revenit',
+        text: 'Intră în cont și continuă de unde ai rămas.',
+        points: const [
+          (Icons.sync, 'Progresul rămâne cu tine, pe orice dispozitiv'),
+          (Icons.emoji_events_outlined, 'Fiecare soluție acceptată te urcă în clasament'),
+          (Icons.school_outlined, 'Lecții pe capitole și meditații 1 la 1'),
         ],
+        form: _cForm(),
       );
 
-  Widget _buildClean(bool isMobile) {
-    final card = AnimatedBuilder(
-      animation: _shake,
-      builder: (context, child) {
-        final t = _shake.value;
-        return Transform.translate(offset: Offset(math.sin(t * math.pi * 6) * 9 * (1 - t), 0), child: child);
-      },
-      child: _cCard(isMobile),
-    );
-
-    return Scaffold(
-      backgroundColor: Pb.page,
-      body: Column(
-        children: [
-          const CustomNavbar(),
-          Expanded(
-            child: HomeSky(
-              scene: HomeScene.fantasy,
-              blockers: [_cardKey],
-              child: LayoutBuilder(
-                builder: (context, vp) => SingleChildScrollView(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: vp.maxHeight),
-                    child: Center(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: isMobile ? 12 : 24, vertical: isMobile ? 20 : 40),
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(maxWidth: isMobile ? 460 : 940),
-                          child: KeyedSubtree(key: _cardKey, child: _AReveal(child: card)),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _cCard(bool isMobile) {
-    final shadow = [
-      BoxShadow(color: Colors.black.withOpacity(AppColors.isDark ? 0.35 : 0.08), blurRadius: 32, offset: const Offset(0, 12)),
-    ];
-    if (isMobile) {
-      return Container(
-        padding: const EdgeInsets.fromLTRB(22, 22, 22, 20),
-        decoration: BoxDecoration(
-          color: Pb.surface,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Pb.border.withOpacity(0.7)),
-          boxShadow: shadow,
-        ),
-        child: _cForm(true),
-      );
-    }
-    const sideW = 370.0;
-    return LayoutBuilder(builder: (context, b) {
-      final f = (sideW / b.maxWidth).clamp(0.0, 1.0).toDouble();
-      final tint = Color.alphaBlend(Pb.primary.withOpacity(AppColors.isDark ? 0.10 : 0.05), Pb.surface);
-      return Container(
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Pb.border.withOpacity(0.7)),
-          boxShadow: shadow,
-          gradient: LinearGradient(
-            colors: [tint, tint, Pb.border, Pb.surface, Pb.surface],
-            stops: [0, f, f, math.min(1.0, f + 0.0012), 1],
-          ),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(width: sideW, child: _cSide()),
-            Expanded(child: Padding(padding: const EdgeInsets.fromLTRB(36, 34, 36, 30), child: _cForm(false))),
-          ],
-        ),
-      );
-    });
-  }
-
-  Widget _cSide() {
-    Widget perk(IconData i, Color c, String title, String body) => Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 32,
-                height: 32,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(color: c.withOpacity(0.12), borderRadius: BorderRadius.circular(9)),
-                child: Icon(i, size: 17, color: c),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Pb.text)),
-                    const SizedBox(height: 2),
-                    Text(body, style: TextStyle(fontSize: 13, color: Pb.muted, height: 1.4)),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        );
-
-    final now = DateTime.now();
-    final fact = _facts[now.difference(DateTime(now.year)).inDays % _facts.length];
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(32, 34, 28, 30),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _brand(),
-          const SizedBox(height: 30),
-          Text('Bine ai revenit', style: TextStyle(fontSize: 27, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.5)),
-          const SizedBox(height: 8),
-          Text('Intră în cont și continuă de unde ai rămas.', style: TextStyle(fontSize: 14.5, color: Pb.muted, height: 1.5)),
-          const SizedBox(height: 26),
-          perk(Icons.sync, Pb.primary, 'Progresul rămâne cu tine', 'Problemele rezolvate se salvează pe cont, pe orice dispozitiv.'),
-          perk(Icons.emoji_events_outlined, _cAmber, 'Urci în clasament', 'Fiecare soluție acceptată contează.'),
-          perk(Icons.school_outlined, _cBlue, 'Lecții și profesori', 'Teorie pe capitole și meditații 1 la 1.'),
-          const SizedBox(height: 10),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: Pb.surface.withOpacity(0.7),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Pb.border.withOpacity(0.7)),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.lightbulb_outline, size: 18, color: _cAmber),
-                const SizedBox(width: 10),
-                Expanded(child: Text(fact, style: TextStyle(fontSize: 13, color: Pb.text, height: 1.45))),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _cForm(bool isMobile) {
+  Widget _cForm() {
     final google = _GoogleButton(loading: isGoogleSigningIn, onTap: isGoogleSigningIn ? null : _signInWithGoogle);
 
     final divider = Row(
@@ -610,9 +436,8 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (isMobile) ...[Align(alignment: Alignment.centerLeft, child: _brand()), const SizedBox(height: 18)],
-          Text('Intră în cont', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.3)),
-          const SizedBox(height: 6),
+          Text('Intră în cont', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: Pb.text, letterSpacing: -0.4)),
+          const SizedBox(height: 4),
           Wrap(
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
@@ -625,7 +450,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
           const SizedBox(height: 18),
           divider,
           const SizedBox(height: 18),
-          _label('Email'),
+          const AuthLabel('Email'),
           TextField(
             controller: emailController,
             keyboardType: TextInputType.emailAddress,
@@ -633,13 +458,13 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
             textInputAction: TextInputAction.next,
             onSubmitted: (_) => _passFocus.requestFocus(),
             style: TextStyle(fontSize: 15, color: Pb.text),
-            cursorColor: Pb.primary,
-            decoration: _dec('nume@exemplu.ro', Icons.mail_outline),
+            cursorColor: Pb.link,
+            decoration: authInput('nume@exemplu.ro', Icons.mail_outline),
           ),
           const SizedBox(height: 14),
           Row(
             children: [
-              Expanded(child: _label('Parolă')),
+              Expanded(child: const AuthLabel('Parolă')),
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),
                 child: PbLink(text: 'Ai uitat parola?', fontSize: 13, onTap: _resetPassword),
@@ -654,16 +479,11 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _login(),
             style: TextStyle(fontSize: 15, color: Pb.text),
-            cursorColor: Pb.primary,
-            decoration: _dec(
+            cursorColor: Pb.link,
+            decoration: authInput(
               'Parola ta',
               Icons.lock_outline,
-              suffix: IconButton(
-                tooltip: _showPassword ? 'Ascunde parola' : 'Arată parola',
-                splashRadius: 18,
-                icon: Icon(_showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined, size: 19, color: Pb.muted),
-                onPressed: () => setState(() => _showPassword = !_showPassword),
-              ),
+              suffix: AuthEye(shown: _showPassword, onTap: () => setState(() => _showPassword = !_showPassword)),
             ),
           ),
           AnimatedSize(
@@ -686,7 +506,6 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
           const SizedBox(height: 20),
           PbButton(
             text: isLoading ? 'Se verifică...' : 'Intră în cont',
-            icon: Icons.login,
             size: PbSize.lg,
             fullWidth: true,
             loading: isLoading,
@@ -932,7 +751,7 @@ class _GoogleButtonState extends State<_GoogleButton> {
           decoration: BoxDecoration(
             color: _hover ? Pb.hoverBg : Pb.surface,
             borderRadius: Pb.radius,
-            border: Border.all(color: _hover ? Pb.inputBorder : Pb.border),
+            border: Border.all(color: Pb.inputBorder),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -942,41 +761,10 @@ class _GoogleButtonState extends State<_GoogleButton> {
               else
                 Image.network(_googleLogo, height: 18, errorBuilder: (_, __, ___) => Icon(Icons.g_mobiledata, color: Pb.text)),
               const SizedBox(width: 10),
-              Text(widget.label, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: Pb.text)),
+              Text(widget.label, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Pb.text)),
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _AReveal extends StatefulWidget {
-  final Widget child;
-  const _AReveal({required this.child});
-
-  @override
-  State<_AReveal> createState() => _ARevealState();
-}
-
-class _ARevealState extends State<_AReveal> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 520))..forward();
-  late final Animation<double> _a = CurvedAnimation(parent: _c, curve: Curves.easeOutCubic);
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (MediaQuery.of(context).disableAnimations) return widget.child;
-    return FadeTransition(
-      opacity: _a,
-      child: SlideTransition(
-        position: Tween(begin: const Offset(0, 0.03), end: Offset.zero).animate(_a),
-        child: widget.child,
       ),
     );
   }
