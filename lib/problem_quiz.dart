@@ -152,7 +152,7 @@ class _ProblemQuizCardState extends State<ProblemQuizCard> {
   Widget _invite(bool clean) {
     final text = clean ? Pb.text : AppColors.ink;
     final muted = clean ? Pb.muted : AppColors.textMuted;
-    final accent = clean ? Pb.primary : AppColors.sunset;
+    final accent = clean ? Pb.link : AppColors.sunset;
     final n = widget.questions.length;
     return _frame(
       clean,
@@ -221,7 +221,7 @@ class _ProblemQuizCardState extends State<ProblemQuizCard> {
     if (_asking) return _invite(clean);
     final text = clean ? Pb.text : AppColors.ink;
     final muted = clean ? Pb.muted : AppColors.textMuted;
-    final accent = clean ? Pb.primary : AppColors.sunset;
+    final accent = clean ? Pb.link : AppColors.sunset;
     final ok = clean ? Pb.success : AppColors.forest;
     final bad = clean ? Pb.danger : AppColors.sunset;
     final answered = _picked != null;

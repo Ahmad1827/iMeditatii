@@ -25,6 +25,7 @@ import 'progress.dart';
 import 'statement.dart';
 import 'statement_text.dart';
 import 'glass.dart';
+import 'home_kit.dart';
 import 'submission_log.dart';
 import 'workspace_screen.dart' show wsAgo;
 import 'custom_navbar.dart';
@@ -829,7 +830,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
                 child: Row(children: [
-                  const Icon(Icons.psychology_alt_outlined, size: 26, color: Pb.primary),
+                  Icon(Icons.psychology_alt_outlined, size: 26, color: Pb.link),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -839,7 +840,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                     ]),
                   ),
                   const SizedBox(width: 8),
-                  Icon(kept || c.open ? Icons.open_in_new_rounded : Icons.arrow_forward, size: 18, color: Pb.primary),
+                  Icon(kept || c.open ? Icons.open_in_new_rounded : Icons.arrow_forward, size: 18, color: Pb.link),
                 ]),
               ),
             ),
@@ -1110,17 +1111,6 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
 
   bool _linkCopied = false;
 
-  Widget _cShareLink() => Padding(
-        padding: const EdgeInsets.only(left: 8, bottom: 6),
-        child: PbButton(
-          text: _linkCopied ? 'Link copiat' : 'Copiază linkul',
-          icon: _linkCopied ? Icons.check : Icons.link,
-          variant: PbVariant.outlineSecondary,
-          size: PbSize.sm,
-          onPressed: _copyShareLink,
-        ),
-      );
-
   Future<void> _copyShareLink() async {
     await Clipboard.setData(ClipboardData(text: _shareLink));
     if (!mounted) return;
@@ -1130,22 +1120,8 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     });
   }
 
-  Widget _cSceneToggle() => Padding(
-        padding: const EdgeInsets.only(left: 8, bottom: 6),
-        child: Tooltip(
-          message: _cHidden ? 'Arată problema' : 'Ascunde panourile și privește scena',
-          child: PbButton(
-            text: _cHidden ? 'Arată problema' : 'Scena',
-            icon: _cHidden ? Icons.visibility_outlined : Icons.landscape_outlined,
-            variant: PbVariant.outlineSecondary,
-            size: PbSize.sm,
-            onPressed: () => setState(() => _cHidden = !_cHidden),
-          ),
-        ),
-      );
-
   // ---------------------------------------------------------------- the three looks
-  // Clasic: the header with the tabs on top, the statement beside the editor.
+  // Clasic: the title on the sky, the statement (with its tabs) beside the editor.
   // Bară subțire: one thin line on top (with Rulează / Trimite), the tabs in the
   //   statement's pane, the console a drawer under the code that opens on a run.
   // Citește, apoi scrie: one column to read down, the code under the statement,
@@ -1153,7 +1129,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
   static const _kLayout = 'problem_layout';
   static const _layoutNames = ['Clasic', 'Bară subțire', 'Citește, apoi scrie'];
   static const _layoutHints = [
-    'Antetul cu filele sus, enunțul lângă cod',
+    'Titlul sus, enunțul lângă cod',
     'O linie sus, mai mult loc pentru cod',
     'Totul de sus în jos, butoanele jos',
   ];
@@ -1166,9 +1142,10 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     SharedPreferences.getInstance().then((p) => p.setInt(_kLayout, i)).catchError((_) => false);
   }
 
-  Widget _cLayoutMenu({bool compact = false}) => PopupMenuButton<int>(
+  Widget _cLayoutMenu({bool onSky = false}) => PopupMenuButton<int>(
         tooltip: 'Aspectul paginii',
         color: Pb.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: Pb.border)),
         position: PopupMenuPosition.under,
         onSelected: _setLayout,
         itemBuilder: (_) => [
@@ -1177,7 +1154,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               value: i,
               child: Row(
                 children: [
-                  Icon(i == _layout ? Icons.radio_button_checked : Icons.radio_button_unchecked, size: 18, color: i == _layout ? Pb.primary : Pb.muted),
+                  Icon(i == _layout ? Icons.radio_button_checked : Icons.radio_button_unchecked, size: 18, color: i == _layout ? Pb.link : Pb.muted),
                   const SizedBox(width: 10),
                   Column(
                     mainAxisSize: MainAxisSize.min,
@@ -1191,20 +1168,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               ),
             ),
         ],
-        child: compact
-            ? Padding(padding: const EdgeInsets.all(6), child: Icon(Icons.dashboard_customize_outlined, size: 19, color: Pb.muted))
-            : Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(6), border: Border.all(color: Pb.inputBorder)),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.dashboard_customize_outlined, size: 16, color: Pb.muted),
-                    const SizedBox(width: 6),
-                    Text('Aspect', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: Pb.text)),
-                  ],
-                ),
-              ),
+        child: HomeIcon(Icons.dashboard_customize_outlined, tip: 'Aspectul paginii', onTap: null, onSky: onSky),
       );
 
   Widget _cShell(Widget body, {bool sky = true}) => Scaffold(
@@ -1237,24 +1201,20 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         child: IgnorePointer(ignoring: _cHidden, child: child),
       );
 
-  Widget get _cTabContent => _cTab == 0 ? _cStatement() : (_cTab == 1 ? _cSolution() : _cSubmissionsList());
+  Widget get _cTabContent => _cTab == 0 ? _cStatementWhy() : (_cTab == 1 ? _cSolution() : _cSubmissionsList());
 
   String? get _cSubmissionsCount =>
       _isSheet ? (_sent == null ? null : '${_attemptsN > 0 ? _attemptsN : 1}') : (_cSubmissions.isEmpty ? null : '${_cSubmissions.length}');
 
   Widget _buildClean(bool isMobile) {
     if (exerciseData == null) {
-      return _cShell(const Center(child: CircularProgressIndicator(color: Pb.primary)), sky: false);
+      return _cShell(Center(child: CircularProgressIndicator(color: Pb.link)), sky: false);
     }
     if (exerciseData!.isEmpty) {
       return _cShell(Center(
         child: Container(
           padding: const EdgeInsets.all(28),
-          decoration: BoxDecoration(
-            color: Pb.surface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Pb.border.withOpacity(0.7)),
-          ),
+          decoration: HomeDeco(),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -1278,17 +1238,17 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     if (isMobile) {
       return _cShell(SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.fromLTRB(14, 18, 14, 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               header,
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
               _cSlide(
                 const Offset(-1.4, 0),
                 KeyedSubtree(
                   key: _cLeftKey,
-                  child: _cCard(child: Padding(padding: const EdgeInsets.all(16), child: tabContent)),
+                  child: _cCard(header: _cPaneTabs(), child: Padding(padding: const EdgeInsets.all(16), child: tabContent)),
                 ),
               ),
               const SizedBox(height: 14),
@@ -1312,7 +1272,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     }
 
     return _cShell(Padding(
-      padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
+      padding: const EdgeInsets.fromLTRB(22, 16, 22, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -1326,6 +1286,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                   key: _cLeftKey,
                   child: _cCard(
                     fill: true,
+                    header: _cPaneTabs(),
                     child: SingleChildScrollView(
                       padding: const EdgeInsets.fromLTRB(22, 18, 22, 28),
                       child: tabContent,
@@ -1418,7 +1379,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
   /// the student got, and (on a computer) Rulează / Trimite.
   Widget _aBar(bool isMobile) {
     final listRoute = '/lista-exercitii?materie=${Uri.encodeComponent(widget.subject)}';
-    final grade = isSchoolGrade(widget.grade) ? 'a ${widget.grade}-a' : widget.grade;
+    final grade = gradeShort(widget.grade);
     final crumb = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -1437,7 +1398,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       scrollDirection: Axis.horizontal,
       child: Row(children: [for (final c in _cChipItems()) Padding(padding: const EdgeInsets.only(right: 6), child: c)]),
     );
-    final tools = [_cLayoutMenu(compact: true), _cIconShare(), _cIconScene()];
+    final tools = [_cLayoutMenu(), _cIconShare(), _cIconScene()];
 
     if (isMobile) {
       return GlassBox(
@@ -1579,7 +1540,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
           const Offset(-1.4, 0),
           KeyedSubtree(
             key: _cLeftKey,
-            child: _cCard(child: Padding(padding: EdgeInsets.fromLTRB(isMobile ? 16 : 26, isMobile ? 16 : 20, isMobile ? 16 : 26, isMobile ? 16 : 24), child: _cTabContent)),
+            child: _cCard(header: _cPaneTabs(), child: Padding(padding: EdgeInsets.fromLTRB(isMobile ? 16 : 26, isMobile ? 16 : 20, isMobile ? 16 : 26, isMobile ? 16 : 24), child: _cTabContent)),
           ),
         ),
         const SizedBox(height: 18),
@@ -1593,7 +1554,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(left: 4, bottom: 8),
-                        child: Text('Soluția ta', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Pb.text)),
+                        child: Text('Soluția ta', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: HomeInk.skyText)),
                       ),
                       _cEditor(height: isMobile ? 340 : 460, actions: false),
                       const SizedBox(height: 14),
@@ -1606,7 +1567,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       ],
     );
     final scroll = SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(pad, 14, pad, isCode ? 96 : 28),
+      padding: EdgeInsets.fromLTRB(pad, isMobile ? 18 : 24, pad, isCode ? 96 : 28),
       child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 940), child: column)),
     );
     if (!isCode) return _cShell(scroll);
@@ -1686,7 +1647,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     if (isRunningCode) {
       return Row(
         children: [
-          const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary)),
+          SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link)),
           const SizedBox(width: 8),
           Flexible(child: Text('Se evaluează... ($total gata)', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: Pb.muted))),
         ],
@@ -1696,7 +1657,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
       return Text('Rulează sau trimite ca să vezi rezultatul aici.', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: Pb.muted));
     }
     final passed = testResults.where((t) => t['passed'] == true).length;
-    final c = solutionOk ? Pb.success : Pb.danger;
+    final c = solutionOk ? Pb.link : Pb.ink(Pb.danger);
     return Row(
       children: [
         Icon(solutionOk ? Icons.check_circle : Icons.cancel, size: 17, color: c),
@@ -1725,18 +1686,19 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     );
   }
 
-  Widget _cIconShare() => IconButton(
-        tooltip: _linkCopied ? 'Link copiat' : 'Copiază linkul',
-        icon: Icon(_linkCopied ? Icons.check : Icons.link, size: 19, color: _linkCopied ? Pb.success : Pb.muted),
-        visualDensity: VisualDensity.compact,
-        onPressed: _copyShareLink,
+  Widget _cIconShare({bool onSky = false}) => HomeIcon(
+        _linkCopied ? Icons.check : Icons.link,
+        tip: _linkCopied ? 'Link copiat' : 'Copiază linkul',
+        color: _linkCopied ? Pb.link : null,
+        onSky: onSky,
+        onTap: _copyShareLink,
       );
 
-  Widget _cIconScene() => IconButton(
-        tooltip: _cHidden ? 'Arată problema' : 'Ascunde panourile și privește scena',
-        icon: Icon(_cHidden ? Icons.visibility_outlined : Icons.landscape_outlined, size: 19, color: Pb.muted),
-        visualDensity: VisualDensity.compact,
-        onPressed: () => setState(() => _cHidden = !_cHidden),
+  Widget _cIconScene({bool onSky = false}) => HomeIcon(
+        _cHidden ? Icons.visibility_outlined : Icons.landscape_outlined,
+        tip: _cHidden ? 'Arată problema' : 'Ascunde panourile și privește scena',
+        onSky: onSky,
+        onTap: () => setState(() => _cHidden = !_cHidden),
       );
 
   /// The statement and the work beside it, with a divider to drag between them.
@@ -1785,7 +1747,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: i == sel ? Pb.primary : Colors.transparent, width: 2)),
+                  border: Border(bottom: BorderSide(color: i == sel ? Pb.link : Colors.transparent, width: 2)),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -1794,7 +1756,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                       labels[i],
                       style: TextStyle(
                         fontSize: 14,
-                        fontWeight: i == sel ? FontWeight.w600 : FontWeight.w400,
+                        fontWeight: i == sel ? FontWeight.w600 : FontWeight.w500,
                         color: i == sel ? Pb.text : Pb.muted,
                       ),
                     ),
@@ -1802,7 +1764,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                       const SizedBox(width: 6),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                        decoration: BoxDecoration(color: Pb.hoverBg, borderRadius: BorderRadius.circular(999)),
+                        decoration: BoxDecoration(color: Pb.gray, borderRadius: BorderRadius.circular(999)),
                         child: Text(counts[i]!, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: Pb.muted)),
                       ),
                     ],
@@ -1816,108 +1778,78 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
   }
 
   // ---------------------------------------------------------------- header
+  /// The problem's name straight on the sky, with what kind of problem it is
+  /// under it; how far the student got and the page's own tools on the right.
   Widget _cHeader(bool isMobile) {
     final listRoute = '/lista-exercitii?materie=${Uri.encodeComponent(widget.subject)}';
-    final sep = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      child: Text('/', style: TextStyle(fontSize: 13, color: Pb.muted)),
-    );
-    final heading = Text(
-      '${widget.id}. $_title',
-      style: TextStyle(fontSize: isMobile ? 22 : 26, fontWeight: FontWeight.w700, color: Pb.text, height: 1.2),
-    );
     final credit = exerciseData == null ? null : problemCredit(exerciseData!, fromSiteFiles: _fromSiteFiles, grade: widget.grade);
-    final title = credit == null
-        ? heading
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              heading,
-              const SizedBox(height: 6),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.person_outline, size: 16, color: Pb.muted),
-                  const SizedBox(width: 5),
-                  Text.rich(
-                    TextSpan(children: [
-                      TextSpan(text: '${credit.$1} '),
-                      TextSpan(text: credit.$2, style: TextStyle(fontWeight: FontWeight.w700, color: Pb.text)),
-                    ]),
-                    style: TextStyle(fontSize: 13.5, color: Pb.muted),
-                  ),
-                ],
-              ),
-            ],
-          );
-
-    return GlassBox(
-      padding: EdgeInsets.fromLTRB(isMobile ? 14 : 20, 14, isMobile ? 14 : 20, 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              AppLink(to: '/exercitii', child: PbLink(text: 'Probleme', fontSize: 13, onTap: () => context.go('/exercitii'))),
-              sep,
-              AppLink(to: listRoute, child: PbLink(text: widget.subject, fontSize: 13, onTap: () => context.go(listRoute))),
-              sep,
-              Text(isSchoolGrade(widget.grade) ? 'Clasa a ${widget.grade}-a' : widget.grade, style: TextStyle(fontSize: 13, color: Pb.muted)),
-            ],
-          ),
-          const SizedBox(height: 8),
-          if (isMobile) ...[
-            title,
-            const SizedBox(height: 10),
-            _cChips(),
-            const SizedBox(height: 12),
-            _cStatus(),
-          ] else
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [title, const SizedBox(height: 10), _cChips()],
-                  ),
-                ),
-                const SizedBox(width: 16),
-                _cStatus(),
-              ],
-            ),
-          const SizedBox(height: 6),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: _cTabs(
-                    const ['Enunț', 'Soluție', 'Trimiterile mele'],
-                    _cTab,
-                    (i) => setState(() => _cTab = i),
-                    counts: [null, null, _cSubmissionsCount],
-                  ),
-                ),
-              ),
-              // on a phone the tabs need the row: the three as icons
-              if (isMobile) ...[
-                _cLayoutMenu(compact: true),
-                _cIconShare(),
-                _cIconScene(),
-              ] else ...[
-                _cShareLink(),
-                _cSceneToggle(),
-                Padding(padding: const EdgeInsets.only(left: 8, bottom: 6), child: _cLayoutMenu()),
-              ],
-            ],
-          ),
-        ],
+    final path = HomePath(
+      [
+        ('Probleme', '/exercitii'),
+        (widget.subject, listRoute),
+        (gradeTitle(widget.grade), null),
+      ],
+      link: (to, child) => AppLink(to: to, child: child),
+      onGo: (to) => context.go(to),
+    );
+    final title = Semantics(
+      header: true,
+      child: Text(
+        '${widget.id}. $_title',
+        maxLines: isMobile ? 4 : 2,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(fontSize: isMobile ? 25 : 30, fontWeight: FontWeight.w700, letterSpacing: isMobile ? -0.5 : -0.8, color: HomeInk.skyText, height: 1.15),
       ),
     );
+    final about = _cChips(credit: credit);
+    final tools = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [_cIconShare(onSky: true), const SizedBox(width: 6), _cIconScene(onSky: true), const SizedBox(width: 6), _cLayoutMenu(onSky: true)],
+    );
+
+    if (isMobile) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          path,
+          const SizedBox(height: 8),
+          title,
+          const SizedBox(height: 10),
+          about,
+          const SizedBox(height: 12),
+          Row(children: [Expanded(child: Align(alignment: Alignment.centerLeft, child: _cStatus())), const SizedBox(width: 10), tools]),
+        ],
+      );
+    }
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [path, const SizedBox(height: 5), title, const SizedBox(height: 9), about],
+          ),
+        ),
+        const SizedBox(width: 20),
+        _cStatus(),
+        const SizedBox(width: 10),
+        tools,
+      ],
+    );
   }
+
+  /// Enunț / Soluție / Trimiteri, on the card of what they change.
+  Widget _cPaneTabs() => Padding(
+        padding: const EdgeInsets.only(left: 8, top: 4),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          heightFactor: 1,
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: _cTabs(const ['Enunț', 'Soluție', 'Trimiterile mele'], _cTab, (i) => setState(() => _cTab = i), counts: [null, null, _cSubmissionsCount]),
+          ),
+        ),
+      );
 
   /// How far the student got: the word, the line under it, its colours.
   ({IconData icon, Color fg, Color bg, Color border, String label, String sub, String short}) _cStatusInfo() {
@@ -1953,27 +1885,32 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
   Widget _cStatus() {
     final s = _cStatusInfo();
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(color: s.bg, borderRadius: Pb.radius, border: Border.all(color: s.border)),
+      padding: const EdgeInsets.fromLTRB(12, 7, 15, 7),
+      decoration: HomeDeco(radius: 14, color: s.fg == Pb.muted ? null : s.bg, edge: s.fg == Pb.muted ? null : s.border),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(s.icon, size: 20, color: s.fg),
           const SizedBox(width: 10),
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(s.label, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: s.fg == Pb.muted ? Pb.text : s.fg)),
-              Text(s.sub, style: TextStyle(fontSize: 12.5, color: Pb.muted)),
-            ],
+          Flexible(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(s.label, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: s.fg == Pb.muted ? Pb.text : s.fg, height: 1.3)),
+                Text(s.sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: s.fg == Pb.muted ? Pb.muted : s.fg, height: 1.3)),
+              ],
+            ),
           ),
         ],
       ),
     );
   }
 
-  List<Widget> _cChipItems() {
+  /// "ușoară" as the list writes it: Ușoară.
+  static String _diffName(String d) => d.trim().isEmpty ? d : d.trim()[0].toUpperCase() + d.trim().substring(1).toLowerCase();
+
+  List<Widget> _cChipItems({bool onSky = false}) {
     final diffRaw = _str(['dificultate', 'difficulty']);
     final diff = (diffRaw ?? '').toLowerCase();
     Color? diffColor = hardStepColor(diff);
@@ -1991,23 +1928,13 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     final tags = _list(['tags', 'etichete']) ?? const <String>[];
     final kind = _kind == 'cod' ? 'C++' : (_isSheet ? 'Pe foaie' : (_kind == 'grila' ? 'Grilă' : 'Răspuns scurt'));
 
-    Widget chip(String label, {Color? fg, IconData? icon}) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(color: (fg ?? Pb.muted).withOpacity(0.12), borderRadius: BorderRadius.circular(999)),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[Icon(icon, size: 14, color: fg ?? Pb.muted), const SizedBox(width: 4)],
-              Text(label, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: fg ?? Pb.text)),
-            ],
-          ),
-        );
+    Widget chip(String label, {Color? fg, IconData? icon}) => HomeTag(label, fg ?? Pb.muted, icon: icon, onSky: onSky);
 
     return [
-      if (diffRaw != null) chip(AppStyle.sentence(diffRaw), fg: diffColor),
+      if (diffRaw != null) chip(_diffName(diffRaw), fg: diffColor),
       chip(kind, icon: _kind == 'cod' ? Icons.code : (_isSheet ? Icons.draw_outlined : Icons.quiz_outlined)),
       if (_file != null) chip('$_file.in / $_file.out', icon: Icons.description_outlined),
-      chip(isSchoolGrade(widget.grade) ? 'Clasa a ${widget.grade}-a' : widget.grade, icon: isSchoolGrade(widget.grade) ? Icons.school_outlined : Icons.emoji_events_outlined),
+      chip(gradeTitle(widget.grade), icon: isSchoolGrade(widget.grade) ? Icons.school_outlined : Icons.emoji_events_outlined),
       if (time != null) chip(time, icon: Icons.timer_outlined),
       if (mem != null) chip(mem, icon: Icons.memory),
       for (final t in tags) chip(t, icon: Icons.sell_outlined),
@@ -2036,17 +1963,36 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     );
   }
 
-  Widget _cChips() {
-    final chips = Wrap(spacing: 8, runSpacing: 8, children: _cChipItems());
-    final why = _cWhy();
-    if (why == null) return chips; // the source is shown above the statement
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [chips, Padding(padding: EdgeInsets.only(top: _whyOpen ? 8 : 6), child: why)],
+  Widget _cChips({(String, String)? credit}) {
+    final chips = Wrap(
+      spacing: 7,
+      runSpacing: 7,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        ..._cChipItems(onSky: true),
+        if (credit != null)
+          Padding(
+            padding: const EdgeInsets.only(left: 4),
+            child: Text.rich(
+              TextSpan(children: [
+                TextSpan(text: '${credit.$1} '),
+                TextSpan(text: credit.$2, style: TextStyle(fontWeight: FontWeight.w600, color: HomeInk.skyText)),
+              ]),
+              style: TextStyle(fontSize: 13.5, color: HomeInk.skyMuted),
+            ),
+          ),
+      ],
     );
+    return chips; // the source and the level's reason are said above the statement
   }
 
   // ---------------------------------------------------------------- left pane
+  Widget _cStatementWhy() {
+    final why = _cWhy();
+    if (why == null) return _cStatement();
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Padding(padding: const EdgeInsets.only(bottom: 12), child: why), _cStatement()]);
+  }
+
   Widget _cStatement() => ProblemStatement(
         problem: exerciseData!,
         showOptions: _isSheet,
@@ -2147,7 +2093,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               s['ok'] == true
                   ? (s['submit'] == true ? 'Acceptat' : 'Exemple corecte')
                   : ('${s['verdict'] ?? ''}'.isNotEmpty ? '${s['verdict']}' : (s['submit'] == true ? 'Respins' : 'Exemple greșite')),
-              style: TextStyle(fontWeight: FontWeight.w600, color: s['ok'] == true ? Pb.success : Pb.danger),
+              style: TextStyle(fontWeight: FontWeight.w600, color: s['ok'] == true ? Pb.link : Pb.ink(Pb.danger)),
             ),
             Text('${s['passed']}/${s['total']}'),
             Text(s['submit'] == true ? '${s['score']}' : '–'),
@@ -2185,7 +2131,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.code, size: 15, color: Pb.primary),
+                  Icon(Icons.code, size: 15, color: Pb.link),
                   const SizedBox(width: 6),
                   Text('C++ 20', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Pb.text)),
                 ],
@@ -2314,7 +2260,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
 
     Widget iconBtn(IconData i, String tip, VoidCallback f, {bool on = false}) => IconButton(
           icon: Icon(i, size: 19),
-          color: on ? Pb.primary : Pb.muted,
+          color: on ? Pb.link : Pb.muted,
           tooltip: tip,
           splashRadius: 18,
           visualDensity: VisualDensity.compact,
@@ -2406,7 +2352,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
             decoration: BoxDecoration(border: Border(bottom: BorderSide(color: Pb.border))),
             child: Row(
               children: [
-                Icon(Icons.article_outlined, size: 16, color: Pb.primary),
+                Icon(Icons.article_outlined, size: 16, color: Pb.link),
                 const SizedBox(width: 8),
                 Expanded(child: Text('Enunț', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Pb.text))),
                 iconBtn(isMobile ? Icons.close : Icons.chevron_left, 'Ascunde enunțul', () => setState(() => _fStatement = false)),
@@ -2593,7 +2539,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
     final Widget banner = isRunningCode
         ? Row(
             children: [
-              const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.primary)),
+              SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Pb.link)),
               const SizedBox(width: 10),
               Text('Se rulează testele... ($total gata)', style: TextStyle(fontSize: 14, color: Pb.muted)),
             ],

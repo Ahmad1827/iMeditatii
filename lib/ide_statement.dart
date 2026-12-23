@@ -156,7 +156,7 @@ class _IdeStatementPanelState extends State<IdeStatementPanel> {
 
   Widget _resultsList() {
     final results = _results;
-    if (_all == null) return const Center(child: CircularProgressIndicator(color: Pb.primary));
+    if (_all == null) return Center(child: CircularProgressIndicator(color: Pb.link));
     if (results.isEmpty) return _message(Icons.search_off, 'Nicio problemă pentru „${_query.text.trim()}”.');
     return ListView.builder(
       itemCount: results.length,
@@ -231,7 +231,7 @@ class _IdeStatementPanelState extends State<IdeStatementPanel> {
             padding: const EdgeInsets.fromLTRB(14, 8, 4, 6),
             child: Row(
               children: [
-                const Icon(Icons.description_outlined, size: 18, color: Pb.primary),
+                Icon(Icons.description_outlined, size: 18, color: Pb.link),
                 const SizedBox(width: 7),
                 Expanded(child: Text('Cerință', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Pb.text))),
                 IconButton(
