@@ -165,6 +165,92 @@ class _HomeDecoPainter extends BoxPainter {
   }
 }
 
+// ----------------------------------------------------------------- TITLE
+/// The top of a page: its name straight on the sky, a line under it, what can
+/// be done there, and at most one small card on the right. The same on every
+/// screen, a step smaller than the greeting of the home page.
+class HomeTitle extends StatelessWidget {
+  final String title;
+  final String? text;
+  final Widget? above; // a way back, or where the page is
+  final List<Widget> actions;
+  final Widget? side;
+  final double sideWidth;
+  final bool narrow;
+
+  const HomeTitle({
+    super.key,
+    required this.title,
+    required this.narrow,
+    this.text,
+    this.above,
+    this.actions = const [],
+    this.side,
+    this.sideWidth = 320,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (above != null) ...[above!, SizedBox(height: narrow ? 10 : 12)],
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            style: TextStyle(
+              fontSize: narrow ? 30 : 42,
+              fontWeight: FontWeight.w700,
+              letterSpacing: narrow ? -0.7 : -1.2,
+              height: 1.12,
+              color: HomeInk.skyText,
+            ),
+          ),
+        ),
+        if (text != null) ...[
+          SizedBox(height: narrow ? 8 : 10),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Text(text!, style: TextStyle(fontSize: narrow ? 15.5 : 17, color: HomeInk.skyMuted, height: 1.5)),
+          ),
+        ],
+        if (actions.isNotEmpty) ...[
+          SizedBox(height: narrow ? 16 : 20),
+          Wrap(spacing: 10, runSpacing: 10, crossAxisAlignment: WrapCrossAlignment.center, children: actions),
+        ],
+      ],
+    );
+    if (side == null) return words;
+    return narrow
+        ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [words, const SizedBox(height: 20), side!])
+        : Row(children: [Expanded(child: words), const SizedBox(width: 36), SizedBox(width: sideWidth, child: side)]);
+  }
+}
+
+/// A quiet way back, straight on the sky.
+class HomeBack extends StatelessWidget {
+  final String text;
+  final VoidCallback onTap;
+
+  const HomeBack({super.key, required this.text, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => HomeTap(
+        onTap: onTap,
+        press: 0.97,
+        builder: (h) => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.arrow_back, size: 17, color: h ? HomeInk.skyText : HomeInk.skyMuted),
+            const SizedBox(width: 7),
+            Text(text, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: h ? HomeInk.skyText : HomeInk.skyMuted, height: 1.3)),
+          ],
+        ),
+      );
+}
+
 // ----------------------------------------------------------------- TAP
 class HomeTap extends StatefulWidget {
   final Widget Function(bool hover) builder;

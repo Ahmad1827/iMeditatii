@@ -12,6 +12,7 @@ import 'firebase_options.dart';
 import 'app_link.dart' show rootNavigatorKey;
 import 'theme_manager.dart';
 import 'day_night.dart';
+import 'theme_deck.dart';
 import 'design_system.dart' show AppStyle, AppStyleScope;
 import 'app_colors.dart';
 
@@ -366,7 +367,6 @@ class IMeditatiiApp extends StatelessWidget {
       builder: (context, _) {
         final currentMode = ThemeManager.themeNotifier.value;
         final currentStyle = ThemeManager.styleNotifier.value;
-        final isDark = currentMode == ThemeMode.dark;
         final isRetro = currentStyle == AppStyleMode.retro;
 
         TextTheme getTextTheme(Brightness brightness) {
@@ -388,7 +388,7 @@ class IMeditatiiApp extends StatelessWidget {
             fontFamily: isRetro ? null : AppStyle.cleanFont,
             textTheme: getTextTheme(Brightness.light),
             pageTransitionsTheme: _pageTransitions,
-            scaffoldBackgroundColor: const Color(0xFFF9F7F1),
+            scaffoldBackgroundColor: isRetro ? const Color(0xFFF9F7F1) : const Color(0xFFF4F8F5),
             colorScheme: const ColorScheme.light(
               primary: Color(0xFF2C363F),
               secondary: Color(0xFFE75A41),
@@ -404,7 +404,7 @@ class IMeditatiiApp extends StatelessWidget {
             fontFamily: isRetro ? null : AppStyle.cleanFont,
             textTheme: getTextTheme(Brightness.dark),
             pageTransitionsTheme: _pageTransitions,
-            scaffoldBackgroundColor: const Color(0xFF141A1F),
+            scaffoldBackgroundColor: isRetro ? const Color(0xFF141A1F) : const Color(0xFF151626),
             colorScheme: const ColorScheme.dark(
               primary: Color(0xFF5BA8B5),
               secondary: Color(0xFFE75A41),
@@ -419,9 +419,7 @@ class IMeditatiiApp extends StatelessWidget {
           // DUAL FLOATING CONTROL DECK: THEME + STYLE TOGGLES
           builder: (context, child) {
             final isMobile = MediaQuery.of(context).size.width < 750;
-            final motion = ThemeManager.motionNotifier.value;
             final focus = ThemeManager.focusNotifier.value;
-            final deck = ThemeManager.deckNotifier.value;
 
             return Stack(
               children: [
@@ -432,243 +430,7 @@ class IMeditatiiApp extends StatelessWidget {
                 Positioned(
                   bottom: isMobile ? 14 : 20,
                   left: 0,
-                  child: Material(
-                    color: Colors.transparent,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        // the tab on the left edge: shows the buttons, or tucks them away
-                        MouseRegion(
-                          cursor: SystemMouseCursors.click,
-                          child: GestureDetector(
-                            onTap: () => ThemeManager.toggleDeck(),
-                            child: Semantics(
-                              button: true,
-                              label: deck ? 'Ascunde butoanele de temă' : 'Arată butoanele de temă',
-                              child: AnimatedContainer(
-                              duration: DayNight.soft,
-                                width: 22,
-                                height: isMobile ? 40 : 36,
-                                decoration: BoxDecoration(
-                                  color: isDark ? const Color(0xFF1B242B) : Colors.white,
-                                  borderRadius: isRetro ? BorderRadius.zero : const BorderRadius.horizontal(right: Radius.circular(10)),
-                                  border: Border.all(
-                                    color: isDark ? const Color(0xFF55EFC4) : const Color(0xFF2C363F),
-                                    width: isRetro ? 2.5 : 1.2,
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: isDark ? Colors.black87 : const Color(0xFF2C363F).withOpacity(isRetro ? 1.0 : 0.1),
-                                      offset: const Offset(2.5, 2.5),
-                                      blurRadius: isRetro ? 0 : 6,
-                                    ),
-                                  ],
-                                ),
-                                alignment: Alignment.center,
-                                child: Icon(
-                                  deck ? Icons.chevron_left : Icons.tune,
-                                  size: deck ? 18 : 14,
-                                  color: isDark ? const Color(0xFF55EFC4) : const Color(0xFF2C363F),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        ClipRect(
-                          child: AnimatedSize(
-                            duration: const Duration(milliseconds: 260),
-                            curve: Curves.easeOutCubic,
-                            alignment: Alignment.centerLeft,
-                            child: !deck
-                                ? const SizedBox(height: 46)
-                                : Padding(
-                                    // room for the buttons' shadows
-                                    padding: EdgeInsets.fromLTRB(isMobile ? 8 : 10, 4, 6, 6),
-                                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        // 1. Theme Button (Dark/Light)
-                        MouseRegion(
-                          cursor: SystemMouseCursors.click,
-                          child: GestureDetector(
-                            onTap: () => ThemeManager.toggleTheme(),
-                            child: AnimatedContainer(
-                              duration: DayNight.soft,
-                              width: isMobile ? 40 : null,
-                              height: isMobile ? 40 : null,
-                              padding: isMobile ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                              decoration: BoxDecoration(
-                                color: isDark ? const Color(0xFF1B242B) : Colors.white,
-                                shape: isMobile ? BoxShape.circle : BoxShape.rectangle,
-                                borderRadius: isMobile ? null : (isRetro ? BorderRadius.zero : BorderRadius.circular(8)),
-                                border: Border.all(
-                                  color: isDark ? const Color(0xFF55EFC4) : const Color(0xFF2C363F),
-                                  width: isRetro ? 2.5 : 1.2,
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: isDark ? Colors.black87 : const Color(0xFF2C363F).withOpacity(isRetro ? 1.0 : 0.1),
-                                    offset: Offset(isMobile ? 2.5 : 3.5, isMobile ? 2.5 : 3.5),
-                                    blurRadius: isRetro ? 0 : 6,
-                                  ),
-                                ],
-                              ),
-                              alignment: Alignment.center,
-                              child: isMobile
-                                  ? Icon(
-                                      isDark ? Icons.light_mode : Icons.dark_mode,
-                                      color: isDark ? const Color(0xFFF9CA24) : const Color(0xFF2C363F),
-                                      size: 18,
-                                    )
-                                  : Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(
-                                          isDark ? Icons.light_mode : Icons.dark_mode,
-                                          color: isDark ? const Color(0xFFF9CA24) : const Color(0xFF2C363F),
-                                          size: 16,
-                                        ),
-                                        const SizedBox(width: 6),
-                                        Text(
-                                          isDark ? "LIGHT" : "DARK",
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.w900,
-                                            fontSize: 11,
-                                            color: isDark ? const Color(0xFF55EFC4) : const Color(0xFF2C363F),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-
-                        // 2. Style Button (Retro / Clean)
-                        MouseRegion(
-                          cursor: SystemMouseCursors.click,
-                          child: GestureDetector(
-                            onTap: () => ThemeManager.toggleStyle(),
-                            child: AnimatedContainer(
-                              duration: DayNight.soft,
-                              width: isMobile ? 40 : null,
-                              height: isMobile ? 40 : null,
-                              padding: isMobile ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                              decoration: BoxDecoration(
-                                color: isRetro ? AppColors.mustard : AppColors.sky,
-                                shape: isMobile ? BoxShape.circle : BoxShape.rectangle,
-                                borderRadius: isMobile ? null : (isRetro ? BorderRadius.zero : BorderRadius.circular(8)),
-                                border: Border.all(
-                                  color: AppColors.border,
-                                  width: isRetro ? 2.5 : 1.2,
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: AppColors.shadow.withOpacity(isRetro ? 1.0 : 0.1),
-                                    offset: Offset(isMobile ? 2.5 : 3.5, isMobile ? 2.5 : 3.5),
-                                    blurRadius: isRetro ? 0 : 6,
-                                  ),
-                                ],
-                              ),
-                              alignment: Alignment.center,
-                              child: isMobile
-                                  ? Icon(
-                                      isRetro ? Icons.videogame_asset : Icons.auto_stories,
-                                      color: Colors.white,
-                                      size: 18,
-                                    )
-                                  : Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(
-                                          isRetro ? Icons.videogame_asset : Icons.auto_stories,
-                                          color: Colors.white,
-                                          size: 16,
-                                        ),
-                                        const SizedBox(width: 6),
-                                        Text(
-                                          isRetro ? "STYLE: RETRO" : "STYLE: CLEAN",
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.w900,
-                                            fontSize: 11,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-
-                        // 3. Motion Button (background animations on / off). No Tooltip:
-                        // this deck sits above the app's Overlay, and one would grey the screen.
-                        MouseRegion(
-                          cursor: SystemMouseCursors.click,
-                          child: GestureDetector(
-                            onTap: () => ThemeManager.toggleMotion(),
-                            child: Semantics(
-                              button: true,
-                              label: motion ? 'Oprește animațiile din fundal' : 'Pornește animațiile din fundal',
-                              child: AnimatedContainer(
-                              duration: DayNight.soft,
-                                width: isMobile ? 40 : null,
-                                height: isMobile ? 40 : null,
-                                padding: isMobile ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                                decoration: BoxDecoration(
-                                  color: isDark ? const Color(0xFF1B242B) : Colors.white,
-                                  shape: isMobile ? BoxShape.circle : BoxShape.rectangle,
-                                  borderRadius: isMobile ? null : (isRetro ? BorderRadius.zero : BorderRadius.circular(8)),
-                                  border: Border.all(
-                                    color: isDark ? const Color(0xFF55EFC4) : const Color(0xFF2C363F),
-                                    width: isRetro ? 2.5 : 1.2,
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: isDark ? Colors.black87 : const Color(0xFF2C363F).withOpacity(isRetro ? 1.0 : 0.1),
-                                      offset: Offset(isMobile ? 2.5 : 3.5, isMobile ? 2.5 : 3.5),
-                                      blurRadius: isRetro ? 0 : 6,
-                                    ),
-                                  ],
-                                ),
-                                alignment: Alignment.center,
-                                child: isMobile
-                                    ? Icon(
-                                        motion ? Icons.motion_photos_on : Icons.motion_photos_paused,
-                                        color: isDark ? const Color(0xFF55EFC4) : const Color(0xFF2C363F),
-                                        size: 18,
-                                      )
-                                    : Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Icon(
-                                            motion ? Icons.motion_photos_on : Icons.motion_photos_paused,
-                                            color: isDark ? const Color(0xFF55EFC4) : const Color(0xFF2C363F),
-                                            size: 16,
-                                          ),
-                                          const SizedBox(width: 6),
-                                          Text(
-                                            motion ? "MOTION: ON" : "MOTION: OFF",
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.w900,
-                                              fontSize: 11,
-                                              color: isDark ? const Color(0xFF55EFC4) : const Color(0xFF2C363F),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                                    ),
-                                  ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  child: ThemeDeck(compact: isMobile),
                 ),
               ],
             );
