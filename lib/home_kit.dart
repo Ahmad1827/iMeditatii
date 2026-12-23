@@ -229,6 +229,37 @@ class HomeTitle extends StatelessWidget {
   }
 }
 
+/// A small square button with only an icon; what it does is in its tooltip.
+class HomeIcon extends StatelessWidget {
+  final IconData icon;
+  final String tip;
+  final VoidCallback? onTap; // null: only drawn (a menu around it takes the tap)
+  final Color? color;
+  final double size;
+
+  /// Straight on the sky: solid, with an edge.
+  final bool onSky;
+
+  const HomeIcon(this.icon, {super.key, required this.tip, required this.onTap, this.color, this.size = 36, this.onSky = false});
+
+  @override
+  Widget build(BuildContext context) {
+    Widget box(bool h) => Container(
+          width: size,
+          height: size,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: onSky ? (h ? Color.alphaBlend(HomeInk.inset, HomeInk.card) : HomeInk.card) : (h ? HomeInk.inset : null),
+            borderRadius: BorderRadius.circular(onSky ? 12 : 10),
+            border: onSky ? Border.all(color: HomeInk.line) : null,
+          ),
+          child: Icon(icon, size: size * 0.52, color: color ?? (h ? HomeInk.text : HomeInk.muted)),
+        );
+    if (onTap == null) return box(false);
+    return Tooltip(message: tip, child: HomeTap(label: tip, onTap: onTap!, press: 0.94, builder: box));
+  }
+}
+
 /// A quiet way back, straight on the sky.
 class HomeBack extends StatelessWidget {
   final String text;
@@ -248,6 +279,47 @@ class HomeBack extends StatelessWidget {
             Text(text, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: h ? HomeInk.skyText : HomeInk.skyMuted, height: 1.3)),
           ],
         ),
+      );
+}
+
+/// Where a page is: "Probleme / Informatică / Clasa a IX-a", on the sky. The
+/// last one is the page itself; the others lead back.
+class HomePath extends StatelessWidget {
+  final List<(String, String?)> steps; // the words, and the address they lead to
+
+  /// How to get to an address: a link the browser knows, and the tap.
+  final Widget Function(String to, Widget child) link;
+  final ValueChanged<String> onGo;
+
+  const HomePath(this.steps, {super.key, required this.link, required this.onGo});
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        runSpacing: 2,
+        children: [
+          for (final (i, (words, to)) in steps.indexed) ...[
+            if (i > 0) Padding(padding: const EdgeInsets.symmetric(horizontal: 7), child: Text('/', style: TextStyle(fontSize: 14, color: HomeInk.skyMuted))),
+            to == null
+                ? Text(words, style: TextStyle(fontSize: 14, color: HomeInk.skyMuted))
+                : link(
+                    to,
+                    HomeTap(
+                      onTap: () => onGo(to),
+                      builder: (h) => Text(
+                        words,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: HomeInk.skyText,
+                          decoration: h ? TextDecoration.underline : null,
+                          decorationColor: HomeInk.skyText,
+                        ),
+                      ),
+                    ),
+                  ),
+          ],
+        ],
       );
 }
 
@@ -427,14 +499,21 @@ class HomeTag extends StatelessWidget {
   final IconData? icon;
   final bool small;
 
-  const HomeTag(this.text, this.color, {super.key, this.icon, this.small = false});
+  /// Straight on the sky: solid, with an edge.
+  final bool onSky;
+
+  const HomeTag(this.text, this.color, {super.key, this.icon, this.small = false, this.onSky = false});
 
   @override
   Widget build(BuildContext context) {
     final ink = Pb.ink(color);
     return Container(
       padding: EdgeInsets.symmetric(horizontal: small ? 8 : 10, vertical: small ? 2.5 : 4),
-      decoration: BoxDecoration(color: color.withOpacity(0.13), borderRadius: BorderRadius.circular(8)),
+      decoration: BoxDecoration(
+        color: onSky ? Color.alphaBlend(color.withOpacity(0.10), HomeInk.card) : color.withOpacity(0.13),
+        borderRadius: BorderRadius.circular(8),
+        border: onSky ? Border.all(color: HomeInk.line) : null,
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
